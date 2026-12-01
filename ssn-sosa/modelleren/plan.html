@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Volgens welk plan? · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="III. Modelleren" href="index.html">
+        <vl-nav-link href="studieobject.html">Wat bestudeer ik?</vl-nav-link>
+        <vl-nav-link href="systemen.html">Wie of wat meet of handelt?</vl-nav-link>
+        <vl-nav-link href="resultaat.html">Wat is het resultaat?</vl-nav-link>
+        <vl-nav-link href="tijd.html">Wanneer?</vl-nav-link>
+        <vl-nav-link href="plaats.html">Waar?</vl-nav-link>
+        <vl-nav-link href="afgeleid.html">Hoe is het berekend?</vl-nav-link>
+        <vl-nav-link href="plan.html" active>Volgens welk plan?</vl-nav-link>
+        <vl-nav-link href="record.html">Waarneming of record?</vl-nav-link>
+        <vl-nav-link href="codelijsten.html">Codelijsten en registers</vl-nav-link>
+        <vl-nav-link href="iris.html">IRI's</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Volgens welk plan?">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="procedure" no-space-bottom>Procedure</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Elke uitvoering volgt een werkwijze: een meetnorm, een labomethode, een telprotocol, een
+algoritme, een recept. SOSA noemt dat een <strong>procedure</strong> (<code>sosa:Procedure</code>, met
+<code>sosa:ObservingProcedure</code>, <code>sosa:ActuatingProcedure</code> en <code>sosa:SamplingProcedure</code>): &quot;herbruikbaar,
+en toepasbaar in meerdere uitvoeringen&quot;. De sensor implementeert ze (<code>sosa:implements</code>), de
+waarneming gebruikt ze (<code>sosa:usedProcedure</code>).</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:telprocedure a sosa:ObservingProcedure ;
+    rdfs:label &quot;Automatische telling met inductielussen, per uur&quot;@nl ;
+    sosa:hasInput ex:lusdetectie ;
+    sosa:hasOutput ex:uurtotaal .
+ex:teller sosa:implements ex:telprocedure .
+ex:uurtelling-08 sosa:usedProcedure ex:telprocedure .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Op de procedure beschrijven <code>sosa:hasInput</code> en <code>sosa:hasOutput</code> de <strong>types</strong> van wat ze gebruikt
+en oplevert. De concrete waarden staan op de uitvoering: <code>sosa:hasInputValue</code> en <code>sosa:hasResult</code>
+(<a href="../regels/r05.html">R5</a>).</p>
+</vl-typography>
+<vl-alert type="warning" icon="warning" title="`sosa:hasInput` op een waarneming" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>ex:waarneming sosa:hasInput ex:temperatuur-0930</code> zet een concrete waarde op de plaats van een
+type. Op de uitvoering is het <code>sosa:hasInputValue</code>.</p>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="plat-of-drielaags" no-space-bottom>Plat of drielaags</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Voor de meeste datasets volstaat het <strong>platte model</strong>: infrastructuur, procedure en waarneming,
+eventueel met een collectie. Het <strong>drielaagse model</strong> komt in beeld wanneer (<a href="../regels/r04.html">R4</a>):</p>
+<ul>
+<li>(a) het proces <strong>meerdere stappen</strong> heeft, met een gegevensstroom ertussen;</li>
+<li>(b) dezelfde werkwijze op <strong>meerdere platformen of gegevens</strong> draait;</li>
+<li>(c) <strong>traceerbaarheid naar een abstract plan</strong> vereist is.</li>
+</ul>
+</vl-typography>
+<vl-table aria-label="Plat of drielaags" zebra>
+<table>
+<thead>
+<tr>
+<th>Laag</th>
+<th>Wat</th>
+<th>Vocabularium</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Planning</strong></td>
+<td>het plan, de stappen, de variabelen en hun volgorde</td>
+<td>P-PLAN (<code>p-plan:Plan</code>, <code>p-plan:Step</code>, <code>p-plan:Variable</code>)</td>
+</tr>
+<tr>
+<td><strong>Deployment</strong></td>
+<td>welke systemen welke stap uitvoeren, waar</td>
+<td>SOSA (<code>sosa:Deployment</code>, <code>sosa:implements</code>)</td>
+</tr>
+<tr>
+<td><strong>Execution</strong></td>
+<td>de concrete uitvoeringen en hun waarden</td>
+<td>SOSA en PROV-O, met <code>p-plan:correspondsToStep</code> en <code>p-plan:correspondsToVariable</code></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<figure class="ssn-diagram" aria-label="Diagram: Plat of drielaags">
+<pre class="mermaid">flowchart RL
+    subgraph PLANNING[&quot;PLANNING&quot;]
+        plan[&quot;plan:raambesturing&lt;br/&gt;p-plan:Plan&quot;]
+        s1[&quot;step:temp-meting&lt;br/&gt;p-plan:Step&quot;]
+        s2[&quot;step:raam-actuatie&lt;br/&gt;p-plan:Step&quot;]
+        v[&quot;var:temperatuur&lt;br/&gt;p-plan:Variable&quot;]
+    end
+    subgraph DEPLOYMENT[&quot;DEPLOYMENT&quot;]
+        sens[&quot;thermometer&lt;br/&gt;sosa:Sensor&quot;]
+        act[&quot;raamopener&lt;br/&gt;sosa:Actuator&quot;]
+    end
+    subgraph EXECUTION[&quot;EXECUTION&quot;]
+        obs[&quot;meting 09:30&lt;br/&gt;sosa:Observation&quot;]
+        val[&quot;21,4 °C&lt;br/&gt;p-plan:Entity&quot;]
+        actu[&quot;raam open&lt;br/&gt;sosa:Actuation&quot;]
+    end
+    s1 --&gt;|isStepOfPlan| plan
+    s2 --&gt;|isStepOfPlan| plan
+    s2 -.-&gt;|isPrecededBy| s1
+    v --&gt;|isOutputVarOf| s1
+    v --&gt;|isInputVarOf| s2
+    sens --&gt;|sosa:implements| s1
+    act --&gt;|sosa:implements| s2
+    obs --&gt;|correspondsToStep| s1
+    obs --&gt;|sosa:hasResult| val
+    val --&gt;|correspondsToVariable| v
+    actu --&gt;|correspondsToStep| s2
+    actu --&gt;|sosa:hasInputValue| val
+
+    style PLANNING fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style DEPLOYMENT fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style EXECUTION fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style plan fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style s1 fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style s2 fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style v fill:#fe7130,stroke:#2E5C8A,color:#000
+    style sens fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style act fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style obs fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style val fill:#f8b622,stroke:#2E5C8A,color:#000
+    style actu fill:#e54b89,stroke:#2E5C8A,color:#fff
+</pre>
+</figure>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een stap is zelf een procedure (<code>p-plan:Step ⊂ sosa:Procedure</code>, <a href="../samenhang/pplan-sosa.html">P-PLAN en SOSA</a>):
+de sensor implementeert de stap, de waarneming gebruikt de stap. De waarde die de waarneming
+oplevert, vult een variabele in, die input is voor de volgende stap.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="welke-procedure-geeft-een-uitvoering" no-space-bottom>Welke procedure geeft een uitvoering?</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>bij een <strong>gewone stap</strong>: de stap zelf;</li>
+<li>bij een stap die als subplan uitgewerkt is (<code>p-plan:MultiStep</code>, met <code>p-plan:isDecomposedAsPlan</code>):
+het subplan, de herbruikbare definitie.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wanneer-niet-drielaags" no-space-bottom>Wanneer niet drielaags</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een export die de <em>resultaten</em> van een meerstappenketen bevat, maar niets over de stappen zelf
+(drempels, regels, correlatievensters), rechtvaardigt geen plan: dat plan zou verzonnen zijn. Het
+<a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a> onderzocht een drielaags model en koos het platte,
+met afgeleide waarnemingen voor wat wel expliciet is: de berekening van de dagindicatoren.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="prefixen-per-laag" no-space-bottom>Prefixen per laag</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Drielaagse voorbeelden geven elke laag een eigen prefix, zodat een IRI meteen zegt waar ze hoort:
+<code>plan:</code>, <code>step:</code>, <code>var:</code> voor de planning; <code>exec:</code>, <code>ent:</code> voor de uitvoering; <code>inst:</code> en
+<code>prop:</code> voor infrastructuur en eigenschappen.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/modelleren/plan.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

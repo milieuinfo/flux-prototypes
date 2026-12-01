@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>R16 — Houd activiteiten en entiteiten uit elkaar · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="IV. Regels" href="index.html">
+        <vl-nav-link href="r01.html">R1 Infrastructuurklasse</vl-nav-link>
+        <vl-nav-link href="r02.html">R2 Verplichte eigenschappen</vl-nav-link>
+        <vl-nav-link href="r03.html">R3 Resultaat met eenheid</vl-nav-link>
+        <vl-nav-link href="r04.html">R4 Drielaags model</vl-nav-link>
+        <vl-nav-link href="r05.html">R5 hasInput en prov:used</vl-nav-link>
+        <vl-nav-link href="r06.html">R6 ML-model als artefact</vl-nav-link>
+        <vl-nav-link href="r07.html">R7 Afgeleide waarnemingen</vl-nav-link>
+        <vl-nav-link href="r08.html">R8 Bemonsteringsketens</vl-nav-link>
+        <vl-nav-link href="r09.html">R9 Niet-kalendertijd</vl-nav-link>
+        <vl-nav-link href="r10.html">R10 IRI's</vl-nav-link>
+        <vl-nav-link href="r11.html">R11 Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="r12.html">R12 Tijd</vl-nav-link>
+        <vl-nav-link href="r13.html">R13 Afgeleid en geaggregeerd</vl-nav-link>
+        <vl-nav-link href="r14.html">R14 Termen van SSN/SOSA 2023</vl-nav-link>
+        <vl-nav-link href="r15.html">R15 Geen SKOS tussen klassen</vl-nav-link>
+        <vl-nav-link href="r16.html" active>R16 Activiteit of entiteit</vl-nav-link>
+        <vl-nav-link href="r17.html">R17 Vocabularia kiezen</vl-nav-link>
+        <vl-nav-link href="r18.html">R18 Begrip of klasse</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="R16 — Houd activiteiten en entiteiten uit elkaar">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-alert type="info" icon="info-circle" title="In het kort" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een uitvoering (waarneming, actuatie, bemonstering) is een <code>prov:Activity</code>; een systeem, een
+platform, een studieobject en een resultaat zijn een <code>prov:Entity</code>. PROV-O verklaart beide
+disjunct. Zet geen eigenschap van de ene kant op een resource van de andere. Drie fouten komen
+terug:</p>
+<ol>
+<li>recordgegevens op een waarneming;</li>
+<li>uitvoeringseigenschappen op een systeem of platform;</li>
+<li>het verkeerde ding als resultaat.</li>
+</ol>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom" no-space-bottom>Waarom</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Dit is de regel waarin de alignment <a href="../samenhang/sosa-prov.html">SOSA en PROV-O</a> het zichtbaarst wordt.
+Omdat SOSA zijn klassen aan PROV-O ophangt, en PROV-O activiteit en entiteit disjunct verklaart,
+wordt elke eigenschap met een PROV-domein of -bereik een controle. Wie haar op de verkeerde
+resource zet, maakt het model inconsistent: niet <em>minder mooi</em>, maar tegenstrijdig.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="fout-1-recordgegevens-op-een-waarneming" no-space-bottom>Fout 1: recordgegevens op een waarneming</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een gepubliceerd dataobject (een LDES-member, een versie, een rij) is niet de waarneming die het
+beschrijft.</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:event a sosa:Observation ;
+    prov:generatedAtTime &quot;2025-08-26T08:49:13Z&quot;^^xsd:dateTime .   # domein prov:Entity
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Twee oplossingen: (A) de waarneming is de gepubliceerde resource, met enkel eigenschappen zonder
+PROV-domein (<code>dct:modified</code>, <code>dct:isVersionOf</code>); (B) een apart record (<code>prov:Entity</code>) dat naar de
+waarneming verwijst (<code>foaf:primaryTopic</code>, niet <code>prov:wasDerivedFrom</code>). Kies bewust en zeg het in de
+bespreking (<a href="../modelleren/record.html">Waarneming of record?</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="fout-2-uitvoeringseigenschappen-op-een-systeem" no-space-bottom>Fout 2: uitvoeringseigenschappen op een systeem</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:overstortmeter a sosa:Sensor ;
+    sosa:hasFeatureOfInterest ex:meetpunt .     # ⊂ prov:used, domein prov:Activity
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>In de plaats: <code>sosa:observes</code> (sensor), <code>sosa:actsOn</code> (actuator) of <code>sosa:forProperty</code> voor de
+eigenschap; een <code>sosa:Deployment</code> voor waarop het systeem gericht is; <code>sosa:hosts</code> voor waar het
+staat. <code>sosa:observedProperty</code> en <code>sosa:actsOnProperty</code> op een sensor of actuator geven geen
+inconsistentie, maar zijn tegen hun definitie.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="fout-3-het-verkeerde-ding-als-resultaat" no-space-bottom>Fout 3: het verkeerde ding als resultaat</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>sosa:hasResult ⊂ prov:generated</code> (domein <code>prov:Activity</code>, bereik <code>prov:Entity</code>). Het resultaat is
+dus nooit:</p>
+<ul>
+<li>een andere waarneming of uitvoering (voor een afgeleide: <code>sosa:relatedObservation</code> en
+<code>sosa:hasInputValue</code> naar het resultaat, <a href="r07.html">R7</a>);</li>
+<li>een ogenblikkelijke PROV-gebeurtenis (<code>prov:Generation</code>, <code>prov:Usage</code>);</li>
+<li>een literal: daarvoor is <code>sosa:hasSimpleResult</code>.</li>
+</ul>
+<p>Het resultaat van een bemonstering is een <code>sosa:Sample</code>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="goed" no-space-bottom>Goed</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:meetpunt a sosa:Platform , sosa:FeatureOfInterest ;
+    sosa:hosts ex:overstortmeter .
+ex:overstortmeter a sosa:Sensor ;
+    sosa:observes ex:overstort-in-werking .
+ex:inzet a sosa:Deployment ;
+    sosa:deployedSystem ex:overstortmeter ;
+    sosa:deployedOnPlatform ex:meetpunt ;
+    sosa:hasFeatureOfInterest ex:meetpunt .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="in-de-casussen" no-space-bottom>In de casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/overstort.html">Overstort</a>: fouten 1 en 2, beide in de ontvangen mapping.</li>
+<li><a href="../casussen/paleo.html">Paleoklimaat</a>, <a href="../casussen/verkeersmetingen.html">verkeersmetingen</a>: een
+waarneming en een collectie als inputwaarde (de spiegel van fout 3).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="zie-ook" no-space-bottom>Zie ook</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><a href="../samenhang/sosa-prov.html#3-welke-fouten-aantoonbaar-worden">SOSA en PROV-O</a></p>
+</vl-typography>
+<vl-accordion-next toggle-text="Normatieve tekst (modelleergids, Engels)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>R16 — Keep activities and entities apart</em> — uit <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/ssn-sosa.md"><code>guide/ssn-sosa.md</code></a>, kit 0.3.12</p>
+<p>SSN/SOSA 2023 builds on PROV-O: a <code>sosa:Execution</code> (observation, actuation, sampling) is a
+<code>prov:Activity</code>; a <code>sosa:System</code> (sensor, actuator, sampler), a <code>sosa:Platform</code> and a
+<code>sosa:FeatureOfInterest</code> are <code>prov:Entity</code>. PROV-O declares the two classes disjoint, so a property
+whose domain belongs to the other side makes the resource inconsistent (<code>[DISJOINTNESS]</code> in the
+report of <code>validate_file</code>, with <code>--rules</code>). Two
+mistakes recur:</p>
+<p><strong>1. Record metadata on an observation.</strong> A published data object (an LDES member, a version, a
+database row) is not the observation it describes. The observation is the act of observing during
+its <code>sosa:phenomenonTime</code>; the record was generated later by a pipeline. Properties of the record
+(<code>prov:generatedAtTime</code>, <code>prov:invalidatedAtTime</code>, <code>prov:wasGeneratedBy</code>, <code>prov:wasAttributedTo</code>,
+<code>prov:wasDerivedFrom</code>, <code>prov:wasRevisionOf</code>; and in spirit also <code>dct:isVersionOf</code>, validity periods
+and deletion flags) do not belong on a <code>sosa:Observation</code>. Two solutions:</p>
+<ul>
+<li><strong>A. The observation is the published resource.</strong> Keep only properties without a PROV domain,
+e.g. <code>dct:modified</code> as <code>ldes:timestampPath</code> and <code>dct:isVersionOf</code> for the version chain; no
+<code>prov:generatedAtTime</code>. Consistent and compatible with LDES version materialisation (a client
+receives observations), but record and observation still coincide.</li>
+<li><strong>B. A separate record.</strong> The published resource is a <code>prov:Entity</code> that carries the record
+properties and points to the observation, e.g. with <code>foaf:primaryTopic</code>. Not with
+<code>prov:wasDerivedFrom</code>, whose range is <code>prov:Entity</code>. Every property sits on the right object, but
+version materialisation yields records, not observations.</li>
+</ul>
+<p>Choose consciously and state the choice in the discussion (§6).</p>
+<p><strong>2. Execution properties on a system or platform.</strong> <code>sosa:hasFeatureOfInterest</code> is a
+subproperty of <code>prov:used</code> (domain <code>prov:Activity</code>); <code>sosa:usedProcedure</code>, <code>sosa:hasResult</code> and
+<code>prov:startedAtTime</code>/<code>prov:endedAtTime</code> also describe an activity. On a sensor or a platform they
+make an entity an activity. The same goes, without an OWL inconsistency but against their
+definition, for <code>sosa:observedProperty</code> and <code>sosa:actsOnProperty</code> on a sensor or actuator. Instead:
+<code>sosa:observes</code> (sensor), <code>sosa:actsOn</code> (actuator) or the general <code>sosa:forProperty</code> for the property
+a system handles; a <code>sosa:Deployment</code>
+(<code>sosa:deployedSystem</code>, <code>sosa:deployedOnPlatform</code>, <code>sosa:hasFeatureOfInterest</code>) for what it is aimed
+at; <code>sosa:hosts</code> for where it stands.</p>
+<p><strong>3. The wrong thing as a result.</strong> <code>sosa:hasResult</code> is a subproperty of <code>prov:generated</code> (domain
+<code>prov:Activity</code>, range <code>prov:Entity</code>), so the result of an observation or actuation may be any
+<code>prov:Entity</code>, but nothing that PROV-O declares disjoint with it: not another observation or any
+other execution or activity (for a derived observation, point <code>sosa:relatedObservation</code> at the
+source observation and <code>sosa:hasInputValue</code> at its result, R7), and not a PROV instantaneous event
+(<code>prov:Generation</code>, <code>prov:Usage</code>, …). Nor a literal: <code>sosa:hasResult</code> is an object property; a bare
+value goes in <code>sosa:hasSimpleResult</code>. The result of a sampling is a <code>sosa:Sample</code>.</p>
+</vl-typography>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/regels/r16.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

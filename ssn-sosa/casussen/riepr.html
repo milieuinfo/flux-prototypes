@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RIE-IEPR · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html" active>RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="RIE-IEPR">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Een herziening van de RIE-IEPR-export van een integraal milieujaarverslag, en van de ontologie
+erachter.</em></p>
+</vl-typography>
+<vl-table aria-label="RIE-IEPR" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>industriële emissies; integraal milieujaarverslag (IMJV) 2021 van AGC Glass Europe, vestiging Mol</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>drielaags</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>de RDF-export van RIE-IEPR in drie lagen (plan, deployment, execution) en de ontologie <code>riepr.ttl</code> v1.0.1 (<a href="https://github.com/milieuinfo/RIE-IEPR"><code>milieuinfo/RIE-IEPR</code></a>)</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/riepr/README.md">README met verbeterpunten</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/riepr/bespreking.md">bespreking</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/riepr/opdracht.md">oefening</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus" no-space-bottom>Waarom deze casus</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een productiemodel dat het drielaagse patroon al gebruikt: processen als plan en stappen,
+installaties en punten als systemen, de exploitatie als inzet. Het toont wat er misloopt als de
+ontologie zelf nog SSN-termen van vóór 2023 gebruikt: de shapes die eruit gegenereerd worden, eisen
+termen die niet meer bestaan. Het toont ook dat een berekende waarde (de jaarvracht) zich verraadt
+in de cijfers.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-verbeterpunten" no-space-bottom>De verbeterpunten</vl-title>
+<vl-table aria-label="De verbeterpunten" zebra>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ontvangen</th>
+<th>Herzien</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>ssn:System</code>, <code>ssn:Deployment</code>, <code>ssn:implements</code>, <code>sosa:ObservableProperty</code>, …</td>
+<td><code>sosa:</code>-termen, <code>sosa:Property</code></td>
+<td><a href="../regels/r14.html">R14</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>installaties en punten enkel <code>riepr:…</code> en <code>ssn:System</code></td>
+<td>ook <code>sosa:System</code></td>
+<td><a href="../regels/r01.html">R1</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>riepr:uitstootProces</code> enz. gemunt in de namespace van de ontologie</td>
+<td>subklassen van <code>riepr:Proces</code> uit de ontologie (<code>riepr:Emissieproces</code>, …)</td>
+<td><a href="../regels/r10.html">R10</a>, <a href="../regels/r18.html">R18</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>stappen genest met <code>isStepOfPlan</code>; één variabele als input én output</td>
+<td>stappen van één plan, in volgorde, met eigen variabelen</td>
+<td><a href="../regels/r04.html">R4</a>, <a href="../modelleren/plan.html">plan</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>de exploitatie <code>ssn:implements</code> het proces</td>
+<td><code>prov:qualifiedAssociation</code> met <code>prov:hadPlan</code></td>
+<td><a href="../regels/r16.html">R16</a>, <a href="../samenhang/sosa-prov.html">SOSA–PROV</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>riepr:Resultaat</code> ⊂ <code>sosa:Result</code> met een aparte <code>qudt:QuantityValue</code></td>
+<td>één <code>qudt:QuantityValue</code></td>
+<td><a href="../regels/r03.html">R3</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>eenheden <code>eenheid:mg_per_l</code> enz. (niet gepubliceerd)</td>
+<td>CSOR-eenheden</td>
+<td><a href="../regels/r03.html">R3</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>de stof als eigenschap van zowel concentratie als vracht</td>
+<td>CSOR-parameteraspecten</td>
+<td><a href="../regels/r02.html">R2</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>de jaarvracht als gewone meting</td>
+<td>afgeleide observatie</td>
+<td><a href="../regels/r07.html">R7</a>, <a href="../regels/r13.html">R13</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>time:inXSDDateTime</code> zonder tijdzone, einde 23:59:59</td>
+<td><code>inXSDDateTimeStamp</code>, halfopen jaar</td>
+<td><a href="../regels/r12.html">R12</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>een fictieve sensor op elke observatie</td>
+<td>geen sensor; R2-waarschuwing blijft</td>
+<td><a href="../regels/r02.html">R2</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De README telt twintig punten aan de data en twaalf aan de ontologie (O1–O12). De validatie van
+de drie bronbestanden gaf samen 364 fouten, de meeste uit punt 1.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes-van-de-herziening" no-space-bottom>De keuzes van de herziening</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>De lozing is het studieobject</strong> (<a href="../patronen/emissie.html">Emissie als studieobject</a>), zoals in
+<a href="waterkwaliteit.html">waterkwaliteit</a>, gekoppeld aan het proces met <code>prov:wasDerivedFrom</code> (een
+korte weg, wat het profiel eist) en aan de outputvariabele van de stap.</li>
+<li><strong>De jaarvracht is afgeleid</strong> uit concentratie en jaardebiet (<a href="../patronen/afgeleide-waarneming.html">Afgeleide waarneming</a>):
+0,00474 mg/L × 336 735 m³ = 1,59612 kg.</li>
+<li><strong>Kenmerken van punten zijn observaties</strong> per rapporteringsjaar, niet vaste systeemeigenschappen.</li>
+<li><strong>Eenheden uit CSOR</strong>, eigenschappen uit CSOR en uit de RIE-IEPR-codelijst.</li>
+<li><strong>Soorten processen zijn klassen, soorten installaties en punten begrippen</strong>
+(<a href="../regels/r18.html">R18</a>). Een emissieproces wordt uitgevoerd door een emissiepunt, een
+verwerkingsproces door een installatie: die regels staan op subklassen van <code>riepr:Proces</code>. De
+ontvangen ontologie hing ze aan een <code>dct:type</code>-waarde, in axioma's die de generator niet
+vertaalt, en kopieerde daarvoor de begrippen van de codelijst. Een gaswasser heeft geen andere
+regels dan een andere installatie: daar volstaat <code>dct:type installatie-type/luchtzuivering</code>.</li>
+<li><strong>De ontologie is mee herzien</strong>: SSN/SOSA 2023-termen, <code>qudt:QuantityValue</code> als resultaat, geen
+equivalentie met de unie van p-plan-klassen, <code>prov:hadPlan</code> voor de exploitatie, soorten
+processen als subklassen.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram-voor-en-na" no-space-bottom>Diagram: vóór en na</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram: vóór en na">
+<pre class="mermaid">flowchart LR
+
+subgraph ORIG[&quot;ORIGINEEL — source/mjv_*.trig&quot;]
+    OPLAN[&quot;proces/…_2021
+    riepr:Proces&quot;]
+    OACT[&quot;proces/…_activiteit_19105&quot;]
+    OUIT[&quot;proces/…_uitstoot_13005
+    dct:type riepr:uitstootProces ✗ gemunt&quot;]
+    OZUI[&quot;proces/…_zuivering_13179
+    dct:type riepr:zuiveringsProces ✗ gemunt&quot;]
+    OVAR[&quot;variabele/…_activiteit_19105_rookgas
+    input én output van de uitstoot&quot;]
+    ODEP[&quot;exploitatie/…/jaar/2021
+    riepr:Exploitatie · ssn:Deployment ✗&quot;]
+    OEP[&quot;emissiepunt/…/13005/jaar/2021
+    riepr:Emissiepunt · ssn:System ✗&quot;]
+    OOBS_C[&quot;…/zink/2021/concentratie
+    riepr:EmissieObservatie ✗&quot;]
+    OOBS_V[&quot;…/zink/2021
+    riepr:EmissieObservatie ✗ · qb:dataSet&quot;]
+    OSTOF[&quot;concept/chemische_stof/HCHKCACWOHOZIP…
+    één eigenschap voor concentratie én vracht&quot;]
+    ORES[&quot;…/result
+    riepr:Resultaat ⊂ sosa:Result&quot;]
+    OQV[&quot;…/result/qv
+    qudt:QuantityValue · eenheid:kg_per_jaar ✗&quot;]
+    OSENS[&quot;agent:labo_mens_sensor_x
+    fictieve sensor&quot;]
+end
+
+subgraph HERZ[&quot;HERZIEN — riepr_herzien.ttl&quot;]
+    HPLAN[&quot;proces/…_2021
+    riepr:Proces · p-plan:Plan&quot;]
+    HACT[&quot;proces/…_activiteit_19105
+    riepr:Verwerkingsproces&quot;]
+    HZUI[&quot;proces/…_zuivering_13179
+    riepr:Verwerkingsproces&quot;]
+    HUIT[&quot;proces/…_uitstoot_13005
+    riepr:Emissieproces&quot;]
+    HEXP[&quot;exploitant/0413638187&quot;]
+    HDEP[&quot;exploitatie/…/jaar/2021
+    riepr:Exploitatie · sosa:Deployment&quot;]
+    HEP[&quot;emissiepunt/…/13005/jaar/2021
+    riepr:Emissiepunt · sosa:System&quot;]
+    HOBS_C[&quot;…/zink/2021/concentratie
+    riepr:Observatie · PAS_861&quot;]
+    HOBS_Q[&quot;…/debiet/bf7bed…
+    riepr:Observatie · PAS_1838&quot;]
+    HOBS_V[&quot;…/zink/2021
+    riepr:Observatie · PAS_863 · afgeleid&quot;]
+    HRES_V[&quot;result/…/zink/2021
+    riepr:Resultaat · qudt:QuantityValue
+    csor-eenheid:E_12&quot;]
+end
+
+style ORIG fill:#e7a3be,stroke:#2E5C8A,color:#000
+style HERZ fill:#b0d9e7,stroke:#2E5C8A,color:#000
+
+style OPLAN fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style OACT fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style OUIT fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style OZUI fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style OVAR fill:#fe7130,stroke:#2E5C8A,color:#000
+style ODEP fill:#60c4e4,stroke:#2E5C8A,color:#000
+style OEP fill:#60c4e4,stroke:#2E5C8A,color:#000
+style OOBS_C fill:#e54b89,stroke:#2E5C8A,color:#fff
+style OOBS_V fill:#e54b89,stroke:#2E5C8A,color:#fff
+style OSTOF fill:#fe7130,stroke:#2E5C8A,color:#000
+style ORES fill:#f8b622,stroke:#2E5C8A,color:#000
+style OQV fill:#f8b622,stroke:#2E5C8A,color:#000
+style OSENS fill:#60c4e4,stroke:#2E5C8A,color:#000
+
+style HPLAN fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style HACT fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style HZUI fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style HUIT fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style HEXP fill:#60c4e4,stroke:#2E5C8A,color:#000
+style HDEP fill:#60c4e4,stroke:#2E5C8A,color:#000
+style HEP fill:#60c4e4,stroke:#2E5C8A,color:#000
+style HOBS_C fill:#e54b89,stroke:#2E5C8A,color:#fff
+style HOBS_Q fill:#e54b89,stroke:#2E5C8A,color:#fff
+style HOBS_V fill:#e54b89,stroke:#2E5C8A,color:#fff
+style HRES_V fill:#f8b622,stroke:#2E5C8A,color:#000
+
+%% origineel: geneste stappen, deployment implementeert het plan
+OZUI --&gt;|isStepOfPlan ✗| OUIT
+OUIT --&gt;|isStepOfPlan ✗| OACT
+OACT --&gt;|isStepOfPlan| OPLAN
+OUIT --&gt;|hasInputVar + hasOutputVar| OVAR
+ODEP --&gt;|ssn:implements ✗| OPLAN
+ODEP --&gt;|ssn:deployedSystem ✗| OEP
+OOBS_C --&gt;|observedProperty| OSTOF
+OOBS_V --&gt;|observedProperty| OSTOF
+OOBS_V --&gt;|sosa:madeBySensor| OSENS
+OOBS_V --&gt;|sosa:hasResult| ORES
+ORES --&gt;|qudt:quantityValue| OQV
+
+%% herzien: vlakke stappen in volgorde, plan via de associatie, vracht afgeleid
+HACT --&gt;|isStepOfPlan| HPLAN
+HZUI --&gt;|isStepOfPlan| HPLAN
+HUIT --&gt;|isStepOfPlan| HPLAN
+HZUI -.-&gt;|isPrecededBy| HACT
+HUIT -.-&gt;|isPrecededBy| HZUI
+HDEP --&gt;|prov:hadPlan via associatie| HPLAN
+HDEP --&gt;|prov:wasAssociatedWith| HEXP
+HDEP --&gt;|sosa:deployedSystem| HEP
+HEP --&gt;|sosa:implements| HUIT
+HOBS_V --&gt;|sosa:hasResult| HRES_V
+HOBS_V --&gt;|sosa:relatedObservation| HOBS_C
+HOBS_V --&gt;|sosa:relatedObservation| HOBS_Q
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram-de-herziening" no-space-bottom>Diagram: de herziening</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram: de herziening">
+<pre class="mermaid">flowchart RL
+
+subgraph PLANNING[&quot;PLANNING&quot;]
+    PLAN[&quot;proces:01787986000160_2021
+    riepr:Proces · p-plan:Plan&quot;]
+    S19105[&quot;proces:…_activiteit_19105
+    etslijn 2 · verwerking&quot;]
+    S13179[&quot;proces:…_zuivering_13179
+    gaswasser · verwerking&quot;]
+    S13005[&quot;proces:…_uitstoot_13005
+    emissie&quot;]
+    S323[&quot;proces:…_activiteit_323
+    vlakglas · verwerking&quot;]
+    S2400006[&quot;proces:…_lozing_2400006
+    LP01 · emissie&quot;]
+    V_ROOK[&quot;var:…_activiteit_19105_rookgas&quot;]
+    V_ROOKZ[&quot;var:…_zuivering_13179_rookgas&quot;]
+    V_PW[&quot;var:…_activiteit_323_proceswater&quot;]
+    V_AW[&quot;var:…_lozing_2400006_afvalwater&quot;]
+    P_VR[&quot;concept/vrachtberekening
+    sosa:ObservingProcedure&quot;]
+end
+
+subgraph DEPLOYMENT[&quot;DEPLOYMENT&quot;]
+    EXPLT[&quot;exploitant/0413638187
+    riepr:Exploitant&quot;]
+    LOC[&quot;exploitatie/01787986000160
+    riepr:Exploitatielocatie · sosa:Platform&quot;]
+    DEP[&quot;exploitatie/…/jaar/2021
+    riepr:Exploitatie · sosa:Deployment&quot;]
+    I19105[&quot;activiteit/19105
+    riepr:Installatie&quot;]
+    I13179[&quot;zuiveringsapparaat/13179
+    riepr:Installatie · luchtzuivering&quot;]
+    EP13005[&quot;emissiepunt/…/13005/jaar/2021
+    riepr:Emissiepunt · sosa:FeatureOfInterest&quot;]
+    MP13005[&quot;meetpunt/…/13005/jaar/2021
+    riepr:Meetpunt&quot;]
+    I323[&quot;activiteit/323
+    riepr:Installatie&quot;]
+    LP2400006[&quot;lozingspunt/…/2400006/jaar/2021
+    riepr:Emissiepunt · lozingspunt&quot;]
+    MP2400006[&quot;meetpunt/…/2400006/jaar/2021
+    riepr:Meetpunt&quot;]
+end
+
+subgraph EXECUTION[&quot;EXECUTION&quot;]
+    LOZING[&quot;lozing/…/2400006/2021
+    riepr:Emissie · sosa:FeatureOfInterest&quot;]
+    O_Q[&quot;…/2021/debiet/bf7bed…
+    jaardebiet · PAS_1838&quot;]
+    R_Q[&quot;336735 m³/jaar
+    csor-eenheid:E_50&quot;]
+    O_C[&quot;…/HCHKCACWOHOZIP…/2021/concentratie
+    zink · PAS_861&quot;]
+    R_C[&quot;0,00474 mg/L
+    csor-eenheid:E_1&quot;]
+    O_DIA[&quot;…/13005/jaar/2021/imjv#diameter&quot;]
+    R_DIA[&quot;0,22 m&quot;]
+    O_HGT[&quot;…/13005/jaar/2021/imjv#hoogte&quot;]
+    R_HGT[&quot;6,5 m&quot;]
+    JAAR[&quot;tijd/jaar/2021
+    time:Interval&quot;]
+    subgraph DERIVATION[&quot;DERIVATION&quot;]
+        O_V[&quot;…/HCHKCACWOHOZIP…/2021
+        jaarvracht zink · PAS_863&quot;]
+        R_V[&quot;1,59612 kg/jaar
+        csor-eenheid:E_12&quot;]
+    end
+end
+
+style PLANNING fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style DEPLOYMENT fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style EXECUTION fill:#e7a3be,stroke:#2E5C8A,color:#000
+style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+
+style PLAN fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style S19105 fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style S13179 fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style S13005 fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style S323 fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style S2400006 fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style V_ROOK fill:#fe7130,stroke:#2E5C8A,color:#000
+style V_ROOKZ fill:#fe7130,stroke:#2E5C8A,color:#000
+style V_PW fill:#fe7130,stroke:#2E5C8A,color:#000
+style V_AW fill:#fe7130,stroke:#2E5C8A,color:#000
+style P_VR fill:#c6a0f5,stroke:#2E5C8A,color:#000
+
+style EXPLT fill:#60c4e4,stroke:#2E5C8A,color:#000
+style LOC fill:#60c4e4,stroke:#2E5C8A,color:#000
+style DEP fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I19105 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I13179 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style EP13005 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style MP13005 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I323 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style LP2400006 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style MP2400006 fill:#60c4e4,stroke:#2E5C8A,color:#000
+
+style LOZING fill:#f8b622,stroke:#2E5C8A,color:#000
+style O_Q fill:#e54b89,stroke:#2E5C8A,color:#fff
+style R_Q fill:#f8b622,stroke:#2E5C8A,color:#000
+style O_C fill:#e54b89,stroke:#2E5C8A,color:#fff
+style R_C fill:#f8b622,stroke:#2E5C8A,color:#000
+style O_DIA fill:#e54b89,stroke:#2E5C8A,color:#fff
+style R_DIA fill:#f8b622,stroke:#2E5C8A,color:#000
+style O_HGT fill:#e54b89,stroke:#2E5C8A,color:#fff
+style R_HGT fill:#f8b622,stroke:#2E5C8A,color:#000
+style JAAR fill:#f8b622,stroke:#2E5C8A,color:#000
+style O_V fill:#e54b89,stroke:#2E5C8A,color:#fff
+style R_V fill:#f8b622,stroke:#2E5C8A,color:#000
+
+%% planning
+S19105 --&gt;|isStepOfPlan| PLAN
+S13179 --&gt;|isStepOfPlan| PLAN
+S13005 --&gt;|isStepOfPlan| PLAN
+S323 --&gt;|isStepOfPlan| PLAN
+S2400006 --&gt;|isStepOfPlan| PLAN
+S13179 -.-&gt;|isPrecededBy| S19105
+S13005 -.-&gt;|isPrecededBy| S13179
+S2400006 -.-&gt;|isPrecededBy| S323
+S19105 --&gt;|hasOutputVar| V_ROOK
+S13179 --&gt;|hasInputVar| V_ROOK
+S13179 --&gt;|hasOutputVar| V_ROOKZ
+S13005 --&gt;|hasInputVar| V_ROOKZ
+S323 --&gt;|hasOutputVar| V_PW
+S2400006 --&gt;|hasInputVar| V_PW
+S2400006 --&gt;|hasOutputVar| V_AW
+
+%% deployment
+LOC --&gt;|prov:wasAttributedTo| EXPLT
+DEP --&gt;|sosa:deployedOnPlatform| LOC
+DEP --&gt;|prov:wasAssociatedWith| EXPLT
+DEP --&gt;|prov:hadPlan via associatie| PLAN
+I19105 --&gt;|sosa:isHostedBy| LOC
+I323 --&gt;|sosa:isHostedBy| LOC
+I19105 --&gt;|sosa:hasSubSystem| EP13005
+EP13005 --&gt;|sosa:hasSubSystem| I13179
+EP13005 --&gt;|sosa:hasSubSystem| MP13005
+I323 --&gt;|sosa:hasSubSystem| LP2400006
+LP2400006 --&gt;|sosa:hasSubSystem| MP2400006
+I19105 --&gt;|sosa:implements| S19105
+I13179 --&gt;|sosa:implements| S13179
+EP13005 --&gt;|sosa:implements| S13005
+I323 --&gt;|sosa:implements| S323
+LP2400006 --&gt;|sosa:implements| S2400006
+
+%% execution
+LOZING --&gt;|correspondsToVariable| V_AW
+LOZING --&gt;|prov:wasDerivedFrom| S2400006
+LOZING --&gt;|prov:wasAttributedTo| LP2400006
+O_Q --&gt;|sosa:hasFeatureOfInterest| LOZING
+O_C --&gt;|sosa:hasFeatureOfInterest| LOZING
+O_V --&gt;|sosa:hasFeatureOfInterest| LOZING
+O_Q --&gt;|sosa:hasResult| R_Q
+O_C --&gt;|sosa:hasResult| R_C
+O_V --&gt;|sosa:hasResult| R_V
+O_V --&gt;|sosa:hasInputValue| R_C
+O_V --&gt;|sosa:hasInputValue| R_Q
+O_V --&gt;|sosa:relatedObservation| O_C
+O_V --&gt;|sosa:relatedObservation| O_Q
+O_V --&gt;|sosa:usedProcedure| P_VR
+O_Q --&gt;|sosa:phenomenonTime| JAAR
+O_C --&gt;|sosa:phenomenonTime| JAAR
+O_V --&gt;|sosa:phenomenonTime| JAAR
+O_DIA --&gt;|sosa:hasFeatureOfInterest| EP13005
+O_HGT --&gt;|sosa:hasFeatureOfInterest| EP13005
+O_DIA --&gt;|sosa:hasResult| R_DIA
+O_HGT --&gt;|sosa:hasResult| R_HGT
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="riepr_herzien.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># RIE-IEPR / IMJV 2021, AGC Glass Europe vestiging Mol -- herziening van source/mjv_*.trig
+# Representatieve subset: één procesketen lucht (etslijn 2 -&gt; gaswasser -&gt; emissiepunt 13005) en
+# één procesketen water (vlakglas -&gt; lozingspunt LP01 2400006) met jaardebiet, concentratie en
+# afgeleide jaarvracht zink. Ontologie: src/main/resources/.../ns/riepr/riepr.ttl (herzien).
+
+@prefix adms:                  &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix csor:                  &lt;https://data.omgeving.vlaanderen.be/ns/csor#&gt; .
+@prefix csor-eenheid:          &lt;https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/&gt; .
+@prefix csor-parameteraspect:  &lt;https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/&gt; .
+@prefix dct:                   &lt;http://purl.org/dc/terms/&gt; .
+@prefix geo:                   &lt;http://www.opengis.net/ont/geosparql#&gt; .
+@prefix locn:                  &lt;http://www.w3.org/ns/locn#&gt; .
+@prefix org:                   &lt;http://www.w3.org/ns/org#&gt; .
+@prefix p-plan:                &lt;http://purl.org/net/p-plan#&gt; .
+@prefix proces:                &lt;https://data.riepr.omgeving.vlaanderen.be/id/proces/&gt; .
+@prefix prov:                  &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix qudt:                  &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix rdfs:                  &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix riepr:                 &lt;https://data.riepr.omgeving.vlaanderen.be/ns/riepr#&gt; .
+@prefix riepr-bepalingsmethode: &lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethode/&gt; .
+@prefix riepr-emissie:         &lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/emissie-type/&gt; .
+@prefix riepr-emissiepunt:     &lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunt-type/&gt; .
+@prefix riepr-emissiepunt-eig: &lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunt-eigenschappen/&gt; .
+@prefix riepr-installatie:     &lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-type/&gt; .
+@prefix riepr-status:          &lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/status-type/&gt; .
+@prefix skos:                  &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix sosa:                  &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix time:                  &lt;http://www.w3.org/2006/time#&gt; .
+@prefix var:                   &lt;https://data.riepr.omgeving.vlaanderen.be/id/variabele/&gt; .
+@prefix xsd:                   &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+### PLANNING
+# Het proces van de exploitatie in 2021 is het plan; activiteiten, zuivering en uitstoot of lozing
+# zijn stappen van dat plan, geordend met p-plan:isPrecededBy en verbonden via procesvariabelen.
+
+proces:01787986000160_2021 a riepr:Proces , p-plan:Plan ;
+    rdfs:label &quot;AGC GLASS EUROPE VESTIGING MOL 2021&quot;@nl ;
+    dct:created &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:modified &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:issued &quot;2021-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst .
+
+# --- procesketen lucht ---
+
+proces:01787986000160_activiteit_19105 a riepr:Verwerkingsproces , riepr:Proces , p-plan:Step ;
+    rdfs:label &quot;ETSLIJN 2 etsafdeling&quot;@nl ;
+    dct:created &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:modified &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:issued &quot;2021-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst ;
+    p-plan:isStepOfPlan proces:01787986000160_2021 ;
+    p-plan:hasOutputVar var:01787986000160_activiteit_19105_rookgas ;
+    sosa:implementedBy &lt;https://data.imjv.omgeving.vlaanderen.be/id/activiteit/19105&gt; .
+
+proces:01787986000160_zuivering_13179 a riepr:Verwerkingsproces , riepr:Proces , p-plan:Step ;
+    rdfs:label &quot;Wastoren etslijn 2 (gaswasser)&quot;@nl ;
+    dct:created &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:modified &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:issued &quot;2021-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst ;
+    p-plan:isStepOfPlan proces:01787986000160_2021 ;
+    p-plan:isPrecededBy proces:01787986000160_activiteit_19105 ;
+    p-plan:hasInputVar var:01787986000160_activiteit_19105_rookgas ;
+    p-plan:hasOutputVar var:01787986000160_zuivering_13179_rookgas ;
+    sosa:implementedBy &lt;https://data.imjv.omgeving.vlaanderen.be/id/zuiveringsapparaat/13179&gt; .
+
+proces:01787986000160_uitstoot_13005 a riepr:Emissieproces , riepr:Proces , p-plan:Step ;
+    rdfs:label &quot;ETSLIJN 2 ETSAFDELING (2021)&quot;@nl ;
+    dct:created &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:modified &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:issued &quot;2021-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst ;
+    p-plan:isStepOfPlan proces:01787986000160_2021 ;
+    p-plan:isPrecededBy proces:01787986000160_zuivering_13179 ;
+    p-plan:hasInputVar var:01787986000160_zuivering_13179_rookgas ;
+    sosa:implementedBy &lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021&gt; .
+
+var:01787986000160_activiteit_19105_rookgas a riepr:Procesvariabele , p-plan:Variable ;
+    rdfs:label &quot;Rookgas etslijn 2&quot;@nl .
+
+var:01787986000160_zuivering_13179_rookgas a riepr:Procesvariabele , p-plan:Variable ;
+    rdfs:label &quot;Gezuiverd rookgas etslijn 2&quot;@nl .
+
+# --- procesketen water ---
+
+proces:01787986000160_activiteit_323 a riepr:Verwerkingsproces , riepr:Proces , p-plan:Step ;
+    rdfs:label &quot;Vormen en bewerken van vlakglas&quot;@nl ;
+    dct:created &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:modified &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:issued &quot;2021-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst ;
+    p-plan:isStepOfPlan proces:01787986000160_2021 ;
+    p-plan:hasOutputVar var:01787986000160_activiteit_323_proceswater ;
+    sosa:implementedBy &lt;https://data.imjv.omgeving.vlaanderen.be/id/activiteit/323&gt; .
+
+proces:01787986000160_lozing_2400006 a riepr:Emissieproces , riepr:Proces , p-plan:Step ;
+    rdfs:label &quot;LP01 INDUSTRIEEL GLASFABRIEK (2021)&quot;@nl ;
+    dct:created &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:modified &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:issued &quot;2021-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst ;
+    p-plan:isStepOfPlan proces:01787986000160_2021 ;
+    p-plan:isPrecededBy proces:01787986000160_activiteit_323 ;
+    p-plan:hasInputVar var:01787986000160_activiteit_323_proceswater ;
+    p-plan:hasOutputVar var:01787986000160_lozing_2400006_afvalwater ;
+    sosa:implementedBy &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozingspunt/01787986000160/2400006/jaar/2021&gt; .
+
+var:01787986000160_activiteit_323_proceswater a riepr:Procesvariabele , p-plan:Variable ;
+    rdfs:label &quot;Proceswater&quot;@nl .
+
+var:01787986000160_lozing_2400006_afvalwater a riepr:Procesvariabele , p-plan:Variable ;
+    rdfs:label &quot;Geloosd afvalwater LP01&quot;@nl .
+
+### INFRASTRUCTURE
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitant/0413638187&gt; a riepr:Exploitant , prov:Agent ;
+    rdfs:label &quot;AGC GLASS EUROPE&quot;@nl ;
+    dct:created &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:modified &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    prov:hadPrimarySource &lt;https://data.vlaanderen.be/id/onderneming/0413638187&gt; ;
+    locn:address &lt;https://data.cbb.omgeving.vlaanderen.be/id/address/.well-known/genid/be1451909&gt; .
+
+&lt;https://data.vlaanderen.be/id/onderneming/0413638187&gt; a org:Organization ;
+    rdfs:label &quot;AGC GLASS EUROPE&quot;@nl ;
+    adms:identifier &lt;https://data.vlaanderen.be/id/identifier/0413638187&gt; .
+
+&lt;https://data.vlaanderen.be/id/identifier/0413638187&gt; a adms:Identifier ;
+    skos:notation &quot;0413638187&quot; .
+
+&lt;https://data.cbb.omgeving.vlaanderen.be/id/address/.well-known/genid/be1451909&gt; a locn:Address ;
+    locn:fullAddress &quot;Voortstraat 27, 2400 Mol, België&quot; ;
+    locn:thoroughfare &quot;Voortstraat&quot; ;
+    locn:locatorDesignator &quot;27&quot; ;
+    locn:postCode &quot;2400&quot; ;
+    locn:postName &quot;Mol&quot; .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160&gt; a riepr:Exploitatielocatie , sosa:Platform ;
+    rdfs:label &quot;AGC GLASS EUROPE VESTIGING MOL&quot;@nl ;
+    dct:created &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:modified &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:issued &quot;2010-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst ;
+    adms:identifier &lt;https://data.vlaanderen.be/id/identifier/2142813934&gt; ;
+    prov:wasAttributedTo &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitant/0413638187&gt; ;
+    locn:address &lt;https://data.cbb.omgeving.vlaanderen.be/id/address/.well-known/genid/be1451909&gt; ;
+    geo:hasGeometry &lt;https://data.vlaanderen.be/id/geometry/2142813934&gt; ;
+    sosa:inDeployment &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160/jaar/2021&gt; ;
+    sosa:hosts &lt;https://data.imjv.omgeving.vlaanderen.be/id/activiteit/19105&gt; , &lt;https://data.imjv.omgeving.vlaanderen.be/id/zuiveringsapparaat/13179&gt; , &lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021&gt; ,
+        &lt;https://data.imjv.omgeving.vlaanderen.be/id/activiteit/323&gt; , &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozingspunt/01787986000160/2400006/jaar/2021&gt; .
+
+&lt;https://data.vlaanderen.be/id/identifier/2142813934&gt; a adms:Identifier ;
+    skos:notation &quot;2142813934&quot; .
+
+&lt;https://data.vlaanderen.be/id/geometry/2142813934&gt; a geo:Geometry ;
+    geo:asWKT &quot;POINT(5.1620617637536 51.193957868225)&quot;^^geo:wktLiteral .
+
+# --- lucht ---
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/activiteit/19105&gt; a riepr:Installatie , sosa:System ;
+    rdfs:label &quot;AGC GLASS EUROPE VESTIGING MOL : ETSLIJN 2 etsafdeling&quot;@nl ;
+    dct:created &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:modified &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:issued &quot;2010-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst ;
+    sosa:isHostedBy &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160&gt; ;
+    sosa:hasDeployment &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160/jaar/2021&gt; ;
+    sosa:hasSubSystem &lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021&gt; ;
+    sosa:implements proces:01787986000160_activiteit_19105 .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/zuiveringsapparaat/13179&gt; a riepr:Installatie , sosa:System ;
+    rdfs:label &quot;AGC GLASS EUROPE VESTIGING MOL : Wastoren etslijn 2 (gaswasser)&quot;@nl ;
+    dct:created &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:modified &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:issued &quot;2010-01-01&quot;^^xsd:date ;
+    dct:type riepr-installatie:luchtzuivering ;
+    adms:status riepr-status:in_dienst ;
+    sosa:isHostedBy &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160&gt; ;
+    sosa:hasDeployment &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160/jaar/2021&gt; ;
+    sosa:implements proces:01787986000160_zuivering_13179 .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021&gt; a riepr:Emissiepunt , sosa:System , sosa:FeatureOfInterest ;
+    rdfs:label &quot;AGC GLASS EUROPE VESTIGING MOL : ETSLIJN 2 ETSAFDELING (2021)&quot;@nl ;
+    dct:created &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:modified &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:issued &quot;2010-01-01&quot;^^xsd:date ;
+    dct:type riepr-emissiepunt:emissiepunt_lucht ;
+    adms:status riepr-status:in_dienst ;
+    prov:wasRevisionOf &lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005&gt; ;
+    sosa:isHostedBy &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160&gt; ;
+    sosa:hasDeployment &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160/jaar/2021&gt; ;
+    sosa:hasSubSystem &lt;https://data.imjv.omgeving.vlaanderen.be/id/zuiveringsapparaat/13179&gt; , &lt;https://data.imjv.omgeving.vlaanderen.be/id/meetpunt/01787986000160/13005/jaar/2021&gt; ;
+    sosa:implements proces:01787986000160_uitstoot_13005 ;
+    sosa:hasProperty riepr-emissiepunt-eig:diameter , riepr-emissiepunt-eig:hoogte ;
+    sosa:isFeatureOfInterestOf &lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021/imjv#diameter&gt; ,
+        &lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021/imjv#hoogte&gt; .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/meetpunt/01787986000160/13005/jaar/2021&gt; a riepr:Meetpunt , sosa:System ;
+    rdfs:label &quot;AGC GLASS EUROPE VESTIGING MOL : ETSLIJN 2 ETSAFDELING (2021)&quot;@nl ;
+    dct:created &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:modified &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:issued &quot;2010-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst ;
+    sosa:hasDeployment &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160/jaar/2021&gt; .
+
+# --- water ---
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/activiteit/323&gt; a riepr:Installatie , sosa:System ;
+    rdfs:label &quot;AGC GLASS EUROPE VESTIGING MOL : Vormen en bewerken van vlakglas&quot;@nl ;
+    dct:created &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:modified &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:issued &quot;2010-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst ;
+    sosa:isHostedBy &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160&gt; ;
+    sosa:hasDeployment &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160/jaar/2021&gt; ;
+    sosa:hasSubSystem &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozingspunt/01787986000160/2400006/jaar/2021&gt; ;
+    sosa:implements proces:01787986000160_activiteit_323 .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/lozingspunt/01787986000160/2400006/jaar/2021&gt; a riepr:Emissiepunt , sosa:System ;
+    rdfs:label &quot;AGC GLASS EUROPE VESTIGING MOL : LP01 INDUSTRIEEL GLASFABRIEK (2021)&quot;@nl ;
+    dct:created &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:modified &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:issued &quot;2010-01-01&quot;^^xsd:date ;
+    dct:type riepr-emissiepunt:lozingspunt ;
+    adms:status riepr-status:in_dienst ;
+    prov:wasRevisionOf &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozingspunt/01787986000160/2400006&gt; ;
+    sosa:isHostedBy &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160&gt; ;
+    sosa:hasDeployment &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160/jaar/2021&gt; ;
+    sosa:hasSubSystem &lt;https://data.imjv.omgeving.vlaanderen.be/id/meetpunt/01787986000160/2400006/jaar/2021&gt; ;
+    sosa:implements proces:01787986000160_lozing_2400006 .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/meetpunt/01787986000160/2400006/jaar/2021&gt; a riepr:Meetpunt , sosa:System ;
+    rdfs:label &quot;AGC GLASS EUROPE VESTIGING MOL : LP01 INDUSTRIEEL GLASFABRIEK (2021)&quot;@nl ;
+    dct:created &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:modified &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime ;
+    dct:issued &quot;2010-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst ;
+    sosa:hasDeployment &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160/jaar/2021&gt; .
+
+### DEPLOYMENT
+# De exploitatie in rapporteringsjaar 2021 is de inzet van de systemen op de exploitatielocatie.
+# sosa:Deployment is een prov:Activity: de exploitant voert ze uit volgens het proces (prov:hadPlan).
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160/jaar/2021&gt; a riepr:Exploitatie , sosa:Deployment ;
+    rdfs:label &quot;AGC GLASS EUROPE VESTIGING MOL (2021)&quot;@nl ;
+    dct:created &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:modified &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    dct:issued &quot;2021-01-01&quot;^^xsd:date ;
+    adms:status riepr-status:in_dienst ;
+    sosa:deployedOnPlatform &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitatie/01787986000160&gt; ;
+    sosa:deployedSystem &lt;https://data.imjv.omgeving.vlaanderen.be/id/activiteit/19105&gt; , &lt;https://data.imjv.omgeving.vlaanderen.be/id/zuiveringsapparaat/13179&gt; ,
+        &lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021&gt; , &lt;https://data.imjv.omgeving.vlaanderen.be/id/meetpunt/01787986000160/13005/jaar/2021&gt; ,
+        &lt;https://data.imjv.omgeving.vlaanderen.be/id/activiteit/323&gt; , &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozingspunt/01787986000160/2400006/jaar/2021&gt; ,
+        &lt;https://data.imjv.omgeving.vlaanderen.be/id/meetpunt/01787986000160/2400006/jaar/2021&gt; ;
+    prov:wasAssociatedWith &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitant/0413638187&gt; ;
+    prov:qualifiedAssociation [ a prov:Association ;
+        prov:agent &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitant/0413638187&gt; ;
+        prov:hadPlan proces:01787986000160_2021
+    ] .
+
+### PROCEDURE AND PROPERTIES
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/concept/debietmeting&gt; a sosa:ObservingProcedure ;
+    rdfs:label &quot;Debietmeting&quot;@nl .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/concept/meetgegevens&gt; a sosa:ObservingProcedure ;
+    rdfs:label &quot;Meetgegevens&quot;@nl .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/concept/vrachtberekening&gt; a sosa:ObservingProcedure ;
+    rdfs:label &quot;Jaarvracht = concentratie × jaardebiet&quot;@nl ;
+    dct:type riepr-bepalingsmethode:berekend ;
+    sosa:hasInput csor-parameteraspect:PAS_861 , csor-parameteraspect:PAS_1838 .
+
+csor-parameteraspect:PAS_861 a sosa:Property , csor:ParameterAspect ;
+    rdfs:label &quot;Zn t (totaal in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_863 a sosa:Property , csor:ParameterAspect ;
+    rdfs:label &quot;Zn t (totaal in water): vracht per tijd&quot;@nl .
+
+csor-parameteraspect:PAS_1838 a sosa:Property , csor:ParameterAspect ;
+    rdfs:label &quot;Q (standaard in water): debiet&quot;@nl .
+
+# CSOR-eenheden: qudt:hasUnit vraagt een qudt:Unit (R3); de QUDT-mapping staat in het register.
+csor-eenheid:E_1 a csor:Eenheid , qudt:Unit ;
+    rdfs:label &quot;milligram per liter&quot;@nl .
+
+csor-eenheid:E_12 a csor:Eenheid , qudt:Unit ;
+    rdfs:label &quot;kilogram per jaar&quot;@nl .
+
+csor-eenheid:E_50 a csor:Eenheid , qudt:Unit ;
+    rdfs:label &quot;kubieke meter per jaar&quot;@nl .
+
+csor-eenheid:E_59 a csor:Eenheid , qudt:Unit ;
+    rdfs:label &quot;meter&quot;@nl .
+
+riepr-emissiepunt-eig:diameter a sosa:Property .
+
+riepr-emissiepunt-eig:hoogte a sosa:Property .
+
+### OBSERVATIONS
+
+# --- de lozing (emissie) als feature of interest ---
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/lozing/01787986000160/2400006/2021&gt; a riepr:Emissie , sosa:FeatureOfInterest , prov:Entity ;
+    rdfs:label &quot;Lozing in AGC GLASS EUROPE VESTIGING MOL : LP01 Industrieel glasfabriek (2021)&quot;@nl ;
+    dct:type riepr-emissie:geleide ;
+    prov:wasDerivedFrom proces:01787986000160_lozing_2400006 ;
+    p-plan:correspondsToVariable var:01787986000160_lozing_2400006_afvalwater ;
+    prov:wasAttributedTo &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozingspunt/01787986000160/2400006/jaar/2021&gt; ;
+    sosa:hasProperty csor-parameteraspect:PAS_1838 , csor-parameteraspect:PAS_861 , csor-parameteraspect:PAS_863 ;
+    sosa:isFeatureOfInterestOf &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozing/.well-known/genid/01787986000160/2400006/2021/debiet/bf7bed779f6354cd1e1f2cd691b8ece3&gt; ,
+        &lt;https://data.imjv.omgeving.vlaanderen.be/id/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021/concentratie&gt; ,
+        &lt;https://data.imjv.omgeving.vlaanderen.be/id/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021&gt; .
+
+&lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021&gt; a time:Interval ;
+    time:hasBeginning &lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021/begin&gt; ;
+    time:hasEnd &lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021/einde&gt; .
+
+&lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021/begin&gt; a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2021-01-01T00:00:00+01:00&quot;^^xsd:dateTimeStamp .
+
+&lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021/einde&gt; a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2022-01-01T00:00:00+01:00&quot;^^xsd:dateTimeStamp .
+
+# jaardebiet
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/lozing/.well-known/genid/01787986000160/2400006/2021/debiet/bf7bed779f6354cd1e1f2cd691b8ece3&gt;
+        a riepr:Observatie , sosa:Observation ;
+    rdfs:label &quot;Jaardebiet LP01 2021&quot;@nl ;
+    dct:created &quot;2022-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    sosa:hasFeatureOfInterest &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozing/01787986000160/2400006/2021&gt; ;
+    sosa:observedProperty csor-parameteraspect:PAS_1838 ;
+    sosa:usedProcedure &lt;https://data.imjv.omgeving.vlaanderen.be/id/concept/debietmeting&gt; ;
+    sosa:phenomenonTime &lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021&gt; ;
+    sosa:resultTime &quot;2022-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    sosa:hasResult &lt;https://data.imjv.omgeving.vlaanderen.be/id/result/lozing/.well-known/genid/01787986000160/2400006/2021/debiet/bf7bed779f6354cd1e1f2cd691b8ece3&gt; .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/result/lozing/.well-known/genid/01787986000160/2400006/2021/debiet/bf7bed779f6354cd1e1f2cd691b8ece3&gt;
+        a riepr:Resultaat , qudt:QuantityValue ;
+    qudt:numericValue 336735.0 ;
+    qudt:hasUnit csor-eenheid:E_50 .
+
+# concentratie zink
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021/concentratie&gt;
+        a riepr:Observatie , sosa:Observation ;
+    rdfs:label &quot;Concentratie zink LP01 2021&quot;@nl ;
+    dct:created &quot;2022-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    sosa:hasFeatureOfInterest &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozing/01787986000160/2400006/2021&gt; ;
+    sosa:observedProperty csor-parameteraspect:PAS_861 ;
+    sosa:usedProcedure &lt;https://data.imjv.omgeving.vlaanderen.be/id/concept/meetgegevens&gt; ;
+    sosa:phenomenonTime &lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021&gt; ;
+    sosa:resultTime &quot;2022-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    sosa:hasResult &lt;https://data.imjv.omgeving.vlaanderen.be/id/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021/concentratie/result&gt; .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021/concentratie/result&gt;
+        a riepr:Resultaat , qudt:QuantityValue ;
+    qudt:numericValue 0.00474 ;
+    qudt:hasUnit csor-eenheid:E_1 .
+
+# jaarvracht zink: afgeleid uit concentratie en jaardebiet (R7, R13), geen lid van een verzameling
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021&gt;
+        a riepr:Observatie , sosa:Observation ;
+    rdfs:label &quot;Jaarvracht zink LP01 2021&quot;@nl ;
+    dct:created &quot;2022-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    sosa:hasFeatureOfInterest &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozing/01787986000160/2400006/2021&gt; ;
+    sosa:observedProperty csor-parameteraspect:PAS_863 ;
+    sosa:usedProcedure &lt;https://data.imjv.omgeving.vlaanderen.be/id/concept/vrachtberekening&gt; ;
+    sosa:phenomenonTime &lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021&gt; ;
+    sosa:resultTime &quot;2022-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    sosa:hasInputValue &lt;https://data.imjv.omgeving.vlaanderen.be/id/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021/concentratie/result&gt; ,
+        &lt;https://data.imjv.omgeving.vlaanderen.be/id/result/lozing/.well-known/genid/01787986000160/2400006/2021/debiet/bf7bed779f6354cd1e1f2cd691b8ece3&gt; ;
+    sosa:relatedObservation &lt;https://data.imjv.omgeving.vlaanderen.be/id/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021/concentratie&gt; ,
+        &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozing/.well-known/genid/01787986000160/2400006/2021/debiet/bf7bed779f6354cd1e1f2cd691b8ece3&gt; ;
+    sosa:hasResult &lt;https://data.imjv.omgeving.vlaanderen.be/id/result/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021&gt; .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/result/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021&gt;
+        a riepr:Resultaat , qudt:QuantityValue ;
+    qudt:numericValue 1.59612 ;
+    qudt:hasUnit csor-eenheid:E_12 .
+
+# --- kenmerken van het emissiepunt als observaties (aangegeven waarde voor 2021) ---
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021/imjv#diameter&gt; a riepr:Observatie , sosa:Observation ;
+    rdfs:label &quot;Diameter emissiepunt etslijn 2 (2021)&quot;@nl ;
+    dct:created &quot;2022-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    sosa:hasFeatureOfInterest &lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021&gt; ;
+    sosa:observedProperty riepr-emissiepunt-eig:diameter ;
+    sosa:phenomenonTime &lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021&gt; ;
+    sosa:resultTime &quot;2022-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    sosa:hasResult &lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021/imjv#diameter/result&gt; .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021/imjv#diameter/result&gt; a riepr:Resultaat , qudt:QuantityValue ;
+    qudt:numericValue 0.22 ;
+    qudt:hasUnit csor-eenheid:E_59 .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021/imjv#hoogte&gt; a riepr:Observatie , sosa:Observation ;
+    rdfs:label &quot;Hoogte emissiepunt etslijn 2 (2021)&quot;@nl ;
+    dct:created &quot;2022-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    sosa:hasFeatureOfInterest &lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021&gt; ;
+    sosa:observedProperty riepr-emissiepunt-eig:hoogte ;
+    sosa:phenomenonTime &lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021&gt; ;
+    sosa:resultTime &quot;2022-01-01T00:00:00+01:00&quot;^^xsd:dateTime ;
+    sosa:hasResult &lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021/imjv#hoogte/result&gt; .
+
+&lt;https://data.imjv.omgeving.vlaanderen.be/id/emissiepunt/01787986000160/13005/jaar/2021/imjv#hoogte/result&gt; a riepr:Resultaat , qudt:QuantityValue ;
+    qudt:numericValue 6.5 ;
+    qudt:hasUnit csor-eenheid:E_59 .
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/riepr.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ontologie en toepassingsprofiel · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VI. Werkwijze" href="index.html">
+        <vl-nav-link href="bespreking.html">De bespreking in negen vragen</vl-nav-link>
+        <vl-nav-link href="diagrammen.html">Diagrammen</vl-nav-link>
+        <vl-nav-link href="herzien.html">Een mapping herzien</vl-nav-link>
+        <vl-nav-link href="alternatief.html">Een alternatief uitwerken</vl-nav-link>
+        <vl-nav-link href="brondata.html">Brondata in fases mappen</vl-nav-link>
+        <vl-nav-link href="ontologie.html" active>Ontologie en toepassingsprofiel</vl-nav-link>
+        <vl-nav-link href="aligneren.html">Ontologieën aligneren</vl-nav-link>
+        <vl-nav-link href="beslisdocument.html">Het beslisdocument</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Ontologie en toepassingsprofiel">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Wanneer een domein eigen klassen, eigenschappen of verplichtingen nodig heeft, komt er een
+ontologie, en meestal een toepassingsprofiel dat zegt wat een dataset moet bevatten. Het
+uitgewerkte voorbeeld is <code>waterkwaliteit.ttl</code>
+(<a href="../casussen/waterkwaliteit.html">casus waterkwaliteit</a>, beslispunten A14–A15).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="principes" no-space-bottom>Principes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Eén bron.</strong> Schrijf de ontologie en de beperkingen van het profiel in één OWL-bestand, en
+genereer de SHACL uit de OWL-restricties. Geen handmatig onderhouden SHACL ernaast: twee bronnen
+lopen uit elkaar.</p>
+<p><strong>Hergebruiken, dan specialiseren.</strong> Hergebruik SOSA, PROV-O, QUDT, OWL-Time, GeoSPARQL en de
+registers. Definieer een eigen klasse enkel waar het domein eigen beperkingen of betekenis nodig
+heeft, als <strong>subklasse</strong> van de hergebruikte klasse:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">wk:WaterkwaliteitObservatie rdfs:subClassOf sosa:Observation ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty sosa:observedProperty ;
+        owl:someValuesFrom csor:ParameterAspect ] .
+wk:Meetresultaat rdfs:subClassOf qudt:QuantityValue .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een soort zonder eigen regels krijgt geen klasse: ze blijft een begrip in een codelijst, met
+<code>dct:type</code> (<a href="../regels/r18.html">R18</a>).</p>
+<p><strong>Beperk je eigen subklassen, nooit hergebruikte klassen.</strong> Een restrictie op
+<code>sosa:Observation</code> zou gelden voor elke SOSA-dataset en elk ander profiel dat SOSA hergebruikt.
+De data typeert de eigen subklasse én de hergebruikte superklasse expliciet, zodat ze ook geldig
+blijft voor een SHACL-validator die geen klassehiërarchie kent.</p>
+<p>De enige uitzondering is een <strong>versoepeling</strong>: een <code>owl:minCardinality 0</code> die een ondergrens van
+een hergebruikt vocabularium opheft (QUDT's <code>qudt:hasQuantityKind</code> op <code>qudt:Unit</code>, voor
+register-eenheden). Die moet op de hergebruikte klasse, want op een subklasse heft ze niets op.
+Ze voegt geen beperking toe, maar versoepelt wel de vormen voor alles wat met deze ontologie
+gevalideerd wordt; zeg dat in het commentaar en de bespreking.</p>
+<p><strong>Uitlijnen met subklassen en OWL</strong>, niet met SKOS (<a href="../regels/r15.html">R15</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="van-owl-naar-shacl" no-space-bottom>Van OWL naar SHACL</vl-title>
+<vl-table aria-label="Van OWL naar SHACL" zebra>
+<table>
+<thead>
+<tr>
+<th>OWL-restrictie</th>
+<th>Betekenis in het profiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>owl:someValuesFrom C</code></td>
+<td>minstens één waarde is een C (verplicht, met type)</td>
+</tr>
+<tr>
+<td><code>owl:allValuesFrom C</code></td>
+<td>elke waarde is een C (niet verplicht)</td>
+</tr>
+<tr>
+<td><code>owl:cardinality</code>, <code>minCardinality</code>, <code>maxCardinality n</code></td>
+<td>aantal waarden</td>
+</tr>
+<tr>
+<td>gekwalificeerde kardinaliteit (<code>owl:onClass</code>)</td>
+<td>aantal waarden van een type</td>
+</tr>
+<tr>
+<td><code>owl:hasValue v</code></td>
+<td>deze waarde moet er zijn</td>
+</tr>
+<tr>
+<td><code>owl:unionOf (A B)</code> als waarde</td>
+<td>een A of een B</td>
+</tr>
+<tr>
+<td><code>owl:minCardinality 0</code></td>
+<td>heft elke ondergrens op dezelfde klasse en eigenschap op (conventie van de generator)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De generator leest de restricties als eisen aan de data: een profiellezing. OWL zelf maakt een
+ontbrekende waarde nooit een fout.</p>
+<p><strong>Wat de generator niet uitdrukt:</strong> een keuze tussen eigenschappen (&quot;<code>numericValue</code> of
+<code>upperBound</code>&quot;), samenhang tussen een collectie en haar leden, labels van eigenschappen in de
+context van het profiel. Documenteer die apart.</p>
+</vl-typography>
+<vl-alert type="warning" icon="warning" title="Kardinaliteit op `sosa:usedProcedure`" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>owl:maxCardinality 1</code> op <code>sosa:usedProcedure</code> lijkt onschuldig, maar de eigenschap heeft een
+keten van eigenschappen (in <code>sosa-prov</code>), en in OWL 2 DL mag zo'n eigenschap niet in een
+kardinaliteitsrestrictie. Wil een profiel één procedure, dan met SHACL op de gegeven data
+(<a href="../samenhang/pplan-sosa.html#4-wat-de-ketens-nog-niet-doen">P-PLAN en SOSA</a>).</p>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stappen" no-space-bottom>Stappen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ol>
+<li><strong>Verzamel de eisen</strong> uit de datavoorbeelden: welke klassen ze typeren, welke eigenschappen ze
+gebruiken, met welke kardinaliteit.</li>
+<li><strong>Schrijf klassen en restricties.</strong></li>
+<li><strong>Zoek elke term op</strong>: bestaat hij, is hij niet verouderd, passen domein en bereik?</li>
+<li><strong>Toets de voorbeelden</strong> tegen de gegenereerde vormen: elke fout wijst op een fout in een
+voorbeeld, of op een restrictie die te streng is.</li>
+<li><strong>Toets de ontologie zelf</strong> (ook R15 geldt voor ontologiebestanden).</li>
+<li><strong>Genereer het UML-diagram</strong> uit de ontologie, in plaats van het te tekenen.</li>
+<li><strong>Map het oude profiel</strong>, als er een is: een tabel <em>oud → nieuw</em>, met wat verdwijnt en wat open
+ligt.</li>
+</ol>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wat-het-oplevert" no-space-bottom>Wat het oplevert</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De ontologie (in de map met geladen ontologieën), het gegenereerde UML-diagram, de
+mappingtabel van het oude profiel, en de beslispunten.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/werkwijze/ontologie.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

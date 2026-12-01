@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-Detect · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html" active>E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="E-Detect">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Geurhinder met elektronische neuzen, wind en meldingen van burgers: van sensorsignaal tot
+mogelijke bron.</em></p>
+</vl-typography>
+<vl-table aria-label="E-Detect" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>omgeving; geurhinder rond industrie en landbouw</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>plat: meetpunt en meldplaats als ruimtelijk monster van de omgeving, een mens als sensor, drie afgeleide waarnemingen</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>de checklist interoperabiliteit van het EFRO-project E-Detect (Provincie West-Vlaanderen). Er is nog geen data: het voorbeeld is fictief</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/E-detect/README.md">README</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/E-detect/bespreking.md">bespreking</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/E-detect/beslisdocument.md">beslisdocument</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-vraag" no-space-bottom>De vraag</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Kan een netwerk van geursensoren geurpieken sneller en objectiever vaststellen dan klachten en
+momentopnames, en de bron helpen aanwijzen? E-Detect test dat in drie pilootzones. De checklist van
+het project vraagt welke standaarden de sensor-, weer- en meldingsgegevens eenduidig maken. Dit
+voorbeeld werkt één geurepisode van tien minuten uit als antwoord. Het beslisdocument zet de keuzes
+klaar voor het overleg met het Expertisecentrum Interoperabiliteit.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Een e-nose meet geen geur.</strong> De sensor registreert veranderingen in de luchtsamenstelling, als
+een dimensieloze respons. De geurconcentratie in ouE/m³ is een <em>afgeleide</em> waarneming van een
+kalibratiemodel, met <code>sosa:hasInputValue</code> naar de responswaarden (<a href="../regels/r07.html">R7</a>,
+<a href="../regels/r13.html">R13</a>, <a href="../patronen/afgeleide-waarneming.html">Afgeleide waarneming</a>). Zo blijft
+de kalibratie zichtbaar, wat het bestek ook vraagt.</li>
+<li><strong>Een eenheid die nergens staat.</strong> De Europese geureenheid per kubieke meter (EN 13725:2022) staat
+niet in QUDT en niet in CSOR. QUDT kent enkel <code>quantitykind:OlfactoryThreshold</code>, de drempel van
+één stof. Het voorbeeld gebruikt een tijdelijke eenheid in een eigen namespace, tot CSOR ze
+opneemt (<a href="../regels/r03.html">R3</a>).</li>
+<li><strong>De plaats voor de metingen, de emissie voor de bron.</strong> Het meetpunt is platform, studieobject en
+ruimtelijk monster van de omgeving van de industriezone, zoals in <a href="elf.html">ELF-meetnet</a>
+(<a href="../regels/r11.html">R11</a>, <a href="../patronen/ruimtelijk-monster.html">Ruimtelijk monster</a>). De
+bronaanwijzing gaat over de geuremissie van een bedrijf
+(<a href="../patronen/emissie-immissie.html">Emissie en immissie</a>).</li>
+<li><strong>Geen stimulus.</strong> De e-nose meet continu; geen gebeurtenis zet een meting in gang, anders dan
+bij een geluidsevent in <a href="geluidsmeetnet.html">Geluidsmeetnet</a>
+(<a href="../patronen/stimulus.html">Stimulus</a>).</li>
+<li><strong>Een geurmelding is een waarneming.</strong> De melder is een mens als sensor (<a href="../regels/r01.html">R1</a>),
+zoals de veldwaarnemer in <a href="erosiepoel.html">Erosiepoel</a>. Soort geur, intensiteit (VDI 3882-1) en
+hedonische toon (VDI 3882-2) zijn begrippen uit kleine codelijsten. De meldplaats is persoonsgegeven
+en krijgt een veralgemeende geometrie.</li>
+<li><strong>Alarm en bronaanwijzing zijn afgeleid.</strong> Het alarm is een booleaanse waarneming. De drempel is
+een input van de alarmprocedure, en elk alarm geeft met <code>sosa:hasInputValue</code> de drempelwaarde
+waarmee het berekend is, naast de geschatte concentratie. Zo is in de data te zien welke drempel
+gold, ook als hij later wijzigt. De bronaanwijzing combineert concentratie, wind en melding tot
+een waarschijnlijkheid per bron.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="hoe-de-data-naar-buiten-gaat" no-space-bottom>Hoe de data naar buiten gaat</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Vier kanalen, elk voor een andere afnemer:</p>
+</vl-typography>
+<vl-table aria-label="Hoe de data naar buiten gaat" zebra>
+<table>
+<thead>
+<tr>
+<th>Kanaal</th>
+<th>Voor wie</th>
+<th>Rol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OGC SensorThings API</strong></td>
+<td>dashboard, meldingsapp, actuele waarden per sensor</td>
+<td>operationeel, bij de leverancier; eigen model, geen RDF</td>
+</tr>
+<tr>
+<td><strong>LDES</strong></td>
+<td>andere systemen die de volledige geschiedenis overnemen</td>
+<td>neutrale laag in SSN/SOSA, onafhankelijk van de leverancier</td>
+</tr>
+<tr>
+<td><strong>Opvraagbare IRI's</strong></td>
+<td>wie naar een meetpunt, sensor, procedure, drempel of eenheid verwijst</td>
+<td>stabiele verwijzingen onder een basis-IRI van de opdrachtgever</td>
+</tr>
+<tr>
+<td><strong>SPARQL</strong></td>
+<td>analyse over sensor-, weer- en meldingsdata heen</td>
+<td>optioneel, gevuld vanuit de LDES</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De SensorThings API sluit aan bij wat leveranciers aanbieden, maar alleen is ze niet genoeg. Een
+afgeleide waarneming kan er niet naar haar inputwaarden verwijzen, en de identificatoren horen bij het
+platform. De LDES met IRI's van de opdrachtgever houdt de data bruikbaar na een wissel van
+leverancier. De componenten daarvoor (LDES-server, LDIO) zijn open source in
+<a href="https://github.com/OpenLDES">OpenLDES</a>, beheerd door het Departement Omgeving. Een member van de
+stroom is de waarneming zelf, zonder recordeigenschappen
+(<a href="../regels/r16.html">R16</a>, de les uit <a href="overstort.html">Overstort</a>). Een herberekening met een nieuw
+kalibratiemodel is een nieuwe afgeleide waarneming, geen overschreven waarde.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wat-het-beslisdocument-vraagt" no-space-bottom>Wat het beslisdocument vraagt</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Zeven modelkeuzes (eenheid, studieobject, respons en concentratie, melding, afgeleiden, standaarden,
+API's en ontsluiting), zeven vragen aan de leverancier (API en LDES, kalibratie, meldingsvelden,
+uitvoer van de bronanalyse, identificatoren, onderhoud, afscherming) en vier verzoeken aan
+registerbeheerders en beheerders van infrastructuur (CSOR, QUDT, codelijsten voor geur, OpenLDES
+en persistente IRI's).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart LR
+    subgraph PROC[&quot;PROCEDURE&quot;]
+        procEnose[&quot;ex:procedure-enose&quot;]
+        procWind[&quot;ex:procedure-wind&quot;]
+        procMelding[&quot;ex:procedure-geurmelding&quot;]
+        procKal[&quot;ex:procedure-kalibratie&quot;]
+        procDrempel[&quot;ex:procedure-drempel&quot;]
+        procBron[&quot;ex:procedure-bronanalyse&quot;]
+        propResp[&quot;ex:prop-sensorrespons&quot;]
+        propWind[&quot;ex:prop-windrichting&lt;br/&gt;ex:prop-windsnelheid&quot;]
+        propMelding[&quot;ex:prop-geursoort&lt;br/&gt;ex:prop-geurintensiteit&lt;br/&gt;ex:prop-hedonische-toon&quot;]
+        propConc[&quot;ex:prop-geurconcentratie&quot;]
+        propAlarm[&quot;ex:prop-drempeloverschrijding&quot;]
+        propDrempel[&quot;ex:prop-alarmdrempel&quot;]
+        propBron[&quot;ex:prop-waarschijnlijkheid-bron&quot;]
+    end
+
+    subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+        bedrijf[&quot;ex:bedrijf-A&lt;br/&gt;prov:Organization&quot;]
+        productie[&quot;ex:productie-bedrijf-A&lt;br/&gt;prov:Activity&quot;]
+        emissie[&quot;ex:geuremissie-bedrijf-A&lt;br/&gt;prov:Entity + FOI&quot;]
+        omgeving[&quot;ex:omgeving-industriezone&lt;br/&gt;FOI&quot;]
+        meetpunt[&quot;ex:meetpunt-G01&lt;br/&gt;Platform + FOI + SpatialSample&quot;]
+        geursensor[&quot;ex:geursensor-G01&lt;br/&gt;Sensor (e-nose)&quot;]
+        weerstation[&quot;ex:weerstation-W01&lt;br/&gt;Platform&quot;]
+        windsensor[&quot;ex:windsensor-W01&lt;br/&gt;Sensor&quot;]
+        meldplaats[&quot;ex:meldplaats-M0042&lt;br/&gt;FOI + SpatialSample&quot;]
+        melder[&quot;ex:melder-M0042&lt;br/&gt;Sensor (mens)&quot;]
+        kalibratie[&quot;ex:kalibratiemodel&lt;br/&gt;Sensor (software)&quot;]
+        bronmodel[&quot;ex:bronanalysemodel&lt;br/&gt;Sensor (software)&quot;]
+    end
+
+    subgraph WAAR[&quot;WAARNEMING&quot;]
+        colG01[&quot;ex:collectie-G01-20261105T22&quot;]
+        obsG01[&quot;ex:obs-G01-20261105T2214 … T2216&quot;]
+        resG01[&quot;ex:result-G01-20261105T2214 … T2216&lt;br/&gt;0.41 · 0.58 · 0.52 UNITLESS&quot;]
+        colW01[&quot;ex:collectie-W01-20261105T2210&quot;]
+        resWind[&quot;ex:result-W01-20261105T2210-richting · -snelheid&lt;br/&gt;247 DEG · 3.2 M-PER-SEC&quot;]
+        melding[&quot;ex:melding-M0042-20261105-1&quot;]
+        resMelding[&quot;ex:geursoort-voeding&lt;br/&gt;ex:geurintensiteit-4&lt;br/&gt;ex:hedonische-toon-min3&quot;]
+        subgraph DERIVATION[&quot;DERIVATION&quot;]
+            obsConc[&quot;ex:obs-G01-20261105T2214-geurconcentratie&quot;]
+            resConc[&quot;ex:result-G01-20261105T2214-geurconcentratie&lt;br/&gt;7.4 eenheid:ouE-PER-M3&quot;]
+            obsAlarm[&quot;ex:obs-G01-20261105T2214-alarm&lt;br/&gt;true&quot;]
+            drempel[&quot;ex:drempel-5-ouE&lt;br/&gt;5 eenheid:ouE-PER-M3&quot;]
+            obsBron[&quot;ex:obs-bedrijf-A-20261105T2210-bron&lt;br/&gt;0.82&quot;]
+        end
+    end
+
+    productie --&gt;|wasAssociatedWith| bedrijf
+    emissie --&gt;|wasGeneratedBy| productie
+    omgeving --&gt;|wasInfluencedBy| emissie
+    meetpunt --&gt;|isSampleOf| omgeving
+    meldplaats --&gt;|isSampleOf| omgeving
+    meetpunt --&gt;|sosa:hosts| geursensor
+    weerstation --&gt;|sosa:hosts| windsensor
+
+    geursensor --&gt;|implements| procEnose
+    windsensor --&gt;|implements| procWind
+    melder --&gt;|implements| procMelding
+    kalibratie --&gt;|implements| procKal
+    kalibratie --&gt;|implements| procDrempel
+    bronmodel --&gt;|implements| procBron
+    procEnose --&gt;|hasOutput| propResp
+    procWind --&gt;|hasOutput| propWind
+    procMelding --&gt;|hasOutput| propMelding
+    procKal --&gt;|hasOutput| propConc
+    procDrempel --&gt;|hasOutput| propAlarm
+    procDrempel --&gt;|hasInput| propDrempel
+    procBron --&gt;|hasOutput| propBron
+
+    colG01 --&gt;|hasMember| obsG01
+    colG01 --&gt;|madeBySensor| geursensor
+    colG01 --&gt;|hasFeatureOfInterest| meetpunt
+    obsG01 --&gt;|hasResult| resG01
+    colW01 --&gt;|madeBySensor| windsensor
+    colW01 --&gt;|hasFeatureOfInterest| omgeving
+    colW01 --&gt;|&quot;hasMember → hasResult&quot;| resWind
+    melding --&gt;|madeBySensor| melder
+    melding --&gt;|hasFeatureOfInterest| meldplaats
+    melding --&gt;|&quot;hasMember → hasResult&quot;| resMelding
+
+    obsConc --&gt;|hasInputValue| resG01
+    obsConc --&gt;|relatedObservation| obsG01
+    obsConc --&gt;|madeBySensor| kalibratie
+    obsConc --&gt;|hasFeatureOfInterest| meetpunt
+    obsConc --&gt;|hasResult| resConc
+    obsAlarm --&gt;|hasInputValue| resConc
+    obsAlarm --&gt;|hasInputValue| drempel
+    obsAlarm --&gt;|madeBySensor| kalibratie
+    obsBron --&gt;|hasInputValue| resConc
+    obsBron --&gt;|hasInputValue| resWind
+    obsBron --&gt;|hasInputValue| resMelding
+    obsBron --&gt;|relatedObservation| melding
+    obsBron --&gt;|madeBySensor| bronmodel
+    obsBron --&gt;|hasFeatureOfInterest| emissie
+
+    style PROC fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style WAAR fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+    style procEnose fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style procWind fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style procMelding fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style procKal fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style procDrempel fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style procBron fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style propResp fill:#fe7130,stroke:#2E5C8A,color:#000
+    style propWind fill:#fe7130,stroke:#2E5C8A,color:#000
+    style propMelding fill:#fe7130,stroke:#2E5C8A,color:#000
+    style propConc fill:#fe7130,stroke:#2E5C8A,color:#000
+    style propAlarm fill:#fe7130,stroke:#2E5C8A,color:#000
+    style propBron fill:#fe7130,stroke:#2E5C8A,color:#000
+    style propDrempel fill:#fe7130,stroke:#2E5C8A,color:#000
+    style bedrijf fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style productie fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style emissie fill:#f8b622,stroke:#2E5C8A,color:#000
+    style omgeving fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style meetpunt fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style geursensor fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style weerstation fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style windsensor fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style meldplaats fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style melder fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style kalibratie fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style bronmodel fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style colG01 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style obsG01 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style resG01 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style colW01 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style resWind fill:#f8b622,stroke:#2E5C8A,color:#000
+    style melding fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style resMelding fill:#f8b622,stroke:#2E5C8A,color:#000
+    style obsConc fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style resConc fill:#f8b622,stroke:#2E5C8A,color:#000
+    style obsAlarm fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style obsBron fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style drempel fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="e-detect.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># E-Detect — geurhinder rond een industriële pilootzone (EFRO-project 2330, Provincie West-Vlaanderen).
+# Fictief voorbeeld, handmatig opgesteld op basis van de checklist interoperabiliteit van het project (samengevat in README.md):
+# er is nog geen data (de leverancier van sensornetwerk en dataplatform is nog niet aangesteld).
+# Bedrijf, meetpunten, melder, geometrieën en waarden zijn fictief.
+# Eén winteravond, 5 november 2026, 22:10–22:20 lokale tijd (+01:00).
+
+@prefix sosa:    &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix prov:    &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix time:    &lt;http://www.w3.org/2006/time#&gt; .
+@prefix qudt:    &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:    &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix geo:     &lt;http://www.opengis.net/ont/geosparql#&gt; .
+@prefix skos:    &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd:     &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs:    &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix ex:      &lt;https://example.org/e-detect/&gt; .
+@prefix eenheid: &lt;https://example.org/e-detect/eenheid/&gt; .
+
+###############################################################################
+### TIJDELIJKE EENHEID
+###############################################################################
+# QUDT 3.5.2 en het CSOR-eenhedenregister hebben geen eenheid voor de Europese geureenheid per
+# kubieke meter. Tot CSOR ze opneemt, staat ze hier in een eigen namespace (R3, R10).
+
+eenheid:ouE-PER-M3 a qudt:Unit , skos:Concept ;
+    rdfs:label &quot;Europese geureenheid per kubieke meter&quot;@nl , &quot;European odour unit per cubic metre&quot;@en ;
+    skos:notation &quot;ouE/m3&quot; ;
+    qudt:symbol &quot;ouE/m³&quot; ;
+    skos:definition &quot;Geurconcentratie als het aantal Europese geureenheden in één kubieke meter gas bij normaalomstandigheden, volgens EN 13725:2022 (CEN/TC 264). Bepaald door dynamische olfactometrie: de verdunningsfactor waarbij de helft van een panel de geur nog waarneemt. Bij de detectiedrempel is de concentratie per definitie 1 ouE/m³. Referentie: 1 ouE ≙ 1 EROM = 123 µg n-butanol, verdampt in 1 m³ neutraal gas.&quot;@nl ;
+    dcterms:source &quot;EN 13725:2022 Stationary source emissions — Determination of odour concentration by dynamic olfactometry and odour emission rate&quot; ;
+    rdfs:comment &quot;Tijdelijke eenheid. TODO: aanvragen bij de beheerders van CSOR; daarna deze IRI vervangen door de CSOR-eenheid. Geen QUDT-eenheid drukt dit uit: unit:NUM-PER-M3 telt deeltjes, quantitykind:OlfactoryThreshold is een drempel, geen concentratie van een geurmengsel.&quot;@nl .
+
+###############################################################################
+### BRON EN OMGEVING
+###############################################################################
+# Patroon &quot;Emissie als studieobject&quot;: de geuremissie is een prov:Entity, voortgebracht door de
+# productie. Ze is het studieobject van de bronaanwijzing. De omgeving staat onder haar invloed
+# (prov:wasInfluencedBy, zoals in elf/), en de meetpunten zijn ruimtelijke monsters van die omgeving.
+
+ex:bedrijf-A a prov:Organization , prov:Agent ;
+    rdfs:label &quot;Bedrijf A (fictief)&quot;@nl ;
+    rdfs:comment &quot;Fictief voedingsbedrijf in de industriële pilootzone. In productie een verwijzing naar de onderneming (KBO) en de exploitatie.&quot;@nl .
+
+ex:productie-bedrijf-A a prov:Activity ;
+    rdfs:label &quot;Productie bij bedrijf A&quot;@nl ;
+    prov:wasAssociatedWith ex:bedrijf-A .
+
+ex:geuremissie-bedrijf-A a prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Geuremissie van bedrijf A&quot;@nl ;
+    rdfs:comment &quot;De geur die de productie van bedrijf A aan de bron uitstoot. Tijdloos: de periode staat op de fenomeentijd van de waarnemingen.&quot;@nl ;
+    prov:wasGeneratedBy ex:productie-bedrijf-A ;
+    geo:hasGeometry ex:geom-bedrijf-A-schouw .
+
+ex:geom-bedrijf-A-schouw a geo:Geometry ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POINT(65300 180700)&quot;^^geo:wktLiteral ;
+    rdfs:comment &quot;Fictief emissiepunt (schouw).&quot;@nl .
+
+ex:omgeving-industriezone a sosa:FeatureOfInterest ;
+    rdfs:label &quot;Omgeving van de industriële pilootzone (fictief)&quot;@nl ;
+    rdfs:comment &quot;Het gebied waarin geur van de bedrijven in de pilootzone kan worden waargenomen. Studieobject van de windmetingen; de meetpunten en meldplaatsen zijn er ruimtelijke monsters van.&quot;@nl ;
+    prov:wasInfluencedBy ex:geuremissie-bedrijf-A ;
+    sosa:hasSample ex:meetpunt-G01 , ex:meldplaats-M0042 .
+
+###############################################################################
+### INFRASTRUCTUUR
+###############################################################################
+
+ex:meetpunt-G01 a sosa:Platform , sosa:FeatureOfInterest , sosa:SpatialSample , sosa:Sample ;
+    rdfs:label &quot;Geurmeetpunt G01&quot;@nl ;
+    rdfs:comment &quot;Paal waarop de geursensor staat, en de plaats waarvan de luchtsamenstelling bestudeerd wordt (R11).&quot;@nl ;
+    sosa:isSampleOf ex:omgeving-industriezone ;
+    geo:hasGeometry ex:geom-meetpunt-G01 ;
+    sosa:hosts ex:geursensor-G01 .
+
+ex:geom-meetpunt-G01 a geo:Geometry ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POINT(66500 181200)&quot;^^geo:wktLiteral ;
+    rdfs:comment &quot;Fictief punt, ongeveer 1,3 km oostnoordoost van het emissiepunt van bedrijf A.&quot;@nl .
+
+ex:geursensor-G01 a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Geursensor G01 (e-nose)&quot;@nl ;
+    dcterms:identifier &quot;G01&quot; ;
+    rdfs:comment &quot;Elektronische neus: een reeks gassensoren die veranderingen in de samenstelling van de omgevingslucht registreert. Meet geen geurconcentratie en geen geurbeleving; die worden afgeleid.&quot;@nl ;
+    sosa:isHostedBy ex:meetpunt-G01 ;
+    sosa:implements ex:procedure-enose ;
+    sosa:observes ex:prop-sensorrespons .
+
+ex:weerstation-W01 a sosa:Platform ;
+    rdfs:label &quot;Weerstation W01&quot;@nl ;
+    geo:hasGeometry ex:geom-weerstation-W01 ;
+    sosa:hosts ex:windsensor-W01 .
+
+ex:geom-weerstation-W01 a geo:Geometry ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POINT(66100 181000)&quot;^^geo:wktLiteral ;
+    rdfs:comment &quot;Fictief punt.&quot;@nl .
+
+ex:windsensor-W01 a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Ultrasone windmeter W01&quot;@nl ;
+    dcterms:identifier &quot;W01&quot; ;
+    sosa:isHostedBy ex:weerstation-W01 ;
+    sosa:implements ex:procedure-wind ;
+    sosa:observes ex:prop-windrichting , ex:prop-windsnelheid .
+
+ex:melder-M0042 a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Melder M0042 (gepseudonimiseerd)&quot;@nl ;
+    rdfs:comment &quot;Een omwonende die een geurmelding doet via de meldingsapplicatie: een mens als sensor (R1). Gepseudonimiseerd; de identiteit blijft in het meldingssysteem (AVG).&quot;@nl ;
+    sosa:implements ex:procedure-geurmelding .
+
+ex:meldplaats-M0042 a sosa:FeatureOfInterest , sosa:SpatialSample , sosa:Sample ;
+    rdfs:label &quot;Meldplaats van melding M0042-20261105-1&quot;@nl ;
+    rdfs:comment &quot;De plaats waar de geur werd waargenomen. Persoonsgegevens: de geometrie is veralgemeend tot een vak van 100 m (R11).&quot;@nl ;
+    sosa:isSampleOf ex:omgeving-industriezone ;
+    geo:hasGeometry ex:geom-meldplaats-M0042 .
+
+ex:geom-meldplaats-M0042 a geo:Geometry ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POLYGON((66800 181400, 66900 181400, 66900 181500, 66800 181500, 66800 181400))&quot;^^geo:wktLiteral ;
+    rdfs:comment &quot;Fictief vak van 100 m × 100 m rond de veralgemeende meldlocatie.&quot;@nl .
+
+ex:kalibratiemodel a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Kalibratiemodel geurconcentratie G01&quot;@nl ;
+    rdfs:comment &quot;Software van het dataplatform die de sensorrespons omzet naar een geschatte geurconcentratie, gekalibreerd tegen olfactometrische metingen (EN 13725:2022) in de pilootzone.&quot;@nl ;
+    sosa:implements ex:procedure-kalibratie , ex:procedure-drempel .
+
+ex:bronanalysemodel a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Bronanalysemodel&quot;@nl ;
+    rdfs:comment &quot;Software van het dataplatform die een geurepisode toewijst aan een mogelijke bron, uit de geschatte geurconcentratie, de wind en de geurmeldingen.&quot;@nl ;
+    sosa:implements ex:procedure-bronanalyse .
+
+###############################################################################
+### PROCEDURES EN EIGENSCHAPPEN
+###############################################################################
+
+ex:procedure-enose a sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Meting van de luchtsamenstelling met een e-nose&quot;@nl ;
+    rdfs:comment &quot;De gassensoren geven per minuut één genormaliseerde respons (gemiddelde over de minuut). Meetprincipe, foutenmarge, interferenties en kalibratie licht de leverancier toe (bestek).&quot;@nl ;
+    sosa:hasOutput ex:prop-sensorrespons .
+
+ex:procedure-wind a sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Windmeting, 10-minutengemiddelde&quot;@nl ;
+    rdfs:comment &quot;Vectorgemiddelde windrichting (de richting waaruit de wind waait, in graden vanaf het noorden) en gemiddelde windsnelheid over 10 minuten, op 10 m hoogte.&quot;@nl ;
+    sosa:hasOutput ex:prop-windrichting , ex:prop-windsnelheid .
+
+ex:procedure-geurmelding a sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Geurmelding via de meldingsapplicatie&quot;@nl ;
+    rdfs:comment &quot;De melder kiest het soort geur, de intensiteit (schaal VDI 3882-1) en de hedonische toon (schaal VDI 3882-2). De app registreert tijdstip en locatie.&quot;@nl ;
+    sosa:hasOutput ex:prop-geursoort , ex:prop-geurintensiteit , ex:prop-hedonische-toon .
+
+ex:procedure-kalibratie a sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Schatting van de geurconcentratie uit de sensorrespons&quot;@nl ;
+    rdfs:comment &quot;Regressiemodel van de sensorrespons tegenover de geurconcentratie bepaald met dynamische olfactometrie (EN 13725:2022), op stalen genomen bij het meetpunt. Gemiddelde over het venster van de inputwaarden.&quot;@nl ;
+    sosa:hasInput ex:prop-sensorrespons ;
+    sosa:hasOutput ex:prop-geurconcentratie .
+
+ex:procedure-drempel a sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Alarm bij overschrijding van de alarmdrempel&quot;@nl ;
+    rdfs:comment &quot;Het alarm gaat af als de geschatte geurconcentratie hoger is dan de alarmdrempel. De drempel is een input van de procedure: elke alarmwaarneming geeft met sosa:hasInputValue de drempelwaarde waarmee ze berekend is, zodat een gewijzigde drempel geen nieuwe procedure vraagt.&quot;@nl ;
+    sosa:hasInput ex:prop-geurconcentratie , ex:prop-alarmdrempel ;
+    sosa:hasOutput ex:prop-drempeloverschrijding .
+
+ex:procedure-bronanalyse a sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Toewijzing van een geurepisode aan een bron&quot;@nl ;
+    rdfs:comment &quot;Combineert de geschatte geurconcentratie op de meetpunten, de windrichting en -snelheid en de geurmeldingen, en berekent per bron in de omgeving de waarschijnlijkheid dat ze de episode veroorzaakte.&quot;@nl ;
+    sosa:hasInput ex:prop-geurconcentratie , ex:prop-windrichting , ex:prop-windsnelheid , ex:prop-geursoort , ex:prop-geurintensiteit ;
+    sosa:hasOutput ex:prop-waarschijnlijkheid-bron .
+
+ex:prop-sensorrespons a sosa:Property ;
+    rdfs:label &quot;sensorrespons e-nose&quot;@nl ;
+    skos:definition &quot;Genormaliseerde respons van de gassensoren van de e-nose (dimensieloos, unit:UNITLESS; 0 = schone referentielucht). Geen fysische grootheid: de betekenis hangt af van sensor en kalibratie.&quot;@nl .
+
+ex:prop-windrichting a sosa:Property ;
+    rdfs:label &quot;windrichting&quot;@nl ;
+    skos:definition &quot;Richting waaruit de wind waait, in graden vanaf het geografische noorden, met de klok mee.&quot;@nl .
+
+ex:prop-windsnelheid a sosa:Property ;
+    rdfs:label &quot;windsnelheid&quot;@nl .
+
+ex:prop-geursoort a sosa:Property ;
+    rdfs:label &quot;soort geur&quot;@nl .
+
+ex:prop-geurintensiteit a sosa:Property ;
+    rdfs:label &quot;geurintensiteit&quot;@nl ;
+    skos:definition &quot;Waargenomen sterkte van een geur, op de zevendelige schaal van VDI 3882-1.&quot;@nl .
+
+ex:prop-hedonische-toon a sosa:Property ;
+    rdfs:label &quot;hedonische toon&quot;@nl ;
+    skos:definition &quot;Waargenomen aangenaamheid van een geur, van −4 (uiterst onaangenaam) tot +4 (uiterst aangenaam), volgens VDI 3882-2.&quot;@nl .
+
+ex:prop-geurconcentratie a sosa:Property ;
+    rdfs:label &quot;geurconcentratie&quot;@nl ;
+    skos:definition &quot;Concentratie van een geurmengsel in de omgevingslucht, uitgedrukt in Europese geureenheden per kubieke meter (EN 13725:2022).&quot;@nl .
+
+ex:prop-alarmdrempel a sosa:Property ;
+    rdfs:label &quot;alarmdrempel geurconcentratie&quot;@nl ;
+    skos:definition &quot;Geurconcentratie boven welke het platform een alarm geeft. Een parameter van de alarmprocedure, vastgelegd door de opdrachtgever.&quot;@nl .
+
+ex:prop-drempeloverschrijding a sosa:Property ;
+    rdfs:label &quot;overschrijding van de alarmdrempel&quot;@nl .
+
+ex:prop-waarschijnlijkheid-bron a sosa:Property ;
+    rdfs:label &quot;waarschijnlijkheid als oorzaak van een geurepisode&quot;@nl ;
+    skos:definition &quot;Waarschijnlijkheid (0–1) dat een emissie de geurepisode op een meetpunt veroorzaakte.&quot;@nl .
+
+###############################################################################
+### PARAMETERS
+###############################################################################
+# Waarden voor een input van een procedure die geen resultaat van een waarneming zijn (SOSA 2023:
+# &quot;an input might be a calibration or conditioning parameter&quot;).
+
+ex:drempel-5-ouE a qudt:QuantityValue ;
+    rdfs:label &quot;Alarmdrempel 5 ouE/m³&quot;@nl ;
+    rdfs:comment &quot;Fictieve drempel. In productie legt de opdrachtgever hem vast; een nieuwe drempel is een nieuwe waarde (nieuwe IRI), zodat oudere alarmen naar hun eigen drempel blijven verwijzen.&quot;@nl ;
+    qudt:numericValue 5 ;
+    qudt:hasUnit eenheid:ouE-PER-M3 .
+
+###############################################################################
+### CODELIJSTEN VOOR DE GEURMELDING
+###############################################################################
+# Klein en enkel de gebruikte waarden. TODO: bestaat er een register voor de schalen van VDI 3882
+# of voor soorten geur? Zo ja, verwijzen in plaats van zelf te maken.
+
+ex:schaal-geurintensiteit a skos:ConceptScheme ;
+    skos:prefLabel &quot;Geurintensiteit (VDI 3882-1)&quot;@nl .
+ex:geurintensiteit-4 a skos:Concept ;
+    skos:inScheme ex:schaal-geurintensiteit ;
+    skos:notation &quot;4&quot; ;
+    skos:prefLabel &quot;sterk&quot;@nl .
+
+ex:schaal-hedonische-toon a skos:ConceptScheme ;
+    skos:prefLabel &quot;Hedonische toon (VDI 3882-2)&quot;@nl .
+ex:hedonische-toon-min3 a skos:Concept ;
+    skos:inScheme ex:schaal-hedonische-toon ;
+    skos:notation &quot;-3&quot; ;
+    skos:prefLabel &quot;zeer onaangenaam&quot;@nl .
+
+ex:soorten-geur a skos:ConceptScheme ;
+    skos:prefLabel &quot;Soorten geur&quot;@nl .
+ex:geursoort-voeding a skos:Concept ;
+    skos:inScheme ex:soorten-geur ;
+    skos:prefLabel &quot;voedingsindustrie (frituur, gebrand)&quot;@nl .
+
+###############################################################################
+### TIJD
+###############################################################################
+
+ex:instant-20261105T2210 a time:Instant ; time:inXSDDateTimeStamp &quot;2026-11-05T22:10:00+01:00&quot;^^xsd:dateTimeStamp .
+ex:instant-20261105T2214 a time:Instant ; time:inXSDDateTimeStamp &quot;2026-11-05T22:14:00+01:00&quot;^^xsd:dateTimeStamp .
+ex:instant-20261105T2215 a time:Instant ; time:inXSDDateTimeStamp &quot;2026-11-05T22:15:00+01:00&quot;^^xsd:dateTimeStamp .
+ex:instant-20261105T2216 a time:Instant ; time:inXSDDateTimeStamp &quot;2026-11-05T22:16:00+01:00&quot;^^xsd:dateTimeStamp .
+ex:instant-20261105T2217 a time:Instant ; time:inXSDDateTimeStamp &quot;2026-11-05T22:17:00+01:00&quot;^^xsd:dateTimeStamp .
+ex:instant-20261105T2220 a time:Instant ; time:inXSDDateTimeStamp &quot;2026-11-05T22:20:00+01:00&quot;^^xsd:dateTimeStamp .
+ex:instant-20261105T2218 a time:Instant ; time:inXSDDateTimeStamp &quot;2026-11-05T22:18:00+01:00&quot;^^xsd:dateTimeStamp .
+
+ex:interval-20261105T2214 a time:Interval ; time:hasBeginning ex:instant-20261105T2214 ; time:hasEnd ex:instant-20261105T2215 .
+ex:interval-20261105T2215 a time:Interval ; time:hasBeginning ex:instant-20261105T2215 ; time:hasEnd ex:instant-20261105T2216 .
+ex:interval-20261105T2216 a time:Interval ; time:hasBeginning ex:instant-20261105T2216 ; time:hasEnd ex:instant-20261105T2217 .
+ex:interval-20261105T2214-2217 a time:Interval ; time:hasBeginning ex:instant-20261105T2214 ; time:hasEnd ex:instant-20261105T2217 .
+ex:interval-20261105T2210-2220 a time:Interval ; time:hasBeginning ex:instant-20261105T2210 ; time:hasEnd ex:instant-20261105T2220 .
+
+###############################################################################
+### WAARNEMINGEN: geursensor G01
+###############################################################################
+# Minuutwaarden van de sensorrespons. Dimensieloos (unit:UNITLESS), maar wel een resultaatobject: de
+# geschatte geurconcentratie verwijst ernaar met sosa:hasInputValue (R7), wat met een literal niet kan.
+
+ex:collectie-G01-20261105T22 a sosa:ObservationCollection , sosa:ExecutionCollection ;
+    rdfs:label &quot;Sensorrespons G01, 2026-11-05 22:14–22:17&quot;@nl ;
+    sosa:madeBySensor ex:geursensor-G01 ;
+    sosa:usedProcedure ex:procedure-enose ;
+    sosa:observedProperty ex:prop-sensorrespons ;
+    sosa:hasFeatureOfInterest ex:meetpunt-G01 ;
+    sosa:hasMember ex:obs-G01-20261105T2214 , ex:obs-G01-20261105T2215 , ex:obs-G01-20261105T2216 .
+
+ex:obs-G01-20261105T2214 a sosa:Observation , sosa:Execution ;
+    sosa:madeBySensor ex:geursensor-G01 ;
+    sosa:usedProcedure ex:procedure-enose ;
+    sosa:observedProperty ex:prop-sensorrespons ;
+    sosa:hasFeatureOfInterest ex:meetpunt-G01 ;
+    sosa:phenomenonTime ex:interval-20261105T2214 ;
+    sosa:hasResult ex:result-G01-20261105T2214 .
+ex:result-G01-20261105T2214 a qudt:QuantityValue ;
+    qudt:numericValue 0.41 ;
+    qudt:hasUnit unit:UNITLESS .
+
+ex:obs-G01-20261105T2215 a sosa:Observation , sosa:Execution ;
+    sosa:madeBySensor ex:geursensor-G01 ;
+    sosa:usedProcedure ex:procedure-enose ;
+    sosa:observedProperty ex:prop-sensorrespons ;
+    sosa:hasFeatureOfInterest ex:meetpunt-G01 ;
+    sosa:phenomenonTime ex:interval-20261105T2215 ;
+    sosa:hasResult ex:result-G01-20261105T2215 .
+ex:result-G01-20261105T2215 a qudt:QuantityValue ;
+    qudt:numericValue 0.58 ;
+    qudt:hasUnit unit:UNITLESS .
+
+ex:obs-G01-20261105T2216 a sosa:Observation , sosa:Execution ;
+    sosa:madeBySensor ex:geursensor-G01 ;
+    sosa:usedProcedure ex:procedure-enose ;
+    sosa:observedProperty ex:prop-sensorrespons ;
+    sosa:hasFeatureOfInterest ex:meetpunt-G01 ;
+    sosa:phenomenonTime ex:interval-20261105T2216 ;
+    sosa:hasResult ex:result-G01-20261105T2216 .
+ex:result-G01-20261105T2216 a qudt:QuantityValue ;
+    qudt:numericValue 0.52 ;
+    qudt:hasUnit unit:UNITLESS .
+
+###############################################################################
+### WAARNEMINGEN: wind
+###############################################################################
+
+ex:collectie-W01-20261105T2210 a sosa:ObservationCollection , sosa:ExecutionCollection ;
+    rdfs:label &quot;Wind W01, 2026-11-05 22:10–22:20&quot;@nl ;
+    sosa:madeBySensor ex:windsensor-W01 ;
+    sosa:usedProcedure ex:procedure-wind ;
+    sosa:hasFeatureOfInterest ex:omgeving-industriezone ;
+    sosa:phenomenonTime ex:interval-20261105T2210-2220 ;
+    sosa:hasMember ex:obs-W01-20261105T2210-richting , ex:obs-W01-20261105T2210-snelheid .
+
+ex:obs-W01-20261105T2210-richting a sosa:Observation , sosa:Execution ;
+    sosa:madeBySensor ex:windsensor-W01 ;
+    sosa:usedProcedure ex:procedure-wind ;
+    sosa:observedProperty ex:prop-windrichting ;
+    sosa:hasFeatureOfInterest ex:omgeving-industriezone ;
+    sosa:phenomenonTime ex:interval-20261105T2210-2220 ;
+    sosa:hasResult ex:result-W01-20261105T2210-richting .
+ex:result-W01-20261105T2210-richting a qudt:QuantityValue ;
+    qudt:numericValue 247.0 ;
+    qudt:hasUnit unit:DEG .
+
+ex:obs-W01-20261105T2210-snelheid a sosa:Observation , sosa:Execution ;
+    sosa:madeBySensor ex:windsensor-W01 ;
+    sosa:usedProcedure ex:procedure-wind ;
+    sosa:observedProperty ex:prop-windsnelheid ;
+    sosa:hasFeatureOfInterest ex:omgeving-industriezone ;
+    sosa:phenomenonTime ex:interval-20261105T2210-2220 ;
+    sosa:hasResult ex:result-W01-20261105T2210-snelheid .
+ex:result-W01-20261105T2210-snelheid a qudt:QuantityValue ;
+    qudt:numericValue 3.2 ;
+    qudt:hasUnit unit:M-PER-SEC .
+
+###############################################################################
+### WAARNEMINGEN: geurmelding
+###############################################################################
+# Eén melding = één collectie met drie waarnemingen. De resultaten zijn begrippen uit de codelijsten.
+# De leden erven melder, procedure en tijd van de collectie (SOSA 2023, R2); het studieobject staat er
+# ook expliciet op, omdat de uit de OWL-restricties gegenereerde shape het per waarneming vereist.
+
+ex:melding-M0042-20261105-1 a sosa:ObservationCollection , sosa:ExecutionCollection ;
+    rdfs:label &quot;Geurmelding M0042-20261105-1&quot;@nl ;
+    sosa:madeBySensor ex:melder-M0042 ;
+    sosa:usedProcedure ex:procedure-geurmelding ;
+    sosa:hasFeatureOfInterest ex:meldplaats-M0042 ;
+    sosa:phenomenonTime ex:instant-20261105T2218 ;
+    sosa:resultTime &quot;2026-11-05T22:19:37+01:00&quot;^^xsd:dateTime ;
+    sosa:hasMember ex:obs-M0042-20261105-1-soort , ex:obs-M0042-20261105-1-intensiteit , ex:obs-M0042-20261105-1-toon .
+
+ex:obs-M0042-20261105-1-soort a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meldplaats-M0042 ;
+    sosa:observedProperty ex:prop-geursoort ;
+    sosa:hasResult ex:geursoort-voeding .
+
+ex:obs-M0042-20261105-1-intensiteit a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meldplaats-M0042 ;
+    sosa:observedProperty ex:prop-geurintensiteit ;
+    sosa:hasResult ex:geurintensiteit-4 .
+
+ex:obs-M0042-20261105-1-toon a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meldplaats-M0042 ;
+    sosa:observedProperty ex:prop-hedonische-toon ;
+    sosa:hasResult ex:hedonische-toon-min3 .
+
+###############################################################################
+### AFGELEIDE WAARNEMINGEN
+###############################################################################
+# R7, R13: hasInputValue naar de resultaten, relatedObservation naar de waarnemingen, geen lid van de
+# broncollectie, alle vereiste eigenschappen expliciet.
+
+# 1. Geschatte geurconcentratie op het meetpunt
+ex:obs-G01-20261105T2214-geurconcentratie a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Geschatte geurconcentratie G01, 2026-11-05 22:14–22:17&quot;@nl ;
+    sosa:madeBySensor ex:kalibratiemodel ;
+    sosa:usedProcedure ex:procedure-kalibratie ;
+    sosa:observedProperty ex:prop-geurconcentratie ;
+    sosa:hasFeatureOfInterest ex:meetpunt-G01 ;
+    sosa:phenomenonTime ex:interval-20261105T2214-2217 ;
+    sosa:hasInputValue ex:result-G01-20261105T2214 , ex:result-G01-20261105T2215 , ex:result-G01-20261105T2216 ;
+    sosa:relatedObservation ex:obs-G01-20261105T2214 , ex:obs-G01-20261105T2215 , ex:obs-G01-20261105T2216 ;
+    sosa:hasResult ex:result-G01-20261105T2214-geurconcentratie .
+
+ex:result-G01-20261105T2214-geurconcentratie a qudt:QuantityValue ;
+    qudt:numericValue 7.4 ;
+    qudt:hasUnit eenheid:ouE-PER-M3 .
+
+# 2. Alarm
+ex:obs-G01-20261105T2214-alarm a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Alarm geurconcentratie G01, 2026-11-05 22:14–22:17&quot;@nl ;
+    sosa:madeBySensor ex:kalibratiemodel ;
+    sosa:usedProcedure ex:procedure-drempel ;
+    sosa:observedProperty ex:prop-drempeloverschrijding ;
+    sosa:hasFeatureOfInterest ex:meetpunt-G01 ;
+    sosa:phenomenonTime ex:interval-20261105T2214-2217 ;
+    sosa:hasInputValue ex:result-G01-20261105T2214-geurconcentratie , ex:drempel-5-ouE ;
+    sosa:relatedObservation ex:obs-G01-20261105T2214-geurconcentratie ;
+    sosa:hasSimpleResult true .
+
+# 3. Bronaanwijzing: een vraag over de bron, dus de emissie is het studieobject
+ex:obs-bedrijf-A-20261105T2210-bron a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Waarschijnlijkheid dat bedrijf A de geurepisode van 2026-11-05 22:10–22:20 veroorzaakte&quot;@nl ;
+    sosa:madeBySensor ex:bronanalysemodel ;
+    sosa:usedProcedure ex:procedure-bronanalyse ;
+    sosa:observedProperty ex:prop-waarschijnlijkheid-bron ;
+    sosa:hasFeatureOfInterest ex:geuremissie-bedrijf-A ;
+    sosa:phenomenonTime ex:interval-20261105T2210-2220 ;
+    sosa:hasInputValue ex:result-G01-20261105T2214-geurconcentratie ,
+        ex:result-W01-20261105T2210-richting , ex:result-W01-20261105T2210-snelheid ,
+        ex:geursoort-voeding , ex:geurintensiteit-4 ;
+    sosa:relatedObservation ex:obs-G01-20261105T2214-geurconcentratie , ex:collectie-W01-20261105T2210 ,
+        ex:melding-M0042-20261105-1 ;
+    sosa:hasSimpleResult 0.82 .
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/e-detect.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

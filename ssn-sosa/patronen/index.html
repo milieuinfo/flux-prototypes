@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>V. Patronen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="V. Patronen" href="index.html" active>
+        <vl-nav-link href="emissie.html">Emissie als studieobject</vl-nav-link>
+        <vl-nav-link href="stimulus.html">Stimulus</vl-nav-link>
+        <vl-nav-link href="emissie-immissie.html">Emissie en immissie</vl-nav-link>
+        <vl-nav-link href="monster.html">Monster en uiteindelijk studieobject</vl-nav-link>
+        <vl-nav-link href="ruimtelijk-monster.html">Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="afgeleide-waarneming.html">Afgeleide waarneming</vl-nav-link>
+        <vl-nav-link href="rapportagegrens.html">Rapportagegrens</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="V. Patronen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een patroon is een oplossing die in meer dan één domein terugkomt. Kijk vóór je een nieuw domein
+modelleert, of een patroon past. Kies dan bewust: volg het patroon (samenhang over domeinen heen),
+of modelleer de eigen lezing van het domein en leg uit waarom. Zijn beide verdedigbaar, werk dan
+een <a href="../werkwijze/alternatief.html">alternatief</a> uit in plaats van stil te kiezen.</p>
+</vl-typography>
+<vl-table aria-label="V. Patronen" zebra>
+<table>
+<thead>
+<tr>
+<th>Patroon</th>
+<th>Kern</th>
+<th>Gebruikt in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="emissie.html">Emissie als studieobject</a></td>
+<td>de uitstoot is het studieobject, gegenereerd door een activiteit</td>
+<td><a href="../casussen/waterkwaliteit.html">waterkwaliteit</a> (lozing), <a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a> (alternatief), <a href="../casussen/overstort.html">overstort</a> (alternatief)</td>
+</tr>
+<tr>
+<td><a href="stimulus.html">Stimulus</a></td>
+<td>de gebeurtenis die een sensor doet meten; het studieobject blijft de plaats</td>
+<td><a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a> (hoofdmodel)</td>
+</tr>
+<tr>
+<td><a href="emissie-immissie.html">Emissie en immissie</a></td>
+<td>één keten: de emissie bij de bron, de immissie die er op een plaats van afgeleid is; elk het studieobject van een eigen vraag</td>
+<td><a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a> (keten); tegenvoorbeeld <a href="../casussen/elf.html">ELF-meetnet</a></td>
+</tr>
+<tr>
+<td><a href="monster.html">Monster en uiteindelijk studieobject</a></td>
+<td>het monster is het studieobject, het bemonsterde ding het uiteindelijke</td>
+<td><a href="../casussen/waterkwaliteit.html">waterkwaliteit</a>, <a href="../casussen/paleo.html">paleo</a></td>
+</tr>
+<tr>
+<td><a href="ruimtelijk-monster.html">Ruimtelijk monster</a></td>
+<td>een meetpunt als monster van een groter gebied</td>
+<td><a href="../casussen/verkeersmetingen.html">verkeersmetingen</a>, <a href="../casussen/waterkwaliteit.html">waterkwaliteit</a>, <a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a>, <a href="../casussen/pgd.html">PGD</a>, <a href="../casussen/elf.html">ELF-meetnet</a></td>
+</tr>
+<tr>
+<td><a href="afgeleide-waarneming.html">Afgeleide waarneming</a></td>
+<td>berekend uit de resultaten van andere waarnemingen</td>
+<td><a href="../casussen/verkeersmetingen.html">verkeersmetingen</a>, <a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a>, <a href="../casussen/elf.html">ELF-meetnet</a>, <a href="../casussen/paleo.html">paleo</a>, <a href="../casussen/waterkwaliteit.html">waterkwaliteit</a></td>
+</tr>
+<tr>
+<td><a href="rapportagegrens.html">Rapportagegrens</a></td>
+<td>&quot;&lt; X&quot; als interval, niet als waarde</td>
+<td><a href="../casussen/waterkwaliteit.html">waterkwaliteit</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-keten-twee-vragen" no-space-bottom>Eén keten, twee vragen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Twee patronen leken dezelfde vraag op een andere manier te beantwoorden: wat is het studieobject bij
+een gebeurtenis die een meting veroorzaakt? Het patroon <a href="emissie-immissie.html">Emissie en immissie</a>
+toont dat het twee schakels van één keten zijn, elk met een eigen vraag.</p>
+</vl-typography>
+<figure class="ssn-diagram" aria-label="Diagram: Eén keten, twee vragen">
+<pre class="mermaid">flowchart LR
+    v[&quot;vlucht&lt;br/&gt;prov:Activity&quot;] --&gt;|generated| e[&quot;geluidsemissie&lt;br/&gt;FOI: wat stoot de vlucht uit?&quot;]
+    i[&quot;geluidsevent bij de meetpost&lt;br/&gt;immissie · sosa:Stimulus&quot;] --&gt;|wasDerivedFrom| e
+    i --&gt;|isDetectedBy| s[&quot;geluidsmeter&quot;]
+    c[&quot;eventcollectie&quot;] --&gt;|wasOriginatedBy| i
+    c --&gt;|hasFeatureOfInterest| m[&quot;meetpost&lt;br/&gt;FOI: wat krijgt de plaats?&quot;]
+
+    style v fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style e fill:#f8b622,stroke:#2E5C8A,color:#000
+    style i fill:#f8b622,stroke:#2E5C8A,color:#000
+    style s fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style c fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style m fill:#60c4e4,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+<vl-table aria-label="Eén keten, twee vragen" zebra>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Emissie als studieobject</th>
+<th>Stimulus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>de vraag</td>
+<td>wat stoot deze bron uit?</td>
+<td>wat krijgt deze plaats te verduren?</td>
+</tr>
+<tr>
+<td>studieobject</td>
+<td>de emissie</td>
+<td>de plaats (meetpost)</td>
+</tr>
+<tr>
+<td>plaats in de keten</td>
+<td>bronzijde</td>
+<td>ontvangerzijde: de immissie bij de sensor</td>
+</tr>
+<tr>
+<td>volgt</td>
+<td>de lozingen in waterkwaliteit</td>
+<td>de sensorketen van SOSA zelf</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>In het geluidsmeetnet staan het hoofdmodel (stimulus), het alternatief (emissie) en de keten die ze
+verbindt naast elkaar.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-nieuw-patroon" no-space-bottom>Een nieuw patroon</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een patroon komt in de <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/patterns.md">gids</a>
+wanneer een werkgroep een keuze maakt die een algemene afspraak wordt. Dit werk volgt vanzelf: het
+bouwen van de site faalt zolang een nieuw patroon van de gids hier geen pagina heeft.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/patronen/index.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

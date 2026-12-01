@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register en I-ADOPT · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="II. Samenhang" href="index.html">
+        <vl-nav-link href="sosa-prov.html">SOSA en PROV-O</vl-nav-link>
+        <vl-nav-link href="pplan-sosa.html">P-PLAN en SOSA</vl-nav-link>
+        <vl-nav-link href="sosa-qudt.html">SOSA en QUDT</vl-nav-link>
+        <vl-nav-link href="sosa-geosparql.html">SOSA en GeoSPARQL</vl-nav-link>
+        <vl-nav-link href="sosa-time.html">SOSA en OWL-Time</vl-nav-link>
+        <vl-nav-link href="register-qudt.html">Register en QUDT</vl-nav-link>
+        <vl-nav-link href="register-iadopt.html" active>Register en I-ADOPT</vl-nav-link>
+        <vl-nav-link href="sosa-saref.html">SOSA en SAREF</vl-nav-link>
+        <vl-nav-link href="alignment-vinden.html">Een alignment vinden en beoordelen</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Register en I-ADOPT">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Wat is de waargenomen eigenschap precies?</strong> Bij een fosformeting in afvalwater kan de
+<code>sosa:observedProperty</code> &quot;fosfor&quot; zijn, of &quot;fosfor in water&quot;, of &quot;totaal fosfor, massaconcentratie,
+in afvalwater&quot;. I-ADOPT ontleedt zo'n variabele in componenten. Dit hoofdstuk vat samen hoe het
+Vlaamse parameterregister CSOR daarop aansluit, en wat dat betekent voor de keuze van de
+eigenschap.</p>
+</vl-typography>
+<vl-table aria-label="Register en I-ADOPT" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Soort</strong></td>
+<td>analyse en voorstel (nog geen gepubliceerde module)</td>
+</tr>
+<tr>
+<td><strong>I-ADOPT</strong></td>
+<td>RDA-werkgroep <em>InteroperAble Descriptions of Observable Property Terminology</em>, <code>https://w3id.org/iadopt/ont/</code></td>
+</tr>
+<tr>
+<td><strong>Volledige analyse</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/waterkwaliteit/csor_iadopt.md"><code>csor_iadopt.md</code></a>, met een script dat alle registerelementen toetst</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="1-i-adopt-in-het-kort" no-space-bottom>1. I-ADOPT in het kort</vl-title>
+<vl-table aria-label="1. I-ADOPT in het kort" zebra>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Klasse / eigenschap</th>
+<th>Voorbeeld</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>de variabele</td>
+<td><code>iadopt:Variable</code></td>
+<td>totaal fosfor, massaconcentratie, in water</td>
+</tr>
+<tr>
+<td>de eigenschap (grootheid)</td>
+<td><code>iadopt:hasProperty</code> → <code>iadopt:Property</code></td>
+<td>massaconcentratie</td>
+</tr>
+<tr>
+<td>het object</td>
+<td><code>iadopt:hasObjectOfInterest</code> → <code>iadopt:Entity</code></td>
+<td>fosfor</td>
+</tr>
+<tr>
+<td>de matrix</td>
+<td><code>iadopt:hasMatrix</code> → <code>iadopt:Entity</code></td>
+<td>water</td>
+</tr>
+<tr>
+<td>een beperking</td>
+<td><code>iadopt:hasConstraint</code> → <code>iadopt:Constraint</code></td>
+<td>totaal, opgelost</td>
+</tr>
+<tr>
+<td>een statistiek</td>
+<td><code>iadopt:hasStatisticalModifier</code></td>
+<td>jaargemiddelde, maximum</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>I-ADOPT laat eenheden, instrumenten, methoden en plaats <strong>uitdrukkelijk buiten</strong> de variabele. Die
+horen in de waarneming: het resultaat, de procedure, de sensor, het studieobject. Dat past precies
+bij SOSA.</p>
+<p>I-ADOPT bevat zelf geen alignment met SOSA of QUDT. De natuurlijke lezing: een <code>iadopt:Variable</code>
+is wat SOSA een <code>sosa:Property</code> noemt, op het niveau van detail dat de waarneming nodig heeft.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="2-wat-de-analyse-vond" no-space-bottom>2. Wat de analyse vond</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Het juiste niveau voor <code>sosa:observedProperty</code> is het CSOR-parameteraspect.</strong> Een
+parameteraspect combineert precies één grootheid met wat gemeten wordt, in een matrix, eventueel
+met een soort waardebepaling. Dat is de opbouw van een I-ADOPT-variabele. Niet de parameter
+(&quot;fosfor&quot;) en niet de variabele van CSOR, maar het parameteraspect is dus de eigenschap van de
+waarneming. In het register is <code>csor:ParameterAspect</code> al een subklasse van <code>sosa:Property</code>.</p>
+<p><strong>De facetten passen maar deels.</strong> De matrix en de grootheid passen goed. Twee facetten wijken af:</p>
+<ul>
+<li>de CSOR-<em>variabele</em> is meestal een stof (I-ADOPT: object), maar soms zelf een eigenschap
+(debiet, temperatuur, pH);</li>
+<li>de <em>soort waardebepaling</em> is een mengvorm: beperkingen (opgelost, totaal) staan er naast
+voorbehandelingen, toestellen en methoden, die I-ADOPT uit de variabele weert.</li>
+</ul>
+<p><strong>Voor de waterkwaliteitsdata is de aansluiting goed.</strong> Van de 452 gebruikte parameteraspecten
+zijn er 347 (77 %) rechtstreeks om te zetten. Over het hele register bevatten 336 van de 8179
+actieve parameteraspecten minstens één element dat niet op zijn plaats staat.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="3-het-voorstel" no-space-bottom>3. Het voorstel</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>In CSOR de klassen aligneren met <strong>subklassen</strong>, niet met SKOS: <code>csor:ParameterAspect ⊂ iadopt:Variable</code>, de aspecten ⊂ <code>iadopt:Property</code> (<a href="../regels/r15.html">R15</a>).</li>
+<li>De I-ADOPT-beschrijving per parameteraspect <strong>genereren</strong> waar ze eenduidig is.</li>
+<li>De herstructurering van de soort waardebepaling is een punt voor de beheerder van het register.</li>
+</ul>
+<p>Status: <em>voorstel</em>, voorgelegd in het <a href="../werkwijze/beslisdocument.html">beslisdocument</a> van
+waterkwaliteit (deel C).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="4-wat-je-eruit-meeneemt-ook-buiten-waterkwaliteit" no-space-bottom>4. Wat je eruit meeneemt, ook buiten waterkwaliteit</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Kies de eigenschap op het niveau van de variabele</strong>, niet op dat van de stof: &quot;massaconcentratie
+totaal fosfor in water&quot;, niet &quot;fosfor&quot;. Twee waarnemingen met dezelfde eigenschap moeten
+vergelijkbaar zijn.</li>
+<li><strong>Eenheid, methode en toestel horen niet in de eigenschap.</strong> De eenheid hoort bij het resultaat
+(<a href="sosa-qudt.html">SOSA en QUDT</a>), de methode bij de procedure, het toestel bij de sensor.</li>
+<li><strong>Een alignment met een register toets je met een script</strong> over alle elementen, niet met een
+handvol voorbeelden (<a href="../werkwijze/aligneren.html">Ontologieën aligneren</a>).</li>
+</ul>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/samenhang/register-iadopt.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register en QUDT · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="II. Samenhang" href="index.html">
+        <vl-nav-link href="sosa-prov.html">SOSA en PROV-O</vl-nav-link>
+        <vl-nav-link href="pplan-sosa.html">P-PLAN en SOSA</vl-nav-link>
+        <vl-nav-link href="sosa-qudt.html">SOSA en QUDT</vl-nav-link>
+        <vl-nav-link href="sosa-geosparql.html">SOSA en GeoSPARQL</vl-nav-link>
+        <vl-nav-link href="sosa-time.html">SOSA en OWL-Time</vl-nav-link>
+        <vl-nav-link href="register-qudt.html" active>Register en QUDT</vl-nav-link>
+        <vl-nav-link href="register-iadopt.html">Register en I-ADOPT</vl-nav-link>
+        <vl-nav-link href="sosa-saref.html">SOSA en SAREF</vl-nav-link>
+        <vl-nav-link href="alignment-vinden.html">Een alignment vinden en beoordelen</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Register en QUDT">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Wanneer QUDT de eenheid niet kent.</strong> &quot;Milligram fosfor per liter&quot; is geen QUDT-eenheid: QUDT
+kent milligram per liter, maar niet gebonden aan een stof. Het Vlaamse omgevingsdomein heeft daarom
+een eigen eenhedenregister, CSOR, dat waar mogelijk naar QUDT verwijst. De alignment tussen beide
+staat in het register, niet in de data.</p>
+</vl-typography>
+<vl-table aria-label="Register en QUDT" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Soort</strong></td>
+<td>SKOS-mapping tussen begrippen, in het register zelf</td>
+</tr>
+<tr>
+<td><strong>Register</strong></td>
+<td>CSOR-eenheden, <code>https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/eenheid</code></td>
+</tr>
+<tr>
+<td><strong>Waar vastgelegd</strong></td>
+<td>regel <a href="../regels/r03.html">R3</a>; casus <a href="../casussen/waterkwaliteit.html">waterkwaliteit</a>, beslispunt A2</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="1-hoe-het-register-naar-qudt-verwijst" no-space-bottom>1. Hoe het register naar QUDT verwijst</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">csor-eenheid:E_1 a skos:Concept , csor:Eenheid ;
+    skos:prefLabel &quot;milligram per liter&quot;@nl ;
+    csor:symbool &quot;mg/L&quot; ;
+    skos:exactMatch unit:MilliGM-PER-L .
+
+csor-eenheid:E_131 a skos:Concept , csor:Eenheid ;
+    skos:prefLabel &quot;milligram fosfor per liter&quot;@nl ;
+    csor:symbool &quot;mgP/L&quot; ;
+    skos:broader csor-eenheid:E_1 ;
+    skos:broadMatch unit:MilliGM-PER-L .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong><code>skos:exactMatch</code></strong>: de register-eenheid is dezelfde als de QUDT-eenheid (mg/L).</li>
+<li><strong><code>skos:broadMatch</code></strong>: de QUDT-eenheid is ruimer; de register-eenheid voegt iets toe (de stof
+waarop de massa slaat). Een waarde in mgP/L is óók een waarde in mg/L, maar niet omgekeerd.</li>
+<li>Binnen het register ordent <code>skos:broader</code> de eenheden: mgP/L is een soort mg/L.</li>
+</ul>
+<p>Van de 360 CSOR-eenheden in dit project hebben er 163 een QUDT-mapping: 50 exact, 113 ruimer.</p>
+<p>Dit is precies waarvoor SKOS-mappings bedoeld zijn: relaties tussen <strong>begrippen</strong> in codelijsten.
+Tussen <strong>klassen</strong> horen ze niet (<a href="../regels/r15.html">R15</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="2-wat-de-data-doet" no-space-bottom>2. Wat de data doet</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:resultaat-1 a qudt:QuantityValue ;
+    qudt:numericValue 0.42 ;
+    qudt:hasUnit csor-eenheid:E_131 .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De data verwijst naar de register-eenheid. Ze herhaalt de mapping niet en voegt er geen toe.</p>
+</vl-typography>
+<vl-alert type="info" icon="info-circle" title="Mappings horen in het register" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een SKOS-mapping is een uitspraak over een begrip van het register, in de namespace van het
+register. Zet ze niet in de data. Ontbreekt een mapping, of klopt er een niet, dan is dat een
+punt voor de beheerder van het register (in een beslisdocument: deel C).</p>
+</vl-typography>
+</vl-alert>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Wie de waarde in QUDT-termen wil, volgt de mapping in een query:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-sparql">SELECT ?waarde ?qudtEenheid WHERE {
+  ?r qudt:numericValue ?waarde ; qudt:hasUnit ?eenheid .
+  ?eenheid skos:exactMatch|skos:broadMatch ?qudtEenheid .
+}
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="3-de-twee-klassen-van-een-register-eenheid" no-space-bottom>3. De twee klassen van een register-eenheid</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>qudt:hasUnit</code> verwacht een <code>qudt:Unit</code> (het bereik). Een redeneerder leidt dat type af, maar een
+validatie met SHACL ziet enkel wat er staat. Daarom:</p>
+<ul>
+<li>wanneer de data een register-eenheid <strong>beschrijft</strong> (ze typeert met de klasse van het register),
+typeert ze haar ook <code>qudt:Unit</code>: <code>csor-eenheid:E_131 a csor:Eenheid , qudt:Unit</code>;</li>
+<li>een eenheid waar de data <strong>enkel naar verwijst</strong>, heeft geen typering nodig.</li>
+</ul>
+<p>QUDT vraagt van elke <code>qudt:Unit</code> een grootheidssoort (<code>qudt:hasQuantityKind</code>) en een
+dimensievector (<code>qudt:hasDimensionVector</code>). Een register-eenheid heeft die meestal niet. Ze horen
+niet in de data (wel in het register). Het toepassingsprofiel versoepelt die eis met
+<code>owl:minCardinality 0</code> op <code>qudt:Unit</code> voor beide eigenschappen. Dat is de enige plaats waar een
+profiel een hergebruikte klasse mag aanraken: een versoepeling, geen beperking
+(<a href="../werkwijze/ontologie.html">Ontologie en toepassingsprofiel</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="4-qudt-of-register-een-keuze-per-voorbeeld" no-space-bottom>4. QUDT of register: één keuze per voorbeeld</vl-title>
+<vl-table aria-label="4. QUDT of register: één keuze per voorbeeld" zebra>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>QUDT</th>
+<th>Register</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wanneer</td>
+<td>de eenheid bestaat in QUDT en het domein heeft geen eigen register</td>
+<td>stofgebonden eenheden, domeineigen eenheden, of een domein met een gangbaar register</td>
+</tr>
+<tr>
+<td>voordeel</td>
+<td>internationaal, met dimensies en omrekening</td>
+<td>sluit aan op de bron, dekt alle eenheden van het domein</td>
+</tr>
+<tr>
+<td>nadeel</td>
+<td>dekt niet alles</td>
+<td>omrekening en dimensie via de mapping, voor zover die bestaat</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Meng beide niet binnen één voorbeeld: een query die op <code>qudt:hasUnit</code> filtert, moet niet twee
+soorten eenheden naast elkaar verwachten. Vermeld de keuze, en bij een register de mapping naar
+QUDT, in de bespreking.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="casussen" no-space-bottom>Casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/waterkwaliteit.html">Waterkwaliteit</a>: CSOR-eenheden voor concentraties, vrachten en
+debieten.</li>
+<li><a href="../casussen/r-factor.html">R-factor</a>: een eigen eenheid (MJ·mm/(ha·h·jaar)) die in QUDT
+ontbreekt.</li>
+</ul>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/samenhang/register-qudt.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

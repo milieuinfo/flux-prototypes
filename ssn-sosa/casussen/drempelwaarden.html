@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drempelwaarden · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html" active>Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Drempelwaarden">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>De rapporteringsdrempels van het CSO-register (E-PRTR, IMJV Water, IMJV Lucht) als linked data,
+en de toets van een jaarvracht eraan.</em></p>
+</vl-typography>
+<vl-table aria-label="Drempelwaarden" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>omgeving; emissierapportering</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>het register zonder SOSA (SKOS en QUDT, met een ontwerpvocabularium in <code>csor:</code>); de toets plat, met twee afgeleide waarnemingen</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>een export van 688 rijen uit CSOR en het ontwerp &quot;Ontwerp Codelijsten&quot;; de jaarvracht uit <a href="riepr.html">RIE-IEPR</a></td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/drempelwaarden/README.md">README</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/drempelwaarden/bespreking.md">bespreking</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus" no-space-bottom>Waarom deze casus</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een drempel is, zoals een criterium in <a href="vlarem.html">VLAREM-rubrieken</a>, een norm en geen waarneming.
+Maar een norm wordt gebruikt: iemand toetst er een jaarvracht aan. Die toets is wel een waarneming,
+afgeleid uit de jaarvracht, met de drempel als inputwaarde.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Een drempel is een hoeveelheid, geen code</strong>: <code>csor:Drempelwaarde ⊂ qudt:QuantityValue</code>, met
+<code>qudt:numericValue</code> en een CSOR-eenheid (<a href="../regels/r03.html">R3</a>, <a href="../regels/r18.html">R18</a>).
+Contexten, groepen en types zijn wel codes, in SKOS.</li>
+<li><strong>Codelijsten als geladen register</strong>: zo controleert de validatie dat een drempel naar een
+bestaande groep en een bestaand type verwijst
+(<a href="../modelleren/codelijsten.html">Codelijsten en registers</a>).</li>
+<li><strong>Geldigheid met DCAT</strong>: <code>dct:temporal</code> naar een <code>dct:PeriodOfTime</code> met <code>dcat:startDate</code> en
+<code>dcat:endDate</code> in jaren. Een <code>time:Interval</code> zonder einde past niet bij <a href="../regels/r12.html">R12</a>;
+DCAT 3 is na vergelijking geladen (<a href="../regels/r17.html">R17</a>).</li>
+<li><strong>Volgorde als <code>skos:OrderedCollection</code></strong>, niet <code>schema:position</code> (<a href="../regels/r17.html">R17</a>).</li>
+<li><strong>De toets als afgeleide waarneming</strong> van de lozing van de hele exploitatie: eerst de som over
+de lozingspunten, dan per drempel waar of onwaar, met de drempel als <code>sosa:hasInputValue</code>
+(<a href="../regels/r13.html">R13</a>, <a href="../patronen/afgeleide-waarneming.html">Afgeleide waarneming</a>,
+<a href="../patronen/emissie.html">Emissie als studieobject</a>), zoals het alarm in <a href="e-detect.html">E-Detect</a>.</li>
+<li><strong>Verbeterpunten voor het register</strong>: de E-PRTR-drempels voor water staan in kg (&quot;vracht&quot;), die
+voor lucht in kg/jr (&quot;vracht per tijd&quot;); 1900 en 2099 als plaatshouders; acht rijen zonder
+parameteraspect.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="alternatief-de-drempel-als-annotatie" no-space-bottom>Alternatief: de drempel als annotatie</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een tweede lezing, voor de werkgroep (status <em>open</em>): een drempel is een uitspraak vanuit een
+rapporteringscontext over een parameteraspect van CSOR. Elke drempel is dan een <code>oa:Annotation</code>
+(<a href="https://www.w3.org/TR/annotation-model/">W3C Web Annotation</a>): het parameteraspect is het doel,
+bekeken binnen de rapporteringsgroep en het drempelwaardetype (<code>oa:hasScope</code>), de hoeveelheid is de
+body, en een eigen motivatie zegt dat het om een rapporteringsdrempel gaat. Er zijn geen eigen
+klassen of eigenschappen nodig, en andere contexten (normen, vergunningsvoorwaarden) kunnen op
+dezelfde manier iets zeggen over hetzelfde parameteraspect. Daartegenover: de gegenereerde SHACL
+controleert de annotaties niet, en een drempel telt vier knopen in plaats van twee. Dezelfde
+structuur draagt ook een bereik: een (illustratieve) lozingsvoorwaarde pH 6,5 tot en met 9 is een
+annotatie met de body <code>qudt:minInclusive 6.5 ; qudt:maxInclusive 9.0</code>, zonder <code>qudt:numericValue</code>.
+Die facetten zijn in QUDT bedoeld voor datatypes; de bespreking weegt dat af. De argumenten
+en discussievragen staan in de
+<a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/drempelwaarden/alternatief/bespreking.md">bespreking van het alternatief</a>.</p>
+</vl-typography>
+<figure class="ssn-diagram" aria-label="Diagram: Alternatief: de drempel als annotatie">
+<pre class="mermaid">flowchart LR
+    subgraph HOOFD[&quot;HOOFDMODEL — csor:Drempelwaarde (../drempelwaarden.ttl)&quot;]
+        hD[&quot;drempelwaarde/RG_5/PAS_862/RDT_1/2007&lt;br/&gt;csor:Drempelwaarde ⊂ qudt:QuantityValue&lt;br/&gt;100 kg (E_38)&quot;]
+        hRG[&quot;rapporteringsgroep/RG_5&quot;]
+        hPAS[&quot;csor-parameteraspect:PAS_862&quot;]
+        hRDT[&quot;drempelwaardetype/RDT_1&quot;]
+        hG[&quot;…/geldigheid&lt;br/&gt;start 2007&quot;]
+        hT[&quot;ex:toets-eprtr-zn-agc-mol-2021&quot;]
+    end
+
+    subgraph ALT[&quot;ALTERNATIEF — oa:Annotation (drempelwaarden_annotatie.ttl)&quot;]
+        aA[&quot;alt:annotatie-RG_5-PAS_862-RDT_1-2007&lt;br/&gt;oa:Annotation&quot;]
+        aM[&quot;alt:rapporteringsdrempel&lt;br/&gt;oa:Motivation ⊂ oa:describing&quot;]
+        aD[&quot;…-doel&lt;br/&gt;oa:SpecificResource&quot;]
+        aW[&quot;…-waarde&lt;br/&gt;qudt:QuantityValue, 100 kg (E_38)&quot;]
+        aG[&quot;…-geldigheid&lt;br/&gt;start 2007&quot;]
+        aRG[&quot;rapporteringsgroep/RG_5&quot;]
+        aPAS[&quot;csor-parameteraspect:PAS_862&quot;]
+        aRDT[&quot;drempelwaardetype/RDT_1&quot;]
+        aT[&quot;alt:toets-eprtr-zn-agc-mol-2021&quot;]
+    end
+
+    hD --&gt;|csor:behoortTotRapporteringsGroep| hRG
+    hD --&gt;|csor:voorParameterAspect| hPAS
+    hD --&gt;|csor:heeftDrempelwaardeType| hRDT
+    hD --&gt;|dct:temporal| hG
+    hT --&gt;|hasInputValue| hD
+
+    aA --&gt;|motivatedBy| aM
+    aA --&gt;|hasTarget| aD
+    aD --&gt;|hasSource| aPAS
+    aD --&gt;|hasScope| aRG
+    aD --&gt;|hasScope| aRDT
+    aA --&gt;|hasBody| aW
+    aA --&gt;|dct:temporal| aG
+    aT --&gt;|hasInputValue| aW
+
+    style HOOFD fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style ALT fill:#b8a2d4,stroke:#2E5C8A,color:#000
+
+    style hD fill:#f8b622,stroke:#2E5C8A,color:#000
+    style hRG fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style hPAS fill:#fe7130,stroke:#2E5C8A,color:#000
+    style hRDT fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style hG fill:#f8b622,stroke:#2E5C8A,color:#000
+    style hT fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style aA fill:#f8b622,stroke:#2E5C8A,color:#000
+    style aM fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style aD fill:#f8b622,stroke:#2E5C8A,color:#000
+    style aW fill:#f8b622,stroke:#2E5C8A,color:#000
+    style aG fill:#f8b622,stroke:#2E5C8A,color:#000
+    style aRG fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style aPAS fill:#fe7130,stroke:#2E5C8A,color:#000
+    style aRDT fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style aT fill:#e54b89,stroke:#2E5C8A,color:#fff
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart LR
+    subgraph PROC[&quot;PROCEDURE&quot;]
+        procSom[&quot;ex:procedure-som-lozingspunten&quot;]
+        procToets[&quot;ex:procedure-drempeltoets&quot;]
+        pas863[&quot;csor-parameteraspect:PAS_863&lt;br/&gt;Zn t: vracht per tijd&quot;]
+        propDrempel[&quot;ex:prop-rapporteringsdrempel&quot;]
+        propBoven[&quot;ex:prop-boven-rapporteringsdrempel&quot;]
+        subgraph REG[&quot;CSO-REGISTER (ontwerp)&quot;]
+            rc1[&quot;rapporteringscontext/RC_1&lt;br/&gt;E-PRTR&quot;]
+            rc3[&quot;rapporteringscontext/RC_3&lt;br/&gt;IMJV Water&quot;]
+            rg5[&quot;rapporteringsgroep/RG_5&lt;br/&gt;Zware metalen&quot;]
+            rg23[&quot;rapporteringsgroep/RG_23&lt;br/&gt;IMJV - zware metalen&quot;]
+            rdt1[&quot;drempelwaardetype/RDT_1&lt;br/&gt;Lozend&quot;]
+            rdt3[&quot;drempelwaardetype/RDT_3&lt;br/&gt;Transfer en Lozend&quot;]
+            pas862[&quot;csor-parameteraspect:PAS_862&lt;br/&gt;Zn t: vracht&quot;]
+            dEprtr[&quot;drempelwaarde/RG_5/PAS_862/RDT_1/2007&lt;br/&gt;100 kg (E_38)&quot;]
+            dImjv[&quot;drempelwaarde/RG_23/PAS_862/RDT_3/1996&lt;br/&gt;50 kg (E_38)&quot;]
+            gEprtr[&quot;…/RDT_1/2007/geldigheid&lt;br/&gt;dct:PeriodOfTime, start 2007&quot;]
+            gImjv[&quot;…/RDT_3/1996/geldigheid&lt;br/&gt;dct:PeriodOfTime, start 1996&quot;]
+        end
+    end
+
+    subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+        toepassing[&quot;ex:rapporteringstoepassing&lt;br/&gt;sosa:Sensor&quot;]
+    end
+
+    subgraph WAAR[&quot;WAARNEMING&quot;]
+        lozing[&quot;ex:lozing-agc-mol-2021&lt;br/&gt;prov:Entity, FOI&quot;]
+        lozingLP01[&quot;imjv:lozing/…/2400006/2021&lt;br/&gt;lozing LP01 (riepr)&quot;]
+        obsLP01[&quot;imjv:observatie/…/2400006/…/2021&lt;br/&gt;jaarvracht zink LP01 (riepr)&quot;]
+        resLP01[&quot;imjv:result/…/2400006/…/2021&lt;br/&gt;1.59612 kg/jr&quot;]
+        jaar[&quot;riepr:tijd/jaar/2021&lt;br/&gt;time:Interval&quot;]
+        subgraph DERIVATION[&quot;DERIVATION&quot;]
+            obsSom[&quot;ex:jaarvracht-zn-agc-mol-2021&quot;]
+            resSom[&quot;ex:result-jaarvracht-zn-agc-mol-2021&lt;br/&gt;1.59612 E_12 (kg/jr)&quot;]
+            toetsEprtr[&quot;ex:toets-eprtr-zn-agc-mol-2021&lt;br/&gt;hasSimpleResult false&quot;]
+            toetsImjv[&quot;ex:toets-imjvwater-zn-agc-mol-2021&lt;br/&gt;hasSimpleResult false&quot;]
+        end
+    end
+
+    rg5 --&gt;|behoortTotRapporteringsContext| rc1
+    rg23 --&gt;|behoortTotRapporteringsContext| rc3
+    rg5 --&gt;|teRapporterenParameterAspect| pas862
+    rg23 --&gt;|teRapporterenParameterAspect| pas862
+    dEprtr --&gt;|behoortTotRapporteringsGroep| rg5
+    dEprtr --&gt;|voorParameterAspect| pas862
+    dEprtr --&gt;|heeftDrempelwaardeType| rdt1
+    dEprtr --&gt;|dct:temporal| gEprtr
+    dImjv --&gt;|behoortTotRapporteringsGroep| rg23
+    dImjv --&gt;|voorParameterAspect| pas862
+    dImjv --&gt;|heeftDrempelwaardeType| rdt3
+    dImjv --&gt;|dct:temporal| gImjv
+
+    procSom --&gt;|hasInput / hasOutput| pas863
+    procToets --&gt;|hasInput| pas863
+    procToets --&gt;|hasInput| propDrempel
+    procToets --&gt;|hasOutput| propBoven
+    toepassing --&gt;|implements| procSom
+    toepassing --&gt;|implements| procToets
+
+    lozing --&gt;|dct:hasPart| lozingLP01
+    obsLP01 --&gt;|hasResult| resLP01
+    obsLP01 --&gt;|hasFeatureOfInterest| lozingLP01
+
+    obsSom --&gt;|hasFeatureOfInterest| lozing
+    obsSom --&gt;|observedProperty| pas863
+    obsSom --&gt;|usedProcedure| procSom
+    obsSom --&gt;|madeBySensor| toepassing
+    obsSom --&gt;|phenomenonTime| jaar
+    obsSom --&gt;|hasInputValue| resLP01
+    obsSom -.-&gt;|relatedObservation| obsLP01
+    obsSom --&gt;|hasResult| resSom
+
+    toetsEprtr --&gt;|hasFeatureOfInterest| lozing
+    toetsEprtr --&gt;|observedProperty| propBoven
+    toetsEprtr --&gt;|usedProcedure| procToets
+    toetsEprtr --&gt;|madeBySensor| toepassing
+    toetsEprtr --&gt;|phenomenonTime| jaar
+    toetsEprtr --&gt;|hasInputValue| resSom
+    toetsEprtr --&gt;|hasInputValue| dEprtr
+    toetsEprtr -.-&gt;|relatedObservation| obsSom
+
+    toetsImjv --&gt;|hasFeatureOfInterest| lozing
+    toetsImjv --&gt;|observedProperty| propBoven
+    toetsImjv --&gt;|usedProcedure| procToets
+    toetsImjv --&gt;|madeBySensor| toepassing
+    toetsImjv --&gt;|phenomenonTime| jaar
+    toetsImjv --&gt;|hasInputValue| resSom
+    toetsImjv --&gt;|hasInputValue| dImjv
+    toetsImjv -.-&gt;|relatedObservation| obsSom
+
+    style PROC fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style REG fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style WAAR fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+
+    style procSom fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style procToets fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style pas863 fill:#fe7130,stroke:#2E5C8A,color:#000
+    style pas862 fill:#fe7130,stroke:#2E5C8A,color:#000
+    style propDrempel fill:#fe7130,stroke:#2E5C8A,color:#000
+    style propBoven fill:#fe7130,stroke:#2E5C8A,color:#000
+    style rc1 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style rc3 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style rg5 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style rg23 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style rdt1 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style rdt3 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style dEprtr fill:#f8b622,stroke:#2E5C8A,color:#000
+    style dImjv fill:#f8b622,stroke:#2E5C8A,color:#000
+    style gEprtr fill:#f8b622,stroke:#2E5C8A,color:#000
+    style gImjv fill:#f8b622,stroke:#2E5C8A,color:#000
+    style toepassing fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style lozing fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style lozingLP01 fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style obsLP01 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style resLP01 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style jaar fill:#f8b622,stroke:#2E5C8A,color:#000
+    style obsSom fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style resSom fill:#f8b622,stroke:#2E5C8A,color:#000
+    style toetsEprtr fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style toetsImjv fill:#e54b89,stroke:#2E5C8A,color:#fff
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="toetsing.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># toetsing.ttl — toets van een jaarvracht aan de rapporteringsdrempels (datavoorbeeld drempelwaarden)
+#
+# De jaarvracht zink van lozingspunt LP01 van AGC Glass Europe, vestiging Mol (2021) komt uit
+# ../riepr/riepr_herzien.ttl. Hier: de jaarvracht van de exploitatie als som over de lozingspunten,
+# en twee toetsen aan een drempelwaarde uit drempelwaarden.ttl (E-PRTR en IMJV Water).
+# Plat model, afgeleide observaties (R7, R13). IRI's onder https://example.org/drempelwaarden/ zijn
+# illustratief; IRI's van IMJV en RIE-IEPR zijn overgenomen uit het riepr-voorbeeld.
+
+@prefix csor:    &lt;https://data.omgeving.vlaanderen.be/ns/csor#&gt; .
+@prefix dct:     &lt;http://purl.org/dc/terms/&gt; .
+@prefix ex:      &lt;https://example.org/drempelwaarden/&gt; .
+@prefix prov:    &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix qudt:    &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix rdfs:    &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix skos:    &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix sosa:    &lt;http://www.w3.org/ns/sosa/&gt; .
+
+@prefix csor-eenheid:         &lt;https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/&gt; .
+@prefix csor-parameteraspect: &lt;https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/&gt; .
+
+### INFRASTRUCTUUR
+
+ex:rapporteringstoepassing a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Rapporteringstoepassing (illustratief)&quot;@nl ;
+    rdfs:comment &quot;Software die jaarvrachten optelt en aan de rapporteringsdrempels toetst. Illustratief: de bron noemt niet wie of wat de toets uitvoert.&quot;@nl ;
+    sosa:implements ex:procedure-som-lozingspunten , ex:procedure-drempeltoets .
+
+### PROCEDURE EN PROPERTIES
+
+ex:procedure-som-lozingspunten a sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Jaarvracht van een exploitatie als som over haar lozingspunten&quot;@nl ;
+    rdfs:comment &quot;Een rapporteringsdrempel geldt voor de exploitatie, niet voor één lozingspunt: de jaarvracht van de exploitatie is de som van de jaarvrachten van al haar lozingspunten in hetzelfde jaar.&quot;@nl ;
+    sosa:hasInput csor-parameteraspect:PAS_863 ;
+    sosa:hasOutput csor-parameteraspect:PAS_863 .
+
+ex:procedure-drempeltoets a sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Toets van een jaarvracht aan een rapporteringsdrempel&quot;@nl ;
+    rdfs:comment &quot;&quot;&quot;1. Kies de drempelwaarde met (a) een rapporteringsgroep in de gevraagde rapporteringscontext, (b) als csor:voorParameterAspect het vracht-aspect van dezelfde stof en drager, (c) een drempelwaardetype dat past bij de bestemming van de lozing (lozend: oppervlaktewater; transfer: een zuivering buiten de exploitatie) en (d) een geldigheid die het rapporteringsjaar bevat.
+2. Vergelijk de jaarvracht met de drempel. De drempels voor water staan in kg (aspect 'vracht'), de jaarvracht in kg/jr (aspect 'vracht per tijd'): de vracht over het rapporteringsjaar in kg is de jaarvracht maal één jaar.
+3. Het resultaat is waar als de jaarvracht groter is dan de drempel (E-PRTR, Verordening (EG) nr. 166/2006, art. 5: 'above the applicable threshold values').&quot;&quot;&quot;@nl ;
+    sosa:hasInput csor-parameteraspect:PAS_863 , ex:prop-rapporteringsdrempel ;
+    sosa:hasOutput ex:prop-boven-rapporteringsdrempel .
+
+csor-parameteraspect:PAS_863 a sosa:Property , csor:ParameterAspect ;
+    rdfs:label &quot;Zn t (totaal in water): vracht per tijd&quot;@nl .
+
+ex:prop-rapporteringsdrempel a sosa:Property ;
+    rdfs:label &quot;rapporteringsdrempel&quot;@nl ;
+    skos:definition &quot;De hoeveelheid van een parameteraspect boven welke een exploitant moet rapporteren; de waarde is een csor:Drempelwaarde uit het CSO-register.&quot;@nl .
+
+ex:prop-boven-rapporteringsdrempel a sosa:Property ;
+    rdfs:label &quot;boven de rapporteringsdrempel&quot;@nl ;
+    skos:definition &quot;Of de jaarvracht van een emissie de rapporteringsdrempel overschrijdt (waar of onwaar). Welke drempel, en dus welke context, stof en welk type, volgt uit de drempelwaarde die de toets als inputwaarde gebruikt.&quot;@nl .
+
+# CSOR-eenheid: qudt:hasUnit vraagt een qudt:Unit (R3); de QUDT-mapping staat in het register.
+csor-eenheid:E_12 a csor:Eenheid , qudt:Unit ;
+    rdfs:label &quot;kilogram per jaar&quot;@nl .
+
+### WAARNEMINGEN
+
+# --- de lozing van de exploitatie als feature of interest (patroon emissie) ---
+
+ex:lozing-agc-mol-2021 a prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Lozing van afvalwater door AGC Glass Europe, vestiging Mol, in 2021 (alle lozingspunten)&quot;@nl ;
+    prov:wasAttributedTo &lt;https://data.imjv.omgeving.vlaanderen.be/id/exploitant/0413638187&gt; ;
+    dct:hasPart &lt;https://data.imjv.omgeving.vlaanderen.be/id/lozing/01787986000160/2400006/2021&gt; ;
+    sosa:hasProperty csor-parameteraspect:PAS_863 , ex:prop-boven-rapporteringsdrempel .
+
+# --- jaarvracht van de exploitatie: som over de lozingspunten (R13) ---
+
+ex:jaarvracht-zn-agc-mol-2021 a sosa:Observation ;
+    rdfs:label &quot;Jaarvracht zink AGC Glass Europe Mol 2021 (alle lozingspunten)&quot;@nl ;
+    sosa:madeBySensor ex:rapporteringstoepassing ;
+    sosa:usedProcedure ex:procedure-som-lozingspunten ;
+    sosa:observedProperty csor-parameteraspect:PAS_863 ;
+    sosa:hasFeatureOfInterest ex:lozing-agc-mol-2021 ;
+    sosa:phenomenonTime &lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021&gt; ;
+    sosa:hasInputValue &lt;https://data.imjv.omgeving.vlaanderen.be/id/result/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021&gt; ;
+    sosa:relatedObservation &lt;https://data.imjv.omgeving.vlaanderen.be/id/observatie/01787986000160/2400006/lozend/chemische_stof/HCHKCACWOHOZIP-UHFFFAOYSA-N/2021&gt; ;
+    sosa:hasResult ex:result-jaarvracht-zn-agc-mol-2021 .
+
+ex:result-jaarvracht-zn-agc-mol-2021 a qudt:QuantityValue ;
+    qudt:numericValue 1.59612 ;
+    qudt:hasUnit csor-eenheid:E_12 .
+
+# --- toetsen aan de drempelwaarden (R13): de drempel is een inputwaarde, zoals de jaarvracht ---
+
+ex:toets-eprtr-zn-agc-mol-2021 a sosa:Observation ;
+    rdfs:label &quot;Toets jaarvracht zink AGC Glass Europe Mol 2021 aan de E-PRTR-drempel (lozend)&quot;@nl ;
+    sosa:madeBySensor ex:rapporteringstoepassing ;
+    sosa:usedProcedure ex:procedure-drempeltoets ;
+    sosa:observedProperty ex:prop-boven-rapporteringsdrempel ;
+    sosa:hasFeatureOfInterest ex:lozing-agc-mol-2021 ;
+    sosa:phenomenonTime &lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021&gt; ;
+    sosa:hasInputValue ex:result-jaarvracht-zn-agc-mol-2021 ,
+        &lt;https://data.omgeving.vlaanderen.be/id/csor/drempelwaarde/RG_5/PAS_862/RDT_1/2007&gt; ;   # 100 kg
+    sosa:relatedObservation ex:jaarvracht-zn-agc-mol-2021 ;
+    sosa:hasSimpleResult false .
+
+ex:toets-imjvwater-zn-agc-mol-2021 a sosa:Observation ;
+    rdfs:label &quot;Toets jaarvracht zink AGC Glass Europe Mol 2021 aan de IMJV Water-drempel (transfer en lozend)&quot;@nl ;
+    sosa:madeBySensor ex:rapporteringstoepassing ;
+    sosa:usedProcedure ex:procedure-drempeltoets ;
+    sosa:observedProperty ex:prop-boven-rapporteringsdrempel ;
+    sosa:hasFeatureOfInterest ex:lozing-agc-mol-2021 ;
+    sosa:phenomenonTime &lt;https://data.riepr.omgeving.vlaanderen.be/id/tijd/jaar/2021&gt; ;
+    sosa:hasInputValue ex:result-jaarvracht-zn-agc-mol-2021 ,
+        &lt;https://data.omgeving.vlaanderen.be/id/csor/drempelwaarde/RG_23/PAS_862/RDT_3/1996&gt; ;  # 50 kg
+    sosa:relatedObservation ex:jaarvracht-zn-agc-mol-2021 ;
+    sosa:hasSimpleResult false .
+</code></pre>
+</div>
+</vl-accordion-next>
+<vl-accordion-next toggle-text="csor-rapportering.ttl (ontwerpvocabularium)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix csor:    &lt;https://data.omgeving.vlaanderen.be/ns/csor#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix owl:     &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix qudt:    &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix rdf:     &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs:    &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix skos:    &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix xsd:     &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+#################################################################
+# csor-rapportering.ttl — ONTWERPVOORSTEL (OSLOthema-SSNSOSA-VL, datavoorbeeld drempelwaarden)
+#
+# Rapporteringscontexten, rapporteringsgroepen, drempelwaardetypes en drempelwaarden van het
+# CSO-register, naar het hoofdstuk &quot;Rapporteringscontexten, -groepen en drempelwaarden&quot; van het
+# ontwerp &quot;Ontwerp Codelijsten&quot; (src/main/input/drempelwaarden/source/). Een aparte module naast
+# csor.ttl, zodat de geladen CSOR-ontologie ongewijzigd blijft. De termen staan in de naamruimte
+# csor: omdat het ontwerp ze daar plaatst; ze zijn een voorstel, niet gepubliceerd.
+#
+# Afwijkingen van het ontwerp (toegelicht in src/main/input/drempelwaarden/bespreking.md §6):
+# - csor:Drempelwaarde is een qudt:QuantityValue (qudt:numericValue, qudt:hasUnit), geen
+#   skos:Concept met rdf:value en csor:heeftEenheid (R3);
+# - de geldigheid is een dcterms:PeriodOfTime via dcterms:temporal, met dcat:startDate en
+#   dcat:endDate (xsd:gYear), geen csor:geldigVan/geldigTot (csor:geldigTot heeft al bereik
+#   xsd:date); DCAT 3 is daarvoor geladen in org/w3/www/ns/dcat/;
+# - de volgorde van de groepen in een context is een skos:OrderedCollection, geen schema:position
+#   (R17);
+# - geen csor:heeftRapporteringsGroep op de context: de richting groep → context volstaat.
+#
+# Zoals csor.ttl: geen kardinaliteiten, wel owl:someValuesFrom (er is zo'n waarde) en
+# owl:FunctionalProperty (hoogstens één). De restricties staan enkel op de eigen klassen.
+#################################################################
+
+csor:rapportering
+    a owl:Ontology ;
+    rdfs:label &quot;CSOR rapportering en drempelwaarden (ontwerp)&quot;@nl ;
+    rdfs:comment &quot;Ontwerpvoorstel voor de klassen en eigenschappen van rapporteringscontexten, rapporteringsgroepen en drempelwaarden in het CSO-register.&quot;@nl ;
+    owl:versionInfo &quot;ontwerp 2026-11-12&quot; .
+
+### KLASSEN
+
+csor:RapporteringsContext
+    a owl:Class ;
+    rdfs:label &quot;Rapporteringscontext&quot;@nl ;
+    rdfs:comment &quot;Een rapporteringskader waarin exploitanten emissies rapporteren, bv. E-PRTR, IMJV Water, IMJV Lucht.&quot;@nl ;
+    rdfs:isDefinedBy csor:rapportering ;
+    rdfs:subClassOf skos:Concept .
+
+csor:RapporteringsGroep
+    a owl:Class ;
+    rdfs:label &quot;Rapporteringsgroep&quot;@nl ;
+    rdfs:comment &quot;Een groep van parameteraspecten die binnen één rapporteringscontext samen gerapporteerd worden, bv. 'Zware metalen' in E-PRTR.&quot;@nl ;
+    rdfs:isDefinedBy csor:rapportering ;
+    rdfs:subClassOf skos:Concept ,
+        [ a owl:Restriction ; owl:onProperty csor:behoortTotRapporteringsContext ; owl:someValuesFrom csor:RapporteringsContext ] ,
+        [ a owl:Restriction ; owl:onProperty csor:teRapporterenParameterAspect ; owl:allValuesFrom csor:ParameterAspect ] .
+
+csor:DrempelwaardeType
+    a owl:Class ;
+    rdfs:label &quot;Drempelwaardetype&quot;@nl ;
+    rdfs:comment &quot;De soort emissie waarvoor een drempelwaarde geldt: lozing naar oppervlaktewater, transfer naar een zuivering, emissie naar lucht.&quot;@nl ;
+    rdfs:isDefinedBy csor:rapportering ;
+    rdfs:subClassOf skos:Concept .
+
+csor:Drempelwaarde
+    a owl:Class ;
+    rdfs:label &quot;Drempelwaarde&quot;@nl ;
+    rdfs:comment &quot;De hoeveelheid van een parameteraspect boven welke een exploitant binnen een rapporteringsgroep moet rapporteren, voor één drempelwaardetype en één geldigheidsperiode. Een waarde met eenheid (qudt:QuantityValue), geen code.&quot;@nl ;
+    skos:scopeNote &quot;Een gewijzigde drempel is een nieuwe drempelwaarde met een eigen IRI en geldigheid, zodat een toetsing blijft verwijzen naar de drempel waarmee ze gemaakt is.&quot;@nl ;
+    rdfs:isDefinedBy csor:rapportering ;
+    rdfs:subClassOf qudt:QuantityValue ,
+        [ a owl:Restriction ; owl:onProperty csor:behoortTotRapporteringsGroep ; owl:someValuesFrom csor:RapporteringsGroep ] ,
+        [ a owl:Restriction ; owl:onProperty csor:voorParameterAspect ; owl:someValuesFrom csor:ParameterAspect ] ,
+        [ a owl:Restriction ; owl:onProperty csor:heeftDrempelwaardeType ; owl:someValuesFrom csor:DrempelwaardeType ] ,
+        [ a owl:Restriction ; owl:onProperty qudt:numericValue ; owl:someValuesFrom xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty qudt:hasUnit ; owl:someValuesFrom csor:Eenheid ] ,
+        [ a owl:Restriction ; owl:onProperty dcterms:temporal ; owl:someValuesFrom dcterms:PeriodOfTime ] .
+
+### EIGENSCHAPPEN
+
+csor:behoortTotRapporteringsContext
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label &quot;behoort tot rapporteringscontext&quot;@nl ;
+    rdfs:comment &quot;De rapporteringscontext waartoe een rapporteringsgroep behoort.&quot;@nl ;
+    rdfs:isDefinedBy csor:rapportering ;
+    rdfs:range csor:RapporteringsContext .
+
+csor:teRapporterenParameterAspect
+    a owl:ObjectProperty ;
+    rdfs:label &quot;te rapporteren parameteraspect&quot;@nl ;
+    rdfs:comment &quot;Een parameteraspect dat binnen een rapporteringsgroep gerapporteerd wordt, met of zonder drempelwaarde.&quot;@nl ;
+    rdfs:isDefinedBy csor:rapportering ;
+    rdfs:range csor:ParameterAspect .
+
+csor:behoortTotRapporteringsGroep
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label &quot;behoort tot rapporteringsgroep&quot;@nl ;
+    rdfs:comment &quot;De rapporteringsgroep waarbinnen een drempelwaarde geldt.&quot;@nl ;
+    rdfs:isDefinedBy csor:rapportering ;
+    rdfs:range csor:RapporteringsGroep .
+
+csor:voorParameterAspect
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label &quot;voor parameteraspect&quot;@nl ;
+    rdfs:comment &quot;Het parameteraspect waarvoor een drempelwaarde geldt.&quot;@nl ;
+    rdfs:isDefinedBy csor:rapportering ;
+    rdfs:range csor:ParameterAspect .
+
+csor:heeftDrempelwaardeType
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label &quot;heeft drempelwaardetype&quot;@nl ;
+    rdfs:comment &quot;De soort emissie waarvoor een drempelwaarde geldt.&quot;@nl ;
+    rdfs:isDefinedBy csor:rapportering ;
+    rdfs:range csor:DrempelwaardeType .
+</code></pre>
+</div>
+</vl-accordion-next>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>drempelwaarden.ttl</code> (390 drempelwaarden) en de codelijsten staan in de
+<a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/tree/main/src/main/input/drempelwaarden">repository</a>.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/drempelwaarden.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

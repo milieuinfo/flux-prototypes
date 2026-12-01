@@ -9,6 +9,7 @@ bevat enkel de gebouwde prototypes; hun broncode staat in een eigen repo.
 | Prototype | Pad | Broncode |
 |---|---|---|
 | VIZIER: de opvolging van gewestelijke planprocedures | [/vizier/](https://flux-prototypes.omgeving.vlaanderen.be/vizier/) | `milieuinfo/flux-proto-vizier` (privé) |
+| SSN/SOSA in Vlaanderen: het referentiewerk als documentatiesite met Flux | [/ssn-sosa/](https://flux-prototypes.omgeving.vlaanderen.be/ssn-sosa/) | `flux/flux-proto-ssn-sosa` op git.omgeving.vlaanderen.be |
 
 ## Opbouw
 

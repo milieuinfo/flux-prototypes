@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VII. Casussen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html" active>
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="VII. Casussen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Negentien uitgewerkte voorbeelden uit Vlaamse domeinen. Elke casus toont de vraag, de keuzes, de
+valkuilen en de alignments die ze gebruikt, met het diagram en de Turtle rechtstreeks uit de
+repository. De volledige README en bespreking staan op GitHub; de casuspagina is de leeswijzer
+erbij.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="leesvolgorde" no-space-bottom>Leesvolgorde</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Van eenvoudig naar complex. Wie de eerste vijf gelezen heeft, kent de kern.</p>
+</vl-typography>
+<vl-table aria-label="Leesvolgorde" zebra>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Casus</th>
+<th>Wat je leert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="erosiepoel.html">Erosiepoel</a></td>
+<td>het skelet van een waarneming; een mens als sensor; een ontvangen versie herzien</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="verkeersmetingen.html">Verkeersmetingen</a></td>
+<td>ruimtelijk monster, intervallen, een afgeleide dagsom</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="temperatuur-raam.html">Temperatuur en raam</a></td>
+<td>het drielaagse model in zijn eenvoudigste vorm, met een actuatie</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="paleo.html">Paleoklimaat</a></td>
+<td>monsterketens, niet-kalendertijd, de fout <em>waarneming als inputwaarde</em></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="waterkwaliteit.html">Waterkwaliteit</a></td>
+<td>echte brondata in fases, registers, rapportagegrens, emissie, een beslisdocument</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="overstort.html">Overstort</a></td>
+<td>een LDES-mapping herzien: record of waarneming, vocabulariumkeuze, twee lezingen</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="geluidsmeetnet.html">Geluidsmeetnet</a></td>
+<td>stimulus of emissie, ketens van afgeleiden, een grote dataset</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Daarna, naar interesse:</p>
+</vl-typography>
+<vl-table aria-label="Leesvolgorde" zebra>
+<table>
+<thead>
+<tr>
+<th>Casus</th>
+<th>Wat je leert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="elektrisch-raam.html">Elektrisch raam</a></td>
+<td>drielaags met meerdere sensoren, een afgeleide waarneming en een actuatie</td>
+</tr>
+<tr>
+<td><a href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</a></td>
+<td>een XML-bron omzetten met XSLT; filters als systemen</td>
+</tr>
+<tr>
+<td><a href="r-factor.html">R-factor</a></td>
+<td>een gescripte grote dataset, skolem-IRI's, een eigen eenheid</td>
+</tr>
+<tr>
+<td><a href="pgd.html">Geschiktheidskaart PGD</a></td>
+<td>een kaartlaag als waarneming; QGIS-modellen als plan en sensor</td>
+</tr>
+<tr>
+<td><a href="brownies.html">Brownies</a></td>
+<td>het volledige drielaagse patroon met deelplannen, uitgelegd met een recept</td>
+</tr>
+<tr>
+<td><a href="ems.html">Energiemanagement</a></td>
+<td>HVAC-scenario's, een ML-model als artefact, herzieningen</td>
+</tr>
+<tr>
+<td><a href="riepr.html">RIE-IEPR</a></td>
+<td>een productiemodel en zijn ontologie herzien: drielaags, SSN-termen van vóór 2023, een berekende vracht</td>
+</tr>
+<tr>
+<td><a href="vlarem.html">VLAREM-rubrieken</a></td>
+<td>QUDT en SKOS buiten SSN/SOSA: een norm is geen waarneming</td>
+</tr>
+<tr>
+<td><a href="brdr.html">BRDR</a></td>
+<td>een provenance-log herzien: waar SOSA past en waar PROV-O volstaat; versies van geometrieën</td>
+</tr>
+<tr>
+<td><a href="elf.html">ELF-meetnet</a></td>
+<td>blootstelling op een plaats zoals geluidsimmissie, meetcampagnes als inzet, adres en geometrie, een keten van indicatoren</td>
+</tr>
+<tr>
+<td><a href="omgevingsvergunning.html">Omgevingsvergunning</a></td>
+<td>een procedure als plan, geen codelijst: stappen, substappen, termijnen en rechtsgrond; een advies als waarneming, een beslissing als actuatie; koppeling met dienst en product (CPSV-AP)</td>
+</tr>
+<tr>
+<td><a href="e-detect.html">E-Detect</a></td>
+<td>geurhinder: een sensorsignaal is geen geur, een eenheid die nergens staat, een melding als waarneming, de bron als studieobject; met een beslisdocument</td>
+</tr>
+<tr>
+<td><a href="drempelwaarden.html">Drempelwaarden</a></td>
+<td>een norm als register (SKOS, QUDT, DCAT) en de toets van een jaarvracht eraan als afgeleide waarneming</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="matrix" no-space-bottom>Matrix</vl-title>
+<vl-table aria-label="Matrix" zebra>
+<table>
+<thead>
+<tr>
+<th>Casus</th>
+<th>Model</th>
+<th>Patronen</th>
+<th>Kernregels</th>
+<th>Alignments</th>
+<th>Herziening / alternatief</th>
+<th>Oefening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="erosiepoel.html">erosiepoel</a></td>
+<td>plat</td>
+<td>—</td>
+<td>R1, R2, R3, R12, R14</td>
+<td>PROV, QUDT, Time</td>
+<td>herziening</td>
+<td>✔</td>
+</tr>
+<tr>
+<td><a href="verkeersmetingen.html">verkeersmetingen</a></td>
+<td>plat</td>
+<td>ruimtelijk monster, afgeleide</td>
+<td>R7, R11, R12, R13</td>
+<td>PROV, QUDT, GeoSPARQL, Time</td>
+<td>—</td>
+<td>✔</td>
+</tr>
+<tr>
+<td><a href="temperatuur-raam.html">temperatuur-raam</a></td>
+<td>drielaags</td>
+<td>—</td>
+<td>R4, R5</td>
+<td>P-PLAN, PROV</td>
+<td>—</td>
+<td>✔</td>
+</tr>
+<tr>
+<td><a href="elektrisch-raam.html">elektrisch-raam</a></td>
+<td>drielaags</td>
+<td>afgeleide</td>
+<td>R4, R5, R13</td>
+<td>P-PLAN, PROV, QUDT</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="paleo.html">paleo</a></td>
+<td>plat</td>
+<td>monster, afgeleide</td>
+<td>R7, R8, R9</td>
+<td>PROV, Time</td>
+<td>gecorrigeerd</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="grondwaterpeilmetingen.html">grondwaterpeilmetingen</a></td>
+<td>plat</td>
+<td>—</td>
+<td>R1, R3</td>
+<td>QUDT, GeoSPARQL</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="r-factor.html">r-factor</a></td>
+<td>plat</td>
+<td>ruimtelijk monster, afgeleide</td>
+<td>R10, R11, R12, R13</td>
+<td>QUDT, GeoSPARQL, Time</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="geluidsmeetnet.html">geluidsmeetnet</a></td>
+<td>plat</td>
+<td>stimulus / emissie, emissie en immissie, ruimtelijk monster, afgeleide</td>
+<td>R4, R11, R12, R13, R17</td>
+<td>PROV, QUDT, GeoSPARQL, Time</td>
+<td>alternatief</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="waterkwaliteit.html">waterkwaliteit</a></td>
+<td>plat</td>
+<td>monster, emissie, ruimtelijk monster, afgeleide, rapportagegrens</td>
+<td>R3, R8, R10, R11, R13, R15, R17, R18</td>
+<td>PROV, QUDT, register–QUDT, register–I-ADOPT</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="overstort.html">overstort</a></td>
+<td>plat</td>
+<td>emissie (alternatief)</td>
+<td>R10, R12, R16, R17</td>
+<td>PROV, GeoSPARQL, Time, SAREF</td>
+<td>herziening, alternatief</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="pgd.html">pgd</a></td>
+<td>drielaags</td>
+<td>ruimtelijk monster, afgeleide</td>
+<td>R4, R11, R13</td>
+<td>P-PLAN, PROV, QUDT</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="brownies.html">brownies</a></td>
+<td>drielaags</td>
+<td>—</td>
+<td>R4, R5</td>
+<td>P-PLAN, PROV</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="ems.html">ems</a></td>
+<td>drielaags</td>
+<td>—</td>
+<td>R5, R6, R16</td>
+<td>P-PLAN, PROV, SAREF</td>
+<td>herzieningen</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="riepr.html">riepr</a></td>
+<td>drielaags</td>
+<td>emissie, afgeleide</td>
+<td>R3, R4, R7, R13, R14, R16, R18</td>
+<td>P-PLAN, PROV, QUDT, register–QUDT</td>
+<td>herziening (data en ontologie)</td>
+<td>✔</td>
+</tr>
+<tr>
+<td><a href="vlarem.html">vlarem</a></td>
+<td>geen SOSA</td>
+<td>—</td>
+<td>R3, R15, R17</td>
+<td>QUDT</td>
+<td>herziening, alternatief</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="brdr.html">brdr</a></td>
+<td>drielaags</td>
+<td>afgeleide</td>
+<td>R3, R5, R7, R13, R14, R16, R18</td>
+<td>P-PLAN, PROV, QUDT, GeoSPARQL</td>
+<td>herziening, alternatief</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="elf.html">elf</a></td>
+<td>plat</td>
+<td>ruimtelijk monster, afgeleide</td>
+<td>R3, R10, R11, R12, R13, R16</td>
+<td>PROV, QUDT, GeoSPARQL, Time</td>
+<td>—</td>
+<td>✔</td>
+</tr>
+<tr>
+<td><a href="omgevingsvergunning.html">omgevingsvergunning</a></td>
+<td>drielaags</td>
+<td>afgeleide</td>
+<td>R1, R4, R13, R16, R17, R18</td>
+<td>P-PLAN, PROV, Time</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="e-detect.html">e-detect</a></td>
+<td>plat</td>
+<td>ruimtelijk monster, emissie en immissie, afgeleide</td>
+<td>R1, R3, R7, R11, R12, R13</td>
+<td>PROV, QUDT, GeoSPARQL, Time</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="drempelwaarden.html">drempelwaarden</a></td>
+<td>plat (toets); register zonder SOSA</td>
+<td>emissie, afgeleide</td>
+<td>R3, R10, R12, R13, R17, R18</td>
+<td>PROV, QUDT, register–QUDT</td>
+<td>alternatief</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/index.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

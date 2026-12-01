@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modelleeroefening: Temperatuurgestuurde raambesturing · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VIII. Oefenen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html" active>Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Modelleeroefening: Temperatuurgestuurde raambesturing">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="use-case" no-space-bottom>Use case</vl-title>
+<vl-title type="h3" id="context" no-space-bottom>Context</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Zaal 01.16 (Rik Wouters) in het Herman Teirlinck gebouw te Brussel is uitgerust met een
+elektrische raamopener. Om oververhitting te vermijden zonder continu menselijke tussenkomst,
+is een eenvoudig automatisch besturingssysteem geïnstalleerd.</p>
+</vl-typography>
+<vl-title type="h3" id="beschrijving-van-het-systeem" no-space-bottom>Beschrijving van het systeem</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het systeem bestaat uit twee componenten:</p>
+<ul>
+<li>Een <strong>thermometer</strong> die de luchttemperatuur in de zaal meet.</li>
+<li>Een <strong>elektrische raamopener</strong> die het raam volledig opent of sluit op basis van de gemeten
+temperatuur.</li>
+</ul>
+<p>De besturingslogica werkt met twee drempelwaarden (hysterese):</p>
+</vl-typography>
+<vl-table aria-label="Beschrijving van het systeem" zebra>
+<table>
+<thead>
+<tr>
+<th>Conditie</th>
+<th>Actie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemeten temperatuur <strong>&gt; 20 °C</strong></td>
+<td>Raam volledig <strong>open</strong> (100 %)</td>
+</tr>
+<tr>
+<td>Gemeten temperatuur <strong>&lt; 18 °C</strong></td>
+<td>Raam volledig <strong>gesloten</strong> (0 %)</td>
+</tr>
+<tr>
+<td>Temperatuur tussen 18 en 20 °C</td>
+<td>Raam blijft in huidige stand</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-title type="h3" id="concrete-meetgegevens" no-space-bottom>Concrete meetgegevens</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Op 27 april 2025 worden twee metingen geregistreerd:</p>
+</vl-typography>
+<vl-table aria-label="Concrete meetgegevens" zebra>
+<table>
+<thead>
+<tr>
+<th>Tijdstip</th>
+<th>Gemeten temperatuur</th>
+<th>Verwachte raamactie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09:00:00 UTC</td>
+<td>22,3 °C</td>
+<td>Raam opent (&gt; 20 °C)</td>
+</tr>
+<tr>
+<td>10:00:00 UTC</td>
+<td>17,5 °C</td>
+<td>Raam sluit (&lt; 18 °C)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De raamopener reageert telkens 5 seconden na de meting.</p>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-1-identificeer-de-sosa-concepten" no-space-bottom>Stap 1 — Identificeer de SOSA-concepten</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Individueel — 10 minuten</em></p>
+<p>Lees de use case en vul onderstaande vragen in. Geef waar van toepassing de bijbehorende klasse aan en maak hierbij gebruik van de volgende SOSA-klassen <code>FeatureOfInterest</code>,
+<code>Property</code> (voor zowel geobserveerde als aangestuurde eigenschappen), <code>Sensor</code>, <code>Actuator</code>, <code>Observation</code>, <code>Actuation</code>, <code>Result</code>, <code>Platform</code>, <code>Plan</code>, <code>ObservingProcedure</code>, <code>ActuatingProcedure</code>, <code>Step</code> en <code>Variable</code>.</p>
+</vl-typography>
+<vl-table aria-label="Stap 1 — Identificeer de SOSA-concepten" zebra>
+<table>
+<thead>
+<tr>
+<th>Vraag</th>
+<th>Antwoord</th>
+<th>Klasse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wat is het <strong>geobserveerde object</strong> van de metingen?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is het <strong>geobserveerde kenmerk</strong> van de metingen?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is het <strong>object</strong> waarvan de toestand veranderd kan worden?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is de <strong>eigenschap</strong> die veranderd kan worden?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Welk <strong>systeem</strong> produceert de observaties?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Welk <strong>systeem</strong> voert de actuaties uit?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is het <strong>platform</strong> waarop deze systemen gedeployed zijn?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is het <strong>resultaat</strong> van een individuele meting?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is het <strong>resultaat</strong> van een individuele toestandsverandering?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wat geeft de <strong>fenomeentijd</strong> aan van een individuele meting?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wat geeft de <strong>fenomeentijd</strong> aan van een individuele toestandsverandering?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hoeveel <strong>observaties</strong> zijn er in dit voorbeeld?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hoeveel <strong>actuaties</strong> zijn er in dit voorbeeld?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Welke <strong>procedure</strong> wordt er gevolgd?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Uit hoeveel <strong>stappen</strong> bestaat deze procedure?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wat zijn de <strong>input en output</strong> variabelen van deze stappen?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-2-schets-een-diagram" no-space-bottom>Stap 2 — Schets een diagram</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>In groepjes van 2 — 15 minuten</em></p>
+<p>Teken een diagram met de volgende drie lagen:</p>
+<ul>
+<li><strong>PLANNING</strong> — het plan (de procedure) met de verschillende stappen, input- en output variabelen.</li>
+<li><strong>DEPLOYMENT</strong> — de concrete fysieke opstelling (gebouw, zaal, sensor, raamsturing)</li>
+<li><strong>EXECUTION</strong> — de concrete metingen, actuaties en hun resultaten</li>
+</ul>
+<p>Gebruik pijlen om relaties te tonen en label elke pijl met de bijhorende property
+(bijv. <code>sosa:hasFeatureOfInterest</code>, <code>sosa:observedProperty</code>, <code>sosa:actsOnProperty</code>, <code>sosa:usedProcedure</code>, <code>p-plan:correspondsToStep</code>, <code>sosa:madeBySensor</code>, <code>sosa:madeByActuator</code>, <code>sosa:implements</code>, <code>sosa:hasProperty</code>, <code>sosa:hosts</code>, <code>sosa:hasResult</code>, <code>p-plan:correspondsToVariable</code>, <code>p-plan:isStepOfPlan</code>, <code>p-plan:isInputVarOf</code>, <code>p-plan:isOutputVarOf</code>, <code>sosa:hasInput</code>, <code>sosa:hasInputValue</code>, <code>prov:wasInformedBy</code>).</p>
+<p>Beantwoord bij het tekenen:</p>
+<ul>
+<li>Hoe toon je de afhankelijkheid tussen een temperatuur observatie en de bijhorende
+raamactuatie?</li>
+</ul>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-3-schrijf-de-turtle" no-space-bottom>Stap 3 — Schrijf de Turtle</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Individueel of in groepjes — 20 minuten</em></p>
+<p>Schrijf een Turtle-bestand met minstens:</p>
+<ol>
+<li>De twee <code>p-plan:Step</code>-resources (één <code>ObservingProcedure</code>, één <code>ActuatingProcedure</code>)</li>
+<li>De twee platforms (<code>gebouw</code> en <code>zaal</code>) en de twee instrumenten (<code>thermometer</code>,
+<code>raamopener</code>)</li>
+<li>Eén volledige <code>sosa:Observation</code> met alle verplichte properties</li>
+<li>Eén volledige <code>sosa:Actuation</code> die verwijst naar het temperatuurresultaat</li>
+</ol>
+<p>Gebruik <code>https://example.org/temperatuur-raam/</code> als basis-IRI.</p>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-4-plenaire-bespreking" no-space-bottom>Stap 4 — Plenaire bespreking</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Plenair — 15 minuten</em></p>
+<ol>
+<li>Waarom is het temperatuurresultaat een benoemde IRI-resource en geen
+<code>sosa:hasSimpleResult</code>?</li>
+<li>Wat is het verschil tussen <code>sosa:phenomenonTime</code> en <code>sosa:resultTime</code>?
+Welke waarden krijgen ze in dit voorbeeld?</li>
+<li>Stel dat morgen een tweede zaal met dezelfde opstelling bijkomt. Wat hergebruik je
+uit het model, en wat voeg je toe?</li>
+</ol>
+<hr>
+<p><em>Referentieoplossing: <code>temperatuur-raam.ttl</code> en <code>temperatuur-raam.mmd</code></em></p>
+</vl-typography>
+<vl-alert type="success" icon="check" title="Referentieoplossing" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De casus <a href="../casussen/temperatuur-raam.html">Temperatuur en raam</a> is de referentieoplossing, met het diagram en de Turtle. Kijk
+pas na stap 3.</p>
+</vl-typography>
+</vl-alert>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/oefenen/temperatuur-raam.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

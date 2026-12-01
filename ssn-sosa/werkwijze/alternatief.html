@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Een alternatief uitwerken · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VI. Werkwijze" href="index.html">
+        <vl-nav-link href="bespreking.html">De bespreking in negen vragen</vl-nav-link>
+        <vl-nav-link href="diagrammen.html">Diagrammen</vl-nav-link>
+        <vl-nav-link href="herzien.html">Een mapping herzien</vl-nav-link>
+        <vl-nav-link href="alternatief.html" active>Een alternatief uitwerken</vl-nav-link>
+        <vl-nav-link href="brondata.html">Brondata in fases mappen</vl-nav-link>
+        <vl-nav-link href="ontologie.html">Ontologie en toepassingsprofiel</vl-nav-link>
+        <vl-nav-link href="aligneren.html">Ontologieën aligneren</vl-nav-link>
+        <vl-nav-link href="beslisdocument.html">Het beslisdocument</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Een alternatief uitwerken">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een herziening vervangt een fout model. Een <strong>alternatief</strong> staat naast een model dat niet fout
+is: twee verdedigbare lezingen van dezelfde data, die elkaar niet uitsluiten. De keuze ligt bij de
+werkgroep, niet bij wie het voorbeeld schrijft.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wanneer" no-space-bottom>Wanneer</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een keuze is op twee manieren te verdedigen, typisch wanneer:</p>
+<ul>
+<li>de natuurlijke lezing van het domein verschilt van een patroon dat andere voorbeelden al volgen
+(het eigen karakter van het domein tegenover samenhang over domeinen);</li>
+<li>de keuze een beslispunt is voor een werkgroep.</li>
+</ul>
+<p>Is het alternatief duidelijk zwakker, dan volstaat een &quot;verworpen alternatief&quot; in de bespreking.
+Een uitgewerkt alternatief is voor keuzes die echt open liggen.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stappen" no-space-bottom>Stappen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ol>
+<li><strong>Bepaal</strong> welk voorbeeld, welke keuze anders gelezen wordt, en welk ander voorbeeld of patroon
+het alternatief volgt.</li>
+<li><strong>Een map</strong> <code>alternatief/</code> in het voorbeeld (bij meerdere: <code>alternatief-&lt;kern&gt;/</code>), met:
+<ul>
+<li>een README met <strong>Bedoeling</strong> (&quot;geen herziening; beide lezingen naast elkaar voor de
+werkgroep&quot;), de bron en de selectie, en een tabel <strong>Verschillen met het hoofdmodel</strong>
+(aspect → hoofdmodel → alternatief);</li>
+<li>de Turtle en het diagram;</li>
+<li>een vergelijkingsdiagram, gericht op wat verschilt;</li>
+<li>een bespreking in negen vragen; sectie 6 met de argumenten <strong>voor</strong> en <strong>tegen</strong>,
+tussenvormen en <strong>discussievragen</strong> voor de werkgroep.</li>
+</ul>
+</li>
+<li><strong>Een kleine, representatieve selectie</strong> volstaat (bv. één vlucht): het doel is vergelijken, niet
+volledigheid. Zeg welke wijziging het genererende script zou vragen als het alternatief gekozen
+wordt.</li>
+<li><strong>IRI's</strong>: hergebruik die van het hoofdmodel voor wat gedeeld is; geef wat verschilt een eigen
+prefix (<code>alt:</code>), zodat beide samen geladen kunnen worden.</li>
+<li><strong>Noem het verband</strong>: welk voorbeeld of patroon het alternatief volgt.</li>
+<li><strong>Neutraal</strong>: het hoofdmodel heet niet fout. Beide krijgen een status zoals in een
+beslisdocument (<em>voorstel</em>, <em>open</em>, <em>beslist</em> met datum).</li>
+<li><strong>Verwijs in beide richtingen</strong>: de bespreking van het hoofdmodel noemt het alternatief bij de
+betrokken keuze, en omgekeerd.</li>
+<li><strong>Toets</strong> beide.</li>
+</ol>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="na-een-beslissing" no-space-bottom>Na een beslissing</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het gekozen model wordt het hoofdmodel (pas het script aan indien nodig). Het andere blijft als
+gedocumenteerd verworpen alternatief, met status <em>beslist</em> en de datum: waarom de keuze gemaakt
+werd, is ook kennis. Verwijder het niet. Zet een beslissing een patroon, dan komt dat in de gids.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="casussen" no-space-bottom>Casussen</vl-title>
+<vl-table aria-label="Casussen" zebra>
+<table>
+<thead>
+<tr>
+<th>Voorbeeld</th>
+<th>Hoofdmodel</th>
+<th>Alternatief</th>
+<th>Volgt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a></td>
+<td>geluidsevent als <a href="../patronen/stimulus.html">stimulus</a>, meetpost als studieobject</td>
+<td>geluidsevent als <a href="../patronen/emissie.html">emissie</a> en studieobject</td>
+<td>de lozing in waterkwaliteit</td>
+</tr>
+<tr>
+<td><a href="../casussen/overstort.html">overstort</a></td>
+<td>overstortevent als waarneming van het meetpunt</td>
+<td>overstorting als emissie, resultaat van een actuatie</td>
+<td>idem</td>
+</tr>
+<tr>
+<td><a href="../casussen/vlarem.html">VLAREM-rubrieken</a></td>
+<td>één criterium met grenzen per operator</td>
+<td>één bereik per eenheid (<code>qudt:minExclusive</code> …)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/werkwijze/alternatief.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

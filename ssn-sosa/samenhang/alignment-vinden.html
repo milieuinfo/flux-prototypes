@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Een alignment vinden en beoordelen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="II. Samenhang" href="index.html">
+        <vl-nav-link href="sosa-prov.html">SOSA en PROV-O</vl-nav-link>
+        <vl-nav-link href="pplan-sosa.html">P-PLAN en SOSA</vl-nav-link>
+        <vl-nav-link href="sosa-qudt.html">SOSA en QUDT</vl-nav-link>
+        <vl-nav-link href="sosa-geosparql.html">SOSA en GeoSPARQL</vl-nav-link>
+        <vl-nav-link href="sosa-time.html">SOSA en OWL-Time</vl-nav-link>
+        <vl-nav-link href="register-qudt.html">Register en QUDT</vl-nav-link>
+        <vl-nav-link href="register-iadopt.html">Register en I-ADOPT</vl-nav-link>
+        <vl-nav-link href="sosa-saref.html">SOSA en SAREF</vl-nav-link>
+        <vl-nav-link href="alignment-vinden.html" active>Een alignment vinden en beoordelen</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Een alignment vinden en beoordelen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Vroeg of laat kan de kern een betekenis niet uitdrukken: de fabrikant van een toestel, de status
+van een meetpunt, een bedrijfsactiviteit, een waterloop. Dan komt er een term uit een ander
+vocabularium bij. Dit hoofdstuk beschrijft hoe je die kiest zonder de samenhang te breken: eerst zoeken naar wat er is, dan beoordelen, dan verantwoorden. De normatieve versie is
+regel <a href="../regels/r17.html">R17</a>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="1-de-volgorde-van-voorkeur" no-space-bottom>1. De volgorde van voorkeur</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Gebruik een term van een later niveau enkel wanneer de vroegere niveaus de betekenis niet kunnen
+uitdrukken:</p>
+<ol>
+<li>de geladen kern: SOSA/SSN, PROV-O, QUDT, OWL-Time, GeoSPARQL, SKOS, DCTERMS, RDFS;</li>
+<li>andere W3C- en OGC-modellen;</li>
+<li>vocabularia en registers van overheden: OSLO (data.vlaanderen.be), de SEMIC Core Vocabularies,
+de registers van het domein (CSOR, …);</li>
+<li>normen van andere instanties (ISO, ETSI);</li>
+<li>al de rest.</li>
+</ol>
+<p><strong>Linked Open Vocabularies (LOV) is om te verkennen, niet om te kiezen.</strong> LOV toont kandidaten en
+hoe anderen ze gebruiken, maar de rangschikking is tekstueel: een zoekopdracht naar <code>Sample</code> zet
+<code>sp:Sample</code> (SPIN, een SPARQL-vocabularium) naast <code>sosa:Sample</code>. Een treffer is een kandidaat,
+nooit een aanbeveling.</p>
+<p><strong>schema.org enkel als laatste uitweg.</strong> schema.org dient voor webmarkup voor zoekmachines, niet
+voor datamodellen: de term-IRI's geven HTML terug, <code>http://schema.org/</code> en <code>https://schema.org/</code>
+worden door elkaar gebruikt, en er is geen uitlijning met PROV-O of SOSA (behalve een voorlopige
+module van SSN/SOSA 2023).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="2-een-alignment-zoeken" no-space-bottom>2. Een alignment zoeken</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een alignment is een uitspraak over twee vocabularia, en kan door een van beide gepubliceerd zijn,
+of door geen van beide. De uitlijning van SOSA met SAREF staat in SSN/SOSA, niet in SAREF, en LOV
+kent ze niet (<a href="sosa-saref.html">SOSA en SAREF</a>). <strong>Afwezigheid in de kandidaat is dus geen
+afwezigheid.</strong> Zoek in deze volgorde:</p>
+<ol>
+<li>het <strong>register van gekende alignments</strong> van de kit,
+<a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/registers/alignments.ttl"><code>registers/alignments.ttl</code></a>;</li>
+<li>de <strong>kandidaat zelf</strong>: verwijst hij naar de kern?</li>
+<li>de <strong>specificatie en repository van elk kernvocabularium</strong> (voor SSN/SOSA 2023: hoofdstuk 7 en
+<code>ssn/rdf/ontology/alignments/</code> in <code>w3c/sdw-sosa-ssn</code>);</li>
+<li>de <strong>uitbreidingsmodules en documentatie</strong> van de kandidaat;</li>
+<li>een <strong>code-zoekopdracht</strong> naar bestanden die beide namespaces gebruiken.</li>
+</ol>
+<p>Schrijf in de bespreking waar je zocht en wat je vond. Dan is een ontbrekende alignment een
+vastgestelde afwezigheid, geen vergetelheid. Voeg elke gevonden alignment toe aan het register,
+zodat het volgende project ze niet opnieuw moet ontdekken.</p>
+</vl-typography>
+<vl-title type="h3" id="het-register-van-gekende-alignments" no-space-bottom>Het register van gekende alignments</vl-title>
+<vl-table aria-label="Het register van gekende alignments" zebra>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Verbindt</th>
+<th>Uitgever</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sosa-prov</code></td>
+<td>SOSA ↔ PROV-O</td>
+<td>W3C (SSN/SOSA 2023)</td>
+</tr>
+<tr>
+<td><code>sosa-saref</code></td>
+<td>SOSA ↔ SAREF core, SAREF4SYST</td>
+<td>W3C (SSN/SOSA 2023)</td>
+</tr>
+<tr>
+<td><code>sosa-oboe</code></td>
+<td>SOSA ↔ OBOE (ecologie)</td>
+<td>W3C (SSN/SOSA 2023)</td>
+</tr>
+<tr>
+<td><code>sosa-dul</code>, <code>sosa-dolce</code>, <code>sosa-bfo</code>, <code>sosa-ido</code></td>
+<td>SOSA ↔ funderingsontologieën (DUL, DOLCE, BFO en CCO, ISO 23726-3)</td>
+<td>W3C (SSN/SOSA 2023)</td>
+</tr>
+<tr>
+<td><code>sosa-sdo</code></td>
+<td>SOSA ↔ schema.org (voorlopig)</td>
+<td>W3C (SSN/SOSA 2023)</td>
+</tr>
+<tr>
+<td><code>pplan-sosa</code></td>
+<td>P-PLAN ↔ SOSA ↔ PROV-O</td>
+<td>dit project</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De SensorThings API van OGC heeft een mappingtabel, maar geen RDF-module, en staat er daarom niet
+in.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="3-een-kandidaat-beoordelen" no-space-bottom>3. Een kandidaat beoordelen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Vijftien criteria, in vier groepen. Ze zijn geen puntentelling: meestal beslissen er twee of drie.</p>
+</vl-typography>
+<vl-table aria-label="3. Een kandidaat beoordelen" zebra>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Criterium</th>
+<th>Wat je nagaat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><em><strong>Technisch</strong></em></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Als RDF opvraagbaar</td>
+<td>de namespace en een term geven RDF terug (Turtle, RDF/XML, JSON-LD); een HTML-pagina of enkel een JSON-LD-<code>@context</code> volstaat niet</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Persistente namespace</td>
+<td>w3id, purl of het domein van een standaardisatie-instelling; <code>http</code> en <code>https</code> consequent</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Versies</td>
+<td><code>owl:versionIRI</code> of <code>owl:versionInfo</code>, een wijzigingslog, ingetrokken termen <code>owl:deprecated</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Licentie</td>
+<td>expliciet en open</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Formeel degelijk</td>
+<td>termen getypeerd, met labels en definities; domein en bereik zinvol waar ze er zijn; geen SKOS tussen klassen; geen axioma's over termen van andere vocabularia</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Consistent met de kern</td>
+<td>na het laden geven de bestaande voorbeelden geen disjunctiefouten</td>
+</tr>
+<tr>
+<td></td>
+<td><em><strong>Semantisch</strong></em></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Past bij het domein</td>
+<td>beoordeeld op de <em>definitie</em>, niet op het label</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Uitgelijnd met de kern</td>
+<td>subklasse of subproperty van SOSA of PROV, of minstens niets wat ermee botst (zoek zoals in §2)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Verbintenis</td>
+<td>wat domein, bereik en afleidingen van die ene term aan de data toevoegen, samen gelezen met de alignment</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Granulariteit</td>
+<td>niet gebonden aan één project of toepassing</td>
+</tr>
+<tr>
+<td></td>
+<td><em><strong>Beheer</strong></em></td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Uitgever</td>
+<td>een standaardisatie-instelling, een overheid of een actieve gemeenschap, eerder dan een afgerond onderzoeksproject</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Onderhoud</td>
+<td>recente versie, een gebruikte issuetracker</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Gebruik</td>
+<td>gebruikt in de doelgemeenschap (OSLO, SEMIC, INSPIRE, datasets)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Labels in het Nederlands</td>
+<td>aanwezig, of toe te voegen</td>
+</tr>
+<tr>
+<td></td>
+<td><em><strong>Verhouding</strong></em></td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Is het het waard?</td>
+<td>één term uit een groot vocabularium moet de verbintenissen waard zijn die hij meebrengt; in twijfel: geen vocabularium toevoegen</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-alert type="warning" icon="warning" title="Een gedocumenteerde IRI is nog geen vocabularium" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Sommige termensets publiceren per term een IRI met een HTML-pagina of een JSON-LD-context,
+maar geen enkele RDF-beschrijving. Smart Data Models is het voorbeeld:
+<code>https://smartdatamodels.org/dataModel.Environment/deviceName</code> bestaat, maar geeft ook met
+<code>Accept: text/turtle</code> HTML terug, en er is geen OWL-bestand. Na JSON-LD-expansie is het wel
+een RDF-predicaat, maar een zonder definitie: niet te controleren (criterium 1).</p>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="4-een-voorbeeld-de-overstortmeter" no-space-bottom>4. Een voorbeeld: de overstortmeter</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De mapping van Aquafins overstortsensoren gebruikte termen van Smart Data Models voor de naam, het
+model en de status van een toestel. De herziening (<a href="../casussen/overstort.html">casus overstort</a>)
+volgde de stappen hierboven:</p>
+</vl-typography>
+<vl-table aria-label="4. Een voorbeeld: de overstortmeter" zebra>
+<table>
+<thead>
+<tr>
+<th>Betekenis</th>
+<th>Bron</th>
+<th>Kandidaten</th>
+<th>Beslissend</th>
+<th>Keuze</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>naam van het toestel</td>
+<td><code>environment:deviceName</code>, <code>dct:description</code></td>
+<td>—</td>
+<td>de kern volstaat (niveau 1)</td>
+<td><code>rdfs:label</code></td>
+</tr>
+<tr>
+<td>fabrikant</td>
+<td><code>environment:deviceModel &quot;Ijinus&quot;</code> (eigenlijk het merk)</td>
+<td><code>saref:hasManufacturer</code>, <code>schema:manufacturer</code>, <code>am:manufacturer</code> (OSLC), <code>era:manufacturer</code>, <code>dbpedia-owl:manufacturer</code>, geen fabrikant opnemen</td>
+<td>ETSI-norm met versies (3, 11), uitgelijnd met SOSA via <code>sosa-saref</code> (8), het domein voegt niets nieuws toe (9); schema.org geeft geen RDF (1), OSLC heeft een formeel fout bereik (5), ERA is spoorwegspecifiek (10)</td>
+<td><code>saref:hasManufacturer</code></td>
+</tr>
+<tr>
+<td>beheerstatus</td>
+<td><code>environment:deviceStatus &quot;ACTIEF&quot;</code></td>
+<td><code>adms:status</code>, <code>saref:State</code>, een eigen eigenschap, de status als waarneming</td>
+<td>ADMS: W3C/SEMIC (11), RDF (1), breed hergebruikt in DCAT-AP en OSLO (13); <code>saref:State</code> is de operationele toestand, niet de beheerstatus (7); een eigen vocabularium voor één eigenschap is het niet waard (15)</td>
+<td><code>adms:status</code> naar een SKOS-begrip</td>
+</tr>
+<tr>
+<td>eigenaar</td>
+<td><code>sdm:owner &quot;AQUAFIN&quot;</code></td>
+<td>—</td>
+<td>de definitie (&quot;de dienst die verantwoordelijk is voor het beheer van de account&quot;) past niet (7)</td>
+<td>niet overgenomen; vraag aan de bron</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Beide keuzes hebben status <em>voorstel</em>: kiest het OSLO-traject een toestelmodel uit OSLO of SEMIC
+(voorkeursniveau 3), dan vervangt dat beide termen (ETSI is niveau 4).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="5-verantwoorden" no-space-bottom>5. Verantwoorden</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een vocabularium wordt pas gebruikt nadat het geladen is (met bron en versie) en nadat alle
+voorbeelden nog consistent zijn. In de bespreking krijgt elke term buiten de kern een paragraaf
+<strong>Waarom dit vocabularium?</strong>:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-markdown">&gt; **Waarom `saref:hasManufacturer`?**
+&gt; Kandidaten: geladen ontologieën en LOV (`manufacturer`: 79 treffers).
+&gt; Beslissend: SAREF is een ETSI-norm met versies (3, 11) en een SOSA-alignment (8); het domein
+&gt; `saref:FeatureOfInterest` voegt niets nieuws toe, want `sosa-saref` maakt elk systeem al
+&gt; een `saref:FeatureOfInterest` (9). Verworpen: `schema:manufacturer` (geen RDF bij content
+&gt; negotiation, 1), `am:manufacturer` (formeel fout bereik, 5), `era:manufacturer` (spoorwegen, 10).
+&gt; Gezocht naar alignments: register van de kit, SAREF, SSN/SOSA hoofdstuk 7.
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Zo wordt zichtbaar dat de term gekozen werd, niet geplukt.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="verder" no-space-bottom>Verder</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../regels/r17.html">R17 Vocabularia kiezen</a>: de normatieve tekst.</li>
+<li><a href="../werkwijze/aligneren.html">Ontologieën aligneren</a>: een volledige analyse van twee modellen
+(zoals <a href="register-iadopt.html">Register en I-ADOPT</a>).</li>
+</ul>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/samenhang/alignment-vinden.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

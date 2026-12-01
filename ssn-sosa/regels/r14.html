@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>R14 — Gebruik de termen van SSN/SOSA 2023 · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="IV. Regels" href="index.html">
+        <vl-nav-link href="r01.html">R1 Infrastructuurklasse</vl-nav-link>
+        <vl-nav-link href="r02.html">R2 Verplichte eigenschappen</vl-nav-link>
+        <vl-nav-link href="r03.html">R3 Resultaat met eenheid</vl-nav-link>
+        <vl-nav-link href="r04.html">R4 Drielaags model</vl-nav-link>
+        <vl-nav-link href="r05.html">R5 hasInput en prov:used</vl-nav-link>
+        <vl-nav-link href="r06.html">R6 ML-model als artefact</vl-nav-link>
+        <vl-nav-link href="r07.html">R7 Afgeleide waarnemingen</vl-nav-link>
+        <vl-nav-link href="r08.html">R8 Bemonsteringsketens</vl-nav-link>
+        <vl-nav-link href="r09.html">R9 Niet-kalendertijd</vl-nav-link>
+        <vl-nav-link href="r10.html">R10 IRI's</vl-nav-link>
+        <vl-nav-link href="r11.html">R11 Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="r12.html">R12 Tijd</vl-nav-link>
+        <vl-nav-link href="r13.html">R13 Afgeleid en geaggregeerd</vl-nav-link>
+        <vl-nav-link href="r14.html" active>R14 Termen van SSN/SOSA 2023</vl-nav-link>
+        <vl-nav-link href="r15.html">R15 Geen SKOS tussen klassen</vl-nav-link>
+        <vl-nav-link href="r16.html">R16 Activiteit of entiteit</vl-nav-link>
+        <vl-nav-link href="r17.html">R17 Vocabularia kiezen</vl-nav-link>
+        <vl-nav-link href="r18.html">R18 Begrip of klasse</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="R14 — Gebruik de termen van SSN/SOSA 2023">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-alert type="info" icon="info-circle" title="In het kort" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>SSN/SOSA 2023 verhuisde en hernoemde termen van <code>ssn:</code> naar <code>sosa:</code>. Gebruik de nieuwe vorm:</p>
+</vl-typography>
+<vl-table aria-label="Kenmerken" zebra>
+<table>
+<thead>
+<tr>
+<th>Oud (niet gebruiken)</th>
+<th>SSN/SOSA 2023</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssn:implements</code></td>
+<td><code>sosa:implements</code></td>
+</tr>
+<tr>
+<td><code>ssn:implementedBy</code></td>
+<td><code>sosa:implementedBy</code></td>
+</tr>
+<tr>
+<td><code>ssn:hasProperty</code></td>
+<td><code>sosa:hasProperty</code></td>
+</tr>
+<tr>
+<td><code>ssn:System</code></td>
+<td><code>sosa:System</code></td>
+</tr>
+<tr>
+<td><code>sosa:ObservableProperty</code>, <code>sosa:ActuatableProperty</code></td>
+<td><code>sosa:Property</code> (voor beide)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom" no-space-bottom>Waarom</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Oudere voorbeelden en literatuur (2017 en vroeger) gebruiken de oude vormen. In SSN/SOSA 2023
+zijn de <code>ssn:</code>-termen verouderd met equivalenties naar de <code>sosa:</code>-vorm, en de axioma's van de kern
+gebruiken enkel <code>sosa:</code>. Wie de oude termen gebruikt, valt buiten de kern: geen afleidingen, geen
+controles, en een lezer die twee namen voor hetzelfde begrip ziet.</p>
+<p>De samenvoeging van <code>ObservableProperty</code> en <code>ActuatableProperty</code> tot één <code>sosa:Property</code> is ook
+inhoudelijk: dezelfde eigenschap (de temperatuur van een lokaal) kan waargenomen én gestuurd
+worden.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="goed" no-space-bottom>Goed</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:thermometer a sosa:Sensor ;
+    sosa:implements ex:meetprocedure ;
+    sosa:observes ex:temperatuur .
+ex:temperatuur a sosa:Property .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="fout" no-space-bottom>Fout</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:thermometer a ssn:System ;
+    ssn:implements ex:meetprocedure .
+ex:temperatuur a sosa:ObservableProperty .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Verwijder <code>@prefix ssn:</code> wanneer er geen andere <code>ssn:</code>-termen meer zijn.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="in-de-casussen" no-space-bottom>In de casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/erosiepoel.html">Erosiepoel</a>: <code>sosa:ObservableProperty</code> → <code>sosa:Property</code>.</li>
+<li>De besprekingen, diagrammen en opdrachten van alle voorbeelden zijn in oktober 2026 nagekeken
+(ook op <code>ActuableProperty</code>, dat evenmin bestaat).</li>
+</ul>
+</vl-typography>
+<vl-accordion-next toggle-text="Normatieve tekst (modelleergids, Engels)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>R14 — SSN/SOSA 2023 terms</em> — uit <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/ssn-sosa.md"><code>guide/ssn-sosa.md</code></a>, kit 0.3.12</p>
+<p>SSN/SOSA 2023 moved and renamed terms from <code>ssn:</code> to <code>sosa:</code>. Older examples and literature still
+use the old form, which gives an unknown-term error:</p>
+</vl-typography>
+<vl-table aria-label="Kenmerken" zebra>
+<table>
+<thead>
+<tr>
+<th>Old (do not use)</th>
+<th>SSN/SOSA 2023</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssn:implements</code></td>
+<td><code>sosa:implements</code></td>
+</tr>
+<tr>
+<td><code>ssn:implementedBy</code></td>
+<td><code>sosa:implementedBy</code></td>
+</tr>
+<tr>
+<td><code>ssn:hasProperty</code></td>
+<td><code>sosa:hasProperty</code></td>
+</tr>
+<tr>
+<td><code>ssn:System</code></td>
+<td><code>sosa:System</code></td>
+</tr>
+<tr>
+<td><code>sosa:ObservableProperty</code>, <code>sosa:ActuatableProperty</code></td>
+<td><code>sosa:Property</code> (for both observed and actuated properties)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Remove <code>@prefix ssn:</code> when no other <code>ssn:</code> terms remain. When in doubt, <code>lookup_term</code> suggests the
+<code>sosa:</code> variant of an old term.</p>
+</vl-typography>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/regels/r14.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

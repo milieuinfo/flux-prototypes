@@ -1,0 +1,1468 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BRDR · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html" active>BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="BRDR">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Een herziening van de provenance van het heraligneren van afbakeningen van aanduidingsobjecten
+op een gecorrigeerde perceellaag, met de bibliotheek brdr.</em></p>
+</vl-typography>
+<vl-table aria-label="BRDR" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>onroerend erfgoed, referentiedata; afbakeningen van Onroerend Erfgoed op GRB-ADP</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>drielaags</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>provenance-voorbeelden in <a href="https://github.com/gezever/BRDR"><code>gezever/BRDR</code></a>; de bibliotheek <a href="https://github.com/OnroerendErfgoed/brdr">brdr</a> (Onroerend Erfgoed en Athumi)</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/brdr/README.md">README met verbeterpunten</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/brdr/bespreking.md">bespreking</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/brdr/alternatief/README.md">alternatief</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus" no-space-bottom>Waarom deze casus</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een provenance-log waarin SOSA maar een deel van het verhaal is. De casus toont waar SOSA past (de
+waarnemingen van een algoritme, de wijziging van een afbakening) en waar PROV-O en P-PLAN volstaan
+(een voorstel berekenen, versies van geometrieën en referentielagen). Ze toont ook de fout die in
+provenance het vaakst voorkomt: een activiteit gebruiken alsof ze een entiteit is
+(<a href="../regels/r16.html">R16</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-verbeterpunten" no-space-bottom>De verbeterpunten</vl-title>
+<vl-table aria-label="De verbeterpunten" zebra>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ontvangen</th>
+<th>Herzien</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>de selectie <code>prov:used</code> de observaties</td>
+<td><code>sosa:hasInputValue</code> naar de resultaten van de vergelijking</td>
+<td><a href="../regels/r07.html">R7</a>, <a href="../regels/r16.html">R16</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>prov:generatedAtTime</code> op de selectie (een activiteit)</td>
+<td>op de nieuwe afbakening</td>
+<td><a href="../regels/r16.html">R16</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>de alignering is een <code>sosa:Actuation</code> op een geometrie</td>
+<td>aligneren is een <code>p-plan:Activity</code>; de selectie is de actuatie op de afbakening van het object</td>
+<td><a href="../regels/r01.html">R1</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>één actuatie voor drie identieke kandidaten</td>
+<td>een alignering per relevante afstand, met haar parameters</td>
+<td><a href="../regels/r05.html">R5</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>de gekozen kandidaat twee keer gegenereerd</td>
+<td>een nieuwe versie, <code>prov:wasRevisionOf</code> de oude</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>enkel kandidaat <em>a</em> geëvalueerd, <em>b</em> gekozen</td>
+<td>een collectie per kandidaat, plus de formule van de huidige afbakening</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>geen vergelijking</td>
+<td>afgeleide observaties met de evaluatieklasse van brdr</td>
+<td><a href="../regels/r13.html">R13</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>percentage als <code>hasSimpleResult</code></td>
+<td><code>qudt:QuantityValue</code> met <code>unit:PERCENT</code></td>
+<td><a href="../regels/r03.html">R3</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>ssn:implements</code>, <code>ssn:hasInput</code>, <code>ssn:Property</code></td>
+<td><code>sosa:</code>-termen, <code>p-plan:Variable</code></td>
+<td><a href="../regels/r14.html">R14</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>WKT in Lambert 72 zonder CRS</td>
+<td>CRS-IRI van EPSG:31370 in de literal</td>
+<td><a href="../regels/r11.html">R11</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>versiedatum en capakey op een perceelgeometrie</td>
+<td>versies van ADP en van de perceelgeometrieën; het perceel met zijn IRI uit het Perceelregister</td>
+<td><a href="../regels/r10.html">R10</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De validatie van het origineel gaf 7 inconsistenties (punten 1 en 2) en 34 schendingen van de
+gegenereerde shapes.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes-van-de-herziening" no-space-bottom>De keuzes van de herziening</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Enkel de keuze verandert het object.</strong> Aligneren berekent voorstellen; de selectie is de
+<code>sosa:Actuation</code> op de afbakening van het aanduidingsobject.</li>
+<li><strong>De kandidaat is het studieobject van de evaluatie</strong>, het perceel een inputwaarde.</li>
+<li><strong>De formule</strong> (de bedekkingen door de huidige afbakening) is een eigen collectie, zodat de
+vergelijking haar inputwaarden heeft.</li>
+<li><strong>De formule draagt haar herkomst</strong>: de bedekkingen van de huidige afbakening komen uit
+<code>brdr1.json</code> (brdr 0.9.0, 2025-03-31), met per perceel de versiedatum.</li>
+<li><strong>De aanleiding is een revisie</strong>: de geometrie van perceel 0734 van 2025-09-03
+<code>prov:wasRevisionOf</code> die van 2018-12-01, en de inzet gebruikt de nieuwe versie van ADP.</li>
+<li><strong>Bestaande IRI's</strong> voor de percelen, uit het Perceelregister
+(<code>https://data.vlaanderen.be/id/perceel/…</code>).</li>
+<li><strong>Eenheden uit QUDT</strong>: procent en meter.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="twee-lezingen" no-space-bottom>Twee lezingen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het alternatief volgt de metadata die <strong>brdr zelf</strong> schrijft: elke alignering is een
+<code>sosa:Actuation</code> op de afbakening, met de kandidaat als resultaat en de relevante afstand als
+inputwaarde, en het referentieperceel is het studieobject van de bedekking. De gekozen kandidaat is
+dan zelf de nieuwe afbakening, en de mapping ligt dicht bij wat brdr al publiceert. Een argument
+tegen: twee actuaties wijzigen op hetzelfde moment dezelfde eigenschap van hetzelfde object, en
+enkel de selectie, een gewone PROV-activiteit, zegt welke wijziging gebeurd is. Status: beide
+<em>voorstel</em>.</p>
+</vl-typography>
+<figure class="ssn-diagram" aria-label="Diagram: Twee lezingen">
+<pre class="mermaid">flowchart LR
+    subgraph HOOFD[&quot;HOOFDMODEL (../brdr_herzien.ttl)&quot;]
+        h_aligneren[&quot;exec:aligneren-1-rd2&lt;br/&gt;p-plan:Activity&quot;]
+        h_kandidaat[&quot;ent:kandidaat-1-rd2&quot;]
+        h_eval[&quot;exec:evaluatie-1-rd2-0734&lt;br/&gt;sosa:Observation&quot;]
+        h_perceel[&quot;ent:perceel-24504D0734-00M000-2025-09-03&quot;]
+        h_selectie[&quot;exec:selectie-1-2025-09-15&lt;br/&gt;sosa:Actuation&quot;]
+        h_object[&quot;obj:aanduidingsobject-1&quot;]
+        h_v2[&quot;ent:afbakening-1-v2&quot;]
+        h_v1[&quot;ent:afbakening-1-v1&quot;]
+    end
+
+    subgraph ALT[&quot;ALTERNATIEF (brdr_actuatie.ttl)&quot;]
+        a_aligneren[&quot;alt:aligneren-1-rd2&lt;br/&gt;sosa:Actuation&quot;]
+        a_kandidaat[&quot;alt:kandidaat-1-rd2&quot;]
+        a_eval[&quot;alt:evaluatie-1-rd2-0734&lt;br/&gt;sosa:Observation&quot;]
+        a_perceel[&quot;ent:perceel-24504D0734-00M000-2025-09-03&quot;]
+        a_selectie[&quot;alt:selectie-1-2025-09-15&lt;br/&gt;prov:Activity&quot;]
+        a_object[&quot;obj:aanduidingsobject-1&quot;]
+        a_v1[&quot;ent:afbakening-1-v1&quot;]
+    end
+
+    h_kandidaat --&gt;|prov:wasGeneratedBy| h_aligneren
+    h_eval --&gt;|sosa:hasFeatureOfInterest| h_kandidaat
+    h_eval --&gt;|sosa:hasInputValue| h_perceel
+    h_selectie --&gt;|sosa:hasFeatureOfInterest| h_object
+    h_selectie --&gt;|sosa:hasInputValue| h_kandidaat
+    h_selectie --&gt;|sosa:hasResult| h_v2
+    h_v2 --&gt;|prov:wasDerivedFrom| h_kandidaat
+    h_v2 --&gt;|prov:wasRevisionOf| h_v1
+    h_object --&gt;|geo:hasGeometry| h_v2
+
+    a_aligneren --&gt;|sosa:hasFeatureOfInterest| a_object
+    a_aligneren --&gt;|sosa:hasResult| a_kandidaat
+    a_eval --&gt;|sosa:hasFeatureOfInterest| a_perceel
+    a_eval --&gt;|sosa:hasInputValue| a_kandidaat
+    a_selectie --&gt;|prov:used| a_kandidaat
+    a_kandidaat --&gt;|prov:wasRevisionOf| a_v1
+    a_v1 --&gt;|prov:wasInvalidatedBy| a_selectie
+    a_object --&gt;|geo:hasGeometry| a_kandidaat
+
+    style HOOFD fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style ALT fill:#f8e1ad,stroke:#2E5C8A,color:#000
+
+    style h_aligneren fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style h_kandidaat fill:#f8b622,stroke:#2E5C8A,color:#000
+    style h_eval fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style h_perceel fill:#f8b622,stroke:#2E5C8A,color:#000
+    style h_selectie fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style h_object fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style h_v2 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style h_v1 fill:#f8b622,stroke:#2E5C8A,color:#000
+
+    style a_aligneren fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style a_kandidaat fill:#f8b622,stroke:#2E5C8A,color:#000
+    style a_eval fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style a_perceel fill:#f8b622,stroke:#2E5C8A,color:#000
+    style a_selectie fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style a_object fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style a_v1 fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram-voor-en-na" no-space-bottom>Diagram: vóór en na</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram: vóór en na">
+<pre class="mermaid">flowchart LR
+    subgraph ORIGINEEL[&quot;ORIGINEEL (source/)&quot;]
+        o_aligning[&quot;erfgoed:aligning1&lt;br/&gt;sosa:Actuation&quot;]
+        o_geometry[&quot;erfgoed:geometry1&lt;br/&gt;geo:Geometry (WKT zonder CRS)&quot;]
+        o_collection[&quot;erfgoed:alignment1&lt;br/&gt;prov:Collection&quot;]
+        o_a[&quot;erfgoed:alignment1a&quot;]
+        o_b[&quot;erfgoed:alignment1b&quot;]
+        o_eval[&quot;erfgoed:alignment_evaluatie1aa … 1af&lt;br/&gt;sosa:Observation (enkel kandidaat a)&quot;]
+        o_parcel[&quot;…/capakey/24504D0734/00M000&lt;br/&gt;geo:Geometry&quot;]
+        o_selectie[&quot;erfgoed:selectie&lt;br/&gt;prov:Activity + prov:generatedAtTime&quot;]
+        o_agent[&quot;erfgoed:agent1&lt;br/&gt;prov:Agent + ssn:implements&quot;]
+    end
+
+    subgraph HERZIEN[&quot;HERZIEN (brdr_herzien.ttl)&quot;]
+        h_aligneren[&quot;exec:aligneren-1-rd2&lt;br/&gt;p-plan:Activity&quot;]
+        h_rd[&quot;ent:relevante-afstand-2m&quot;]
+        h_v1[&quot;ent:afbakening-1-v1&lt;br/&gt;WKT in EPSG:31370&quot;]
+        h_kandidaat[&quot;ent:kandidaat-1-rd2&quot;]
+        h_eval[&quot;exec:evaluatie-1-rd2&lt;br/&gt;sosa:ObservationCollection&quot;]
+        h_p2024[&quot;ent:perceel-24504D0734-00M000-2025-09-03&quot;]
+        h_verg[&quot;exec:vergelijking-1-rd2&lt;br/&gt;afgeleide sosa:Observation&quot;]
+        h_formule[&quot;ent:formule-1-v1-0734&quot;]
+        h_selectie[&quot;exec:selectie-1-2025-09-15&lt;br/&gt;sosa:Actuation&quot;]
+        h_object[&quot;obj:aanduidingsobject-1&lt;br/&gt;sosa:FeatureOfInterest&quot;]
+        h_v2[&quot;ent:afbakening-1-v2&quot;]
+        h_persoon[&quot;inst:dossierbehandelaar&lt;br/&gt;prov:Person&quot;]
+    end
+
+    o_aligning --&gt;|sosa:hasFeatureOfInterest| o_geometry
+    o_aligning --&gt;|sosa:hasResult| o_collection
+    o_collection --&gt;|prov:hadMember| o_a
+    o_collection --&gt;|prov:hadMember| o_b
+    o_eval --&gt;|sosa:hasFeatureOfInterest| o_a
+    o_eval --&gt;|prov:used| o_parcel
+    o_selectie --&gt;|prov:used| o_eval
+    o_selectie --&gt;|sosa:hasFeatureOfInterest| o_collection
+    o_selectie --&gt;|prov:generated| o_b
+    o_selectie --&gt;|prov:wasAssociatedWith| o_agent
+
+    h_aligneren --&gt;|prov:used| h_v1
+    h_aligneren --&gt;|prov:used| h_rd
+    h_kandidaat --&gt;|prov:wasGeneratedBy| h_aligneren
+    h_eval --&gt;|sosa:hasFeatureOfInterest| h_kandidaat
+    h_eval --&gt;|hasMember … hasInputValue| h_p2024
+    h_verg --&gt;|sosa:hasInputValue| h_formule
+    h_verg --&gt;|sosa:hasFeatureOfInterest| h_kandidaat
+    h_selectie --&gt;|sosa:hasInputValue| h_kandidaat
+    h_selectie --&gt;|sosa:hasFeatureOfInterest| h_object
+    h_selectie --&gt;|sosa:hasResult| h_v2
+    h_selectie --&gt;|prov:wasAssociatedWith| h_persoon
+    h_v2 --&gt;|prov:wasRevisionOf| h_v1
+    h_object --&gt;|geo:hasGeometry| h_v2
+
+    style ORIGINEEL fill:#f8e1ad,stroke:#2E5C8A,color:#000
+    style HERZIEN fill:#e7a3be,stroke:#2E5C8A,color:#000
+
+    style o_aligning fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style o_geometry fill:#f8b622,stroke:#2E5C8A,color:#000
+    style o_collection fill:#f8b622,stroke:#2E5C8A,color:#000
+    style o_a fill:#f8b622,stroke:#2E5C8A,color:#000
+    style o_b fill:#f8b622,stroke:#2E5C8A,color:#000
+    style o_eval fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style o_parcel fill:#f8b622,stroke:#2E5C8A,color:#000
+    style o_selectie fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style o_agent fill:#60c4e4,stroke:#2E5C8A,color:#000
+
+    style h_aligneren fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style h_rd fill:#f8b622,stroke:#2E5C8A,color:#000
+    style h_v1 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style h_kandidaat fill:#f8b622,stroke:#2E5C8A,color:#000
+    style h_eval fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style h_p2024 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style h_verg fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style h_formule fill:#f8b622,stroke:#2E5C8A,color:#000
+    style h_selectie fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style h_object fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style h_v2 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style h_persoon fill:#60c4e4,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram-de-herziening" no-space-bottom>Diagram: de herziening</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram: de herziening">
+<pre class="mermaid">flowchart RL
+    subgraph PLANNING[&quot;PLANNING&quot;]
+        plan_heraligneren[&quot;plan:heraligneren&lt;br/&gt;p-plan:Plan&quot;]
+        step_aligneren[&quot;step:aligneren&lt;br/&gt;p-plan:Step&quot;]
+        step_evaluatie[&quot;step:evaluatie&lt;br/&gt;sosa:ObservingProcedure&quot;]
+        step_vergelijking[&quot;step:vergelijking&lt;br/&gt;sosa:ObservingProcedure&quot;]
+        step_selectie[&quot;step:selectie&lt;br/&gt;sosa:ActuatingProcedure&quot;]
+        var_kandidaat[&quot;var:kandidaatgeometrie&quot;]
+        var_bedekking[&quot;var:bedekking&quot;]
+        var_evaluatieklasse[&quot;var:evaluatieklasse&quot;]
+        var_afbakening[&quot;var:afbakening&quot;]
+    end
+
+    subgraph DEPLOYMENT[&quot;DEPLOYMENT&quot;]
+        inzet[&quot;exec:heralignering-adp-2025-09-15&lt;br/&gt;sosa:Deployment&quot;]
+        brdr[&quot;inst:brdr-0.9.0&lt;br/&gt;sosa:Sensor, prov:SoftwareAgent&quot;]
+        persoon[&quot;inst:dossierbehandelaar&lt;br/&gt;prov:Person&quot;]
+        oe[&quot;inst:onroerend-erfgoed&lt;br/&gt;prov:Organization&quot;]
+        object[&quot;obj:aanduidingsobject-1&lt;br/&gt;geo:Feature, sosa:FeatureOfInterest&quot;]
+        prop_afbakening[&quot;prop:afbakening&lt;br/&gt;sosa:Property&quot;]
+        prop_bedekking[&quot;prop:bedekking-perceel&lt;br/&gt;sosa:Property&quot;]
+        prop_klasse[&quot;prop:evaluatieklasse&lt;br/&gt;sosa:Property&quot;]
+    end
+
+    subgraph EXECUTION[&quot;EXECUTION&quot;]
+        adp2018[&quot;ent:adp-2025-03-31&quot;]
+        adp2024[&quot;ent:adp-2025-09-15&quot;]
+        p0734_2018[&quot;ent:perceel-24504D0734-00M000-2018-12-01&quot;]
+        p0734_2024[&quot;ent:perceel-24504D0734-00M000-2025-09-03&quot;]
+        v1[&quot;ent:afbakening-1-v1&lt;br/&gt;geo:Geometry&quot;]
+        formule[&quot;exec:formule-1-v1&lt;br/&gt;sosa:ObservationCollection&quot;]
+        aligneren_rd1[&quot;exec:aligneren-1-rd1&lt;br/&gt;p-plan:Activity&quot;]
+        aligneren_rd2[&quot;exec:aligneren-1-rd2&lt;br/&gt;p-plan:Activity&quot;]
+        rd1m[&quot;ent:relevante-afstand-1m&lt;br/&gt;1 m&quot;]
+        rd2m[&quot;ent:relevante-afstand-2m&lt;br/&gt;2 m&quot;]
+        kandidaat_rd1[&quot;ent:kandidaat-1-rd1&lt;br/&gt;geo:Geometry&quot;]
+        kandidaat_rd2[&quot;ent:kandidaat-1-rd2&lt;br/&gt;geo:Geometry&quot;]
+        evaluatie_rd1[&quot;exec:evaluatie-1-rd1&lt;br/&gt;sosa:ObservationCollection&quot;]
+        evaluatie_rd2[&quot;exec:evaluatie-1-rd2&lt;br/&gt;sosa:ObservationCollection&quot;]
+        bed_rd2[&quot;ent:bedekking-1-rd2-0734&lt;br/&gt;27.14 %&quot;]
+        bed_v1[&quot;ent:formule-1-v1-0734&lt;br/&gt;27.14 %&quot;]
+        subgraph DERIVATION[&quot;DERIVATION&quot;]
+            vergelijking_rd1[&quot;exec:vergelijking-1-rd1&lt;br/&gt;sosa:Observation&quot;]
+            vergelijking_rd2[&quot;exec:vergelijking-1-rd2&lt;br/&gt;sosa:Observation&quot;]
+            klasse_rd1[&quot;ent:evaluatieklasse-1-rd1&lt;br/&gt;to_check_no_prediction&quot;]
+            klasse_rd2[&quot;ent:evaluatieklasse-1-rd2&lt;br/&gt;equality_by_id&quot;]
+        end
+        selectie[&quot;exec:selectie-1-2025-09-15&lt;br/&gt;sosa:Actuation&quot;]
+        v2[&quot;ent:afbakening-1-v2&lt;br/&gt;geo:Geometry&quot;]
+    end
+
+    step_aligneren --&gt;|isStepOfPlan| plan_heraligneren
+    step_evaluatie -.-&gt;|isPrecededBy| step_aligneren
+    step_vergelijking -.-&gt;|isPrecededBy| step_evaluatie
+    step_selectie -.-&gt;|isPrecededBy| step_vergelijking
+    var_kandidaat --&gt;|isOutputVarOf| step_aligneren
+    var_bedekking --&gt;|isOutputVarOf| step_evaluatie
+    var_evaluatieklasse --&gt;|isOutputVarOf| step_vergelijking
+    var_afbakening --&gt;|isOutputVarOf| step_selectie
+
+    inzet --&gt;|sosa:deployedSystem| brdr
+    inzet --&gt;|sosa:hasFeatureOfInterest| object
+    inzet --&gt;|prov:used| adp2024
+    inzet --&gt;|prov:hadPlan| plan_heraligneren
+    inzet --&gt;|prov:wasAssociatedWith| oe
+    brdr --&gt;|sosa:implements| step_evaluatie
+    brdr --&gt;|sosa:implements| step_vergelijking
+    object --&gt;|geo:hasGeometry| v2
+
+    adp2024 --&gt;|prov:wasRevisionOf| adp2018
+    p0734_2024 --&gt;|prov:wasRevisionOf| p0734_2018
+    p0734_2018 --&gt;|dct:isPartOf| adp2018
+    p0734_2024 --&gt;|dct:isPartOf| adp2024
+
+    formule --&gt;|sosa:hasFeatureOfInterest| v1
+    formule --&gt;|sosa:observedProperty| prop_bedekking
+    formule --&gt;|hasMember … hasResult| bed_v1
+    formule --&gt;|hasMember … hasInputValue| p0734_2018
+
+    aligneren_rd1 --&gt;|prov:used| v1
+    aligneren_rd1 --&gt;|prov:used| rd1m
+    aligneren_rd1 --&gt;|prov:used| p0734_2024
+    aligneren_rd2 --&gt;|prov:used| v1
+    aligneren_rd2 --&gt;|prov:used| rd2m
+    aligneren_rd2 --&gt;|prov:used| p0734_2024
+    aligneren_rd1 --&gt;|prov:wasAssociatedWith| brdr
+    aligneren_rd2 --&gt;|prov:wasAssociatedWith| brdr
+    aligneren_rd1 --&gt;|correspondsToStep| step_aligneren
+    kandidaat_rd1 --&gt;|prov:wasGeneratedBy| aligneren_rd1
+    kandidaat_rd2 --&gt;|prov:wasGeneratedBy| aligneren_rd2
+    kandidaat_rd2 --&gt;|correspondsToVariable| var_kandidaat
+
+    evaluatie_rd1 --&gt;|sosa:hasFeatureOfInterest| kandidaat_rd1
+    evaluatie_rd2 --&gt;|sosa:hasFeatureOfInterest| kandidaat_rd2
+    evaluatie_rd2 --&gt;|sosa:madeBySensor| brdr
+    evaluatie_rd2 --&gt;|hasMember … hasResult| bed_rd2
+    evaluatie_rd2 --&gt;|hasMember … hasInputValue| p0734_2024
+
+    vergelijking_rd1 --&gt;|sosa:hasFeatureOfInterest| kandidaat_rd1
+    vergelijking_rd1 --&gt;|sosa:hasResult| klasse_rd1
+    vergelijking_rd1 --&gt;|sosa:hasInputValue| bed_v1
+    vergelijking_rd2 --&gt;|sosa:hasFeatureOfInterest| kandidaat_rd2
+    vergelijking_rd2 --&gt;|sosa:hasInputValue| bed_rd2
+    vergelijking_rd2 --&gt;|sosa:hasInputValue| bed_v1
+    vergelijking_rd2 --&gt;|sosa:observedProperty| prop_klasse
+    vergelijking_rd2 --&gt;|sosa:hasResult| klasse_rd2
+    vergelijking_rd2 --&gt;|correspondsToStep| step_vergelijking
+
+    selectie --&gt;|sosa:hasFeatureOfInterest| object
+    selectie --&gt;|sosa:actsOnProperty| prop_afbakening
+    selectie --&gt;|sosa:usedProcedure| step_selectie
+    selectie --&gt;|sosa:hasInputValue| kandidaat_rd2
+    selectie --&gt;|sosa:hasInputValue| klasse_rd1
+    selectie --&gt;|sosa:hasInputValue| klasse_rd2
+    selectie --&gt;|prov:wasAssociatedWith| persoon
+    selectie --&gt;|sosa:hasResult| v2
+    v2 --&gt;|prov:wasRevisionOf| v1
+    v2 --&gt;|prov:wasDerivedFrom| kandidaat_rd2
+    v1 --&gt;|prov:wasInvalidatedBy| selectie
+
+    style PLANNING fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style DEPLOYMENT fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style EXECUTION fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+
+    style plan_heraligneren fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style step_aligneren fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style step_evaluatie fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style step_vergelijking fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style step_selectie fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style var_kandidaat fill:#fe7130,stroke:#2E5C8A,color:#000
+    style var_bedekking fill:#fe7130,stroke:#2E5C8A,color:#000
+    style var_evaluatieklasse fill:#fe7130,stroke:#2E5C8A,color:#000
+    style var_afbakening fill:#fe7130,stroke:#2E5C8A,color:#000
+
+    style inzet fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style brdr fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style persoon fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style oe fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style object fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style prop_afbakening fill:#fe7130,stroke:#2E5C8A,color:#000
+    style prop_bedekking fill:#fe7130,stroke:#2E5C8A,color:#000
+    style prop_klasse fill:#fe7130,stroke:#2E5C8A,color:#000
+
+    style adp2018 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style adp2024 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style p0734_2018 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style p0734_2024 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style v1 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style formule fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style aligneren_rd1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style aligneren_rd2 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style rd1m fill:#f8b622,stroke:#2E5C8A,color:#000
+    style rd2m fill:#f8b622,stroke:#2E5C8A,color:#000
+    style kandidaat_rd1 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style kandidaat_rd2 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style evaluatie_rd1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style evaluatie_rd2 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style bed_rd2 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style bed_v1 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style vergelijking_rd1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style vergelijking_rd2 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style klasse_rd1 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style klasse_rd2 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style selectie fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style v2 fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="brdr_herzien.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix plan:   &lt;https://example.org/brdr/plan/&gt; .
+@prefix step:   &lt;https://example.org/brdr/step/&gt; .
+@prefix var:    &lt;https://example.org/brdr/var/&gt; .
+@prefix exec:   &lt;https://example.org/brdr/exec/&gt; .
+@prefix ent:    &lt;https://example.org/brdr/ent/&gt; .
+@prefix inst:   &lt;https://example.org/brdr/inst/&gt; .
+@prefix prop:   &lt;https://example.org/brdr/prop/&gt; .
+@prefix obj:    &lt;https://example.org/brdr/object/&gt; .
+@prefix cl:     &lt;https://example.org/brdr/concept/&gt; .
+@prefix perceel: &lt;https://data.vlaanderen.be/id/perceel/&gt; .
+
+@prefix sosa:   &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix prov:   &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix p-plan: &lt;http://purl.org/net/p-plan#&gt; .
+@prefix qudt:   &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:   &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix geo:    &lt;http://www.opengis.net/ont/geosparql#&gt; .
+@prefix skos:   &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix dct:    &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd:    &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdf:    &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+# Herziening van de BRDR-provenance (github.com/gezever/BRDR, src/examples/), zie source/.
+# Heraligneren van de afbakening van een aanduidingsobject van Onroerend Erfgoed op de
+# administratieve percelen (GRB-ADP), na een correctie van perceel 24504D0734/00M000.
+# De afbakening is de originele geometrie uit de bron; de twee kandidaten en hun
+# bedekkingspercentages zijn illustratief.
+# Coördinaten in Lambert 72 (EPSG:31370).
+
+
+# *********************************************
+# PLANNING
+# *********************************************
+
+# Het proces uit de README van BRDR: aligneren (een kandidaat per relevante afstand),
+# evalueren (bedekking van de referentiepercelen), vergelijken (met de formule van de
+# huidige afbakening) en selecteren (één kandidaat wordt de nieuwe afbakening).
+
+plan:heraligneren a p-plan:Plan , sosa:Procedure ;
+    rdfs:label &quot;Heraligneren van een afbakening op een nieuwe versie van een referentielaag&quot;@nl ;
+    rdfs:seeAlso &lt;https://github.com/OnroerendErfgoed/brdr&gt; .
+
+# Aligneren is geen SOSA-procedure: het berekent een voorstel en verandert niets aan het
+# aanduidingsobject. De stap blijft een p-plan:Step, de uitvoering een p-plan:Activity.
+step:aligneren a p-plan:Step ;
+    rdfs:label &quot;Aligneren van de afbakening op de referentiepercelen (brdr Aligner)&quot;@nl ;
+    p-plan:isStepOfPlan plan:heraligneren .
+
+step:evaluatie a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Bedekking van elk referentieperceel door een geometrie&quot;@nl ;
+    rdfs:comment &quot;Oppervlakte van de doorsnede gedeeld door de oppervlakte van het perceel, in procent; 100 % is een volledig bedekt perceel (brdr: full).&quot;@nl ;
+    p-plan:isStepOfPlan plan:heraligneren ;
+    p-plan:isPrecededBy step:aligneren ;
+    sosa:hasInput var:referentiegeometrie ;
+    sosa:hasOutput var:bedekking .
+
+step:vergelijking a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Vergelijking van de bedekkingen van een kandidaat met de formule van de huidige afbakening (brdr Evaluator)&quot;@nl ;
+    p-plan:isStepOfPlan plan:heraligneren ;
+    p-plan:isPrecededBy step:evaluatie ;
+    sosa:hasInput var:bedekking , var:basisbedekking ;
+    sosa:hasOutput var:evaluatieklasse .
+
+step:selectie a p-plan:Step , sosa:ActuatingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Keuze van één kandidaat als nieuwe afbakening&quot;@nl ;
+    p-plan:isStepOfPlan plan:heraligneren ;
+    p-plan:isPrecededBy step:vergelijking ;
+    sosa:hasInput var:kandidaatgeometrie , var:evaluatieklasse ;
+    sosa:hasOutput var:afbakening .
+
+# --- Variabelen ---
+
+var:afbakening-origineel a p-plan:Variable ;
+    rdfs:label &quot;Huidige afbakening van het object&quot;@nl ;
+    p-plan:isVariableOfPlan plan:heraligneren ;
+    p-plan:isInputVarOf step:aligneren .
+
+var:referentiegeometrie a p-plan:Variable ;
+    rdfs:label &quot;Geometrie van een referentieperceel in een versie van de referentielaag&quot;@nl ;
+    p-plan:isVariableOfPlan plan:heraligneren ;
+    p-plan:isInputVarOf step:aligneren , step:evaluatie .
+
+var:relevante-afstand a p-plan:Variable ;
+    rdfs:label &quot;Relevante afstand (brdr: relevant_distance), in meter&quot;@nl ;
+    p-plan:isVariableOfPlan plan:heraligneren ;
+    p-plan:isInputVarOf step:aligneren .
+
+var:od-strategie a p-plan:Variable ;
+    rdfs:label &quot;Strategie voor het open domein (brdr: od_strategy)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:heraligneren ;
+    p-plan:isInputVarOf step:aligneren .
+
+var:drempel-overlap a p-plan:Variable ;
+    rdfs:label &quot;Drempel voor de overlap met een referentieperceel (brdr: threshold_overlap_percentage)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:heraligneren ;
+    p-plan:isInputVarOf step:aligneren .
+
+var:kandidaatgeometrie a p-plan:Variable ;
+    rdfs:label &quot;Kandidaat voor de nieuwe afbakening (brdr: prediction)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:heraligneren ;
+    p-plan:isOutputVarOf step:aligneren ;
+    p-plan:isInputVarOf step:selectie .
+
+var:bedekking a p-plan:Variable ;
+    rdfs:label &quot;Bedekking van een referentieperceel, in procent&quot;@nl ;
+    p-plan:isVariableOfPlan plan:heraligneren ;
+    p-plan:isOutputVarOf step:evaluatie ;
+    p-plan:isInputVarOf step:vergelijking .
+
+var:basisbedekking a p-plan:Variable ;
+    rdfs:label &quot;Bedekking van een referentieperceel door de huidige afbakening (brdr: base observation, de formule)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:heraligneren ;
+    p-plan:isInputVarOf step:vergelijking .
+
+var:evaluatieklasse a p-plan:Variable ;
+    rdfs:label &quot;Evaluatieklasse van een kandidaat (brdr: evaluation)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:heraligneren ;
+    p-plan:isOutputVarOf step:vergelijking ;
+    p-plan:isInputVarOf step:selectie .
+
+var:afbakening a p-plan:Variable ;
+    rdfs:label &quot;Nieuwe afbakening van het object&quot;@nl ;
+    p-plan:isVariableOfPlan plan:heraligneren ;
+    p-plan:isOutputVarOf step:selectie .
+
+
+# *********************************************
+# CODELIJST
+# *********************************************
+
+# De klassen van de brdr-enum Evaluation (brdr/enums.py); geen bestaand register.
+
+cl:evaluatie a skos:ConceptScheme ;
+    skos:prefLabel &quot;Evaluatieklasse van een brdr-kandidaat&quot;@nl ;
+    rdfs:seeAlso &lt;https://github.com/OnroerendErfgoed/brdr/blob/main/brdr/enums.py&gt; .
+
+cl:equality_by_id_and_full_reference a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;equality_by_id_and_full_reference&quot; ;
+    skos:prefLabel &quot;gelijk op perceelidentificatie en volledig bedekte percelen&quot;@nl .
+cl:equality_by_id a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;equality_by_id&quot; ;
+    skos:prefLabel &quot;gelijk op perceelidentificatie&quot;@nl .
+cl:equality_by_full_reference a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;equality_by_full_reference&quot; ;
+    skos:prefLabel &quot;gelijk op volledig bedekte percelen&quot;@nl .
+cl:prediction_unique a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;prediction_unique&quot; ;
+    skos:prefLabel &quot;één unieke kandidaat&quot;@nl .
+cl:prediction_unique_full a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;prediction_unique_full&quot; ;
+    skos:prefLabel &quot;één unieke kandidaat met volledig bedekte percelen&quot;@nl .
+cl:to_check_prediction_full a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;to_check_prediction_full&quot; ;
+    skos:prefLabel &quot;te controleren: kandidaat met volledig bedekte percelen&quot;@nl .
+cl:to_check_prediction_multi a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;to_check_prediction_multi&quot; ;
+    skos:prefLabel &quot;te controleren: meerdere kandidaten&quot;@nl .
+cl:to_check_prediction_multi_full a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;to_check_prediction_multi_full&quot; ;
+    skos:prefLabel &quot;te controleren: meerdere kandidaten met volledig bedekte percelen&quot;@nl .
+cl:to_check_original a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;to_check_original&quot; ;
+    skos:prefLabel &quot;te controleren: originele afbakening&quot;@nl .
+cl:to_check_no_prediction a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;to_check_no_prediction&quot; ;
+    skos:prefLabel &quot;te controleren: geen overeenkomende kandidaat&quot;@nl .
+cl:not_evaluated a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;not_evaluated&quot; ;
+    skos:prefLabel &quot;niet geëvalueerd&quot;@nl .
+cl:no_change a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;no_change&quot; ;
+    skos:prefLabel &quot;geen wijziging&quot;@nl .
+
+
+# *********************************************
+# DEPLOYMENT
+# *********************************************
+
+# --- Systemen en agenten ---
+
+# brdr is software die waarneemt (bedekking, vergelijking): sosa:Sensor. Het aligneren
+# voert ze uit als prov:SoftwareAgent, zonder SOSA-procedure.
+inst:brdr-0.9.0 a sosa:Sensor , sosa:System , prov:SoftwareAgent ;
+    rdfs:label &quot;brdr 0.9.0 (Python-bibliotheek van Onroerend Erfgoed en Athumi)&quot;@nl ;
+    sosa:implements step:evaluatie , step:vergelijking ;
+    rdfs:seeAlso &lt;https://github.com/OnroerendErfgoed/brdr&gt; .
+
+inst:dossierbehandelaar a prov:Person , prov:Agent ;
+    rdfs:label &quot;Dossierbehandelaar van Onroerend Erfgoed (illustratief)&quot;@nl .
+
+inst:onroerend-erfgoed a prov:Organization , prov:Agent ;
+    rdfs:label &quot;Agentschap Onroerend Erfgoed&quot;@nl .
+
+# --- Het aanduidingsobject ---
+
+# Het studieobject van de selectie: de afbakening is een eigenschap van het object, de
+# geometrie is daar de waarde van. Productie: https://id.erfgoed.net/aanduidingsobjecten/{id}.
+obj:aanduidingsobject-1 a geo:Feature , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Aanduidingsobject 1 (beschermd monument, illustratief)&quot;@nl ;
+    geo:hasGeometry ent:afbakening-1-v2 .
+
+# --- Inzet: de heraligneringscampagne na de nieuwe versie van ADP ---
+
+# brdr vindt de getroffen objecten zelf: last_version_date in de formule (de jongste
+# versiedatum van de percelen) begrenst de periode waarin het GRB-wijzigingen zoekt
+# (brdr/be/grb/grb.py, update_featurecollection_to_actual_grb).
+exec:heralignering-adp-2025-09-15 a sosa:Deployment , prov:Activity ;
+    rdfs:label &quot;Heralignering van de aanduidingsobjecten op GRB-ADP versie 2025-09-15&quot;@nl ;
+    sosa:deployedSystem inst:brdr-0.9.0 ;
+    sosa:hasFeatureOfInterest obj:aanduidingsobject-1 ;
+    prov:used ent:adp-2025-09-15 ;
+    prov:wasAssociatedWith inst:onroerend-erfgoed ;
+    prov:qualifiedAssociation [ a prov:Association ;
+        prov:agent inst:onroerend-erfgoed ;
+        prov:hadPlan plan:heraligneren
+    ] .
+
+
+# *********************************************
+# PROPERTIES
+# *********************************************
+
+prop:afbakening a sosa:Property ;
+    rdfs:label &quot;Afbakening (geometrie) van een aanduidingsobject&quot;@nl .
+
+prop:bedekking-perceel a sosa:Property ;
+    rdfs:label &quot;Bedekking van een referentieperceel door een geometrie (brdr: area_overlap_percentage)&quot;@nl .
+
+prop:evaluatieklasse a sosa:Property ;
+    rdfs:label &quot;Overeenkomst van een kandidaat met de formule van de huidige afbakening (brdr: evaluation)&quot;@nl .
+
+
+# *********************************************
+# EXECUTION
+# *********************************************
+
+# --- Referentiedata: de aanleiding ---
+
+# Twee versies van de laag: die van de formule (brdr1.json, reference_source) en die van de
+# heralignering (illustratief).
+ent:adp-2025-03-31 a prov:Entity ;
+    rdfs:label &quot;GRB, administratieve percelen (ADP), versie 2025-03-31&quot;@nl ;
+    dct:issued &quot;2025-03-31&quot;^^xsd:date .
+
+ent:adp-2025-09-15 a prov:Entity ;
+    rdfs:label &quot;GRB, administratieve percelen (ADP), versie 2025-09-15&quot;@nl ;
+    dct:issued &quot;2025-09-15&quot;^^xsd:date ;
+    prov:wasRevisionOf ent:adp-2025-03-31 .
+
+# De percelen met hun persistente IRI uit het Perceelregister (Basisregisters Vlaanderen).
+perceel:24504D0692-00B000 a geo:Feature , prov:Entity ;
+    dct:identifier &quot;24504D0692/00B000&quot; ;
+    geo:hasGeometry ent:perceel-24504D0692-00B000-2024-04-15 .
+
+perceel:24504D0693-00B000 a geo:Feature , prov:Entity ;
+    dct:identifier &quot;24504D0693/00B000&quot; ;
+    geo:hasGeometry ent:perceel-24504D0693-00B000-2024-04-15 .
+
+perceel:24504D0734-00M000 a geo:Feature , prov:Entity ;
+    dct:identifier &quot;24504D0734/00M000&quot; ;
+    geo:hasGeometry ent:perceel-24504D0734-00M000-2025-09-03 .
+
+# Een geometrie per versie van een perceel, met de versiedatum die brdr per perceel bijhoudt
+# (version_date). 0692 en 0693 zijn ongewijzigd en behoren tot beide versies van de laag;
+# 0734 is gecorrigeerd. De versie van 2025-09-03 is de versieId van 0734 in het
+# Perceelregister; dat het de geometrie betreft, is een aanname.
+ent:perceel-24504D0692-00B000-2024-04-15 a geo:Geometry , prov:Entity ;
+    p-plan:correspondsToVariable var:referentiegeometrie ;
+    dct:issued &quot;2024-04-15&quot;^^xsd:date ;
+    dct:isPartOf ent:adp-2025-03-31 , ent:adp-2025-09-15 .
+
+ent:perceel-24504D0693-00B000-2024-04-15 a geo:Geometry , prov:Entity ;
+    p-plan:correspondsToVariable var:referentiegeometrie ;
+    dct:issued &quot;2024-04-15&quot;^^xsd:date ;
+    dct:isPartOf ent:adp-2025-03-31 , ent:adp-2025-09-15 .
+
+ent:perceel-24504D0734-00M000-2018-12-01 a geo:Geometry , prov:Entity ;
+    p-plan:correspondsToVariable var:referentiegeometrie ;
+    dct:issued &quot;2018-12-01&quot;^^xsd:date ;
+    dct:isPartOf ent:adp-2025-03-31 .
+
+ent:perceel-24504D0734-00M000-2025-09-03 a geo:Geometry , prov:Entity ;
+    p-plan:correspondsToVariable var:referentiegeometrie ;
+    dct:issued &quot;2025-09-03&quot;^^xsd:date ;
+    dct:isPartOf ent:adp-2025-09-15 ;
+    prov:wasRevisionOf ent:perceel-24504D0734-00M000-2018-12-01 .
+
+# --- De huidige afbakening en haar formule ---
+
+ent:afbakening-1-v1 a geo:Geometry , prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Afbakening van aanduidingsobject 1, versie 1&quot;@nl ;
+    p-plan:correspondsToVariable var:afbakening-origineel ;
+    prov:wasInvalidatedBy exec:selectie-1-2025-09-15 ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POLYGON ((173091.231988003 174049.97385057225, 173095.97323898383 174064.57996246478, 173108.8591519013 174061.0441936764, 173109.00910644286 174060.99718317966, 173109.0370832201 174061.13273092007, 173118.13954723 174058.38636291, 173119.7700112299 174057.89445892008, 173122.61071523 174057.03737091008, 173124.81762724 174056.37151491008, 173123.69033123992 174053.0863949101, 173123.49455523 174052.5158349101, 173122.43772384527 174049.43602870268, 173122.2656912399 174048.9347789101, 173121.75554723 174047.44825091, 173118.59772323 174038.2458189, 173118.44631616247 174038.31591967345, 173118.36681860202 174038.10053674813, 173114.83099023972 174028.3573652607, 173087.88012073652 174039.43629412368, 173091.10165324152 174049.57233541954, 173091.21366357367 174049.91739950766, 173091.231988003 174049.97385057225))&quot;^^geo:wktLiteral .
+
+# De formule (brdr: base observation) is source/brdr1.json: de bedekking van de percelen in
+# ADP 2025-03-31 door de huidige afbakening, berekend op 2025-03-31 (alignment_date) met
+# brdr 0.9.0 (brdr_version). brdr bewaart enkel de datum.
+exec:formule-1-v1 a sosa:ObservationCollection ;
+    rdfs:label &quot;Formule van afbakening 1, versie 1 (ADP 2025-03-31)&quot;@nl ;
+    sosa:hasFeatureOfInterest ent:afbakening-1-v1 ;
+    sosa:observedProperty prop:bedekking-perceel ;
+    sosa:usedProcedure step:evaluatie ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:resultTime &quot;2025-03-31&quot;^^xsd:date ;
+    sosa:hasMember exec:formule-1-v1-0692 , exec:formule-1-v1-0693 , exec:formule-1-v1-0734 .
+
+exec:formule-1-v1-0692 a sosa:Observation ;
+    p-plan:correspondsToStep step:evaluatie ;
+    sosa:hasFeatureOfInterest ent:afbakening-1-v1 ;
+    sosa:hasInputValue ent:perceel-24504D0692-00B000-2024-04-15 ;
+    sosa:hasResult [ a qudt:QuantityValue , prov:Entity ;
+        qudt:numericValue &quot;100.0&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT ] .
+exec:formule-1-v1-0693 a sosa:Observation ;
+    p-plan:correspondsToStep step:evaluatie ;
+    sosa:hasFeatureOfInterest ent:afbakening-1-v1 ;
+    sosa:hasInputValue ent:perceel-24504D0693-00B000-2024-04-15 ;
+    sosa:hasResult [ a qudt:QuantityValue , prov:Entity ;
+        qudt:numericValue &quot;100.0&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT ] .
+exec:formule-1-v1-0734 a sosa:Observation ;
+    p-plan:correspondsToStep step:evaluatie ;
+    sosa:hasFeatureOfInterest ent:afbakening-1-v1 ;
+    sosa:hasInputValue ent:perceel-24504D0734-00M000-2018-12-01 ;
+    sosa:hasResult ent:formule-1-v1-0734 .
+
+# SOSA 2023 laat leden de feature of interest van de collectie erven, maar de gegenereerde
+# SHACL ziet dat niet; daarom staat ze ook op elk lid.
+
+# Naar dit resultaat verwijzen de vergelijkingen, daarom een IRI.
+ent:formule-1-v1-0734 a qudt:QuantityValue , prov:Entity ;
+    p-plan:correspondsToVariable var:basisbedekking ;
+    qudt:numericValue &quot;27.14&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT .
+
+# --- Parameters van de alignering ---
+
+ent:relevante-afstand-1m a qudt:QuantityValue , prov:Entity ;
+    p-plan:correspondsToVariable var:relevante-afstand ;
+    qudt:numericValue &quot;1.0&quot;^^xsd:decimal ; qudt:hasUnit unit:M .
+
+ent:relevante-afstand-2m a qudt:QuantityValue , prov:Entity ;
+    p-plan:correspondsToVariable var:relevante-afstand ;
+    qudt:numericValue &quot;2.0&quot;^^xsd:decimal ; qudt:hasUnit unit:M .
+
+ent:od-strategie-snap-all-side a prov:Entity ;
+    rdfs:label &quot;Open domein aan beide zijden op de referentie snappen&quot;@nl ;
+    p-plan:correspondsToVariable var:od-strategie ;
+    rdf:value &quot;SNAP_ALL_SIDE&quot; .
+
+ent:drempel-overlap-50 a qudt:QuantityValue , prov:Entity ;
+    p-plan:correspondsToVariable var:drempel-overlap ;
+    qudt:numericValue &quot;50&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT .
+
+# --- Aligneren: één kandidaat per relevante afstand ---
+
+exec:aligneren-1-rd1 a p-plan:Activity , prov:Activity ;
+    rdfs:label &quot;Aligneren van afbakening 1 met relevante afstand 1 m&quot;@nl ;
+    p-plan:correspondsToStep step:aligneren ;
+    prov:wasAssociatedWith inst:brdr-0.9.0 ;
+    prov:used ent:afbakening-1-v1 , ent:relevante-afstand-1m , ent:od-strategie-snap-all-side ,
+        ent:drempel-overlap-50 , ent:perceel-24504D0692-00B000-2024-04-15 ,
+        ent:perceel-24504D0693-00B000-2024-04-15 , ent:perceel-24504D0734-00M000-2025-09-03 ;
+    prov:endedAtTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime .
+
+exec:aligneren-1-rd2 a p-plan:Activity , prov:Activity ;
+    rdfs:label &quot;Aligneren van afbakening 1 met relevante afstand 2 m&quot;@nl ;
+    p-plan:correspondsToStep step:aligneren ;
+    prov:wasAssociatedWith inst:brdr-0.9.0 ;
+    prov:used ent:afbakening-1-v1 , ent:relevante-afstand-2m , ent:od-strategie-snap-all-side ,
+        ent:drempel-overlap-50 , ent:perceel-24504D0692-00B000-2024-04-15 ,
+        ent:perceel-24504D0693-00B000-2024-04-15 , ent:perceel-24504D0734-00M000-2025-09-03 ;
+    prov:endedAtTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime .
+
+ent:kandidaat-1-rd1 a geo:Geometry , prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Kandidaat voor afbakening 1, relevante afstand 1 m&quot;@nl ;
+    p-plan:correspondsToVariable var:kandidaatgeometrie ;
+    prov:wasGeneratedBy exec:aligneren-1-rd1 ;
+    prov:wasDerivedFrom ent:afbakening-1-v1 ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POLYGON ((173091.23 174049.97, 173095.97 174064.58, 173108.86 174061.04, 173118.14 174058.39, 173124.82 174056.37, 173122.27 174048.93, 173118.60 174038.25, 173114.83 174028.36, 173087.88 174039.44, 173091.23 174049.97))&quot;^^geo:wktLiteral .
+
+ent:kandidaat-1-rd2 a geo:Geometry , prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Kandidaat voor afbakening 1, relevante afstand 2 m&quot;@nl ;
+    p-plan:correspondsToVariable var:kandidaatgeometrie ;
+    prov:wasGeneratedBy exec:aligneren-1-rd2 ;
+    prov:wasDerivedFrom ent:afbakening-1-v1 ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POLYGON ((173091.23 174049.97, 173095.97 174064.58, 173108.86 174061.04, 173118.14 174058.39, 173124.82 174056.37, 173122.27 174048.93, 173118.60 174038.25, 173115.31 174028.12, 173087.95 174039.22, 173091.23 174049.97))&quot;^^geo:wktLiteral .
+
+# --- Evaluatie: bedekking van de percelen in ADP 2025-09-15 door elke kandidaat ---
+
+exec:evaluatie-1-rd1 a sosa:ObservationCollection ;
+    rdfs:label &quot;Bedekking van de percelen door kandidaat rd1&quot;@nl ;
+    sosa:hasFeatureOfInterest ent:kandidaat-1-rd1 ;
+    sosa:observedProperty prop:bedekking-perceel ;
+    sosa:usedProcedure step:evaluatie ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasMember exec:evaluatie-1-rd1-0692 , exec:evaluatie-1-rd1-0693 , exec:evaluatie-1-rd1-0734 .
+
+exec:evaluatie-1-rd1-0692 a sosa:Observation ;
+    p-plan:correspondsToStep step:evaluatie ;
+    sosa:hasFeatureOfInterest ent:kandidaat-1-rd1 ;
+    sosa:hasInputValue ent:perceel-24504D0692-00B000-2024-04-15 ;
+    sosa:hasResult [ a qudt:QuantityValue , prov:Entity ;
+        qudt:numericValue &quot;100.0&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT ] .
+exec:evaluatie-1-rd1-0693 a sosa:Observation ;
+    p-plan:correspondsToStep step:evaluatie ;
+    sosa:hasFeatureOfInterest ent:kandidaat-1-rd1 ;
+    sosa:hasInputValue ent:perceel-24504D0693-00B000-2024-04-15 ;
+    sosa:hasResult [ a qudt:QuantityValue , prov:Entity ;
+        qudt:numericValue &quot;100.0&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT ] .
+exec:evaluatie-1-rd1-0734 a sosa:Observation ;
+    p-plan:correspondsToStep step:evaluatie ;
+    sosa:hasFeatureOfInterest ent:kandidaat-1-rd1 ;
+    sosa:hasInputValue ent:perceel-24504D0734-00M000-2025-09-03 ;
+    sosa:hasResult ent:bedekking-1-rd1-0734 .
+
+ent:bedekking-1-rd1-0734 a qudt:QuantityValue , prov:Entity ;
+    p-plan:correspondsToVariable var:bedekking ;
+    qudt:numericValue &quot;24.80&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT .
+
+exec:evaluatie-1-rd2 a sosa:ObservationCollection ;
+    rdfs:label &quot;Bedekking van de percelen door kandidaat rd2&quot;@nl ;
+    sosa:hasFeatureOfInterest ent:kandidaat-1-rd2 ;
+    sosa:observedProperty prop:bedekking-perceel ;
+    sosa:usedProcedure step:evaluatie ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasMember exec:evaluatie-1-rd2-0692 , exec:evaluatie-1-rd2-0693 , exec:evaluatie-1-rd2-0734 .
+
+exec:evaluatie-1-rd2-0692 a sosa:Observation ;
+    p-plan:correspondsToStep step:evaluatie ;
+    sosa:hasFeatureOfInterest ent:kandidaat-1-rd2 ;
+    sosa:hasInputValue ent:perceel-24504D0692-00B000-2024-04-15 ;
+    sosa:hasResult [ a qudt:QuantityValue , prov:Entity ;
+        qudt:numericValue &quot;100.0&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT ] .
+exec:evaluatie-1-rd2-0693 a sosa:Observation ;
+    p-plan:correspondsToStep step:evaluatie ;
+    sosa:hasFeatureOfInterest ent:kandidaat-1-rd2 ;
+    sosa:hasInputValue ent:perceel-24504D0693-00B000-2024-04-15 ;
+    sosa:hasResult [ a qudt:QuantityValue , prov:Entity ;
+        qudt:numericValue &quot;100.0&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT ] .
+exec:evaluatie-1-rd2-0734 a sosa:Observation ;
+    p-plan:correspondsToStep step:evaluatie ;
+    sosa:hasFeatureOfInterest ent:kandidaat-1-rd2 ;
+    sosa:hasInputValue ent:perceel-24504D0734-00M000-2025-09-03 ;
+    sosa:hasResult ent:bedekking-1-rd2-0734 .
+
+ent:bedekking-1-rd2-0734 a qudt:QuantityValue , prov:Entity ;
+    p-plan:correspondsToVariable var:bedekking ;
+    qudt:numericValue &quot;27.14&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT .
+
+# --- Vergelijking met de formule (afgeleide observaties, R13) ---
+
+# De twee volledig bedekte percelen (100 %) blijven bij beide kandidaten gelijk; het
+# onderscheid zit in perceel 0734, daarom zijn enkel die resultaten de inputwaarden.
+exec:vergelijking-1-rd1 a sosa:Observation ;
+    rdfs:label &quot;Vergelijking van kandidaat rd1 met de formule&quot;@nl ;
+    p-plan:correspondsToStep step:vergelijking ;
+    sosa:usedProcedure step:vergelijking ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:observedProperty prop:evaluatieklasse ;
+    sosa:hasFeatureOfInterest ent:kandidaat-1-rd1 ;
+    sosa:hasInputValue ent:bedekking-1-rd1-0734 , ent:formule-1-v1-0734 ;
+    sosa:relatedObservation exec:evaluatie-1-rd1-0734 , exec:formule-1-v1-0734 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult ent:evaluatieklasse-1-rd1 .
+
+ent:evaluatieklasse-1-rd1 a prov:Entity ;
+    p-plan:correspondsToVariable var:evaluatieklasse ;
+    rdf:value cl:to_check_no_prediction .
+
+exec:vergelijking-1-rd2 a sosa:Observation ;
+    rdfs:label &quot;Vergelijking van kandidaat rd2 met de formule&quot;@nl ;
+    p-plan:correspondsToStep step:vergelijking ;
+    sosa:usedProcedure step:vergelijking ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:observedProperty prop:evaluatieklasse ;
+    sosa:hasFeatureOfInterest ent:kandidaat-1-rd2 ;
+    sosa:hasInputValue ent:bedekking-1-rd2-0734 , ent:formule-1-v1-0734 ;
+    sosa:relatedObservation exec:evaluatie-1-rd2-0734 , exec:formule-1-v1-0734 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult ent:evaluatieklasse-1-rd2 .
+
+ent:evaluatieklasse-1-rd2 a prov:Entity ;
+    p-plan:correspondsToVariable var:evaluatieklasse ;
+    rdf:value cl:equality_by_id .
+
+# --- Selectie: de wijziging van de afbakening ---
+
+# De enige stap die de toestand van het object verandert: een sosa:Actuation op de
+# afbakening van het aanduidingsobject, door de dossierbehandelaar, twee dagen na de
+# berekening (illustratief). Kiest brdr zelf (max_predictions=1), dan is brdr de agent.
+exec:selectie-1-2025-09-15 a sosa:Actuation , p-plan:Activity ;
+    rdfs:label &quot;Keuze van kandidaat rd2 als nieuwe afbakening van aanduidingsobject 1&quot;@nl ;
+    p-plan:correspondsToStep step:selectie ;
+    sosa:usedProcedure step:selectie ;
+    sosa:hasFeatureOfInterest obj:aanduidingsobject-1 ;
+    sosa:actsOnProperty prop:afbakening ;
+    sosa:hasInputValue ent:kandidaat-1-rd1 , ent:kandidaat-1-rd2 ,
+        ent:evaluatieklasse-1-rd1 , ent:evaluatieklasse-1-rd2 ;
+    prov:wasAssociatedWith inst:dossierbehandelaar ;
+    sosa:resultTime &quot;2025-09-17T14:30:00+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult ent:afbakening-1-v2 .
+
+ent:afbakening-1-v2 a geo:Geometry , prov:Entity ;
+    rdfs:label &quot;Afbakening van aanduidingsobject 1, versie 2&quot;@nl ;
+    p-plan:correspondsToVariable var:afbakening ;
+    prov:wasRevisionOf ent:afbakening-1-v1 ;
+    prov:wasDerivedFrom ent:kandidaat-1-rd2 ;
+    prov:generatedAtTime &quot;2025-09-17T14:30:00+02:00&quot;^^xsd:dateTime ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POLYGON ((173091.23 174049.97, 173095.97 174064.58, 173108.86 174061.04, 173118.14 174058.39, 173124.82 174056.37, 173122.27 174048.93, 173118.60 174038.25, 173115.31 174028.12, 173087.95 174039.22, 173091.23 174049.97))&quot;^^geo:wktLiteral .
+</code></pre>
+</div>
+</vl-accordion-next>
+<vl-accordion-next toggle-text="alternatief/brdr_actuatie.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix plan:   &lt;https://example.org/brdr/plan/&gt; .
+@prefix var:    &lt;https://example.org/brdr/var/&gt; .
+@prefix ent:    &lt;https://example.org/brdr/ent/&gt; .
+@prefix inst:   &lt;https://example.org/brdr/inst/&gt; .
+@prefix prop:   &lt;https://example.org/brdr/prop/&gt; .
+@prefix obj:    &lt;https://example.org/brdr/object/&gt; .
+@prefix cl:     &lt;https://example.org/brdr/concept/&gt; .
+@prefix alt:    &lt;https://example.org/brdr/alternatief/&gt; .
+
+@prefix sosa:   &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix prov:   &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix p-plan: &lt;http://purl.org/net/p-plan#&gt; .
+@prefix qudt:   &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:   &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix geo:    &lt;http://www.opengis.net/ont/geosparql#&gt; .
+@prefix skos:   &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix dct:    &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd:    &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdf:    &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+# ALTERNATIEF — de lezing van brdr zelf: elke alignering is een sosa:Actuation.
+#
+# Geen herziening: dit staat naast ../brdr_herzien.ttl, waarin enkel de selectie een actuatie is.
+# Deze lezing volgt de metadata die brdr zelf schrijft (OnroerendErfgoed/brdr,
+# brdr/descriptor.py en brdr/metadata.py, met log_metadata en add_observations):
+#  - per relevante afstand een sosa:Actuation met als feature of interest het thematische object
+#    (&quot;changes&quot;: &quot;geo:hasGeometry&quot;), als resultaat de geometrie, en ssn:hasInput
+#    brdr:relevant_distance op de procedure (de processor, standaard brdr:2024:aligner2024a);
+#  - per referentiegeometrie een sosa:Observation met die geometrie als feature of interest en
+#    de kandidaat als &quot;used&quot;; per kandidaat een observatie van &quot;area_overlap_full&quot;.
+# De vergelijking (brdr Evaluator) schrijft brdr als eigenschappen, niet als observaties; ze is
+# hier gemodelleerd zoals in het hoofdmodel.
+#
+# Selectie: dezelfde twee kandidaten en dezelfde (illustratieve) waarden als het hoofdmodel.
+# Gedeelde resources houden de IRI's van het hoofdmodel (var:, ent:, inst:, prop:, obj:, cl:);
+# wat in deze lezing anders is, staat onder alt:.
+
+
+# *********************************************
+# PLANNING
+# *********************************************
+
+alt:plan-heraligneren a p-plan:Plan , sosa:Procedure ;
+    rdfs:label &quot;Heraligneren van een afbakening (lezing van brdr)&quot;@nl ;
+    rdfs:seeAlso &lt;https://github.com/OnroerendErfgoed/brdr&gt; .
+
+# Aligneren is hier een actuerende procedure: de processor van brdr.
+alt:step-aligneren a p-plan:Step , sosa:ActuatingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Aligneren van de afbakening op de referentiepercelen (brdr AlignerGeometryProcessor, 2024:aligner2024a)&quot;@nl ;
+    p-plan:isStepOfPlan alt:plan-heraligneren ;
+    sosa:hasInput var:relevante-afstand ;
+    sosa:hasOutput var:kandidaatgeometrie .
+
+# Het perceel is het studieobject, de kandidaat de inputwaarde.
+alt:step-evaluatie a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Overlap van een kandidaat met een referentiegeometrie (brdr: observation_procedure_area_overlap_percentage, …_full)&quot;@nl ;
+    p-plan:isStepOfPlan alt:plan-heraligneren ;
+    p-plan:isPrecededBy alt:step-aligneren ;
+    sosa:hasInput var:kandidaatgeometrie ;
+    sosa:hasOutput var:bedekking .
+
+alt:step-vergelijking a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Vergelijking van de bedekkingen van een kandidaat met de formule (brdr Evaluator)&quot;@nl ;
+    p-plan:isStepOfPlan alt:plan-heraligneren ;
+    p-plan:isPrecededBy alt:step-evaluatie ;
+    sosa:hasInput var:bedekking , var:basisbedekking ;
+    sosa:hasOutput var:evaluatieklasse .
+
+# De keuze genereert geen nieuwe geometrie meer: ze maakt één voorgestelde wijziging geldig.
+alt:step-selectie a p-plan:Step ;
+    rdfs:label &quot;Keuze van één kandidaat als geldende afbakening&quot;@nl ;
+    p-plan:isStepOfPlan alt:plan-heraligneren ;
+    p-plan:isPrecededBy alt:step-vergelijking .
+
+var:relevante-afstand a p-plan:Variable ;
+    rdfs:label &quot;Relevante afstand (brdr: relevant_distance), in meter&quot;@nl ;
+    p-plan:isVariableOfPlan alt:plan-heraligneren ;
+    p-plan:isInputVarOf alt:step-aligneren .
+
+var:kandidaatgeometrie a p-plan:Variable ;
+    rdfs:label &quot;Kandidaat voor de nieuwe afbakening (brdr: prediction)&quot;@nl ;
+    p-plan:isVariableOfPlan alt:plan-heraligneren ;
+    p-plan:isOutputVarOf alt:step-aligneren ;
+    p-plan:isInputVarOf alt:step-evaluatie .
+
+var:bedekking a p-plan:Variable ;
+    rdfs:label &quot;Bedekking van een referentieperceel, in procent&quot;@nl ;
+    p-plan:isVariableOfPlan alt:plan-heraligneren ;
+    p-plan:isOutputVarOf alt:step-evaluatie ;
+    p-plan:isInputVarOf alt:step-vergelijking .
+
+var:basisbedekking a p-plan:Variable ;
+    rdfs:label &quot;Bedekking van een referentieperceel door de huidige afbakening (brdr: base observation, de formule)&quot;@nl ;
+    p-plan:isVariableOfPlan alt:plan-heraligneren ;
+    p-plan:isInputVarOf alt:step-vergelijking .
+
+var:evaluatieklasse a p-plan:Variable ;
+    rdfs:label &quot;Evaluatieklasse van een kandidaat (brdr: evaluation)&quot;@nl ;
+    p-plan:isVariableOfPlan alt:plan-heraligneren ;
+    p-plan:isOutputVarOf alt:step-vergelijking .
+
+
+# *********************************************
+# CODELIJST (gedeeld, enkel de gebruikte begrippen)
+# *********************************************
+
+cl:evaluatie a skos:ConceptScheme ;
+    skos:prefLabel &quot;Evaluatieklasse van een brdr-kandidaat&quot;@nl .
+cl:equality_by_id a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;equality_by_id&quot; ;
+    skos:prefLabel &quot;gelijk op perceelidentificatie&quot;@nl .
+cl:to_check_no_prediction a skos:Concept ; skos:inScheme cl:evaluatie ;
+    skos:notation &quot;to_check_no_prediction&quot; ;
+    skos:prefLabel &quot;te controleren: geen overeenkomende kandidaat&quot;@nl .
+
+
+# *********************************************
+# DEPLOYMENT
+# *********************************************
+
+# brdr bestaat hier uit twee systemen: de processor die aligneert (actuator) en de
+# component die waarneemt (sensor). brdr zelf geeft de sensor per run een nieuwe UUID.
+inst:brdr-0.9.0 a sosa:Sensor , sosa:System , prov:SoftwareAgent ;
+    rdfs:label &quot;brdr 0.9.0 (Python-bibliotheek van Onroerend Erfgoed en Athumi)&quot;@nl ;
+    sosa:implements alt:step-evaluatie , alt:step-vergelijking ;
+    sosa:hasSubSystem alt:brdr-0.9.0-aligner ;
+    rdfs:seeAlso &lt;https://github.com/OnroerendErfgoed/brdr&gt; .
+
+alt:brdr-0.9.0-aligner a sosa:Actuator , sosa:System , prov:SoftwareAgent ;
+    rdfs:label &quot;brdr 0.9.0, AlignerGeometryProcessor&quot;@nl ;
+    sosa:implements alt:step-aligneren .
+
+inst:dossierbehandelaar a prov:Person , prov:Agent ;
+    rdfs:label &quot;Dossierbehandelaar van Onroerend Erfgoed (illustratief)&quot;@nl .
+
+inst:onroerend-erfgoed a prov:Organization , prov:Agent ;
+    rdfs:label &quot;Agentschap Onroerend Erfgoed&quot;@nl .
+
+obj:aanduidingsobject-1 a geo:Feature , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Aanduidingsobject 1 (beschermd monument, illustratief)&quot;@nl ;
+    geo:hasGeometry alt:kandidaat-1-rd2 .
+
+alt:heralignering-adp-2025-09-15 a sosa:Deployment , prov:Activity ;
+    rdfs:label &quot;Heralignering van de aanduidingsobjecten op GRB-ADP versie 2025-09-15 (lezing van brdr)&quot;@nl ;
+    sosa:deployedSystem inst:brdr-0.9.0 , alt:brdr-0.9.0-aligner ;
+    sosa:hasFeatureOfInterest obj:aanduidingsobject-1 ;
+    prov:used ent:adp-2025-09-15 ;
+    prov:wasAssociatedWith inst:onroerend-erfgoed ;
+    prov:qualifiedAssociation [ a prov:Association ;
+        prov:agent inst:onroerend-erfgoed ;
+        prov:hadPlan alt:plan-heraligneren
+    ] .
+
+
+# *********************************************
+# PROPERTIES
+# *********************************************
+
+prop:afbakening a sosa:Property ;
+    rdfs:label &quot;Afbakening (geometrie) van een aanduidingsobject&quot;@nl .
+
+prop:bedekking-perceel a sosa:Property ;
+    rdfs:label &quot;Bedekking van een referentieperceel door een geometrie (brdr: area_overlap_percentage)&quot;@nl .
+
+prop:evaluatieklasse a sosa:Property ;
+    rdfs:label &quot;Overeenkomst van een kandidaat met de formule van de huidige afbakening (brdr: evaluation)&quot;@nl .
+
+alt:volledig-bedekt a sosa:Property ;
+    rdfs:label &quot;Alle overlappende referentiepercelen volledig bedekt (brdr: area_overlap_full)&quot;@nl .
+
+
+# *********************************************
+# EXECUTION
+# *********************************************
+
+# --- Referentiedata (gedeeld) ---
+
+ent:adp-2025-03-31 a prov:Entity ;
+    rdfs:label &quot;GRB, administratieve percelen (ADP), versie 2025-03-31&quot;@nl ;
+    dct:issued &quot;2025-03-31&quot;^^xsd:date .
+
+ent:adp-2025-09-15 a prov:Entity ;
+    rdfs:label &quot;GRB, administratieve percelen (ADP), versie 2025-09-15&quot;@nl ;
+    dct:issued &quot;2025-09-15&quot;^^xsd:date ;
+    prov:wasRevisionOf ent:adp-2025-03-31 .
+
+# In deze lezing zijn de perceelgeometrieën het studieobject van de evaluatie.
+ent:perceel-24504D0692-00B000-2024-04-15 a geo:Geometry , prov:Entity , sosa:FeatureOfInterest ;
+    dct:issued &quot;2024-04-15&quot;^^xsd:date ;
+    dct:isPartOf ent:adp-2025-03-31 , ent:adp-2025-09-15 .
+
+ent:perceel-24504D0693-00B000-2024-04-15 a geo:Geometry , prov:Entity , sosa:FeatureOfInterest ;
+    dct:issued &quot;2024-04-15&quot;^^xsd:date ;
+    dct:isPartOf ent:adp-2025-03-31 , ent:adp-2025-09-15 .
+
+ent:perceel-24504D0734-00M000-2018-12-01 a geo:Geometry , prov:Entity , sosa:FeatureOfInterest ;
+    dct:issued &quot;2018-12-01&quot;^^xsd:date ;
+    dct:isPartOf ent:adp-2025-03-31 .
+
+ent:perceel-24504D0734-00M000-2025-09-03 a geo:Geometry , prov:Entity , sosa:FeatureOfInterest ;
+    dct:issued &quot;2025-09-03&quot;^^xsd:date ;
+    dct:isPartOf ent:adp-2025-09-15 ;
+    prov:wasRevisionOf ent:perceel-24504D0734-00M000-2018-12-01 .
+
+# --- De huidige afbakening (gedeeld) ---
+
+ent:afbakening-1-v1 a geo:Geometry , prov:Entity ;
+    rdfs:label &quot;Afbakening van aanduidingsobject 1, versie 1&quot;@nl ;
+    prov:wasInvalidatedBy alt:selectie-1-2025-09-15 ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POLYGON ((173091.231988003 174049.97385057225, 173095.97323898383 174064.57996246478, 173108.8591519013 174061.0441936764, 173109.00910644286 174060.99718317966, 173109.0370832201 174061.13273092007, 173118.13954723 174058.38636291, 173119.7700112299 174057.89445892008, 173122.61071523 174057.03737091008, 173124.81762724 174056.37151491008, 173123.69033123992 174053.0863949101, 173123.49455523 174052.5158349101, 173122.43772384527 174049.43602870268, 173122.2656912399 174048.9347789101, 173121.75554723 174047.44825091, 173118.59772323 174038.2458189, 173118.44631616247 174038.31591967345, 173118.36681860202 174038.10053674813, 173114.83099023972 174028.3573652607, 173087.88012073652 174039.43629412368, 173091.10165324152 174049.57233541954, 173091.21366357367 174049.91739950766, 173091.231988003 174049.97385057225))&quot;^^geo:wktLiteral .
+
+# De formule (source/brdr1.json: brdr 0.9.0, 2025-03-31), met de perceelgeometrie van
+# ADP 2025-03-31 als studieobject.
+alt:formule-1-v1-0734 a sosa:Observation ;
+    p-plan:correspondsToStep alt:step-evaluatie ;
+    sosa:observedProperty prop:bedekking-perceel ;
+    sosa:hasFeatureOfInterest ent:perceel-24504D0734-00M000-2018-12-01 ;
+    sosa:usedProcedure alt:step-evaluatie ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:hasInputValue ent:afbakening-1-v1 ;
+    sosa:resultTime &quot;2025-03-31&quot;^^xsd:date ;
+    sosa:hasResult alt:formule-1-v1-0734-resultaat .
+
+alt:formule-1-v1-0734-resultaat a qudt:QuantityValue , prov:Entity ;
+    p-plan:correspondsToVariable var:basisbedekking ;
+    qudt:numericValue &quot;27.14&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT .
+
+# --- Parameters (gedeeld) ---
+
+ent:relevante-afstand-1m a qudt:QuantityValue , prov:Entity ;
+    p-plan:correspondsToVariable var:relevante-afstand ;
+    qudt:numericValue &quot;1.0&quot;^^xsd:decimal ; qudt:hasUnit unit:M .
+
+ent:relevante-afstand-2m a qudt:QuantityValue , prov:Entity ;
+    p-plan:correspondsToVariable var:relevante-afstand ;
+    qudt:numericValue &quot;2.0&quot;^^xsd:decimal ; qudt:hasUnit unit:M .
+
+ent:od-strategie-snap-all-side a prov:Entity ;
+    rdfs:label &quot;Open domein aan beide zijden op de referentie snappen&quot;@nl ;
+    rdf:value &quot;SNAP_ALL_SIDE&quot; .
+
+ent:drempel-overlap-50 a qudt:QuantityValue , prov:Entity ;
+    qudt:numericValue &quot;50&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT .
+
+# --- Aligneren: een actuatie per relevante afstand ---
+
+# Beide actuaties werken in op dezelfde eigenschap van hetzelfde object, op hetzelfde moment,
+# met een ander resultaat. Welke wijziging geldt, zegt pas de selectie.
+alt:aligneren-1-rd1 a sosa:Actuation , p-plan:Activity ;
+    rdfs:label &quot;Aligneren van aanduidingsobject 1 met relevante afstand 1 m&quot;@nl ;
+    p-plan:correspondsToStep alt:step-aligneren ;
+    sosa:usedProcedure alt:step-aligneren ;
+    sosa:madeByActuator alt:brdr-0.9.0-aligner ;
+    sosa:hasFeatureOfInterest obj:aanduidingsobject-1 ;
+    sosa:actsOnProperty prop:afbakening ;
+    sosa:hasInputValue ent:relevante-afstand-1m ;
+    prov:used ent:afbakening-1-v1 , ent:od-strategie-snap-all-side , ent:drempel-overlap-50 ,
+        ent:perceel-24504D0692-00B000-2024-04-15 , ent:perceel-24504D0693-00B000-2024-04-15 ,
+        ent:perceel-24504D0734-00M000-2025-09-03 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult alt:kandidaat-1-rd1 .
+
+alt:aligneren-1-rd2 a sosa:Actuation , p-plan:Activity ;
+    rdfs:label &quot;Aligneren van aanduidingsobject 1 met relevante afstand 2 m&quot;@nl ;
+    p-plan:correspondsToStep alt:step-aligneren ;
+    sosa:usedProcedure alt:step-aligneren ;
+    sosa:madeByActuator alt:brdr-0.9.0-aligner ;
+    sosa:hasFeatureOfInterest obj:aanduidingsobject-1 ;
+    sosa:actsOnProperty prop:afbakening ;
+    sosa:hasInputValue ent:relevante-afstand-2m ;
+    prov:used ent:afbakening-1-v1 , ent:od-strategie-snap-all-side , ent:drempel-overlap-50 ,
+        ent:perceel-24504D0692-00B000-2024-04-15 , ent:perceel-24504D0693-00B000-2024-04-15 ,
+        ent:perceel-24504D0734-00M000-2025-09-03 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult alt:kandidaat-1-rd2 .
+
+# brdr geeft het resultaat een urn:uuid uit de hash van de geometrie (urn_from_geom):
+# deterministisch, dus een stabiele IRI (R10). Hier een leesbare IRI.
+alt:kandidaat-1-rd1 a geo:Geometry , prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Voorgestelde afbakening van aanduidingsobject 1, relevante afstand 1 m&quot;@nl ;
+    p-plan:correspondsToVariable var:kandidaatgeometrie ;
+    prov:wasDerivedFrom ent:afbakening-1-v1 ;
+    prov:wasInvalidatedBy alt:selectie-1-2025-09-15 ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POLYGON ((173091.23 174049.97, 173095.97 174064.58, 173108.86 174061.04, 173118.14 174058.39, 173124.82 174056.37, 173122.27 174048.93, 173118.60 174038.25, 173114.83 174028.36, 173087.88 174039.44, 173091.23 174049.97))&quot;^^geo:wktLiteral .
+
+# De gekozen kandidaat is zelf de nieuwe afbakening: geen aparte versie.
+alt:kandidaat-1-rd2 a geo:Geometry , prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Afbakening van aanduidingsobject 1, relevante afstand 2 m (gekozen)&quot;@nl ;
+    p-plan:correspondsToVariable var:kandidaatgeometrie ;
+    prov:wasDerivedFrom ent:afbakening-1-v1 ;
+    prov:wasRevisionOf ent:afbakening-1-v1 ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POLYGON ((173091.23 174049.97, 173095.97 174064.58, 173108.86 174061.04, 173118.14 174058.39, 173124.82 174056.37, 173122.27 174048.93, 173118.60 174038.25, 173115.31 174028.12, 173087.95 174039.22, 173091.23 174049.97))&quot;^^geo:wktLiteral .
+
+# --- Evaluatie: het perceel als studieobject ---
+
+# Enkel perceel 0734 uitgeschreven; 0692 en 0693 (100 %) volgen hetzelfde patroon.
+alt:evaluatie-1-rd1-0734 a sosa:Observation ;
+    p-plan:correspondsToStep alt:step-evaluatie ;
+    sosa:observedProperty prop:bedekking-perceel ;
+    sosa:hasFeatureOfInterest ent:perceel-24504D0734-00M000-2025-09-03 ;
+    sosa:usedProcedure alt:step-evaluatie ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:hasInputValue alt:kandidaat-1-rd1 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult alt:bedekking-1-rd1-0734 .
+
+alt:bedekking-1-rd1-0734 a qudt:QuantityValue , prov:Entity ;
+    p-plan:correspondsToVariable var:bedekking ;
+    qudt:numericValue &quot;24.80&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT .
+
+alt:evaluatie-1-rd2-0734 a sosa:Observation ;
+    p-plan:correspondsToStep alt:step-evaluatie ;
+    sosa:observedProperty prop:bedekking-perceel ;
+    sosa:hasFeatureOfInterest ent:perceel-24504D0734-00M000-2025-09-03 ;
+    sosa:usedProcedure alt:step-evaluatie ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:hasInputValue alt:kandidaat-1-rd2 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult alt:bedekking-1-rd2-0734 .
+
+alt:bedekking-1-rd2-0734 a qudt:QuantityValue , prov:Entity ;
+    p-plan:correspondsToVariable var:bedekking ;
+    qudt:numericValue &quot;27.14&quot;^^xsd:decimal ; qudt:hasUnit unit:PERCENT .
+
+# &quot;full&quot; gaat bij brdr over de kandidaat, niet over een perceel: een ander studieobject in
+# dezelfde evaluatie.
+alt:volledig-1-rd1 a sosa:Observation ;
+    p-plan:correspondsToStep alt:step-evaluatie ;
+    sosa:observedProperty alt:volledig-bedekt ;
+    sosa:hasFeatureOfInterest alt:kandidaat-1-rd1 ;
+    sosa:usedProcedure alt:step-evaluatie ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasSimpleResult false .
+
+alt:volledig-1-rd2 a sosa:Observation ;
+    p-plan:correspondsToStep alt:step-evaluatie ;
+    sosa:observedProperty alt:volledig-bedekt ;
+    sosa:hasFeatureOfInterest alt:kandidaat-1-rd2 ;
+    sosa:usedProcedure alt:step-evaluatie ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasSimpleResult false .
+
+# --- Vergelijking met de formule (zoals in het hoofdmodel) ---
+
+alt:vergelijking-1-rd1 a sosa:Observation ;
+    p-plan:correspondsToStep alt:step-vergelijking ;
+    sosa:usedProcedure alt:step-vergelijking ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:observedProperty prop:evaluatieklasse ;
+    sosa:hasFeatureOfInterest alt:kandidaat-1-rd1 ;
+    sosa:hasInputValue alt:bedekking-1-rd1-0734 , alt:formule-1-v1-0734-resultaat ;
+    sosa:relatedObservation alt:evaluatie-1-rd1-0734 , alt:formule-1-v1-0734 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult alt:evaluatieklasse-1-rd1 .
+
+alt:evaluatieklasse-1-rd1 a prov:Entity ;
+    p-plan:correspondsToVariable var:evaluatieklasse ;
+    rdf:value cl:to_check_no_prediction .
+
+alt:vergelijking-1-rd2 a sosa:Observation ;
+    p-plan:correspondsToStep alt:step-vergelijking ;
+    sosa:usedProcedure alt:step-vergelijking ;
+    sosa:madeBySensor inst:brdr-0.9.0 ;
+    sosa:observedProperty prop:evaluatieklasse ;
+    sosa:hasFeatureOfInterest alt:kandidaat-1-rd2 ;
+    sosa:hasInputValue alt:bedekking-1-rd2-0734 , alt:formule-1-v1-0734-resultaat ;
+    sosa:relatedObservation alt:evaluatie-1-rd2-0734 , alt:formule-1-v1-0734 ;
+    sosa:resultTime &quot;2025-09-15T10:00:12+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult alt:evaluatieklasse-1-rd2 .
+
+alt:evaluatieklasse-1-rd2 a prov:Entity ;
+    p-plan:correspondsToVariable var:evaluatieklasse ;
+    rdf:value cl:equality_by_id .
+
+# --- Selectie: een PROV-activiteit die één voorstel geldig maakt ---
+
+# Ze genereert niets: ze maakt de vorige afbakening en de niet gekozen kandidaat ongeldig
+# (prov:wasInvalidatedBy hierboven); het object krijgt de gekozen kandidaat als geometrie.
+alt:selectie-1-2025-09-15 a p-plan:Activity , prov:Activity ;
+    rdfs:label &quot;Keuze van kandidaat rd2 als geldende afbakening van aanduidingsobject 1&quot;@nl ;
+    p-plan:correspondsToStep alt:step-selectie ;
+    prov:used alt:kandidaat-1-rd1 , alt:kandidaat-1-rd2 ,
+        alt:evaluatieklasse-1-rd1 , alt:evaluatieklasse-1-rd2 ;
+    prov:wasAssociatedWith inst:dossierbehandelaar ;
+    prov:endedAtTime &quot;2025-09-17T14:30:00+02:00&quot;^^xsd:dateTime .
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/brdr.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

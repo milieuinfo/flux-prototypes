@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elektrisch raam · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html" active>Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Elektrisch raam">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>De automatische raambesturing van zaal 01.16 in het Herman Teirlinckgebouw: vier sensoren, een
+afgeleide waarneming en een actuatie.</em></p>
+</vl-typography>
+<vl-table aria-label="Elektrisch raam" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>gebouwbeheer, Herman Teirlinckgebouw (Brussel)</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>drielaags</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>illustratief, op basis van de beschrijving van de raamautomatisering</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/elektrisch-raam/README.md">README</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/elektrisch-raam/bespreking.md">bespreking</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="het-proces" no-space-bottom>Het proces</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ol>
+<li>Vier stappen meten: temperatuur, windsnelheid (aan de gevel), lichtintensiteit, regen.</li>
+<li>Een afgeleide waarneming berekent de afwijking van de temperatuur tegenover 20 °C.</li>
+<li>Een actuatie bepaalt de raamstand uit de afwijking en de andere drie metingen.</li>
+</ol>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Drielaags</strong>: vijf procedures met een gegevensstroom, herbruikbaar in andere zalen
+(<a href="../regels/r04.html">R4</a>).</li>
+<li><strong>Elke sensor implementeert één stap</strong>, die tegelijk <code>p-plan:Step</code> en <code>sosa:Procedure</code> is.</li>
+<li><strong>De besturingseenheid is een sensor</strong> voor de afgeleide waarneming: ze bepaalt een waarde
+(de afwijking) uit andere waarden.</li>
+<li><strong>Benoemde resultaten</strong> met <code>p-plan:correspondsToVariable</code>, zodat ze extern aanspreekbaar zijn
+en de volgende stap ernaar kan verwijzen (<a href="../regels/r03.html">R3</a>).</li>
+<li><strong>Het regenresultaat zonder QUDT</strong>: een ja/nee-waarde heeft geen eenheid.</li>
+<li><strong>Gedeelde infrastructuur</strong> krijgt een eigen prefix: <code>htg:</code> voor het Herman Teirlinckgebouw.</li>
+<li><strong>Inputwaarden</strong>: de afgeleide waarneming en de actuatie verwijzen met <code>sosa:hasInputValue</code> naar
+de resultaten die hun inputvariabelen invullen; de stappen declareren die variabelen met
+<code>sosa:hasInput</code> (<a href="../regels/r13.html">R13</a>).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart RL
+
+subgraph PLANNING[&quot;PLANNING&quot;]
+    Plan[&quot;plan:raambesturing\na p-plan:Plan&quot;]
+    StapTemp[&quot;step:temp-meting\na p-plan:Step\nsosa:ObservingProcedure&quot;]
+    StapWind[&quot;step:wind-meting\na p-plan:Step\nsosa:ObservingProcedure&quot;]
+    StapLicht[&quot;step:licht-meting\na p-plan:Step\nsosa:ObservingProcedure&quot;]
+    StapRegen[&quot;step:regen-detectie\na p-plan:Step\nsosa:ObservingProcedure&quot;]
+    StapAfw[&quot;step:afwijking-berekening\na p-plan:Step\nsosa:ObservingProcedure&quot;]
+    StapRaam[&quot;step:raam-stand-bepaling\na p-plan:Step\nsosa:ActuatingProcedure&quot;]
+    VarTemp[&quot;var:temperatuur\na p-plan:Variable&quot;]
+    VarWind[&quot;var:windsnelheid\na p-plan:Variable&quot;]
+    VarLicht[&quot;var:lichtintensiteit\na p-plan:Variable&quot;]
+    VarRegen[&quot;var:regen-aanwezigheid\na p-plan:Variable&quot;]
+    VarAfw[&quot;var:temp-afwijking\na p-plan:Variable&quot;]
+    VarRaamStand[&quot;var:raam-stand\na p-plan:Variable&quot;]
+end
+
+subgraph DEPLOYMENT[&quot;DEPLOYMENT&quot;]
+    Gebouw[&quot;htg:gebouw-herman-teirlinck\na sosa:Platform&quot;]
+    Zaal[&quot;htg:zaal-0116\na sosa:Platform\nsosa:FeatureOfInterest&quot;]
+    Gevel[&quot;htg:gevel\na sosa:Platform&quot;]
+    Buitenomgeving[&quot;htg:buitenomgeving\na sosa:FeatureOfInterest&quot;]
+    Raam[&quot;htg:raam-zaal-0116\na sosa:FeatureOfInterest&quot;]
+    PropTemp[&quot;prop:binnentemperatuur\na sosa:Property&quot;]
+    PropWind[&quot;prop:windsnelheid\na sosa:Property&quot;]
+    PropLicht[&quot;prop:lichtintensiteit\na sosa:Property&quot;]
+    PropRegen[&quot;prop:regen-aanwezigheid\na sosa:Property&quot;]
+    PropAfw[&quot;prop:temp-afwijking\na sosa:Property&quot;]
+    PropRaam[&quot;prop:raam-stand\na sosa:Property&quot;]
+    Thermo[&quot;inst:thermometer-01\na sosa:Sensor&quot;]
+    WindM[&quot;inst:windmeter-01\na sosa:Sensor&quot;]
+    LichtM[&quot;inst:lichtmeter-01\na sosa:Sensor&quot;]
+    RegenS[&quot;inst:regensensor-01\na sosa:Sensor&quot;]
+    Besturing[&quot;inst:besturings-eenheid\na sosa:Sensor&quot;]
+    RaamOpener[&quot;inst:raam-opener-01\na sosa:Actuator&quot;]
+end
+
+subgraph EXECUTION[&quot;EXECUTION&quot;]
+    TempObs[&quot;exec:temp-obs-20250427\na sosa:Observation&quot;]
+    WindObs[&quot;exec:wind-obs-20250427\na sosa:Observation&quot;]
+    LichtObs[&quot;exec:licht-obs-20250427\na sosa:Observation&quot;]
+    RegenObs[&quot;exec:regen-obs-20250427\na sosa:Observation&quot;]
+    ResultTemp[&quot;ent:result-temp-20250427\n22.3 °C&quot;]
+    ResultWind[&quot;ent:result-wind-20250427\n3.5 m/s&quot;]
+    ResultLicht[&quot;ent:result-licht-20250427\n450 lux&quot;]
+    ResultRegen[&quot;ent:result-regen-20250427\nfalse&quot;]
+    subgraph DERIVATION[&quot;DERIVATION&quot;]
+        AfwObs[&quot;exec:afwijking-obs-20250427\na sosa:Observation&quot;]
+        ResultAfw[&quot;ent:result-afwijking-20250427\n+2.3 °C&quot;]
+        RaamAct[&quot;exec:raam-actuatie-20250427\na sosa:Actuation&quot;]
+        ResultRaam[&quot;ent:result-raam-stand-20250427\n45 %&quot;]
+    end
+end
+
+%% Stijlen subgrafen
+style PLANNING fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style DEPLOYMENT fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style EXECUTION fill:#e7a3be,stroke:#2E5C8A,color:#000
+style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+
+%% Stijlen planning-nodes
+style Plan fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapTemp fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapWind fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapLicht fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapRegen fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapAfw fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapRaam fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style VarTemp fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarWind fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarLicht fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarRegen fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarAfw fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarRaamStand fill:#fe7130,stroke:#2E5C8A,color:#000
+
+%% Stijlen deployment-nodes
+style Gebouw fill:#60c4e4,stroke:#2E5C8A,color:#000
+style Zaal fill:#60c4e4,stroke:#2E5C8A,color:#000
+style Gevel fill:#60c4e4,stroke:#2E5C8A,color:#000
+style Buitenomgeving fill:#60c4e4,stroke:#2E5C8A,color:#000
+style Raam fill:#60c4e4,stroke:#2E5C8A,color:#000
+style PropTemp fill:#fe7130,stroke:#2E5C8A,color:#000
+style PropWind fill:#fe7130,stroke:#2E5C8A,color:#000
+style PropLicht fill:#fe7130,stroke:#2E5C8A,color:#000
+style PropRegen fill:#fe7130,stroke:#2E5C8A,color:#000
+style PropAfw fill:#fe7130,stroke:#2E5C8A,color:#000
+style PropRaam fill:#fe7130,stroke:#2E5C8A,color:#000
+style Thermo fill:#60c4e4,stroke:#2E5C8A,color:#000
+style WindM fill:#60c4e4,stroke:#2E5C8A,color:#000
+style LichtM fill:#60c4e4,stroke:#2E5C8A,color:#000
+style RegenS fill:#60c4e4,stroke:#2E5C8A,color:#000
+style Besturing fill:#60c4e4,stroke:#2E5C8A,color:#000
+style RaamOpener fill:#60c4e4,stroke:#2E5C8A,color:#000
+
+%% Stijlen execution-nodes
+style TempObs fill:#e54b89,stroke:#2E5C8A,color:#fff
+style WindObs fill:#e54b89,stroke:#2E5C8A,color:#fff
+style LichtObs fill:#e54b89,stroke:#2E5C8A,color:#fff
+style RegenObs fill:#e54b89,stroke:#2E5C8A,color:#fff
+style ResultTemp fill:#f8b622,stroke:#2E5C8A,color:#000
+style ResultWind fill:#f8b622,stroke:#2E5C8A,color:#000
+style ResultLicht fill:#f8b622,stroke:#2E5C8A,color:#000
+style ResultRegen fill:#f8b622,stroke:#2E5C8A,color:#000
+style AfwObs fill:#e54b89,stroke:#2E5C8A,color:#fff
+style ResultAfw fill:#f8b622,stroke:#2E5C8A,color:#000
+style RaamAct fill:#e54b89,stroke:#2E5C8A,color:#fff
+style ResultRaam fill:#f8b622,stroke:#2E5C8A,color:#000
+
+%% Planning-relaties
+StapTemp --&gt;|isStepOfPlan| Plan
+StapWind --&gt;|isStepOfPlan| Plan
+StapLicht --&gt;|isStepOfPlan| Plan
+StapRegen --&gt;|isStepOfPlan| Plan
+StapAfw --&gt;|isStepOfPlan| Plan
+StapRaam --&gt;|isStepOfPlan| Plan
+StapAfw -.-&gt;|isPrecededBy| StapTemp
+StapRaam -.-&gt;|isPrecededBy| StapAfw
+StapRaam -.-&gt;|isPrecededBy| StapWind
+StapRaam -.-&gt;|isPrecededBy| StapLicht
+StapRaam -.-&gt;|isPrecededBy| StapRegen
+VarTemp --&gt;|isOutputVarOf| StapTemp
+VarTemp -.-&gt;|isInputVarOf| StapAfw
+VarWind --&gt;|isOutputVarOf| StapWind
+VarWind -.-&gt;|isInputVarOf| StapRaam
+VarLicht --&gt;|isOutputVarOf| StapLicht
+VarLicht -.-&gt;|isInputVarOf| StapRaam
+VarRegen --&gt;|isOutputVarOf| StapRegen
+VarRegen -.-&gt;|isInputVarOf| StapRaam
+VarAfw --&gt;|isOutputVarOf| StapAfw
+VarAfw -.-&gt;|isInputVarOf| StapRaam
+VarRaamStand --&gt;|isOutputVarOf| StapRaam
+
+%% Deployment-relaties
+Zaal --&gt;|isHostedBy| Gebouw
+Gevel --&gt;|isHostedBy| Gebouw
+Thermo --&gt;|isHostedBy| Zaal
+RaamOpener --&gt;|isHostedBy| Zaal
+WindM --&gt;|isHostedBy| Gevel
+LichtM --&gt;|isHostedBy| Gevel
+RegenS --&gt;|isHostedBy| Gevel
+Besturing --&gt;|isHostedBy| Gebouw
+Zaal --&gt;|hasProperty| PropTemp
+Buitenomgeving --&gt;|hasProperty| PropWind
+Buitenomgeving --&gt;|hasProperty| PropLicht
+Buitenomgeving --&gt;|hasProperty| PropRegen
+Raam --&gt;|hasProperty| PropRaam
+Thermo --&gt;|implements| StapTemp
+WindM --&gt;|implements| StapWind
+LichtM --&gt;|implements| StapLicht
+RegenS --&gt;|implements| StapRegen
+Besturing --&gt;|implements| StapAfw
+RaamOpener --&gt;|implements| StapRaam
+
+%% Execution-relaties (observations → steps)
+TempObs --&gt;|correspondsToStep| StapTemp
+WindObs --&gt;|correspondsToStep| StapWind
+LichtObs --&gt;|correspondsToStep| StapLicht
+RegenObs --&gt;|correspondsToStep| StapRegen
+AfwObs --&gt;|correspondsToStep| StapAfw
+RaamAct --&gt;|correspondsToStep| StapRaam
+
+%% Execution-relaties (observations → sensors)
+TempObs --&gt;|madeBySensor| Thermo
+WindObs --&gt;|madeBySensor| WindM
+LichtObs --&gt;|madeBySensor| LichtM
+RegenObs --&gt;|madeBySensor| RegenS
+AfwObs --&gt;|madeBySensor| Besturing
+RaamAct --&gt;|madeByActuator| RaamOpener
+
+%% Execution-relaties (observations → properties)
+TempObs --&gt;|observedProperty| PropTemp
+WindObs --&gt;|observedProperty| PropWind
+LichtObs --&gt;|observedProperty| PropLicht
+RegenObs --&gt;|observedProperty| PropRegen
+AfwObs --&gt;|observedProperty| PropAfw
+RaamAct --&gt;|actsOnProperty| PropRaam
+
+%% Execution-relaties (observations → features of interest)
+TempObs --&gt;|hasFeatureOfInterest| Zaal
+WindObs --&gt;|hasFeatureOfInterest| Buitenomgeving
+LichtObs --&gt;|hasFeatureOfInterest| Buitenomgeving
+RegenObs --&gt;|hasFeatureOfInterest| Buitenomgeving
+AfwObs --&gt;|hasFeatureOfInterest| Zaal
+RaamAct --&gt;|hasFeatureOfInterest| Raam
+
+%% Execution-relaties (observations → results)
+TempObs --&gt;|hasResult| ResultTemp
+WindObs --&gt;|hasResult| ResultWind
+LichtObs --&gt;|hasResult| ResultLicht
+RegenObs --&gt;|hasResult| ResultRegen
+AfwObs --&gt;|hasResult| ResultAfw
+RaamAct --&gt;|hasResult| ResultRaam
+
+%% Derivation-relaties
+AfwObs --&gt;|sosa:hasInputValue| ResultTemp
+RaamAct --&gt;|sosa:hasInputValue| ResultAfw
+RaamAct --&gt;|sosa:hasInputValue| ResultWind
+RaamAct --&gt;|sosa:hasInputValue| ResultLicht
+RaamAct --&gt;|sosa:hasInputValue| ResultRegen
+
+%% Result → variable
+ResultTemp --&gt;|correspondsToVariable| VarTemp
+ResultWind --&gt;|correspondsToVariable| VarWind
+ResultLicht --&gt;|correspondsToVariable| VarLicht
+ResultRegen --&gt;|correspondsToVariable| VarRegen
+ResultAfw --&gt;|correspondsToVariable| VarAfw
+ResultRaam --&gt;|correspondsToVariable| VarRaamStand
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="elektrisch-raam.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix plan:   &lt;https://example.org/elektrisch-raam/plan/&gt; .
+@prefix step:   &lt;https://example.org/elektrisch-raam/step/&gt; .
+@prefix var:    &lt;https://example.org/elektrisch-raam/var/&gt; .
+@prefix exec:   &lt;https://example.org/elektrisch-raam/exec/&gt; .
+@prefix ent:    &lt;https://example.org/elektrisch-raam/ent/&gt; .
+@prefix inst:   &lt;https://example.org/elektrisch-raam/inst/&gt; .
+@prefix htg:    &lt;https://example.org/herman-teirlinck/&gt; .
+@prefix prop:   &lt;https://example.org/elektrisch-raam/prop/&gt; .
+
+@prefix sosa:   &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix prov:   &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix p-plan: &lt;http://purl.org/net/p-plan#&gt; .
+@prefix time:   &lt;http://www.w3.org/2006/time#&gt; .
+@prefix qudt:   &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:   &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix xsd:    &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdf:    &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+
+# *********************************************
+# PLANNING
+# *********************************************
+
+plan:raambesturing a p-plan:Plan, sosa:Procedure ;
+    rdfs:label &quot;Raambesturingsplan Herman Teirlinck&quot;@nl .
+
+# Stap 1
+step:temp-meting a p-plan:Step, sosa:Procedure, sosa:ObservingProcedure ;
+    rdfs:label &quot;Stap 1: Temperatuursmeting binnenlucht elke 5 min&quot;@nl ;
+    p-plan:isStepOfPlan plan:raambesturing .
+
+# Stap 2
+step:wind-meting a p-plan:Step, sosa:Procedure, sosa:ObservingProcedure ;
+    rdfs:label &quot;Stap 2: Windsnelheidsmeting buitenomgeving&quot;@nl ;
+    p-plan:isStepOfPlan plan:raambesturing .
+
+# Stap 3
+step:licht-meting a p-plan:Step, sosa:Procedure, sosa:ObservingProcedure ;
+    rdfs:label &quot;Stap 3: Lichtintensiteitsmeting&quot;@nl ;
+    p-plan:isStepOfPlan plan:raambesturing .
+
+# Stap 4
+step:regen-detectie a p-plan:Step, sosa:Procedure, sosa:ObservingProcedure ;
+    rdfs:label &quot;Stap 4: Regendetectie&quot;@nl ;
+    p-plan:isStepOfPlan plan:raambesturing .
+
+# Stap 5a — afgeleide observatie: afwijking t.o.v. ideale temperatuur van 20°C
+step:afwijking-berekening a p-plan:Step, sosa:Procedure, sosa:ObservingProcedure ;
+    rdfs:label &quot;Stap 5a: Berekening temperatuursafwijking t.o.v. 20°C&quot;@nl ;
+    p-plan:isStepOfPlan plan:raambesturing ;
+    p-plan:isPrecededBy step:temp-meting ;
+    sosa:hasInput var:temperatuur .
+
+# Stap 5b — actuatie: raamstand bepalen en elektrische opener aansturen
+step:raam-stand-bepaling a p-plan:Step, sosa:Procedure, sosa:ActuatingProcedure ;
+    rdfs:label &quot;Stap 5b: Bepaling raamstand en sturing elektrische opener&quot;@nl ;
+    p-plan:isStepOfPlan plan:raambesturing ;
+    p-plan:isPrecededBy step:afwijking-berekening ;
+    p-plan:isPrecededBy step:wind-meting ;
+    p-plan:isPrecededBy step:licht-meting ;
+    p-plan:isPrecededBy step:regen-detectie ;
+    sosa:hasInput var:temp-afwijking , var:windsnelheid , var:lichtintensiteit , var:regen-aanwezigheid .
+
+# Variabelen
+
+var:temperatuur a p-plan:Variable ;
+    rdfs:label &quot;Variabele: binnentemperatuur (°C)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:raambesturing ;
+    p-plan:isOutputVarOf step:temp-meting ;
+    p-plan:isInputVarOf step:afwijking-berekening .
+
+var:windsnelheid a p-plan:Variable ;
+    rdfs:label &quot;Variabele: windsnelheid (m/s)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:raambesturing ;
+    p-plan:isOutputVarOf step:wind-meting ;
+    p-plan:isInputVarOf step:raam-stand-bepaling .
+
+var:lichtintensiteit a p-plan:Variable ;
+    rdfs:label &quot;Variabele: lichtintensiteit (lux)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:raambesturing ;
+    p-plan:isOutputVarOf step:licht-meting ;
+    p-plan:isInputVarOf step:raam-stand-bepaling .
+
+var:regen-aanwezigheid a p-plan:Variable ;
+    rdfs:label &quot;Variabele: regendetectie (boolean)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:raambesturing ;
+    p-plan:isOutputVarOf step:regen-detectie ;
+    p-plan:isInputVarOf step:raam-stand-bepaling .
+
+var:temp-afwijking a p-plan:Variable ;
+    rdfs:label &quot;Variabele: temperatuursafwijking t.o.v. 20°C (positief = te warm)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:raambesturing ;
+    p-plan:isOutputVarOf step:afwijking-berekening ;
+    p-plan:isInputVarOf step:raam-stand-bepaling .
+
+var:raam-stand a p-plan:Variable ;
+    rdfs:label &quot;Variabele: raamstand (% geopend)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:raambesturing ;
+    p-plan:isOutputVarOf step:raam-stand-bepaling .
+
+
+# *********************************************
+# DEPLOYMENT
+# *********************************************
+
+exec:raamautomatisering-deployment a sosa:Deployment ;
+    rdfs:label &quot;Inzet raamautomatisering Herman Teirlinck Gebouw&quot;@nl ;
+    sosa:deployedAsset
+        inst:thermometer-01 ,
+        inst:windmeter-01 ,
+        inst:lichtmeter-01 ,
+        inst:regensensor-01 ,
+        inst:besturings-eenheid ,
+        inst:raam-opener-01 ;
+    sosa:deployedOnPlatform htg:gebouw-herman-teirlinck ;
+    sosa:startTime &quot;2025-01-01T00:00:00Z&quot;^^xsd:dateTime .
+
+
+# *********************************************
+# INFRASTRUCTUUR
+# *********************************************
+
+htg:gebouw-herman-teirlinck a sosa:Platform ;
+    rdfs:label &quot;Herman Teirlinck Gebouw, Brussel&quot;@nl ;
+    sosa:hosts htg:zaal-0116 ;
+    sosa:hosts htg:gevel .
+
+htg:zaal-0116 a sosa:Platform, sosa:FeatureOfInterest ;
+    rdfs:label &quot;Zaal 01.16 Rik Wouters, Herman Teirlinck Gebouw&quot;@nl ;
+    sosa:isHostedBy htg:gebouw-herman-teirlinck ;
+    sosa:hosts inst:thermometer-01 ;
+    sosa:hosts inst:raam-opener-01 ;
+    sosa:hasProperty prop:binnentemperatuur .
+
+htg:gevel a sosa:Platform ;
+    rdfs:label &quot;Buitengevel Herman Teirlinck Gebouw&quot;@nl ;
+    sosa:isHostedBy htg:gebouw-herman-teirlinck ;
+    sosa:hosts inst:windmeter-01 ;
+    sosa:hosts inst:lichtmeter-01 ;
+    sosa:hosts inst:regensensor-01 .
+
+htg:buitenomgeving a sosa:FeatureOfInterest ;
+    rdfs:label &quot;Buitenomgeving Herman Teirlinck Gebouw&quot;@nl ;
+    sosa:hasProperty prop:windsnelheid ;
+    sosa:hasProperty prop:lichtintensiteit ;
+    sosa:hasProperty prop:regen-aanwezigheid .
+
+htg:raam-zaal-0116 a sosa:FeatureOfInterest ;
+    rdfs:label &quot;Raam Zaal 01.16 Herman Teirlinck Gebouw&quot;@nl ;
+    sosa:hasProperty prop:raam-stand .
+
+inst:thermometer-01 a sosa:Sensor, sosa:System ;
+    rdfs:label &quot;Thermometer Zaal 01.16&quot;@nl ;
+    sosa:isHostedBy htg:zaal-0116 ;
+    sosa:implements step:temp-meting .
+
+inst:windmeter-01 a sosa:Sensor, sosa:System ;
+    rdfs:label &quot;Windmeter Buitengevel&quot;@nl ;
+    sosa:isHostedBy htg:gevel ;
+    sosa:implements step:wind-meting .
+
+inst:lichtmeter-01 a sosa:Sensor, sosa:System ;
+    rdfs:label &quot;Lichtintensiteitsensor Buitengevel&quot;@nl ;
+    sosa:isHostedBy htg:gevel ;
+    sosa:implements step:licht-meting .
+
+inst:regensensor-01 a sosa:Sensor, sosa:System ;
+    rdfs:label &quot;Regensensor Buitengevel&quot;@nl ;
+    sosa:isHostedBy htg:gevel ;
+    sosa:implements step:regen-detectie .
+
+inst:besturings-eenheid a sosa:Sensor, sosa:System ;
+    rdfs:label &quot;Raambesturings-eenheid Herman Teirlinck&quot;@nl ;
+    sosa:isHostedBy htg:gebouw-herman-teirlinck ;
+    sosa:implements step:afwijking-berekening .
+
+inst:raam-opener-01 a sosa:Actuator, sosa:System ;
+    rdfs:label &quot;Elektrische Raamopener Zaal 01.16&quot;@nl ;
+    sosa:isHostedBy htg:zaal-0116 ;
+    sosa:implements step:raam-stand-bepaling .
+
+
+# *********************************************
+# OBSERVEERBARE EN ACTUEERBARE EIGENSCHAPPEN
+# *********************************************
+
+prop:binnentemperatuur a sosa:Property ;
+    rdfs:label &quot;Binnentemperatuur zaal&quot;@nl .
+
+prop:windsnelheid a sosa:Property ;
+    rdfs:label &quot;Windsnelheid buitenomgeving&quot;@nl .
+
+prop:lichtintensiteit a sosa:Property ;
+    rdfs:label &quot;Lichtintensiteit&quot;@nl .
+
+prop:regen-aanwezigheid a sosa:Property ;
+    rdfs:label &quot;Neerslagaanwezigheid&quot;@nl .
+
+prop:temp-afwijking a sosa:Property ;
+    rdfs:label &quot;Temperatuursafwijking t.o.v. ideale temperatuur (20°C)&quot;@nl .
+
+prop:raam-stand a sosa:Property ;
+    rdfs:label &quot;Raamstand (percentage geopend)&quot;@nl .
+
+
+# *********************************************
+# EXECUTION
+# *********************************************
+
+# --- Stap 1: Temperatuursmeting ---
+
+exec:temp-obs-20250427 a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Temperatuursmeting Zaal 01.16 op 2025-04-27T09:00Z&quot;@nl ;
+    p-plan:correspondsToStep step:temp-meting ;
+    sosa:usedProcedure step:temp-meting ;
+    sosa:madeBySensor inst:thermometer-01 ;
+    sosa:observedProperty prop:binnentemperatuur ;
+    sosa:hasFeatureOfInterest htg:zaal-0116 ;
+    sosa:resultTime &quot;2025-04-27T09:00:00Z&quot;^^xsd:dateTime ;
+    sosa:phenomenonTime exec:instant-20250427T0900 ;
+    sosa:hasResult ent:result-temp-20250427 .
+
+exec:instant-20250427T0900 a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2025-04-27T09:00:00Z&quot;^^xsd:dateTimeStamp .
+
+ent:result-temp-20250427 a qudt:QuantityValue, prov:Entity ;
+    qudt:numericValue &quot;22.3&quot;^^xsd:decimal ;
+    qudt:hasUnit unit:DEG_C ;
+    p-plan:correspondsToVariable var:temperatuur .
+
+# --- Stap 2: Windsnelheidsmeting ---
+
+exec:wind-obs-20250427 a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Windsnelheidsmeting Buitengevel op 2025-04-27T09:00Z&quot;@nl ;
+    p-plan:correspondsToStep step:wind-meting ;
+    sosa:usedProcedure step:wind-meting ;
+    sosa:madeBySensor inst:windmeter-01 ;
+    sosa:observedProperty prop:windsnelheid ;
+    sosa:hasFeatureOfInterest htg:buitenomgeving ;
+    sosa:resultTime &quot;2025-04-27T09:00:00Z&quot;^^xsd:dateTime ;
+    sosa:phenomenonTime exec:instant-20250427T0900 ;
+    sosa:hasResult ent:result-wind-20250427 .
+
+ent:result-wind-20250427 a qudt:QuantityValue, prov:Entity ;
+    qudt:numericValue &quot;3.5&quot;^^xsd:decimal ;
+    qudt:hasUnit unit:M-PER-SEC ;
+    p-plan:correspondsToVariable var:windsnelheid .
+
+# --- Stap 3: Lichtintensiteitsmeting ---
+
+exec:licht-obs-20250427 a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Lichtintensiteitsmeting Buitengevel op 2025-04-27T09:00Z&quot;@nl ;
+    p-plan:correspondsToStep step:licht-meting ;
+    sosa:usedProcedure step:licht-meting ;
+    sosa:madeBySensor inst:lichtmeter-01 ;
+    sosa:observedProperty prop:lichtintensiteit ;
+    sosa:hasFeatureOfInterest htg:buitenomgeving ;
+    sosa:resultTime &quot;2025-04-27T09:00:00Z&quot;^^xsd:dateTime ;
+    sosa:phenomenonTime exec:instant-20250427T0900 ;
+    sosa:hasResult ent:result-licht-20250427 .
+
+ent:result-licht-20250427 a qudt:QuantityValue, prov:Entity ;
+    qudt:numericValue &quot;450&quot;^^xsd:decimal ;
+    qudt:hasUnit unit:LUX ;
+    p-plan:correspondsToVariable var:lichtintensiteit .
+
+# --- Stap 4: Regendetectie ---
+
+exec:regen-obs-20250427 a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Regendetectie Buitengevel op 2025-04-27T09:00Z&quot;@nl ;
+    p-plan:correspondsToStep step:regen-detectie ;
+    sosa:usedProcedure step:regen-detectie ;
+    sosa:madeBySensor inst:regensensor-01 ;
+    sosa:observedProperty prop:regen-aanwezigheid ;
+    sosa:hasFeatureOfInterest htg:buitenomgeving ;
+    sosa:resultTime &quot;2025-04-27T09:00:00Z&quot;^^xsd:dateTime ;
+    sosa:phenomenonTime exec:instant-20250427T0900 ;
+    sosa:hasResult ent:result-regen-20250427 .
+
+ent:result-regen-20250427 a prov:Entity ;
+    rdf:value &quot;false&quot;^^xsd:boolean ;
+    p-plan:correspondsToVariable var:regen-aanwezigheid .
+
+# --- Stap 5a: Afwijkingsberekening (afgeleide observatie) ---
+# Berekening: afwijking = gemeten temperatuur - ideale temperatuur (20°C)
+# Positieve afwijking = te warm, negatieve afwijking = te koud
+
+exec:afwijking-obs-20250427 a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Berekening temperatuursafwijking op 2025-04-27T09:00:05Z&quot;@nl ;
+    p-plan:correspondsToStep step:afwijking-berekening ;
+    sosa:usedProcedure step:afwijking-berekening ;
+    sosa:madeBySensor inst:besturings-eenheid ;
+    sosa:observedProperty prop:temp-afwijking ;
+    sosa:hasFeatureOfInterest htg:zaal-0116 ;
+    sosa:resultTime &quot;2025-04-27T09:00:05Z&quot;^^xsd:dateTime ;
+    sosa:hasInputValue ent:result-temp-20250427 ;
+    sosa:hasResult ent:result-afwijking-20250427 .
+
+ent:result-afwijking-20250427 a qudt:QuantityValue, prov:Entity ;
+    qudt:numericValue &quot;2.3&quot;^^xsd:decimal ;
+    qudt:hasUnit unit:DEG_C ;
+    p-plan:correspondsToVariable var:temp-afwijking .
+
+# --- Stap 5b: Raamstandbepaling en actuatie ---
+# Raamstand evenredig met temp-afwijking en lichtintensiteit,
+# omgekeerd evenredig met windsnelheid en regendetectie.
+# Sluiten als regen=true, windsnelheid &gt; drempel, of temp-afwijking &lt; -2°C.
+
+exec:raam-actuatie-20250427 a sosa:Actuation , sosa:Execution ;
+    rdfs:label &quot;Instelling raamstand Zaal 01.16 op 2025-04-27T09:00:10Z&quot;@nl ;
+    p-plan:correspondsToStep step:raam-stand-bepaling ;
+    sosa:usedProcedure step:raam-stand-bepaling ;
+    sosa:madeByActuator inst:raam-opener-01 ;
+    sosa:actsOnProperty prop:raam-stand ;
+    sosa:hasFeatureOfInterest htg:raam-zaal-0116 ;
+    sosa:resultTime &quot;2025-04-27T09:00:10Z&quot;^^xsd:dateTime ;
+    sosa:phenomenonTime exec:instant-20250427T0900 ;
+    sosa:hasInputValue ent:result-afwijking-20250427 ;
+    sosa:hasInputValue ent:result-wind-20250427 ;
+    sosa:hasInputValue ent:result-licht-20250427 ;
+    sosa:hasInputValue ent:result-regen-20250427 ;
+    sosa:hasResult ent:result-raam-stand-20250427 .
+
+ent:result-raam-stand-20250427 a qudt:QuantityValue, prov:Entity ;
+    qudt:numericValue &quot;45&quot;^^xsd:decimal ;
+    qudt:hasUnit unit:PERCENT ;
+    p-plan:correspondsToVariable var:raam-stand .
+
+
+# *********************************************
+# INVERSE RELATIES
+# *********************************************
+
+htg:zaal-0116
+    sosa:isFeatureOfInterestOf exec:temp-obs-20250427 ;
+    sosa:isFeatureOfInterestOf exec:afwijking-obs-20250427 .
+
+htg:buitenomgeving
+    sosa:isFeatureOfInterestOf exec:wind-obs-20250427 ;
+    sosa:isFeatureOfInterestOf exec:licht-obs-20250427 ;
+    sosa:isFeatureOfInterestOf exec:regen-obs-20250427 .
+
+htg:raam-zaal-0116
+    sosa:isFeatureOfInterestOf exec:raam-actuatie-20250427 .
+
+ent:result-temp-20250427       sosa:isResultOf exec:temp-obs-20250427 .
+ent:result-wind-20250427       sosa:isResultOf exec:wind-obs-20250427 .
+ent:result-licht-20250427      sosa:isResultOf exec:licht-obs-20250427 .
+ent:result-regen-20250427      sosa:isResultOf exec:regen-obs-20250427 .
+ent:result-afwijking-20250427  sosa:isResultOf exec:afwijking-obs-20250427 .
+ent:result-raam-stand-20250427 sosa:isResultOf exec:raam-actuatie-20250427 .
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/elektrisch-raam.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emissie als studieobject · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="V. Patronen" href="index.html">
+        <vl-nav-link href="emissie.html" active>Emissie als studieobject</vl-nav-link>
+        <vl-nav-link href="stimulus.html">Stimulus</vl-nav-link>
+        <vl-nav-link href="emissie-immissie.html">Emissie en immissie</vl-nav-link>
+        <vl-nav-link href="monster.html">Monster en uiteindelijk studieobject</vl-nav-link>
+        <vl-nav-link href="ruimtelijk-monster.html">Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="afgeleide-waarneming.html">Afgeleide waarneming</vl-nav-link>
+        <vl-nav-link href="rapportagegrens.html">Rapportagegrens</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Emissie als studieobject">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>De uitstoot zelf is het studieobject</strong>: een lozing, een geluidsemissie, een overstorting. Ze is
+een <code>prov:Entity</code>, gegenereerd door een activiteit (een bedrijfsproces, een vlucht, een
+overloop), en waar ze gemeten werd, is niet het studieobject maar haar plaats.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="het-patroon" no-space-bottom>Het patroon</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:lozing-2400006 a prov:Entity , sosa:FeatureOfInterest ;
+    prov:wasGeneratedBy ex:bedrijfsactiviteit ;      # of een vlucht, een productierun …
+    geo:hasGeometry ex:geometrie-meetput-2400006 ;   # of prov:atLocation, zie onder
+    dct:type matrix:afvalwater .                     # de matrix is een eigenschap van de emissie
+
+ex:waarneming-jaardebiet sosa:hasFeatureOfInterest ex:lozing-2400006 ;
+    sosa:phenomenonTime ex:periode-2023 .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>De emissie is <strong>tijdloos</strong>: de periode staat op de fenomeentijd van de waarneming.</li>
+<li>De <strong>matrix</strong> (afvalwater, oppervlaktewater) is een kenmerk van het studieobject.</li>
+<li>Een <strong>plaats</strong>: <code>geo:hasGeometry</code> wanneer coördinaten gekend zijn (ze mag de geometrie van het
+meetpunt delen); <code>prov:atLocation</code> naar het meetpunt is niet fout, en is de keuze wanneer de
+plaats enkel met een adres of als resource zonder coördinaten gekend is.</li>
+<li>Een monster van de emissie (een staal) is <code>sosa:isSampleOf</code> de emissie
+(<a href="monster.html">Monster en uiteindelijk studieobject</a>).</li>
+<li>Beschrijft de bron de veroorzakende activiteit niet, maar wel wie verantwoordelijk is, dan kan
+de emissie ook toegeschreven worden aan een agent: in de waterkwaliteitsdata is de lozing
+<code>prov:wasAttributedTo</code> de exploitatie uit RIE-IEPR.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-het-samenhangt-met-de-kernvocabularia" no-space-bottom>Waarom het samenhangt met de kernvocabularia</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De emissie is een entiteit, de activiteit die haar veroorzaakt een activiteit, en
+<code>prov:wasGeneratedBy</code> verbindt ze, precies zoals PROV-O het bedoelt. Een herkomstquery vindt van
+een meetwaarde de lozing, en van de lozing het bedrijfsproces.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="passieve-bron" no-space-bottom>Passieve bron</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Wanneer niets gestuurd wordt (een overstort die bij hevige regen over een drempel loopt), kan de
+activiteit die de emissie genereert een <code>sosa:Actuation</code> op het kunstwerk zijn, met de emissie als
+resultaat, een <code>sosa:ActuatingProcedure</code>, en zonder <code>sosa:madeByActuator</code>. Eén resource dient dan
+als <code>prov:wasGeneratedBy</code> én als <code>sosa:isResultOf</code> (want <code>sosa:Actuation ⊂ prov:Activity</code> en
+<code>sosa:hasResult ⊂ prov:generated</code>).</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:overstorting-0218 a wk:Emissie , sosa:FeatureOfInterest , prov:Entity ;
+    sosa:isResultOf ex:overloop-0218 .
+ex:overloop-0218 a sosa:Actuation ;
+    sosa:hasFeatureOfInterest ex:overstort-P217952 ;
+    sosa:usedProcedure ex:overloop-bij-hoge-waterstand ;
+    sosa:hasResult ex:overstorting-0218 .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="kiezen" no-space-bottom>Kiezen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Kies het</strong> wanneer de vraag over de bron en haar uitstoot gaat: vrachten per bedrijf, emissies
+per vlucht, overstortvolumes per kunstwerk.</p>
+<p><strong>Liever niet</strong> wanneer de vraag over de toestand van een plaats gaat (hoeveel geluid krijgt deze
+wijk?); dan past de <a href="stimulus.html">stimulus</a> beter. Doen beide vragen ertoe, zie dan
+<a href="emissie-immissie.html">Emissie en immissie</a>.</p>
+<p><strong>Gebeurtenissen zonder emissie.</strong> Een gegevensstroom meldt soms ook periodes <em>zonder</em> emissie
+(geen overstorting, signaal gestoord). Die hebben geen emissie die het studieobject kan zijn; ze
+blijven waarnemingen van de plaats. Het studieobject hangt dan af van de status van het event, wat
+een argument tegen dit patroon is voor zulke stromen (overstort, alternatief, bespreking §6).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="gebruikt-in" no-space-bottom>Gebruikt in</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/waterkwaliteit.html">Waterkwaliteit</a>: de lozing als studieobject van debieten en
+vrachten, en als uiteindelijk studieobject van stalen.</li>
+<li><a href="../casussen/geluidsmeetnet.html#twee-lezingen">Geluidsmeetnet, alternatief</a>: het geluidsevent als
+emissie van de vlucht.</li>
+<li><a href="../casussen/overstort.html#twee-lezingen">Overstort, alternatief</a>: de overstorting als emissie,
+resultaat van een actuatie.</li>
+<li><a href="../casussen/geluidsmeetnet.html#een-keten">Geluidsmeetnet, keten</a>: de emissie aan de bron, één per
+vlucht, waarvan de geluidsevents bij de meetposten afgeleid zijn.</li>
+</ul>
+</vl-typography>
+<vl-accordion-next toggle-text="Normatieve tekst (modelleergids, Engels)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Emission as feature of interest</em> — uit <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/patterns.md"><code>guide/patterns.md</code></a></p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:discharge-2400006 a prov:Entity , sosa:FeatureOfInterest ;
+    prov:wasGeneratedBy ex:company-activity ;      # or a flight, a production run, …
+    geo:hasGeometry ex:geom-sampling-well-2400006 . # or prov:atLocation, see below
+ex:observation-… sosa:hasFeatureOfInterest ex:discharge-2400006 .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>The emission (a discharge, a noise event) is a <code>prov:Entity</code> and the feature of interest; the
+activity that caused it is a <code>prov:Activity</code> (<code>prov:wasGeneratedBy</code>); where it was measured is not
+the feature of interest. Give the emission a position with <code>geo:hasGeometry</code> when coordinates are
+known (it may share the measuring point's <code>geo:Geometry</code>); <code>prov:atLocation</code> to the measuring point
+is not wrong, and is the choice when the place is only known by an address, a description or a
+resource without coordinates (R11, <em>Where a feature of interest is</em>). The emission is timeless: the period
+lies on the observation's <code>sosa:phenomenonTime</code>, and the matrix (waste water, surface water) is a
+property of the feature of interest.</p>
+<p><em>Choose it</em> when the question is about the source and its output (loads, emissions per company or
+per flight). <em>Rather not</em> when the question is about the state of a place. When both questions
+matter, see <a href="emissie-immissie.html">Emission and immission</a>.</p>
+<p><strong>Passive source.</strong> When nothing is steered (a combined sewer overflow spilling over a weir), the
+activity that generates the emission can be a <code>sosa:Actuation</code> on the structure, with the emission
+as its result, a <code>sosa:ActuatingProcedure</code>, and no <code>sosa:madeByActuator</code>. One resource then serves
+both as <code>prov:wasGeneratedBy</code> and as <code>sosa:isResultOf</code> (<code>sosa:Actuation ⊂ prov:Activity</code>,
+<code>sosa:hasResult ⊂ prov:generated</code>).</p>
+<p><strong>Events without an emission.</strong> A data stream may also report periods <em>without</em> an emission (no
+overflow, signal disturbed). Those have no emission to be the feature of interest; they stay
+observations of the place. The feature of interest then depends on the status of the event, which
+is an argument against this pattern for such streams (overstort <code>alternatief/</code>, discussion §6).</p>
+</vl-typography>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/patronen/emissie.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOSA en QUDT · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="II. Samenhang" href="index.html">
+        <vl-nav-link href="sosa-prov.html">SOSA en PROV-O</vl-nav-link>
+        <vl-nav-link href="pplan-sosa.html">P-PLAN en SOSA</vl-nav-link>
+        <vl-nav-link href="sosa-qudt.html" active>SOSA en QUDT</vl-nav-link>
+        <vl-nav-link href="sosa-geosparql.html">SOSA en GeoSPARQL</vl-nav-link>
+        <vl-nav-link href="sosa-time.html">SOSA en OWL-Time</vl-nav-link>
+        <vl-nav-link href="register-qudt.html">Register en QUDT</vl-nav-link>
+        <vl-nav-link href="register-iadopt.html">Register en I-ADOPT</vl-nav-link>
+        <vl-nav-link href="sosa-saref.html">SOSA en SAREF</vl-nav-link>
+        <vl-nav-link href="alignment-vinden.html">Een alignment vinden en beoordelen</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="SOSA en QUDT">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Een getal zonder eenheid is geen meetwaarde.</strong> SOSA zegt dat een waarneming een resultaat
+heeft, maar niet hoe dat resultaat eruitziet. QUDT levert het model voor een grootheidswaarde:
+een getal en een eenheid, met de eenheid uit een register dat dimensies en omrekeningen kent.</p>
+</vl-typography>
+<vl-table aria-label="SOSA en QUDT" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Soort</strong></td>
+<td>afspraak (geen OWL-module)</td>
+</tr>
+<tr>
+<td><strong>Waar vastgelegd</strong></td>
+<td>regel <a href="../regels/r03.html">R3</a></td>
+</tr>
+<tr>
+<td><strong>QUDT-versie in dit project</strong></td>
+<td>3.5.2 (schema en eenheden)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="1-het-patroon" no-space-bottom>1. Het patroon</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:waarneming-1 a sosa:Observation ;
+    sosa:observedProperty ex:sedimentvolume ;
+    sosa:hasFeatureOfInterest ex:erosiepoel ;
+    sosa:hasResult [
+        a qudt:QuantityValue ;
+        qudt:numericValue 2.4 ;
+        qudt:hasUnit unit:M3
+    ] .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>Het resultaat is een <strong><code>qudt:QuantityValue</code></strong> met <strong><code>qudt:numericValue</code></strong> (het getal) en
+<strong><code>qudt:hasUnit</code></strong> (de eenheid).</li>
+<li>In een klein voorbeeld volstaat een blanco knoop; wanneer het resultaat van buitenaf
+aanspreekbaar moet zijn, of in grote datasets, krijgt het een IRI
+(<a href="../regels/r10.html">R10</a>), bv. <code>ex:resultaat-{waarneming}</code>.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="2-waarom-het-past" no-space-bottom>2. Waarom het past</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het past omdat <a href="sosa-prov.html">SOSA en PROV-O</a> het resultaat al een <code>prov:Entity</code> maken
+(<code>sosa:hasResult ⊂ prov:generated</code>), en een grootheidswaarde is precies dat: een ding met vaste
+kenmerken, gegenereerd door de waarneming. QUDT voegt geen tegenstrijdige types toe:
+<code>qudt:QuantityValue</code> is geen activiteit.</p>
+<p>Het resultaat als eigen resource heeft drie voordelen boven een literal:</p>
+<ol>
+<li><strong>De eenheid hoort bij de waarde.</strong> Twee waarnemingen van dezelfde eigenschap kunnen een
+verschillende eenheid hebben; met <code>qudt:hasUnit</code> op het resultaat blijft elke waarde
+ondubbelzinnig.</li>
+<li><strong>Het resultaat kan inputwaarde zijn.</strong> Een afgeleide waarneming verwijst met
+<code>sosa:hasInputValue</code> naar de resultaten van haar bronnen (<a href="../regels/r07.html">R7</a>). Een
+literal kan geen object van een objecteigenschap zijn; een resource wel.</li>
+<li><strong>Er is plaats voor meer.</strong> Een onzekerheid, een rapportagegrens (<code>qudt:lowerBound</code>,
+<code>qudt:upperBound</code>), een kwaliteitsoordeel: ze horen bij het resultaat.</li>
+</ol>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="3-wat-er-niet-in-hoort" no-space-bottom>3. Wat er niet in hoort</vl-title>
+<vl-alert type="warning" icon="warning" title="`qudt:value` bestaat, maar is het niet" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>qudt:value</code> is een bestaande QUDT-eigenschap, dus geen controle op onbekende termen vindt ze
+verdacht. Het patroon voor een numerieke meting is toch <code>qudt:numericValue</code>. Bestaan bewijst
+geen juistheid.</p>
+</vl-typography>
+</vl-alert>
+<vl-alert type="warning" icon="warning" title="`sosa:Result` is verouderd" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>SSN/SOSA 2023 verklaart <code>sosa:Result</code> <code>owl:deprecated</code>
+(<a href="https://github.com/w3c/sdw-sosa-ssn/issues/113">w3c/sdw-sosa-ssn#113</a>). Het voegt niets toe:
+elk resultaat is via <code>sosa:hasResult ⊂ prov:generated</code> al een <code>prov:Entity</code>. Een profiel dat
+een eigen klasse voor zijn resultaten nodig heeft, maakt ze subklasse van <code>qudt:QuantityValue</code>
+(zoals <code>wk:Meetresultaat</code> in <a href="../casussen/waterkwaliteit.html">waterkwaliteit</a>).</p>
+</vl-typography>
+</vl-alert>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Geen <code>qudt:unit</code>.</strong> Die eigenschap bestaat niet in QUDT 3; het is <code>qudt:hasUnit</code>.</li>
+<li><strong>Geen eenheid als datatype.</strong> <code>&quot;2.4&quot;^^unit:M3</code> maakt van een eenheid een datatype; een
+eenheid is een resource.</li>
+<li><strong>Geen eenheid op de eigenschap.</strong> &quot;Temperatuur in °C&quot; is geen eigenschap; temperatuur is de
+eigenschap, °C de eenheid van één resultaat.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="4-wanneer-sosahassimpleresult-volstaat" no-space-bottom>4. Wanneer <code>sosa:hasSimpleResult</code> volstaat</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>sosa:hasSimpleResult</code> geeft het resultaat als literal, zonder eenheid. Dat is verdedigbaar voor
+een waarde die geen grootheid is: een tekst, een code, een booleaanse waarde, een telling zonder
+eenheid. Zodra er een eenheid, een onzekerheid of een herkomst bij hoort, of zodra het resultaat
+inputwaarde van een afgeleide waarneming kan worden, gebruik je <code>sosa:hasResult</code> met een
+<code>qudt:QuantityValue</code>. In twijfel: het resultaat als resource. Het kost één knoop en sluit niets
+uit.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="5-waar-de-eenheid-vandaan-komt" no-space-bottom>5. Waar de eenheid vandaan komt</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Eén keuze per voorbeeld:</p>
+</vl-typography>
+<vl-table aria-label="5. Waar de eenheid vandaan komt" zebra>
+<table>
+<thead>
+<tr>
+<th>Bron</th>
+<th>Wanneer</th>
+<th>Voorbeeld</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>QUDT</strong> (standaard)</td>
+<td>de eenheid bestaat in QUDT</td>
+<td><code>unit:M</code>, <code>unit:MilliGM-PER-L</code>, <code>unit:DeciB_A</code></td>
+</tr>
+<tr>
+<td><strong>een domeinregister</strong></td>
+<td>QUDT kan de eenheid niet uitdrukken (gebonden aan een stof: &quot;mg P/L&quot;; <code>/100mL</code>; <code>meq/L</code>), of het domein heeft een eigen register</td>
+<td>CSOR in het Vlaamse omgevingsdomein</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het tweede geval is een eigen alignment, tussen het register en QUDT:
+<a href="register-qudt.html">Register en QUDT</a>.</p>
+</vl-typography>
+<vl-alert type="info" icon="info-circle" title="Een QUDT-eenheid vinden" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>QUDT-namen zijn niet te raden: de meter is <code>unit:M</code>, niet <code>unit:Meter</code>; euro is
+<code>unit:CCY_EUR</code>. Zoek op label of symbool in het eenhedenregister van QUDT
+(<a href="https://qudt.org/vocab/unit/">https://qudt.org/vocab/unit/</a>), of met het zoekhulpmiddel van de
+<a href="../bijlagen/hulpmiddelen.html">validatieserver</a>.</p>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="casussen" no-space-bottom>Casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/erosiepoel.html">Erosiepoel</a>: <code>qudt:unit</code> → <code>qudt:hasUnit</code>.</li>
+<li><a href="../casussen/verkeersmetingen.html">Verkeersmetingen</a>: benoemde resultaten als inputwaarde van een
+dagsom.</li>
+<li><a href="../casussen/waterkwaliteit.html">Waterkwaliteit</a>: CSOR-eenheden en de rapportagegrens.</li>
+<li><a href="../casussen/vlarem.html">VLAREM-rubrieken</a>: <code>qudt:QuantityValue</code> buiten SOSA, voor een norm.</li>
+</ul>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/samenhang/sosa-qudt.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bronnen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="Bijlagen">
+        <vl-nav-link href="woordenlijst.html">Woordenlijst</vl-nav-link>
+        <vl-nav-link href="prefixen.html">Prefixen</vl-nav-link>
+        <vl-nav-link href="vocabularia.html">Geladen vocabularia</vl-nav-link>
+        <vl-nav-link href="hulpmiddelen.html">Hulpmiddelen</vl-nav-link>
+        <vl-nav-link href="bronnen.html" active>Bronnen</vl-nav-link>
+    </vl-nav-sub>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Bronnen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="specificaties" no-space-bottom>Specificaties</vl-title>
+<vl-table aria-label="Specificaties" zebra>
+<table>
+<thead>
+<tr>
+<th>Specificatie</th>
+<th>Uitgever</th>
+<th>Adres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semantic Sensor Network Ontology (SSN/SOSA) 2023</td>
+<td>W3C/OGC</td>
+<td><a href="https://www.w3.org/TR/vocab-ssn-2023/">https://www.w3.org/TR/vocab-ssn-2023/</a></td>
+</tr>
+<tr>
+<td>SSN/SOSA-repository (ontologie, alignmentmodules, issues)</td>
+<td>W3C/OGC SDW</td>
+<td><a href="https://github.com/w3c/sdw-sosa-ssn">https://github.com/w3c/sdw-sosa-ssn</a></td>
+</tr>
+<tr>
+<td>PROV-O: The PROV Ontology</td>
+<td>W3C</td>
+<td><a href="https://www.w3.org/TR/prov-o/">https://www.w3.org/TR/prov-o/</a></td>
+</tr>
+<tr>
+<td>P-PLAN Ontology</td>
+<td>Garijo, Gil</td>
+<td><a href="https://www.opmw.org/model/p-plan/">https://www.opmw.org/model/p-plan/</a></td>
+</tr>
+<tr>
+<td>QUDT</td>
+<td>QUDT.org</td>
+<td><a href="https://qudt.org/">https://qudt.org/</a></td>
+</tr>
+<tr>
+<td>GeoSPARQL</td>
+<td>OGC</td>
+<td><a href="https://www.ogc.org/standard/geosparql/">https://www.ogc.org/standard/geosparql/</a></td>
+</tr>
+<tr>
+<td>Time Ontology in OWL</td>
+<td>W3C/OGC</td>
+<td><a href="https://www.w3.org/TR/owl-time/">https://www.w3.org/TR/owl-time/</a></td>
+</tr>
+<tr>
+<td>SKOS Simple Knowledge Organization System</td>
+<td>W3C</td>
+<td><a href="https://www.w3.org/TR/skos-reference/">https://www.w3.org/TR/skos-reference/</a></td>
+</tr>
+<tr>
+<td>SAREF</td>
+<td>ETSI</td>
+<td><a href="https://saref.etsi.org/">https://saref.etsi.org/</a></td>
+</tr>
+<tr>
+<td>I-ADOPT Framework</td>
+<td>RDA</td>
+<td><a href="https://w3id.org/iadopt">https://w3id.org/iadopt</a></td>
+</tr>
+<tr>
+<td>Observations, measurements and samples (ISO 19156)</td>
+<td>ISO/OGC</td>
+<td><a href="https://www.ogc.org/standard/om/">https://www.ogc.org/standard/om/</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="vlaanderen-en-europa" no-space-bottom>Vlaanderen en Europa</vl-title>
+<vl-table aria-label="Vlaanderen en Europa" zebra>
+<table>
+<thead>
+<tr>
+<th>Bron</th>
+<th>Adres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OSLO en het Standaardenregister</td>
+<td><a href="https://data.vlaanderen.be/standaarden">https://data.vlaanderen.be/standaarden</a></td>
+</tr>
+<tr>
+<td>SEMIC Core Vocabularies</td>
+<td><a href="https://semiceu.github.io/">https://semiceu.github.io/</a></td>
+</tr>
+<tr>
+<td>INSPIRE</td>
+<td><a href="https://inspire.ec.europa.eu/">https://inspire.ec.europa.eu/</a></td>
+</tr>
+<tr>
+<td>Databank Ondergrond Vlaanderen (DOV)</td>
+<td><a href="https://www.dov.vlaanderen.be/">https://www.dov.vlaanderen.be/</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="dit-project" no-space-bottom>Dit project</vl-title>
+<vl-table aria-label="Dit project" zebra>
+<table>
+<thead>
+<tr>
+<th>Bron</th>
+<th>Adres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repository</td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL">https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL</a></td>
+</tr>
+<tr>
+<td>Datavoorbeelden</td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/tree/main/src/main/input"><code>src/main/input/</code></a></td>
+</tr>
+<tr>
+<td>Ontologieën en alignments</td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/tree/main/src/main/resources"><code>src/main/resources/</code></a></td>
+</tr>
+<tr>
+<td>Modelleergids, regels, skills</td>
+<td><a href="https://github.com/milieuinfo/oslo-ld-kit"><code>milieuinfo/oslo-ld-kit</code></a></td>
+</tr>
+<tr>
+<td>Validatieserver</td>
+<td><a href="https://github.com/milieuinfo/ld-mcp"><code>milieuinfo/ld-mcp</code></a></td>
+</tr>
+<tr>
+<td>Issues en feedback</td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/issues">https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/issues</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="issues-bij-de-w3c-werkgroep-waaraan-dit-project-bijdroeg" no-space-bottom>Issues bij de W3C-werkgroep waaraan dit project bijdroeg</vl-title>
+<vl-table aria-label="Issues bij de W3C-werkgroep waaraan dit project bijdroeg" zebra>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Onderwerp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/w3c/sdw-sosa-ssn/issues/556">w3c/sdw-sosa-ssn#556</a></td>
+<td><code>sosa:hasInputValue rdfs:subPropertyOf prov:used</code>, opgenomen in <code>sosa-prov</code> op 2026-10-21 (PR #563)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/bijlagen/bronnen.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

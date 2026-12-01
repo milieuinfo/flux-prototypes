@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grondwaterpeilmetingen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html" active>Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Grondwaterpeilmetingen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Een veldronde van grondwatermetingen bij een filter uit de Databank Ondergrond Vlaanderen (DOV),
+omgezet uit XML met XSLT.</em></p>
+</vl-typography>
+<vl-table aria-label="Grondwaterpeilmetingen" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>grondwater, DOV</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>plat, met een collectie per veldronde</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>XML-export van DOV; filter <a href="https://www.dov.vlaanderen.be/data/filter/2005-007247">2005-007247</a></td>
+</tr>
+<tr>
+<td><strong>Transformatie</strong></td>
+<td>XSLT naar RDF/XML, daarna Apache Jena <code>riot</code> naar Turtle, een SPARQL-query naar CSV</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/grondwaterpeilmetingen/README.md">README</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/grondwaterpeilmetingen/bespreking.md">bespreking</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/grondwaterpeilmetingen/bash/transformatie.xslt">XSLT</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus" no-space-bottom>Waarom deze casus</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het oudste voorbeeld van het project, en het enige met een productiebron (DOV) en een
+gezaghebbende IRI-basis (<code>https://www.dov.vlaanderen.be/data/…</code>). Het toont een volledige
+omzettingsketen met standaardgereedschap: XSLT, <code>riot</code>, SPARQL.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>De put is platform én studieobject</strong>: ze herbergt de filter, en peil en diepte worden
+tegenover de put gemeten (<a href="../regels/r01.html">R1</a>).</li>
+<li><strong>De filter is een systeem met drie deelsystemen</strong> (zandvang, filter, stijgbuis), elk met hun
+diepte en materiaal (<code>sosa:hasSubSystem</code>).</li>
+<li><strong>De beheerder is een sensor</strong>: een persoon die systematisch meetprocedures toepast.</li>
+<li><strong>Vijf waarnemingen in één collectie</strong> (veldronde van 20 oktober 2006): zoet, filterstatus,
+filtertoestand, peil (mTAW) en diepte tegenover het referentiepunt. Sensor, datum en
+studieobject staan op de collectie.</li>
+<li><strong>Elk resultaat een object</strong>: een grootheidswaarde voor peil en diepte, een entiteit voor de
+kwalitatieve waarden.</li>
+<li><strong>De filter is ook een studieobject</strong>: filterstatus en filtertoestand zijn waarnemingen over de
+filter, dus de filter is <code>sosa:System</code> én <code>sosa:FeatureOfInterest</code>.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart LR
+
+%% =====================================================
+%% INFRASTRUCTUUR (blauw)
+%% =====================================================
+    subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+        PUT([&quot;put:2017-003450&lt;br/&gt;sosa:Platform + sosa:FeatureOfInterest&lt;br/&gt;geo: GML-punt (98811, 192768)&quot;])
+        FILTER([&quot;filter:2005-007247&lt;br/&gt;sosa:System&lt;br/&gt;creator: Johan Lermytte&quot;])
+        ZANDVANG([&quot;filter:2005-007247/zandvang&lt;br/&gt;sosa:System&lt;br/&gt;filterelement: zandvang&lt;br/&gt;van: 26, tot: 27, binnendiameter: 57&quot;])
+        FILTEREL([&quot;filter:2005-007247/filter&lt;br/&gt;sosa:System&lt;br/&gt;filterelement: filter, materiaal: pvc&lt;br/&gt;van: 24, tot: 26, binnendiameter: 57&quot;])
+        STIJGBUIS([&quot;filter:2005-007247/stijgbuis&lt;br/&gt;sosa:System&lt;br/&gt;filterelement: stijgbuis, materiaal: pvc&lt;br/&gt;van: 0, tot: 24, binnendiameter: 57&quot;])
+        BEHEERDER([&quot;agent:Beheerder&lt;br/&gt;sosa:Sensor&lt;br/&gt;label: Beheerder&quot;])
+    end
+
+    style INFRA     fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style PUT       fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style FILTER    fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style ZANDVANG  fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style FILTEREL  fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style STIJGBUIS fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style BEHEERDER fill:#60c4e4,stroke:#2E5C8A,color:#000
+
+%% =====================================================
+%% PROCEDURE &amp; OBSERVABLE PROPERTIES (paars / oranje)
+%% =====================================================
+    subgraph PROC[&quot;PROCEDURE &amp; OBSERVABLE PROPERTIES&quot;]
+        SMAAKTEST([&quot;ex:smaaktest&lt;br/&gt;sosa:ObservingProcedure&quot;])
+        VIS_CONTR([&quot;ex:visuele_controle&lt;br/&gt;sosa:ObservingProcedure&quot;])
+        VIS_METH([&quot;ex:visueel_methode&lt;br/&gt;sosa:ObservingProcedure&quot;])
+        PEILLINT([&quot;ex:peillint_methode&lt;br/&gt;sosa:ObservingProcedure&quot;])
+        ZOET([&quot;ex:zoet&lt;br/&gt;sosa:Property&quot;])
+        FILTERSTATUS([&quot;ex:filterstatus&lt;br/&gt;sosa:Property&quot;])
+        FILTERTOESTAND([&quot;ex:filtertoestand&lt;br/&gt;sosa:Property&quot;])
+        PEIL_MTAW([&quot;ex:peil_mtaw&lt;br/&gt;sosa:Property&quot;])
+        DIEPTE([&quot;ex:diepte_tov_referentiepunt&lt;br/&gt;sosa:Property&quot;])
+    end
+
+    style PROC           fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style SMAAKTEST      fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style VIS_CONTR      fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style VIS_METH       fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style PEILLINT       fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style ZOET           fill:#fe7130,stroke:#2E5C8A,color:#000
+    style FILTERSTATUS   fill:#fe7130,stroke:#2E5C8A,color:#000
+    style FILTERTOESTAND fill:#fe7130,stroke:#2E5C8A,color:#000
+    style PEIL_MTAW      fill:#fe7130,stroke:#2E5C8A,color:#000
+    style DIEPTE         fill:#fe7130,stroke:#2E5C8A,color:#000
+
+%% =====================================================
+%% WAARNEMING – peilmeting 2006-10-20 (roze)
+%% =====================================================
+    subgraph COLL1_SG[&quot;peilmeting 2006-10-20&quot;]
+        COLL1([&quot;ex:peilmeting_2006-10-20&lt;br/&gt;sosa:ObservationCollection&lt;br/&gt;resultTime: 2006-10-20&quot;])
+        TIME1([&quot;time:Instant&lt;br/&gt;inXSDDate: 2006-10-20&quot;])
+
+        OBS1_ZOET([&quot;sosa:Observation + sosa:Execution&lt;br/&gt;observedProperty: ex:zoet&lt;br/&gt;usedProcedure: ex:smaaktest&lt;br/&gt;resultTime: 2006-10-20&quot;])
+        RES1_ZOET([&quot;prov:Entity&lt;br/&gt;value: 'N'&quot;])
+
+        OBS1_FILTS([&quot;sosa:Observation + sosa:Execution&lt;br/&gt;observedProperty: ex:filterstatus&lt;br/&gt;usedProcedure: ex:visuele_controle&lt;br/&gt;resultTime: 2006-10-20&quot;])
+        RES1_FILTS([&quot;prov:Entity&lt;br/&gt;value: 'in rust'&quot;])
+
+        OBS1_FILTT([&quot;sosa:Observation + sosa:Execution&lt;br/&gt;observedProperty: ex:filtertoestand&lt;br/&gt;usedProcedure: ex:visueel_methode&lt;br/&gt;resultTime: 2006-10-20&quot;])
+        RES1_FILTT([&quot;prov:Entity&lt;br/&gt;value: 1&quot;])
+
+        OBS1_PEIL([&quot;sosa:Observation + sosa:Execution&lt;br/&gt;observedProperty: ex:peil_mtaw&lt;br/&gt;usedProcedure: ex:peillint_methode&lt;br/&gt;resultTime: 2006-10-20&quot;])
+        RES1_PEIL([&quot;qudt:QuantityValue&lt;br/&gt;value: 7.53 m&quot;])
+
+        OBS1_DIEPTE([&quot;sosa:Observation + sosa:Execution&lt;br/&gt;observedProperty: ex:diepte_tov_referentiepunt&lt;br/&gt;usedProcedure: ex:peillint_methode&lt;br/&gt;resultTime: 2006-10-20&quot;])
+        RES1_DIEPTE([&quot;qudt:QuantityValue&lt;br/&gt;value: 2.25 m&quot;])
+    end
+
+    style COLL1_SG    fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style COLL1       fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style TIME1       fill:#f8b622,stroke:#2E5C8A,color:#000
+    style OBS1_ZOET   fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style RES1_ZOET   fill:#f8b622,stroke:#2E5C8A,color:#000
+    style OBS1_FILTS  fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style RES1_FILTS  fill:#f8b622,stroke:#2E5C8A,color:#000
+    style OBS1_FILTT  fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style RES1_FILTT  fill:#f8b622,stroke:#2E5C8A,color:#000
+    style OBS1_PEIL   fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style RES1_PEIL   fill:#f8b622,stroke:#2E5C8A,color:#000
+    style OBS1_DIEPTE fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style RES1_DIEPTE fill:#f8b622,stroke:#2E5C8A,color:#000
+
+
+
+
+%% =====================================================
+%% RELATIES – INFRASTRUCTUUR
+%% =====================================================
+    PUT      --&gt;|sosa:hosts| FILTER
+    FILTER   --&gt;|sosa:hasSubSystem| ZANDVANG
+    FILTER   --&gt;|sosa:hasSubSystem| FILTEREL
+    FILTER   --&gt;|sosa:hasSubSystem| STIJGBUIS
+    BEHEERDER --&gt;|sosa:implements| SMAAKTEST
+    BEHEERDER --&gt;|sosa:implements| VIS_CONTR
+    BEHEERDER --&gt;|sosa:implements| VIS_METH
+    BEHEERDER --&gt;|sosa:implements| PEILLINT
+
+%% =====================================================
+%% RELATIES – peilmeting 2006-10-20
+%% =====================================================
+    COLL1 --&gt;|sosa:phenomenonTime| TIME1
+    COLL1 --&gt;|sosa:hasFeatureOfInterest| PUT
+    COLL1 --&gt;|sosa:hasFeatureOfInterest| FILTER
+    COLL1 --&gt;|sosa:madeBySensor| BEHEERDER
+    COLL1 --&gt;|sosa:hasMember| OBS1_ZOET
+    COLL1 --&gt;|sosa:hasMember| OBS1_FILTS
+    COLL1 --&gt;|sosa:hasMember| OBS1_FILTT
+    COLL1 --&gt;|sosa:hasMember| OBS1_PEIL
+    COLL1 --&gt;|sosa:hasMember| OBS1_DIEPTE
+    OBS1_ZOET   --&gt;|sosa:hasResult| RES1_ZOET
+    OBS1_FILTS  --&gt;|sosa:hasResult| RES1_FILTS
+    OBS1_FILTT  --&gt;|sosa:hasResult| RES1_FILTT
+    OBS1_PEIL   --&gt;|sosa:hasResult| RES1_PEIL
+    OBS1_DIEPTE --&gt;|sosa:hasResult| RES1_DIEPTE
+
+
+</pre>
+</figure>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/grondwaterpeilmetingen.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOSA en SAREF · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="II. Samenhang" href="index.html">
+        <vl-nav-link href="sosa-prov.html">SOSA en PROV-O</vl-nav-link>
+        <vl-nav-link href="pplan-sosa.html">P-PLAN en SOSA</vl-nav-link>
+        <vl-nav-link href="sosa-qudt.html">SOSA en QUDT</vl-nav-link>
+        <vl-nav-link href="sosa-geosparql.html">SOSA en GeoSPARQL</vl-nav-link>
+        <vl-nav-link href="sosa-time.html">SOSA en OWL-Time</vl-nav-link>
+        <vl-nav-link href="register-qudt.html">Register en QUDT</vl-nav-link>
+        <vl-nav-link href="register-iadopt.html">Register en I-ADOPT</vl-nav-link>
+        <vl-nav-link href="sosa-saref.html" active>SOSA en SAREF</vl-nav-link>
+        <vl-nav-link href="alignment-vinden.html">Een alignment vinden en beoordelen</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="SOSA en SAREF">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Wanneer gebouwen, toestellen en energie in beeld komen.</strong> SAREF (<em>Smart Applications REFerence
+ontology</em>, ETSI) is de Europese norm voor slimme toestellen, met uitbreidingen voor gebouwen,
+energie en systemen. SSN/SOSA 2023 publiceert een uitlijning met SAREF. Ze is een goed voorbeeld
+van waarom je een alignment moet zoeken waar je ze niet verwacht.</p>
+</vl-typography>
+<vl-table aria-label="SOSA en SAREF" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Module</strong></td>
+<td><code>sosa-saref</code> (<code>http://www.w3.org/ns/sosa/saref</code>), versie 2023</td>
+</tr>
+<tr>
+<td><strong>Uitgever</strong></td>
+<td>W3C/OGC, onderdeel van SSN/SOSA 2023 (niet van SAREF)</td>
+</tr>
+<tr>
+<td><strong>Lijnt uit met</strong></td>
+<td>SAREF core v4.1.1 en SAREF4SYST v1.1.2</td>
+</tr>
+<tr>
+<td><strong>Specificatie</strong></td>
+<td><a href="https://www.w3.org/TR/vocab-ssn-2023/#SAREF-alignment">https://www.w3.org/TR/vocab-ssn-2023/#SAREF-alignment</a></td>
+</tr>
+<tr>
+<td><strong>Bestand in dit project</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/resources/org/w3/www/ns/sosa/alignments/sosa-saref.ttl"><code>src/main/resources/org/w3/www/ns/sosa/alignments/sosa-saref.ttl</code></a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="1-wat-de-module-zegt-selectie" no-space-bottom>1. Wat de module zegt (selectie)</vl-title>
+<vl-table aria-label="1. Wat de module zegt (selectie)" zebra>
+<table>
+<thead>
+<tr>
+<th>SOSA</th>
+<th></th>
+<th>SAREF</th>
+<th>Gevolg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sosa:Observation</code>, <code>sosa:Actuation</code></td>
+<td>≡</td>
+<td><code>saref:Observation</code>, <code>saref:Actuation</code></td>
+<td>dezelfde klassen</td>
+</tr>
+<tr>
+<td><code>sosa:Execution</code></td>
+<td>≡</td>
+<td><code>saref:ProcedureExecution</code></td>
+<td>SAREF nam het begrip over uit de <em>Procedure Execution ontology</em>; SOSA hernoemde het naar <code>sosa:Execution</code></td>
+</tr>
+<tr>
+<td><code>sosa:hasResult</code>, <code>sosa:phenomenonTime</code>, <code>sosa:resultTime</code></td>
+<td>≡</td>
+<td><code>saref:hasResult</code>, <code>saref:hasPhenomenonTime</code>, <code>saref:hasResultTime</code></td>
+<td>dezelfde eigenschappen</td>
+</tr>
+<tr>
+<td><code>sosa:madeBySystem</code></td>
+<td>≡</td>
+<td><code>saref:madeBy</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sosa:usedProcedure</code></td>
+<td>≡</td>
+<td><code>saref:isExecutionOf</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>saref:Device</code></td>
+<td>⊂</td>
+<td><code>sosa:System</code></td>
+<td>een SAREF-toestel is een systeem; omgekeerd niet, want een SOSA-systeem kan ook een mens of software zijn</td>
+</tr>
+<tr>
+<td><code>saref:Sensor</code></td>
+<td>⊂</td>
+<td><code>sosa:Sensor</code></td>
+<td>idem: een SAREF-sensor is tastbaar, een SOSA-sensor niet noodzakelijk</td>
+</tr>
+<tr>
+<td><code>saref:Property</code>, <code>saref:PropertyOfInterest</code>, <code>saref:State</code>, <code>saref:StateOfInterest</code></td>
+<td>⊂</td>
+<td><code>sosa:Property</code></td>
+<td>ook een toestand (open, dicht) is een SOSA-eigenschap</td>
+</tr>
+<tr>
+<td><code>sosa:Asset</code></td>
+<td>⊂</td>
+<td><code>saref:FeatureOfInterest</code>, <code>s4syst:System</code></td>
+<td>elk systeem en platform is een SAREF-studieobject</td>
+</tr>
+<tr>
+<td><code>sosa:FeatureOfInterest</code>, <code>sosa:Sample</code></td>
+<td>⊂</td>
+<td><code>saref:FeatureOfInterest</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Wat SAREF niet heeft: collecties, platformen, inzet, stimulus, <code>sosa:hasSimpleResult</code>,
+<code>sosa:relatedObservation</code>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="2-waarom-dit-hoofdstuk-ertoe-doet" no-space-bottom>2. Waarom dit hoofdstuk ertoe doet</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>De alignment staat in geen van beide vocabularia waar je ze zoekt.</strong> SAREF verwijst niet naar
+de module, de namespace van SOSA ook niet, en het register van Linked Open Vocabularies kent ze
+niet. Wie enkel in SAREF kijkt, besluit dat er geen alignment is. Daarom bestaat er een
+zoekvolgorde (<a href="alignment-vinden.html">Een alignment vinden en beoordelen</a>) en een register van
+gekende alignments.</p>
+<p><strong>Een term lenen is een verbintenis aangaan.</strong> De herziening van de
+<a href="../casussen/overstort.html">overstort</a>-mapping zocht een eigenschap voor de fabrikant van een
+toestel en koos <code>saref:hasManufacturer</code>. Het domein daarvan maakt het onderwerp een
+<code>saref:FeatureOfInterest</code>. Dat is geen probleem: de module maakt elk <code>sosa:System</code> al een
+<code>saref:FeatureOfInterest</code> (via <code>sosa:Asset</code>). Maar het moest nagekeken worden. Regel
+<a href="../regels/r17.html">R17</a>, criterium 9, vraagt precies dat: wat voegen het domein, het bereik en de
+afleidingen van die ene term toe, samen gelezen met de alignment?</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="casussen" no-space-bottom>Casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/ems.html">Energiemanagement</a>: HVAC-scenario's met SAREF-begrippen.</li>
+<li><a href="../casussen/overstort.html">Overstort</a>: <code>saref:hasManufacturer</code> na een vergelijking volgens R17.</li>
+</ul>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/samenhang/sosa-saref.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>R-factor · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html" active>R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="R-factor">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>De erosiviteit van neerslag (RUSLE R-factor) voor 53 neerslagstations van KMI en VMM: jaar-,
+maand- en 15-daagse waarden, 1898–2024.</em></p>
+</vl-typography>
+<vl-table aria-label="R-factor" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>bodemerosie, neerslag</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>plat, drie collecties per aggregatieniveau, een afgeleide waarneming</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>CSV-bestanden en een GeoPackage (53 stations, ~35 000 waarden)</td>
+</tr>
+<tr>
+<td><strong>Transformatie</strong></td>
+<td>R-script → JSON-LD → <code>riot</code> → <code>.trig</code> (volledig, 42 MB) en <code>.ttl</code> (één station)</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/r-factor/README.md">README</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/r-factor/bespreking.md">bespreking</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/r-factor/r/rfactor_to_rdf.R">script</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus" no-space-bottom>Waarom deze casus</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het toont hoe een grote, gescripte dataset eruitziet: volledige data en een toetsdeel, gekozen met
+één variabele in het script; deterministische IRI's voor alles; geen enkele blanco knoop.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Elk station is een ruimtelijk monster van Vlaanderen</strong>: <code>sosa:Platform</code>,
+<code>sosa:FeatureOfInterest</code> en <code>sosa:SpatialSample</code>, met een geometrie in Lambert 72, en het
+resultaat van een ruimtelijke bemonstering (<a href="../regels/r11.html">R11</a>).</li>
+<li><strong>Eén centrale sensor</strong>: de R-factor wordt niet per station berekend, maar centraal door het
+Departement Omgeving. Alle waarnemingen hebben dezelfde sensor en procedure, ongeacht of de
+brondata van KMI of VMM komt.</li>
+<li><strong>Een collectie per aggregatieniveau</strong>: jaarlijks, maandelijks, 15-daags; elke waarde met een
+<code>time:Interval</code> (<a href="../regels/r12.html">R12</a>).</li>
+<li><strong>Het gemiddelde is een afgeleide waarneming</strong> met <code>sosa:hasInputValue</code> naar de jaarresultaten
+(<a href="../regels/r13.html">R13</a>); de meest recente waarde niet, want die is gewoon een van de leden.</li>
+<li><strong>Skolem-IRI's</strong> voor intervallen, tijdstippen, resultaten en geometrieën (<a href="../regels/r10.html">R10</a>).</li>
+<li><strong>Een lokale eenheid</strong> <code>ex:unit-rfactor</code> (MJ·mm/(ha·h·jaar)): QUDT heeft ze niet, en er is geen
+register dat ze dekt. Een kandidaat voor een register.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart LR
+
+subgraph PROC[&quot;PROCEDURE&quot;]
+  PK[&quot;ex:procedure-rfactor\nsosa:ObservingProcedure&quot;]
+  PROP[&quot;ex:property-erosiviteit\nsosa:Property&quot;]
+end
+
+subgraph INFRA[&quot;INFRASTRUCTUUR (53 stations)&quot;]
+  VL[&quot;ex:vlaanderen\nsosa:FeatureOfInterest&quot;]
+  ST[&quot;ex:KMI-6408\nsosa:Platform\n+ sosa:FeatureOfInterest\n+ sosa:SpatialSample&quot;]
+  SM[&quot;ex:sampling-KMI-6408\nsosa:Sampling\nkeuze van het station&quot;]
+  DEPT[&quot;ex:departement-omgeving\nsosa:Platform&quot;]
+  SENSC[&quot;ex:sensor-rfactor\nsosa:Sensor\n+ sosa:System\n+ prov:SoftwareAgent&quot;]
+end
+
+subgraph WAAR[&quot;WAARNEMING (voorbeeld: KMI-6408)&quot;]
+  CJ[&quot;ex:collectie-KMI-6408-jaarlijks\nsosa:ObservationCollection&quot;]
+  OJ[&quot;ex:obs-KMI-6408-2002\nsosa:Observation&quot;]
+  RJ[&quot;[ qudt:QuantityValue ]\nqudt:numericValue 2701.745\nqudt:hasUnit ex:unit-rfactor&quot;]
+  TJ[&quot;[ time:Interval ]\ntime:hasBeginning 2002-01-01\ntime:hasEnd 2003-01-01&quot;]
+  CM[&quot;ex:collectie-KMI-6408-2002-maandelijks\nsosa:ObservationCollection\n(12 leden)&quot;]
+  OM[&quot;ex:obs-KMI-6408-2002-m08\nsosa:Observation\n(augustus 2002)&quot;]
+  C15[&quot;ex:collectie-KMI-6408-2002-15daags\nsosa:ObservationCollection\n(24 leden)&quot;]
+  O15[&quot;ex:obs-KMI-6408-2002-p15\nsosa:Observation\n(16–31 aug 2002)&quot;]
+
+  subgraph DERIVATION[&quot;AFGELEIDE&quot;]
+    GEM[&quot;ex:obs-KMI-6408-gemiddelde\nsosa:Observation&quot;]
+    GEMR[&quot;[ qudt:QuantityValue ]\nqudt:numericValue 1299.61\nqudt:hasUnit ex:unit-rfactor&quot;]
+  end
+end
+
+ST --&gt;|&quot;sosa:isSampleOf&quot;| VL
+SM --&gt;|&quot;sosa:hasFeatureOfInterest&quot;| VL
+SM --&gt;|&quot;sosa:hasResult&quot;| ST
+DEPT --&gt;|&quot;sosa:hosts&quot;| SENSC
+SENSC --&gt;|&quot;sosa:implements&quot;| PK
+SENSC --&gt;|&quot;sosa:observes&quot;| PROP
+CJ --&gt;|&quot;sosa:hasFeatureOfInterest&quot;| ST
+CJ --&gt;|&quot;sosa:madeBySensor&quot;| SENSC
+CJ --&gt;|&quot;sosa:hasMember&quot;| OJ
+OJ --&gt;|&quot;sosa:hasResult&quot;| RJ
+OJ --&gt;|&quot;sosa:phenomenonTime&quot;| TJ
+CM --&gt;|&quot;sosa:hasFeatureOfInterest&quot;| ST
+CM --&gt;|&quot;sosa:madeBySensor&quot;| SENSC
+CM --&gt;|&quot;sosa:hasMember&quot;| OM
+C15 --&gt;|&quot;sosa:hasFeatureOfInterest&quot;| ST
+C15 --&gt;|&quot;sosa:madeBySensor&quot;| SENSC
+C15 --&gt;|&quot;sosa:hasMember&quot;| O15
+GEM --&gt;|&quot;sosa:hasInputValue&quot;| RJ
+GEM --&gt;|&quot;sosa:relatedObservation&quot;| CJ
+GEM --&gt;|&quot;sosa:hasResult&quot;| GEMR
+GEM --&gt;|&quot;sosa:hasFeatureOfInterest&quot;| ST
+GEM --&gt;|&quot;sosa:madeBySensor&quot;| SENSC
+
+style PK  fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style PROP fill:#fe7130,stroke:#2E5C8A,color:#000
+style VL  fill:#60c4e4,stroke:#2E5C8A,color:#000
+style ST  fill:#60c4e4,stroke:#2E5C8A,color:#000
+style SM  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style DEPT fill:#60c4e4,stroke:#2E5C8A,color:#000
+style SENSC fill:#60c4e4,stroke:#2E5C8A,color:#000
+style CJ  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style OJ  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style RJ  fill:#f8b622,stroke:#2E5C8A,color:#000
+style TJ  fill:#f8b622,stroke:#2E5C8A,color:#000
+style CM  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style OM  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style C15 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style O15 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style GEM fill:#e54b89,stroke:#2E5C8A,color:#fff
+style GEMR fill:#f8b622,stroke:#2E5C8A,color:#000
+
+style PROC fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style WAAR fill:#e7a3be,stroke:#2E5C8A,color:#000
+style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het toetsdeel (<code>rfactor.ttl</code>, één station, 185 KB) is te groot om hier in te voegen:
+<a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/r-factor/rfactor.ttl">op GitHub bekijken</a>.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/r-factor.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

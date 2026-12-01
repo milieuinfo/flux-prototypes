@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Geluidsmeetnet · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html" active>Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Geluidsmeetnet">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Geluidsevents van overvliegende toestellen en dagindicatoren (Ld, Le, Ln, Lden) rond Brussels
+Airport, uit het verwerkingsplatform Aerovision.</em></p>
+</vl-typography>
+<vl-table aria-label="Geluidsmeetnet" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>omgevingsgeluid, luchtvaart</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>plat, met geneste collecties en afgeleide waarnemingen; een alternatieve lezing en de keten die beide verbindt</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>Aerovision-export van 29 september 2026: 4 CSV's, 13 meetcampagnes, 1818 events, 627 vluchten</td>
+</tr>
+<tr>
+<td><strong>Transformatie</strong></td>
+<td>Python-script → <code>.trig</code> (alle campagnes, ~145 000 triples) en <code>.ttl</code> (campagne M072-2)</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/geluidsmeetnet/README.md">README</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/geluidsmeetnet/bespreking.md">bespreking</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/geluidsmeetnet/alternatief/README.md">alternatief</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/geluidsmeetnet/keten/README.md">keten</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus" no-space-bottom>Waarom deze casus</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Ze stelt de vraag die bij elke gebeurtenis terugkomt (<strong>plaats of bron?</strong>), en werkt beide
+antwoorden uit. Ze bevat ook de langste rekenketen van het project: events → dagindicatoren →
+Lden.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes-hoofdmodel" no-space-bottom>De keuzes (hoofdmodel)</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Plat, niet drielaags.</strong> De export bevat de <em>resultaten</em> van een meerstappenketen
+(eventdetectie, vluchtcorrelatie, dagaggregatie), maar niets over de stappen zelf: geen
+drempels, geen correlatievenster, geen uitsluitingsregels. Een plan zou verzonnen zijn
+(<a href="../regels/r04.html">R4</a>).</li>
+<li><strong>De meetpost is een ruimtelijk monster</strong> van de omgeving van de luchthaven; een meetcampagne is
+een <code>sosa:Deployment</code> van de geluidsmeter op de meetpost (<a href="../regels/r11.html">R11</a>).</li>
+<li><strong>Het geluidsevent is een <code>sosa:Stimulus</code></strong>, gegenereerd door een vlucht (<code>prov:Activity</code>) die
+een luchtvaartuig gebruikt (<a href="../patronen/stimulus.html">Stimulus</a>).</li>
+<li><strong>Per event een collectie</strong> van vier waarnemingen (LAeq, LAmax, SEL, duur), veroorzaakt door het
+event (<code>sosa:wasOriginatedBy</code>); alle eventcollecties van een campagne in één dagcollectie.</li>
+<li><strong>Dagindicatoren als afgeleide waarnemingen</strong> van de Aerovision-rekenmodule (software als
+sensor), buiten de collectie, met <code>sosa:hasInputValue</code> naar de eventresultaten. Lden is een
+afgeleide van afgeleiden. De afleiding is nagerekend voor alle 13 campagnes
+(<a href="../regels/r13.html">R13</a>, <a href="../patronen/afgeleide-waarneming.html">Afgeleide waarneming</a>).</li>
+<li><strong>Eén stijl voor resultaten</strong>: <code>qudt:QuantityValue</code> met <code>unit:DeciB_A</code> of <code>unit:SEC</code>
+(<a href="../regels/r03.html">R3</a>).</li>
+<li><strong>Tijdstempels genormaliseerd</strong>: sommige kolommen hadden een offset (<code>+02:00</code>), andere stonden
+zonder offset in UTC; alles omgezet naar lokale tijd met offset (<a href="../regels/r12.html">R12</a>).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="twee-lezingen" no-space-bottom>Twee lezingen</vl-title>
+<vl-table aria-label="Twee lezingen" zebra>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Hoofdmodel</th>
+<th>Alternatief</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>geluidsevent</td>
+<td><code>sosa:Stimulus</code></td>
+<td>emissie (<code>wk:Emissie</code>), studieobject</td>
+</tr>
+<tr>
+<td>studieobject van de eventwaarnemingen</td>
+<td>de meetpost</td>
+<td>het geluidsevent</td>
+</tr>
+<tr>
+<td>studieobject van de dagindicatoren</td>
+<td>de meetpost</td>
+<td>de meetpost</td>
+</tr>
+<tr>
+<td>patroon</td>
+<td><a href="../patronen/stimulus.html">Stimulus</a></td>
+<td><a href="../patronen/emissie.html">Emissie als studieobject</a>, zoals de lozing in waterkwaliteit</td>
+</tr>
+<tr>
+<td>de vraag die het best beantwoord wordt</td>
+<td>wat krijgt deze plaats?</td>
+<td>wat maakt deze vlucht?</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het alternatief werkt één vlucht uit (TRA15N, vier emissies, zestien waarnemingen), met argumenten
+voor en tegen, een tussenvorm (één emissie per vlucht, het event als monster) en discussievragen
+voor de werkgroep. Status: beide <em>voorstel</em>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-keten" no-space-bottom>Een keten</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De twee lezingen sluiten elkaar niet uit: ze zijn twee schakels van één keten
+(<a href="../patronen/emissie-immissie.html">Emissie en immissie</a>). In <code>keten/</code> heeft vlucht TRA15N één
+geluidsemissie aan de bron. De vier geluidsevents bij de meetposten zijn de immissies:
+<code>sosa:Stimulus</code> zoals in het hoofdmodel, en <code>prov:wasDerivedFrom</code> de emissie. Voor M072 is de
+voortplanting uitgewerkt als activiteit (<em>qualified derivation</em>). De meetpost blijft het studieobject
+van de metingen; de emissie is het studieobject van brongerichte waarnemingen, die de export niet
+bevat.</p>
+</vl-typography>
+<figure class="ssn-diagram" aria-label="Diagram: Een keten">
+<pre class="mermaid">flowchart LR
+
+subgraph PROC[&quot;PROCEDURE&quot;]
+    P1[&quot;ex:procedure-eventmeting
+    sosa:ObservingProcedure&quot;]
+    PS[&quot;ex:prop-SEL · ex:prop-LAeq
+    ex:prop-LAmax · ex:prop-duur
+    sosa:Property&quot;]
+end
+
+subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+    O1[&quot;ex:omgeving-EBBR
+    sosa:FeatureOfInterest&quot;]
+    M72[&quot;ex:meetpost-M072
+    sosa:Platform · sosa:FeatureOfInterest
+    sosa:SpatialSample&quot;]
+    G72[&quot;ex:geluidsmeter-M072-2
+    sosa:Sensor&quot;]
+    GX[&quot;ex:geluidsmeter-F041-1 · -F045-1 · -M071-1
+    sosa:Sensor&quot;]
+end
+
+subgraph WAAR[&quot;WAARNEMING — keten voor vlucht TRA15N&quot;]
+    subgraph BRON[&quot;BRONZIJDE&quot;]
+        V1[&quot;ex:vlucht-4853D3-20260929T045809Z
+        prov:Activity · TRA15N&quot;]
+        L1[&quot;ex:luchtvaartuig-4853D3
+        prov:Entity&quot;]
+        E1[&quot;keten:geluidsemissie-4853D3-20260929T045809Z
+        prov:Entity · sosa:FeatureOfInterest
+        emissie&quot;]
+    end
+    subgraph VERSPREIDING[&quot;VERSPREIDING&quot;]
+        VP[&quot;keten:voortplanting-M072-2-20260929T050100Z
+        prov:Activity · 2703 m&quot;]
+        D1[&quot;keten:afleiding-M072-2-20260929T050100Z
+        prov:Derivation&quot;]
+    end
+    subgraph ONTVANGER[&quot;ONTVANGERZIJDE&quot;]
+        I72[&quot;ex:geluidsevent-M072-2-20260929T050100Z
+        sosa:Stimulus · prov:Entity
+        immissie&quot;]
+        IX[&quot;ex:geluidsevent-F041-1-… · -F045-1-… · -M071-1-…
+        sosa:Stimulus · prov:Entity
+        3 andere immissies&quot;]
+        C72[&quot;ex:eventcollectie-M072-2-20260929T050100Z
+        sosa:ObservationCollection&quot;]
+        OSEL[&quot;ex:obs-M072-2-20260929T050100Z-SEL
+        sosa:Observation (en LAeq, LAmax, duur)&quot;]
+        RSEL[&quot;ex:resultaat-M072-2-20260929T050100Z-SEL
+        qudt:QuantityValue · 74.83 unit:DeciB_A&quot;]
+        T72[&quot;ex:interval-M072-2-20260929T050100Z
+        time:Interval 07:01:00 → 07:02:19&quot;]
+    end
+end
+
+V1 --&gt;|prov:used| L1
+E1 --&gt;|prov:wasGeneratedBy| V1
+VP --&gt;|prov:used| E1
+I72 --&gt;|prov:wasGeneratedBy| VP
+I72 --&gt;|prov:wasDerivedFrom| E1
+I72 --&gt;|prov:qualifiedDerivation| D1
+D1 --&gt;|prov:entity| E1
+D1 --&gt;|prov:hadActivity| VP
+IX --&gt;|prov:wasDerivedFrom| E1
+IX --&gt;|sosa:isDetectedBy| GX
+I72 --&gt;|sosa:isDetectedBy| G72
+I72 --&gt;|prov:atLocation| M72
+M72 --&gt;|sosa:isSampleOf| O1
+M72 --&gt;|sosa:hosts| G72
+G72 --&gt;|sosa:implements| P1
+C72 --&gt;|sosa:wasOriginatedBy| I72
+C72 --&gt;|sosa:hasFeatureOfInterest| M72
+C72 --&gt;|sosa:madeBySensor| G72
+C72 --&gt;|sosa:usedProcedure| P1
+C72 --&gt;|sosa:hasMember| OSEL
+C72 --&gt;|sosa:phenomenonTime| T72
+OSEL --&gt;|sosa:observedProperty| PS
+OSEL --&gt;|sosa:hasResult| RSEL
+
+style PROC fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style WAAR fill:#e7a3be,stroke:#2E5C8A,color:#000
+style BRON fill:#f8e1ad,stroke:#2E5C8A,color:#000
+style VERSPREIDING fill:#f8e1ad,stroke:#2E5C8A,color:#000
+style ONTVANGER fill:#f8e1ad,stroke:#2E5C8A,color:#000
+style P1 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style PS fill:#fe7130,stroke:#2E5C8A,color:#000
+style O1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style M72 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style G72 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style GX fill:#60c4e4,stroke:#2E5C8A,color:#000
+style V1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style L1 fill:#f8b622,stroke:#2E5C8A,color:#000
+style E1 fill:#f8b622,stroke:#2E5C8A,color:#000
+style VP fill:#e54b89,stroke:#2E5C8A,color:#fff
+style D1 fill:#f8b622,stroke:#2E5C8A,color:#000
+style I72 fill:#f8b622,stroke:#2E5C8A,color:#000
+style IX fill:#f8b622,stroke:#2E5C8A,color:#000
+style C72 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style OSEL fill:#e54b89,stroke:#2E5C8A,color:#fff
+style RSEL fill:#f8b622,stroke:#2E5C8A,color:#000
+style T72 fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+<vl-accordion-next toggle-text="keten/geluidsmeetnet_keten.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># Geluidsmeetnet — de keten emissie → immissie voor één vlucht (patroon &quot;Emissie en immissie&quot;).
+# Verbindt het hoofdmodel (../geluidsmeetnet.ttl: het geluidsevent als sosa:Stimulus, de meetpost als FOI)
+# met het alternatief (../alternatief/: het geluid als emissie). Beide zijn schakels van één keten:
+#   vlucht ─generated→ geluidsemissie (bronzijde) ─wasDerivedFrom← geluidsevent bij een meetpost (immissie)
+# Handmatig opgesteld uit ../brondata/20260929_EBBR_NoiseEvents.csv (vertrek TRA15N, vier meetposten).
+# IRI's onder ex: zijn die van het hoofdmodel; nieuwe resources van de keten staan onder keten:.
+
+@prefix sosa:    &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix prov:    &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix time:    &lt;http://www.w3.org/2006/time#&gt; .
+@prefix qudt:    &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:    &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd:     &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs:    &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix ex:      &lt;https://example.org/geluidsmeetnet/&gt; .
+@prefix keten:   &lt;https://example.org/geluidsmeetnet/keten/&gt; .
+
+###############################################################################
+### BRONZIJDE: de vlucht en haar geluidsemissie
+###############################################################################
+
+ex:vlucht-4853D3-20260929T045809Z a prov:Activity ;
+    rdfs:label &quot;TRA15N DEP EBBR→LEAL&quot;@nl ;
+    dcterms:identifier &quot;TRA15N&quot; ;
+    rdfs:comment &quot;DEP EBBR → LEAL, baan 25R, route CIV4G; radarspoor 2026-09-29 06:58:09 – 07:01:53 (lokale tijd).&quot;@nl ;
+    prov:used ex:luchtvaartuig-4853D3 .
+
+ex:luchtvaartuig-4853D3 a prov:Entity ;
+    rdfs:label &quot;PHHXJ (B738)&quot;@nl ;
+    dcterms:identifier &quot;4853D3&quot; .
+
+keten:geluidsemissie-4853D3-20260929T045809Z a prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Geluidsemissie van vlucht TRA15N&quot;@nl ;
+    rdfs:comment &quot;Het geluid dat de vlucht aan de bron voortbracht: één emissie per vlucht. Studieobject van brongerichte waarnemingen (geluidsvermogen, certificatieniveau van het toestel); die staan niet in de Aerovision-export. In ../alternatief/ is het geluid zoals het een meetpost bereikt de emissie; hier is dat de immissie.&quot;@nl ;
+    prov:wasGeneratedBy ex:vlucht-4853D3-20260929T045809Z .
+
+###############################################################################
+### VERSPREIDING EN IMMISSIE: het geluidsevent bij elke meetpost
+###############################################################################
+# Elk geluidsevent is de immissie: het geluid van de vlucht zoals het een meetpost bereikte. Het is
+# een afgebakende gebeurtenis die de geluidsmeter doet meten, dus ook een sosa:Stimulus (hoofdmodel).
+# Vier immissies zijn afgeleid van één emissie. Voor M072 is de verspreiding uitgewerkt als activiteit
+# (qualified derivation); voor de andere drie volstaat prov:wasDerivedFrom.
+
+keten:voortplanting-M072-2-20260929T050100Z a prov:Activity ;
+    rdfs:label &quot;Geluidsvoortplanting van vlucht TRA15N naar meetpost M072&quot;@nl ;
+    rdfs:comment &quot;Afstand van het toestel tot de meetpost op het moment van het event: 2703.1794 m (kolom 'Distance (m)'). Meteo en model staan niet in de export.&quot;@nl ;
+    prov:used keten:geluidsemissie-4853D3-20260929T045809Z .
+
+ex:geluidsevent-M072-2-20260929T050100Z a sosa:Stimulus , prov:Entity ;
+    rdfs:label &quot;Geluidsevent M072-2, maximum om 2026-09-29 07:01:43&quot;@nl ;
+    sosa:isDetectedBy ex:geluidsmeter-M072-2 ;
+    prov:atLocation ex:meetpost-M072 ;
+    prov:wasGeneratedBy keten:voortplanting-M072-2-20260929T050100Z ;
+    prov:wasDerivedFrom keten:geluidsemissie-4853D3-20260929T045809Z ;
+    prov:qualifiedDerivation keten:afleiding-M072-2-20260929T050100Z .
+
+keten:afleiding-M072-2-20260929T050100Z a prov:Derivation ;
+    prov:entity keten:geluidsemissie-4853D3-20260929T045809Z ;
+    prov:hadActivity keten:voortplanting-M072-2-20260929T050100Z .
+
+ex:geluidsmeter-F041-1 a sosa:Sensor , sosa:System ; rdfs:label &quot;Geluidsmeter campagne F041-1&quot;@nl .
+ex:geluidsmeter-F045-1 a sosa:Sensor , sosa:System ; rdfs:label &quot;Geluidsmeter campagne F045-1&quot;@nl .
+ex:geluidsmeter-M071-1 a sosa:Sensor , sosa:System ; rdfs:label &quot;Geluidsmeter campagne M071-1&quot;@nl .
+
+ex:geluidsevent-F041-1-20260929T045911Z a sosa:Stimulus , prov:Entity ;
+    rdfs:label &quot;Geluidsevent F041-1 (06:59:11–07:00:54)&quot;@nl ;
+    rdfs:comment &quot;Afstand van het toestel tot de meetpost: 2327.5342 m.&quot;@nl ;
+    sosa:isDetectedBy ex:geluidsmeter-F041-1 ;
+    prov:atLocation ex:meetpost-F041 ;
+    prov:wasDerivedFrom keten:geluidsemissie-4853D3-20260929T045809Z .
+
+ex:geluidsevent-F045-1-20260929T045946Z a sosa:Stimulus , prov:Entity ;
+    rdfs:label &quot;Geluidsevent F045-1 (06:59:46–07:01:07)&quot;@nl ;
+    rdfs:comment &quot;Afstand van het toestel tot de meetpost: 2682.5854 m.&quot;@nl ;
+    sosa:isDetectedBy ex:geluidsmeter-F045-1 ;
+    prov:atLocation ex:meetpost-F045 ;
+    prov:wasDerivedFrom keten:geluidsemissie-4853D3-20260929T045809Z .
+
+ex:geluidsevent-M071-1-20260929T050018Z a sosa:Stimulus , prov:Entity ;
+    rdfs:label &quot;Geluidsevent M071-1 (07:00:18–07:01:59)&quot;@nl ;
+    rdfs:comment &quot;Afstand van het toestel tot de meetpost: 1839.0109 m.&quot;@nl ;
+    sosa:isDetectedBy ex:geluidsmeter-M071-1 ;
+    prov:atLocation ex:meetpost-M071 ;
+    prov:wasDerivedFrom keten:geluidsemissie-4853D3-20260929T045809Z .
+
+###############################################################################
+### ONTVANGERZIJDE: de meetpost en de gemeten immissie (M072)
+###############################################################################
+# Het studieobject van de metingen is de meetpost, niet de immissie: de vraag is wat de plaats te
+# verduren krijgt (hoofdmodel). De eventcollectie is veroorzaakt door de immissie (sosa:wasOriginatedBy).
+
+ex:omgeving-EBBR a sosa:FeatureOfInterest ;
+    rdfs:label &quot;Omgeving van Brussels Airport (EBBR)&quot;@nl ;
+    sosa:hasSample ex:meetpost-M072 .
+
+ex:meetpost-M072 a sosa:Platform , sosa:FeatureOfInterest , sosa:SpatialSample , sosa:Sample ;
+    rdfs:label &quot;Meetpost M072&quot;@nl ;
+    rdfs:comment &quot;Locatie niet in de Aerovision-export opgenomen.&quot;@nl ;
+    sosa:isSampleOf ex:omgeving-EBBR ;
+    sosa:hosts ex:geluidsmeter-M072-2 .
+
+ex:geluidsmeter-M072-2 a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Geluidsmeter campagne M072-2&quot;@nl ;
+    sosa:isHostedBy ex:meetpost-M072 ;
+    sosa:implements ex:procedure-eventmeting ;
+    sosa:observes ex:prop-LAeq , ex:prop-LAmax , ex:prop-SEL , ex:prop-duur .
+
+ex:procedure-eventmeting a sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Detectie en meting van een geluidsevent&quot;@nl .
+
+ex:prop-LAeq a sosa:Property ; rdfs:label &quot;LAeq van het event&quot;@nl .
+ex:prop-LAmax a sosa:Property ; rdfs:label &quot;LAmax van het event&quot;@nl .
+ex:prop-SEL a sosa:Property ; rdfs:label &quot;SEL van het event&quot;@nl .
+ex:prop-duur a sosa:Property ; rdfs:label &quot;duur van het event&quot;@nl .
+
+ex:eventcollectie-M072-2-20260929T050100Z a sosa:ObservationCollection , sosa:ExecutionCollection ;
+    sosa:wasOriginatedBy ex:geluidsevent-M072-2-20260929T050100Z ;
+    sosa:madeBySensor ex:geluidsmeter-M072-2 ;
+    sosa:usedProcedure ex:procedure-eventmeting ;
+    sosa:hasFeatureOfInterest ex:meetpost-M072 ;
+    sosa:phenomenonTime ex:interval-M072-2-20260929T050100Z ;
+    sosa:hasMember ex:obs-M072-2-20260929T050100Z-LAeq , ex:obs-M072-2-20260929T050100Z-LAmax ,
+        ex:obs-M072-2-20260929T050100Z-SEL , ex:obs-M072-2-20260929T050100Z-duur .
+
+ex:instant-20260929T050100Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:01:00+02:00&quot;^^xsd:dateTimeStamp .
+ex:instant-20260929T050219Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:02:19+02:00&quot;^^xsd:dateTimeStamp .
+ex:instant-20260929T050143Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:01:43+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:interval-M072-2-20260929T050100Z a time:Interval ;
+    time:hasBeginning ex:instant-20260929T050100Z ;
+    time:hasEnd ex:instant-20260929T050219Z .
+
+ex:obs-M072-2-20260929T050100Z-LAeq a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-LAeq ;
+    sosa:hasFeatureOfInterest ex:meetpost-M072 ;
+    sosa:phenomenonTime ex:interval-M072-2-20260929T050100Z ;
+    sosa:hasResult ex:resultaat-M072-2-20260929T050100Z-LAeq .
+ex:resultaat-M072-2-20260929T050100Z-LAeq a qudt:QuantityValue ;
+    qudt:numericValue 55.849304 ;
+    qudt:hasUnit unit:DeciB_A .
+
+ex:obs-M072-2-20260929T050100Z-LAmax a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-LAmax ;
+    sosa:hasFeatureOfInterest ex:meetpost-M072 ;
+    sosa:phenomenonTime ex:instant-20260929T050143Z ;
+    sosa:hasResult ex:resultaat-M072-2-20260929T050100Z-LAmax .
+ex:resultaat-M072-2-20260929T050100Z-LAmax a qudt:QuantityValue ;
+    qudt:numericValue 62.34 ;
+    qudt:hasUnit unit:DeciB_A .
+
+ex:obs-M072-2-20260929T050100Z-SEL a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-SEL ;
+    sosa:hasFeatureOfInterest ex:meetpost-M072 ;
+    sosa:phenomenonTime ex:interval-M072-2-20260929T050100Z ;
+    sosa:hasResult ex:resultaat-M072-2-20260929T050100Z-SEL .
+ex:resultaat-M072-2-20260929T050100Z-SEL a qudt:QuantityValue ;
+    qudt:numericValue 74.82558 ;
+    qudt:hasUnit unit:DeciB_A .
+
+ex:obs-M072-2-20260929T050100Z-duur a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-duur ;
+    sosa:hasFeatureOfInterest ex:meetpost-M072 ;
+    sosa:phenomenonTime ex:interval-M072-2-20260929T050100Z ;
+    sosa:hasResult ex:resultaat-M072-2-20260929T050100Z-duur .
+ex:resultaat-M072-2-20260929T050100Z-duur a qudt:QuantityValue ;
+    qudt:numericValue 79 ;
+    qudt:hasUnit unit:SEC .
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart LR
+
+subgraph PROC[&quot;PROCEDURE&quot;]
+    P1[&quot;ex:procedure-eventmeting
+    sosa:ObservingProcedure
+    detectie + meting van een event&quot;]
+    P2[&quot;ex:procedure-energetische-sommatie
+    sosa:ObservingProcedure
+    L = 10·log10(Σ10^(SEL/10) / T)&quot;]
+    P3[&quot;ex:procedure-lden
+    sosa:ObservingProcedure
+    Richtlijn 2002/49/EG&quot;]
+    P4[&quot;ex:procedure-maximum
+    ex:procedure-energetisch-gemiddelde-eventduur
+    sosa:ObservingProcedure&quot;]
+    PEV[&quot;ex:prop-LAeq · ex:prop-LAmax · ex:prop-duur
+    sosa:Property&quot;]
+    PSEL[&quot;ex:prop-SEL
+    sosa:Property&quot;]
+    PLN[&quot;ex:prop-Ln
+    sosa:Property&quot;]
+    PLD[&quot;ex:prop-Ld · ex:prop-Le
+    sosa:Property&quot;]
+    PLDEN[&quot;ex:prop-Lden
+    sosa:Property&quot;]
+end
+
+subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+    I3[&quot;ex:omgeving-EBBR
+    sosa:FeatureOfInterest
+    omgeving Brussels Airport&quot;]
+    I1[&quot;ex:meetpost-M072
+    sosa:Platform · sosa:FeatureOfInterest
+    sosa:SpatialSample&quot;]
+    I4[&quot;ex:campagne-M072-2
+    sosa:Deployment&quot;]
+    I2[&quot;ex:geluidsmeter-M072-2
+    sosa:Sensor&quot;]
+    I5[&quot;ex:geluidsmeetnet-EBBR
+    sosa:System&quot;]
+    I6[&quot;ex:aerovision-rekenmodule
+    sosa:Sensor (software)&quot;]
+end
+
+subgraph WAAR[&quot;WAARNEMING — 29 september 2026, 07:00 → 30 september 07:00&quot;]
+    SM[&quot;ex:sampling-meetpost-M072
+    sosa:Sampling&quot;]
+    C0[&quot;ex:collectie-M072-2-20260929
+    sosa:ObservationCollection
+    58 eventcollecties&quot;]
+    TD[&quot;ex:interval-20260929-dag
+    time:Interval 07:00 → 07:00&quot;]
+
+    VL[&quot;ex:vlucht-3C71A7-20260929T231932Z
+    prov:Activity
+    BCS6TP DEP EBBR→EDDP, baan 25R&quot;]
+    LV[&quot;ex:luchtvaartuig-3C71A7
+    prov:Entity · A333&quot;]
+    ST[&quot;ex:geluidsevent-M072-2-20260929T232239Z
+    sosa:Stimulus&quot;]
+
+    EC[&quot;ex:eventcollectie-M072-2-20260929T232239Z
+    sosa:ObservationCollection&quot;]
+    TI[&quot;ex:interval-M072-2-20260929T232239Z
+    time:Interval 01:22:39 → 01:23:58&quot;]
+    TM[&quot;ex:instant-20260929T232312Z
+    time:Instant 01:23:12&quot;]
+    O1[&quot;ex:obs-…-LAeq
+    sosa:Observation · 57.39 dB(A)&quot;]
+    O2[&quot;ex:obs-…-LAmax
+    sosa:Observation · 62.97 dB(A)&quot;]
+    O3[&quot;ex:obs-…-SEL
+    sosa:Observation&quot;]
+    R3[&quot;ex:resultaat-…-SEL
+    qudt:QuantityValue · 76.37 unit:DeciB_A&quot;]
+    O4[&quot;ex:obs-…-duur
+    sosa:Observation · 79 unit:SEC&quot;]
+    OVR[&quot;57 andere eventcollecties
+    (40 dag · 13 avond · 4 nacht)&quot;]
+
+    subgraph DERIVATION[&quot;DERIVATION — dagindicatoren&quot;]
+        DLN[&quot;ex:obs-M072-2-20260929-Ln
+        sosa:Observation&quot;]
+        RLN[&quot;ex:resultaat-M072-2-20260929-Ln
+        qudt:QuantityValue · 35.39 dB(A)&quot;]
+        TN[&quot;ex:interval-20260929-N
+        time:Interval 23:00 → 07:00&quot;]
+        DLD[&quot;ex:obs-…-Ld · 42.31 / ex:obs-…-Le · 39.33
+        sosa:Observation&quot;]
+        DLDEN[&quot;ex:obs-M072-2-20260929-Lden
+        sosa:Observation · 43.9 dB(A)&quot;]
+        DOV[&quot;ex:obs-…-L24 · 40.45 / -SEL · 89.81
+        -LAmax · 65.28 / -LAeq-vliegtuiggeluid · 53.74&quot;]
+    end
+end
+
+%% stijlen subgrafen
+style PROC       fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style INFRA      fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style WAAR       fill:#e7a3be,stroke:#2E5C8A,color:#000
+style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+
+%% stijlen nodes PROCEDURE
+style P1    fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style P2    fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style P3    fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style P4    fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style PEV   fill:#fe7130,stroke:#2E5C8A,color:#000
+style PSEL  fill:#fe7130,stroke:#2E5C8A,color:#000
+style PLN   fill:#fe7130,stroke:#2E5C8A,color:#000
+style PLD   fill:#fe7130,stroke:#2E5C8A,color:#000
+style PLDEN fill:#fe7130,stroke:#2E5C8A,color:#000
+
+%% stijlen nodes INFRASTRUCTUUR
+style I1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I2 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I3 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I4 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I5 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I6 fill:#60c4e4,stroke:#2E5C8A,color:#000
+
+%% stijlen nodes WAARNEMING
+style SM  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style C0  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style TD  fill:#f8b622,stroke:#2E5C8A,color:#000
+style VL  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style LV  fill:#f8b622,stroke:#2E5C8A,color:#000
+style ST  fill:#f8b622,stroke:#2E5C8A,color:#000
+style EC  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style TI  fill:#f8b622,stroke:#2E5C8A,color:#000
+style TM  fill:#f8b622,stroke:#2E5C8A,color:#000
+style O1  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style O2  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style O3  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style R3  fill:#f8b622,stroke:#2E5C8A,color:#000
+style O4  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style OVR fill:#e54b89,stroke:#2E5C8A,color:#fff
+
+%% stijlen nodes DERIVATION
+style DLN   fill:#e54b89,stroke:#2E5C8A,color:#fff
+style RLN   fill:#f8b622,stroke:#2E5C8A,color:#000
+style TN    fill:#f8b622,stroke:#2E5C8A,color:#000
+style DLD   fill:#e54b89,stroke:#2E5C8A,color:#fff
+style DLDEN fill:#e54b89,stroke:#2E5C8A,color:#fff
+style DOV   fill:#e54b89,stroke:#2E5C8A,color:#fff
+
+%% relaties — infrastructuur
+I1 --&gt;|sosa:isSampleOf| I3
+SM --&gt;|sosa:hasFeatureOfInterest| I3
+SM --&gt;|sosa:hasResult| I1
+I1 --&gt;|sosa:hosts| I2
+I1 --&gt;|sosa:inDeployment| I4
+I4 --&gt;|sosa:deployedSystem| I2
+I5 --&gt;|sosa:hasSubSystem| I2
+I5 --&gt;|sosa:hasSubSystem| I6
+I2 --&gt;|sosa:implements| P1
+I6 --&gt;|sosa:implements| P2
+I6 --&gt;|sosa:implements| P3
+I6 --&gt;|sosa:implements| P4
+
+%% relaties — procedures en eigenschappen
+P1 --&gt;|sosa:hasOutput| PEV
+P1 --&gt;|sosa:hasOutput| PSEL
+P2 --&gt;|sosa:hasInput| PSEL
+P2 --&gt;|sosa:hasOutput| PLN
+P2 --&gt;|sosa:hasOutput| PLD
+P3 --&gt;|sosa:hasInput| PLN
+P3 --&gt;|sosa:hasInput| PLD
+P3 --&gt;|sosa:hasOutput| PLDEN
+
+%% relaties — bron van het event
+VL --&gt;|prov:used| LV
+ST --&gt;|prov:wasGeneratedBy| VL
+ST --&gt;|sosa:isDetectedBy| I2
+
+%% relaties — dagcollectie en eventcollectie (gedeelde metadata op collectieniveau)
+C0 --&gt;|sosa:madeBySensor| I2
+C0 --&gt;|sosa:usedProcedure| P1
+C0 --&gt;|sosa:hasFeatureOfInterest| I1
+C0 --&gt;|sosa:phenomenonTime| TD
+C0 --&gt;|sosa:hasMember| EC
+C0 --&gt;|sosa:hasMember| OVR
+EC --&gt;|sosa:wasOriginatedBy| ST
+EC --&gt;|sosa:phenomenonTime| TI
+EC --&gt;|sosa:hasMember| O1
+EC --&gt;|sosa:hasMember| O2
+EC --&gt;|sosa:hasMember| O3
+EC --&gt;|sosa:hasMember| O4
+O1 --&gt;|sosa:observedProperty| PEV
+O3 --&gt;|sosa:observedProperty| PSEL
+O2 --&gt;|sosa:phenomenonTime| TM
+O3 --&gt;|sosa:hasResult| R3
+
+%% relaties — afgeleide observaties (buiten de collectie, R13)
+DLN --&gt;|sosa:madeBySensor| I6
+DLN --&gt;|sosa:usedProcedure| P2
+DLN --&gt;|sosa:observedProperty| PLN
+DLN --&gt;|sosa:hasFeatureOfInterest| I1
+DLN --&gt;|sosa:phenomenonTime| TN
+DLN --&gt;|sosa:hasInputValue| R3
+DLN -.-&gt;|sosa:relatedObservation| C0
+DLN --&gt;|sosa:hasResult| RLN
+DLD -.-&gt;|sosa:relatedObservation| C0
+DOV -.-&gt;|sosa:relatedObservation| C0
+DLDEN --&gt;|sosa:usedProcedure| P3
+DLDEN --&gt;|sosa:observedProperty| PLDEN
+DLDEN --&gt;|sosa:hasInputValue| RLN
+DLDEN -.-&gt;|sosa:relatedObservation| DLN
+DLDEN -.-&gt;|sosa:relatedObservation| DLD
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="vergelijking-met-het-alternatief" no-space-bottom>Vergelijking met het alternatief</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Vergelijking met het alternatief">
+<pre class="mermaid">flowchart LR
+
+subgraph HOOFD[&quot;HOOFDMODEL — FOI = meetpost, event = sosa:Stimulus&quot;]
+    H_VL[&quot;ex:vlucht-4853D3-…
+    prov:Activity&quot;]
+    H_EV[&quot;ex:geluidsevent-M072-2-…
+    sosa:Stimulus · prov:Entity&quot;]
+    H_EC[&quot;ex:eventcollectie-M072-2-…
+    sosa:ObservationCollection&quot;]
+    H_MP[&quot;ex:meetpost-M072
+    sosa:Platform · sosa:FeatureOfInterest
+    sosa:SpatialSample&quot;]
+    H_DAG[&quot;ex:obs-M072-2-20260929-Lden
+    sosa:Observation&quot;]
+end
+
+subgraph ALT[&quot;ALTERNATIEF A — FOI = geluidsevent als wk:Emissie&quot;]
+    A_VL[&quot;ex:vlucht-4853D3-…
+    prov:Activity&quot;]
+    A_EV[&quot;ex:geluidsevent-M072-2-…
+    wk:Emissie · prov:Entity
+    sosa:FeatureOfInterest&quot;]
+    A_EC[&quot;alt:eventcollectie-M072-2-…
+    sosa:ObservationCollection&quot;]
+    A_MP[&quot;ex:meetpost-M072
+    sosa:Platform · sosa:SpatialSample&quot;]
+    A_DAG[&quot;Lden (dagindicator)
+    FOI blijft de meetpost&quot;]
+end
+
+subgraph VARB[&quot;ALTERNATIEF B — emissie per vlucht, event als monster&quot;]
+    B_VL[&quot;ex:vlucht-4853D3-…
+    prov:Activity&quot;]
+    B_EM[&quot;ex:geluid-vlucht-4853D3-…
+    wk:Emissie · prov:Entity&quot;]
+    B_EV[&quot;ex:geluidsevent-M072-2-…
+    sosa:Sample · sosa:FeatureOfInterest&quot;]
+    B_EC[&quot;eventcollectie
+    sosa:ObservationCollection&quot;]
+    B_MP[&quot;ex:meetpost-M072
+    sosa:Platform&quot;]
+end
+
+%% stijlen subgrafen
+style HOOFD fill:#e7a3be,stroke:#2E5C8A,color:#000
+style ALT   fill:#e7a3be,stroke:#2E5C8A,color:#000
+style VARB  fill:#e7a3be,stroke:#2E5C8A,color:#000
+
+%% stijlen nodes
+style H_VL  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style H_EV  fill:#f8b622,stroke:#2E5C8A,color:#000
+style H_EC  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style H_MP  fill:#60c4e4,stroke:#2E5C8A,color:#000
+style H_DAG fill:#e54b89,stroke:#2E5C8A,color:#fff
+style A_VL  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style A_EV  fill:#f8b622,stroke:#2E5C8A,color:#000
+style A_EC  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style A_MP  fill:#60c4e4,stroke:#2E5C8A,color:#000
+style A_DAG fill:#e54b89,stroke:#2E5C8A,color:#fff
+style B_VL  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style B_EM  fill:#f8b622,stroke:#2E5C8A,color:#000
+style B_EV  fill:#f8b622,stroke:#2E5C8A,color:#000
+style B_EC  fill:#e54b89,stroke:#2E5C8A,color:#fff
+style B_MP  fill:#60c4e4,stroke:#2E5C8A,color:#000
+
+%% hoofdmodel
+H_EV --&gt;|prov:wasGeneratedBy| H_VL
+H_EC --&gt;|sosa:wasOriginatedBy| H_EV
+H_EC ==&gt;|sosa:hasFeatureOfInterest| H_MP
+H_DAG ==&gt;|sosa:hasFeatureOfInterest| H_MP
+
+%% alternatief A
+A_EV --&gt;|prov:wasGeneratedBy| A_VL
+A_EC ==&gt;|sosa:hasFeatureOfInterest| A_EV
+A_EC --&gt;|prov:atLocation| A_MP
+A_EV --&gt;|prov:atLocation| A_MP
+A_DAG ==&gt;|sosa:hasFeatureOfInterest| A_MP
+
+%% alternatief B
+B_EM --&gt;|prov:wasGeneratedBy| B_VL
+B_EV --&gt;|sosa:isSampleOf| B_EM
+B_EC ==&gt;|sosa:hasFeatureOfInterest| B_EV
+B_EC --&gt;|sosa:hasUltimateFeatureOfInterest| B_EM
+B_EC --&gt;|prov:atLocation| B_MP
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het toetsdeel van het hoofdmodel (<code>geluidsmeetnet.ttl</code>, campagne M072-2, 275 KB) is te groot om
+hier in te voegen: <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/geluidsmeetnet/geluidsmeetnet.ttl">op GitHub bekijken</a>.</p>
+</vl-typography>
+<vl-accordion-next toggle-text="alternatief/geluidsmeetnet_emissie.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix sosa:    &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix prov:    &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix time:    &lt;http://www.w3.org/2006/time#&gt; .
+@prefix qudt:    &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:    &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix quantitykind: &lt;http://qudt.org/vocab/quantitykind/&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd:     &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs:    &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix skos:    &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix wk:      &lt;https://data.vlaanderen.be/ns/waterkwaliteit#&gt; .
+@prefix ex:      &lt;https://example.org/geluidsmeetnet/&gt; .
+@prefix alt:     &lt;https://example.org/geluidsmeetnet/alternatief/&gt; .
+
+# ALTERNATIEF — het geluidsevent als emissie (wk:Emissie, prov:Entity) en als FeatureOfInterest.
+#
+# Zelfde vlucht als in ../geluidsmeetnet.ttl (TRA15N, Mode S 4853D3, vertrek 25R om 06:58),
+# maar met de vier events die ze op vier meetposten veroorzaakte (F041-1, F045-1, M071-1, M072-2).
+# Gedeelde resources (vlucht, meetposten, meters, eigenschappen, procedure, tijd) houden de
+# ex:-IRI's van het hoofdmodel. Wat in dit alternatief anders getypeerd of gekoppeld wordt
+# (collecties, observaties, resultaten) staat onder alt:, zodat beide modellen samen in één
+# store kunnen zonder dat een observatie twee FOI's krijgt.
+
+###############################################################################
+### INFRASTRUCTUUR
+###############################################################################
+
+ex:omgeving-EBBR a sosa:FeatureOfInterest ;
+    rdfs:label &quot;Omgeving van Brussels Airport (EBBR)&quot;@nl ;
+    rdfs:seeAlso &lt;http://www.wikidata.org/entity/Q28934&gt; ;
+    sosa:hasSample ex:meetpost-F041 , ex:meetpost-F045 , ex:meetpost-M071 , ex:meetpost-M072 ;
+    sosa:isFeatureOfInterestOf ex:sampling-meetpost-F041 , ex:sampling-meetpost-F045 ,
+        ex:sampling-meetpost-M071 , ex:sampling-meetpost-M072 .
+
+ex:geluidsmeetnet-EBBR a sosa:System ;
+    rdfs:label &quot;Geluidsmeetnet Brussels Airport&quot;@nl ;
+    sosa:hasSubSystem ex:geluidsmeter-F041-1 , ex:geluidsmeter-F045-1 ,
+        ex:geluidsmeter-M071-1 , ex:geluidsmeter-M072-2 .
+
+ex:meetpost-F041 a sosa:Platform , sosa:SpatialSample , sosa:Sample ;
+    rdfs:label &quot;Meetpost F041&quot;@nl ;
+    rdfs:comment &quot;Blijft een ruimtelijk monster van de omgeving, maar is in dit alternatief niet langer het FOI van de eventmetingen; die verwijzen ernaar met prov:atLocation. In het volledige model blijft de meetpost het FOI van de dagindicatoren (dan ook expliciet sosa:FeatureOfInterest).&quot;@nl ;
+    sosa:isSampleOf ex:omgeving-EBBR ;
+    sosa:isResultOf ex:sampling-meetpost-F041 ;
+    sosa:hosts ex:geluidsmeter-F041-1 ;
+    sosa:inDeployment ex:campagne-F041-1 .
+
+ex:sampling-meetpost-F041 a sosa:Sampling , sosa:Execution ;
+    rdfs:label &quot;Keuze van meetpost F041 in de omgeving van Brussels Airport&quot;@nl ;
+    sosa:hasFeatureOfInterest ex:omgeving-EBBR ;
+    sosa:hasResult ex:meetpost-F041 .
+
+ex:campagne-F041-1 a sosa:Deployment ;
+    rdfs:label &quot;Meetcampagne F041-1&quot;@nl ;
+    sosa:deployedSystem ex:geluidsmeter-F041-1 .
+
+ex:geluidsmeter-F041-1 a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Geluidsmeter campagne F041-1&quot;@nl ;
+    sosa:isHostedBy ex:meetpost-F041 ;
+    sosa:isSubSystemOf ex:geluidsmeetnet-EBBR ;
+    sosa:hasDeployment ex:campagne-F041-1 ;
+    sosa:implements ex:procedure-eventmeting ;
+    sosa:observes ex:prop-LAeq , ex:prop-LAmax , ex:prop-SEL , ex:prop-duur .
+
+ex:meetpost-F045 a sosa:Platform , sosa:SpatialSample , sosa:Sample ;
+    rdfs:label &quot;Meetpost F045&quot;@nl ;
+    rdfs:comment &quot;Blijft een ruimtelijk monster van de omgeving, maar is in dit alternatief niet langer het FOI van de eventmetingen; die verwijzen ernaar met prov:atLocation. In het volledige model blijft de meetpost het FOI van de dagindicatoren (dan ook expliciet sosa:FeatureOfInterest).&quot;@nl ;
+    sosa:isSampleOf ex:omgeving-EBBR ;
+    sosa:isResultOf ex:sampling-meetpost-F045 ;
+    sosa:hosts ex:geluidsmeter-F045-1 ;
+    sosa:inDeployment ex:campagne-F045-1 .
+
+ex:sampling-meetpost-F045 a sosa:Sampling , sosa:Execution ;
+    rdfs:label &quot;Keuze van meetpost F045 in de omgeving van Brussels Airport&quot;@nl ;
+    sosa:hasFeatureOfInterest ex:omgeving-EBBR ;
+    sosa:hasResult ex:meetpost-F045 .
+
+ex:campagne-F045-1 a sosa:Deployment ;
+    rdfs:label &quot;Meetcampagne F045-1&quot;@nl ;
+    sosa:deployedSystem ex:geluidsmeter-F045-1 .
+
+ex:geluidsmeter-F045-1 a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Geluidsmeter campagne F045-1&quot;@nl ;
+    sosa:isHostedBy ex:meetpost-F045 ;
+    sosa:isSubSystemOf ex:geluidsmeetnet-EBBR ;
+    sosa:hasDeployment ex:campagne-F045-1 ;
+    sosa:implements ex:procedure-eventmeting ;
+    sosa:observes ex:prop-LAeq , ex:prop-LAmax , ex:prop-SEL , ex:prop-duur .
+
+ex:meetpost-M071 a sosa:Platform , sosa:SpatialSample , sosa:Sample ;
+    rdfs:label &quot;Meetpost M071&quot;@nl ;
+    rdfs:comment &quot;Blijft een ruimtelijk monster van de omgeving, maar is in dit alternatief niet langer het FOI van de eventmetingen; die verwijzen ernaar met prov:atLocation. In het volledige model blijft de meetpost het FOI van de dagindicatoren (dan ook expliciet sosa:FeatureOfInterest).&quot;@nl ;
+    sosa:isSampleOf ex:omgeving-EBBR ;
+    sosa:isResultOf ex:sampling-meetpost-M071 ;
+    sosa:hosts ex:geluidsmeter-M071-1 ;
+    sosa:inDeployment ex:campagne-M071-1 .
+
+ex:sampling-meetpost-M071 a sosa:Sampling , sosa:Execution ;
+    rdfs:label &quot;Keuze van meetpost M071 in de omgeving van Brussels Airport&quot;@nl ;
+    sosa:hasFeatureOfInterest ex:omgeving-EBBR ;
+    sosa:hasResult ex:meetpost-M071 .
+
+ex:campagne-M071-1 a sosa:Deployment ;
+    rdfs:label &quot;Meetcampagne M071-1&quot;@nl ;
+    sosa:deployedSystem ex:geluidsmeter-M071-1 .
+
+ex:geluidsmeter-M071-1 a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Geluidsmeter campagne M071-1&quot;@nl ;
+    sosa:isHostedBy ex:meetpost-M071 ;
+    sosa:isSubSystemOf ex:geluidsmeetnet-EBBR ;
+    sosa:hasDeployment ex:campagne-M071-1 ;
+    sosa:implements ex:procedure-eventmeting ;
+    sosa:observes ex:prop-LAeq , ex:prop-LAmax , ex:prop-SEL , ex:prop-duur .
+
+ex:meetpost-M072 a sosa:Platform , sosa:SpatialSample , sosa:Sample ;
+    rdfs:label &quot;Meetpost M072&quot;@nl ;
+    rdfs:comment &quot;Blijft een ruimtelijk monster van de omgeving, maar is in dit alternatief niet langer het FOI van de eventmetingen; die verwijzen ernaar met prov:atLocation. In het volledige model blijft de meetpost het FOI van de dagindicatoren (dan ook expliciet sosa:FeatureOfInterest).&quot;@nl ;
+    sosa:isSampleOf ex:omgeving-EBBR ;
+    sosa:isResultOf ex:sampling-meetpost-M072 ;
+    sosa:hosts ex:geluidsmeter-M072-2 ;
+    sosa:inDeployment ex:campagne-M072-2 .
+
+ex:sampling-meetpost-M072 a sosa:Sampling , sosa:Execution ;
+    rdfs:label &quot;Keuze van meetpost M072 in de omgeving van Brussels Airport&quot;@nl ;
+    sosa:hasFeatureOfInterest ex:omgeving-EBBR ;
+    sosa:hasResult ex:meetpost-M072 .
+
+ex:campagne-M072-2 a sosa:Deployment ;
+    rdfs:label &quot;Meetcampagne M072-2&quot;@nl ;
+    sosa:deployedSystem ex:geluidsmeter-M072-2 .
+
+ex:geluidsmeter-M072-2 a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Geluidsmeter campagne M072-2&quot;@nl ;
+    sosa:isHostedBy ex:meetpost-M072 ;
+    sosa:isSubSystemOf ex:geluidsmeetnet-EBBR ;
+    sosa:hasDeployment ex:campagne-M072-2 ;
+    sosa:implements ex:procedure-eventmeting ;
+    sosa:observes ex:prop-LAeq , ex:prop-LAmax , ex:prop-SEL , ex:prop-duur .
+
+###############################################################################
+### PROCEDURE &amp; EIGENSCHAPPEN (dezelfde definities als het hoofdmodel)
+###############################################################################
+
+ex:procedure-eventmeting a sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Detectie en meting van een geluidsevent&quot;@nl ;
+    sosa:hasOutput ex:prop-LAeq , ex:prop-LAmax , ex:prop-SEL , ex:prop-duur .
+
+ex:prop-LAeq a sosa:Property ;
+    qudt:hasQuantityKind quantitykind:SoundPressureLevel ;
+    rdfs:label &quot;LAeq,T van een geluidsevent&quot;@nl ;
+    skos:notation &quot;LAeq,T&quot; ;
+    skos:definition &quot;Equivalent continu A-gewogen geluidsdrukniveau over de duur T van het event: het constante niveau dat over T dezelfde totale geluidsenergie heeft als het werkelijke, fluctuerende geluid. T is de duur van het event (ex:prop-duur).&quot;@nl ;
+    skos:scopeNote &quot;LAeq,T = 10·log10[ (1/T)·∫ pA²(t) dt / p0² ] dB, met pA(t) de A-gewogen geluidsdruk en p0 = 20 µPa. A-weging is een frequentieweging die de gevoeligheid van het menselijk oor benadert (IEC 61672-1). LAeq is een lineair gemiddelde van de energie; er is geen exponentiële tijdweging (Fast/Slow) bij betrokken. Een verschil van 3 dB is een verdubbeling of halvering van de geluidsenergie.&quot;@nl ,
+        &quot;De meter registreert het volledige geluid op de meetpost tijdens het event, inclusief achtergrondgeluid; Aerovision schrijft het event daarna toe aan een vlucht. In deze export geldt voor elk van de 1 818 events exact LAE = LAeq,T + 10·log10(T / 1 s): LAeq, SEL en duur zijn dus niet onafhankelijk.&quot;@nl ;
+    rdfs:seeAlso &lt;https://www.acoustic-glossary.co.uk/leq.htm&gt; .
+
+ex:prop-LAmax a sosa:Property ;
+    qudt:hasQuantityKind quantitykind:SoundPressureLevel ;
+    rdfs:label &quot;LAmax&quot;@nl ;
+    skos:notation &quot;LAmax&quot; ;
+    skos:definition &quot;Het hoogste A-gewogen, tijdgewogen geluidsdrukniveau binnen de phenomenonTime: binnen het event, of op dagniveau het hoogste van alle events.&quot;@nl ;
+    skos:scopeNote &quot;Een maximum veronderstelt een exponentiële tijdweging: Fast (F, tijdconstante 125 ms; LAFmax) of Slow (S, 1 s; LASmax). Lmax wordt meestal met Fast gemeten; welke weging Aerovision gebruikt, staat niet in de export. LAmax is geen piekniveau (Lpeak): dat is de hoogste momentane geluidsdruk zonder tijdweging. Op dagniveau is LAmax het maximum van de event-LAmax (procedure ex:procedure-maximum).&quot;@nl ;
+    rdfs:seeAlso &lt;https://www.acoustic-glossary.co.uk/time-weighting.htm&gt; ,
+        &lt;https://www.acoustic-glossary.co.uk/definitions-l.htm&gt; .
+
+ex:prop-SEL a sosa:Property ;
+    qudt:hasQuantityKind quantitykind:SoundExposureLevel ;
+    rdfs:label &quot;SEL (LAE)&quot;@nl ;
+    skos:notation &quot;LAE&quot; ;
+    skos:definition &quot;Sound Exposure Level (geluidsblootstellingsniveau): het constante A-gewogen niveau dat in één seconde dezelfde geluidsenergie bevat als het volledige event, of als alle events samen binnen de phenomenonTime.&quot;@nl ;
+    skos:scopeNote &quot;LAE = 10·log10[ ∫ pA²(t) dt / (p0²·T0) ] dB, met p0 = 20 µPa en T0 = 1 s. Verband met LAeq: LAE = LAeq,T + 10·log10(T / T0). Anders dan LAeq is SEL geen gemiddelde maar een maat voor de totale energie: een event dat even luid maar twee keer zo lang is, heeft een SEL die 3 dB hoger ligt. Daardoor zijn SEL-waarden energetisch op te tellen: LAE,totaal = 10·log10 Σ 10^(LAE,i/10). Zo worden de dagindicatoren uit de events berekend.&quot;@nl ;
+    rdfs:seeAlso &lt;https://www.acoustic-glossary.co.uk/sound-exposure.htm#sound-exposure-level&gt; .
+
+ex:prop-duur a sosa:Property ;
+    qudt:hasQuantityKind quantitykind:Time ;
+    rdfs:label &quot;Duur van een geluidsevent&quot;@nl ;
+    skos:notation &quot;T&quot; ;
+    skos:definition &quot;De tijdsduur van het geluidsevent, van begin tot einde (kolommen Start en End van de export), in seconden. Het is de integratietijd T van LAeq,T.&quot;@nl ;
+    skos:scopeNote &quot;Begin en einde volgen uit de detectiecriteria van Aerovision (drempelniveau, minimale duur), die niet in de export staan. Een langere duur betekent niet automatisch meer hinder: de energie zit in SEL (LAE = LAeq,T + 10·log10 T).&quot;@nl .
+
+
+###############################################################################
+### VLUCHT — de activiteit die de emissies genereert
+###############################################################################
+
+ex:vlucht-4853D3-20260929T045809Z a prov:Activity ;
+    rdfs:label &quot;TRA15N DEP EBBR→LEAL&quot;@nl ;
+    dcterms:identifier &quot;TRA15N&quot; ;
+    rdfs:comment &quot;DEP EBBR → LEAL, baan 25R, route CIV4G; radarspoor 2026-09-29 06:58:09 – 2026-09-29 07:01:53 (lokale tijd)&quot;@nl ;
+    prov:used ex:luchtvaartuig-4853D3 ;
+    prov:generated ex:geluidsevent-F041-1-20260929T045911Z ,
+        ex:geluidsevent-F045-1-20260929T045946Z ,
+        ex:geluidsevent-M071-1-20260929T050018Z ,
+        ex:geluidsevent-M072-2-20260929T050100Z .
+
+ex:luchtvaartuig-4853D3 a prov:Entity ;
+    rdfs:label &quot;PHHXJ (B738)&quot;@nl ;
+    dcterms:identifier &quot;4853D3&quot; .
+
+###############################################################################
+### EMISSIES EN HUN OBSERVATIES — één per meetpost die de vlucht registreerde
+###############################################################################
+
+### --- Geluidsevent F041-1 (meetpost F041, maximum om 07:00:03)
+
+ex:geluidsevent-F041-1-20260929T045911Z a wk:Emissie , prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Geluidsemissie van vlucht TRA15N, waargenomen op meetpost F041 (06:59:11–07:00:54)&quot;@nl ;
+    rdfs:comment &quot;Het geluid dat vlucht TRA15N voortbracht, zoals het meetpost F041 bereikte. Afstand van het toestel tot de meetpost op het moment van het event: 2327.5342 m (kolom 'Distance (m)').&quot;@nl ;
+    prov:wasGeneratedBy ex:vlucht-4853D3-20260929T045809Z ;
+    prov:atLocation ex:meetpost-F041 ;
+    sosa:isFeatureOfInterestOf alt:eventcollectie-F041-1-20260929T045911Z .
+
+alt:eventcollectie-F041-1-20260929T045911Z a sosa:ObservationCollection , sosa:ExecutionCollection ;
+    rdfs:label &quot;Metingen van geluidsevent F041-1-20260929T045911Z&quot;@nl ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-F041-1-20260929T045911Z ;
+    prov:atLocation ex:meetpost-F041 ;
+    sosa:madeBySensor ex:geluidsmeter-F041-1 ;
+    sosa:usedProcedure ex:procedure-eventmeting ;
+    sosa:phenomenonTime ex:interval-F041-1-20260929T045911Z ;
+    sosa:hasMember alt:obs-F041-1-20260929T045911Z-LAeq , alt:obs-F041-1-20260929T045911Z-LAmax , alt:obs-F041-1-20260929T045911Z-SEL , alt:obs-F041-1-20260929T045911Z-duur .
+
+ex:instant-20260929T045911Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T06:59:11+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:instant-20260929T050054Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:00:54+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:instant-20260929T050003Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:00:03+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:interval-F041-1-20260929T045911Z a time:Interval ;
+    time:hasBeginning ex:instant-20260929T045911Z ;
+    time:hasEnd ex:instant-20260929T050054Z .
+
+alt:obs-F041-1-20260929T045911Z-LAeq a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-LAeq ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-F041-1-20260929T045911Z ;
+    sosa:phenomenonTime ex:interval-F041-1-20260929T045911Z ;
+    sosa:hasResult alt:resultaat-F041-1-20260929T045911Z-LAeq ;
+    sosa:isMemberOf alt:eventcollectie-F041-1-20260929T045911Z .
+
+alt:resultaat-F041-1-20260929T045911Z-LAeq a qudt:QuantityValue ;
+    qudt:numericValue 58.047638 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-F041-1-20260929T045911Z-LAeq .
+
+alt:obs-F041-1-20260929T045911Z-LAmax a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-LAmax ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-F041-1-20260929T045911Z ;
+    sosa:phenomenonTime ex:instant-20260929T050003Z ;
+    sosa:hasResult alt:resultaat-F041-1-20260929T045911Z-LAmax ;
+    sosa:isMemberOf alt:eventcollectie-F041-1-20260929T045911Z .
+
+alt:resultaat-F041-1-20260929T045911Z-LAmax a qudt:QuantityValue ;
+    qudt:numericValue 65.13 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-F041-1-20260929T045911Z-LAmax .
+
+alt:obs-F041-1-20260929T045911Z-SEL a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-SEL ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-F041-1-20260929T045911Z ;
+    sosa:phenomenonTime ex:interval-F041-1-20260929T045911Z ;
+    sosa:hasResult alt:resultaat-F041-1-20260929T045911Z-SEL ;
+    sosa:isMemberOf alt:eventcollectie-F041-1-20260929T045911Z .
+
+alt:resultaat-F041-1-20260929T045911Z-SEL a qudt:QuantityValue ;
+    qudt:numericValue 78.17601 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-F041-1-20260929T045911Z-SEL .
+
+alt:obs-F041-1-20260929T045911Z-duur a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-duur ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-F041-1-20260929T045911Z ;
+    sosa:phenomenonTime ex:interval-F041-1-20260929T045911Z ;
+    sosa:hasResult alt:resultaat-F041-1-20260929T045911Z-duur ;
+    sosa:isMemberOf alt:eventcollectie-F041-1-20260929T045911Z .
+
+alt:resultaat-F041-1-20260929T045911Z-duur a qudt:QuantityValue ;
+    qudt:numericValue 103 ;
+    qudt:hasUnit unit:SEC ;
+    sosa:isResultOf alt:obs-F041-1-20260929T045911Z-duur .
+
+### --- Geluidsevent F045-1 (meetpost F045, maximum om 07:00:22)
+
+ex:geluidsevent-F045-1-20260929T045946Z a wk:Emissie , prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Geluidsemissie van vlucht TRA15N, waargenomen op meetpost F045 (06:59:46–07:01:07)&quot;@nl ;
+    rdfs:comment &quot;Het geluid dat vlucht TRA15N voortbracht, zoals het meetpost F045 bereikte. Afstand van het toestel tot de meetpost op het moment van het event: 2682.5854 m (kolom 'Distance (m)').&quot;@nl ;
+    prov:wasGeneratedBy ex:vlucht-4853D3-20260929T045809Z ;
+    prov:atLocation ex:meetpost-F045 ;
+    sosa:isFeatureOfInterestOf alt:eventcollectie-F045-1-20260929T045946Z .
+
+alt:eventcollectie-F045-1-20260929T045946Z a sosa:ObservationCollection , sosa:ExecutionCollection ;
+    rdfs:label &quot;Metingen van geluidsevent F045-1-20260929T045946Z&quot;@nl ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-F045-1-20260929T045946Z ;
+    prov:atLocation ex:meetpost-F045 ;
+    sosa:madeBySensor ex:geluidsmeter-F045-1 ;
+    sosa:usedProcedure ex:procedure-eventmeting ;
+    sosa:phenomenonTime ex:interval-F045-1-20260929T045946Z ;
+    sosa:hasMember alt:obs-F045-1-20260929T045946Z-LAeq , alt:obs-F045-1-20260929T045946Z-LAmax , alt:obs-F045-1-20260929T045946Z-SEL , alt:obs-F045-1-20260929T045946Z-duur .
+
+ex:instant-20260929T045946Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T06:59:46+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:instant-20260929T050107Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:01:07+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:instant-20260929T050022Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:00:22+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:interval-F045-1-20260929T045946Z a time:Interval ;
+    time:hasBeginning ex:instant-20260929T045946Z ;
+    time:hasEnd ex:instant-20260929T050107Z .
+
+alt:obs-F045-1-20260929T045946Z-LAeq a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-LAeq ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-F045-1-20260929T045946Z ;
+    sosa:phenomenonTime ex:interval-F045-1-20260929T045946Z ;
+    sosa:hasResult alt:resultaat-F045-1-20260929T045946Z-LAeq ;
+    sosa:isMemberOf alt:eventcollectie-F045-1-20260929T045946Z .
+
+alt:resultaat-F045-1-20260929T045946Z-LAeq a qudt:QuantityValue ;
+    qudt:numericValue 54.927795 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-F045-1-20260929T045946Z-LAeq .
+
+alt:obs-F045-1-20260929T045946Z-LAmax a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-LAmax ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-F045-1-20260929T045946Z ;
+    sosa:phenomenonTime ex:instant-20260929T050022Z ;
+    sosa:hasResult alt:resultaat-F045-1-20260929T045946Z-LAmax ;
+    sosa:isMemberOf alt:eventcollectie-F045-1-20260929T045946Z .
+
+alt:resultaat-F045-1-20260929T045946Z-LAmax a qudt:QuantityValue ;
+    qudt:numericValue 62.85 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-F045-1-20260929T045946Z-LAmax .
+
+alt:obs-F045-1-20260929T045946Z-SEL a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-SEL ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-F045-1-20260929T045946Z ;
+    sosa:phenomenonTime ex:interval-F045-1-20260929T045946Z ;
+    sosa:hasResult alt:resultaat-F045-1-20260929T045946Z-SEL ;
+    sosa:isMemberOf alt:eventcollectie-F045-1-20260929T045946Z .
+
+alt:resultaat-F045-1-20260929T045946Z-SEL a qudt:QuantityValue ;
+    qudt:numericValue 74.01264 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-F045-1-20260929T045946Z-SEL .
+
+alt:obs-F045-1-20260929T045946Z-duur a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-duur ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-F045-1-20260929T045946Z ;
+    sosa:phenomenonTime ex:interval-F045-1-20260929T045946Z ;
+    sosa:hasResult alt:resultaat-F045-1-20260929T045946Z-duur ;
+    sosa:isMemberOf alt:eventcollectie-F045-1-20260929T045946Z .
+
+alt:resultaat-F045-1-20260929T045946Z-duur a qudt:QuantityValue ;
+    qudt:numericValue 81 ;
+    qudt:hasUnit unit:SEC ;
+    sosa:isResultOf alt:obs-F045-1-20260929T045946Z-duur .
+
+### --- Geluidsevent M071-1 (meetpost M071, maximum om 07:01:09)
+
+ex:geluidsevent-M071-1-20260929T050018Z a wk:Emissie , prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Geluidsemissie van vlucht TRA15N, waargenomen op meetpost M071 (07:00:18–07:01:59)&quot;@nl ;
+    rdfs:comment &quot;Het geluid dat vlucht TRA15N voortbracht, zoals het meetpost M071 bereikte. Afstand van het toestel tot de meetpost op het moment van het event: 1839.0109 m (kolom 'Distance (m)').&quot;@nl ;
+    prov:wasGeneratedBy ex:vlucht-4853D3-20260929T045809Z ;
+    prov:atLocation ex:meetpost-M071 ;
+    sosa:isFeatureOfInterestOf alt:eventcollectie-M071-1-20260929T050018Z .
+
+alt:eventcollectie-M071-1-20260929T050018Z a sosa:ObservationCollection , sosa:ExecutionCollection ;
+    rdfs:label &quot;Metingen van geluidsevent M071-1-20260929T050018Z&quot;@nl ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-M071-1-20260929T050018Z ;
+    prov:atLocation ex:meetpost-M071 ;
+    sosa:madeBySensor ex:geluidsmeter-M071-1 ;
+    sosa:usedProcedure ex:procedure-eventmeting ;
+    sosa:phenomenonTime ex:interval-M071-1-20260929T050018Z ;
+    sosa:hasMember alt:obs-M071-1-20260929T050018Z-LAeq , alt:obs-M071-1-20260929T050018Z-LAmax , alt:obs-M071-1-20260929T050018Z-SEL , alt:obs-M071-1-20260929T050018Z-duur .
+
+ex:instant-20260929T050018Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:00:18+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:instant-20260929T050159Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:01:59+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:instant-20260929T050109Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:01:09+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:interval-M071-1-20260929T050018Z a time:Interval ;
+    time:hasBeginning ex:instant-20260929T050018Z ;
+    time:hasEnd ex:instant-20260929T050159Z .
+
+alt:obs-M071-1-20260929T050018Z-LAeq a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-LAeq ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-M071-1-20260929T050018Z ;
+    sosa:phenomenonTime ex:interval-M071-1-20260929T050018Z ;
+    sosa:hasResult alt:resultaat-M071-1-20260929T050018Z-LAeq ;
+    sosa:isMemberOf alt:eventcollectie-M071-1-20260929T050018Z .
+
+alt:resultaat-M071-1-20260929T050018Z-LAeq a qudt:QuantityValue ;
+    qudt:numericValue 57.865246 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-M071-1-20260929T050018Z-LAeq .
+
+alt:obs-M071-1-20260929T050018Z-LAmax a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-LAmax ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-M071-1-20260929T050018Z ;
+    sosa:phenomenonTime ex:instant-20260929T050109Z ;
+    sosa:hasResult alt:resultaat-M071-1-20260929T050018Z-LAmax ;
+    sosa:isMemberOf alt:eventcollectie-M071-1-20260929T050018Z .
+
+alt:resultaat-M071-1-20260929T050018Z-LAmax a qudt:QuantityValue ;
+    qudt:numericValue 64.13 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-M071-1-20260929T050018Z-LAmax .
+
+alt:obs-M071-1-20260929T050018Z-SEL a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-SEL ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-M071-1-20260929T050018Z ;
+    sosa:phenomenonTime ex:interval-M071-1-20260929T050018Z ;
+    sosa:hasResult alt:resultaat-M071-1-20260929T050018Z-SEL ;
+    sosa:isMemberOf alt:eventcollectie-M071-1-20260929T050018Z .
+
+alt:resultaat-M071-1-20260929T050018Z-SEL a qudt:QuantityValue ;
+    qudt:numericValue 77.90846 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-M071-1-20260929T050018Z-SEL .
+
+alt:obs-M071-1-20260929T050018Z-duur a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-duur ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-M071-1-20260929T050018Z ;
+    sosa:phenomenonTime ex:interval-M071-1-20260929T050018Z ;
+    sosa:hasResult alt:resultaat-M071-1-20260929T050018Z-duur ;
+    sosa:isMemberOf alt:eventcollectie-M071-1-20260929T050018Z .
+
+alt:resultaat-M071-1-20260929T050018Z-duur a qudt:QuantityValue ;
+    qudt:numericValue 101 ;
+    qudt:hasUnit unit:SEC ;
+    sosa:isResultOf alt:obs-M071-1-20260929T050018Z-duur .
+
+### --- Geluidsevent M072-2 (meetpost M072, maximum om 07:01:43)
+
+ex:geluidsevent-M072-2-20260929T050100Z a wk:Emissie , prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Geluidsemissie van vlucht TRA15N, waargenomen op meetpost M072 (07:01:00–07:02:19)&quot;@nl ;
+    rdfs:comment &quot;Het geluid dat vlucht TRA15N voortbracht, zoals het meetpost M072 bereikte. Afstand van het toestel tot de meetpost op het moment van het event: 2703.1794 m (kolom 'Distance (m)').&quot;@nl ;
+    prov:wasGeneratedBy ex:vlucht-4853D3-20260929T045809Z ;
+    prov:atLocation ex:meetpost-M072 ;
+    sosa:isFeatureOfInterestOf alt:eventcollectie-M072-2-20260929T050100Z .
+
+alt:eventcollectie-M072-2-20260929T050100Z a sosa:ObservationCollection , sosa:ExecutionCollection ;
+    rdfs:label &quot;Metingen van geluidsevent M072-2-20260929T050100Z&quot;@nl ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-M072-2-20260929T050100Z ;
+    prov:atLocation ex:meetpost-M072 ;
+    sosa:madeBySensor ex:geluidsmeter-M072-2 ;
+    sosa:usedProcedure ex:procedure-eventmeting ;
+    sosa:phenomenonTime ex:interval-M072-2-20260929T050100Z ;
+    sosa:hasMember alt:obs-M072-2-20260929T050100Z-LAeq , alt:obs-M072-2-20260929T050100Z-LAmax , alt:obs-M072-2-20260929T050100Z-SEL , alt:obs-M072-2-20260929T050100Z-duur .
+
+ex:instant-20260929T050100Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:01:00+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:instant-20260929T050219Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:02:19+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:instant-20260929T050143Z a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-09-29T07:01:43+02:00&quot;^^xsd:dateTimeStamp .
+
+ex:interval-M072-2-20260929T050100Z a time:Interval ;
+    time:hasBeginning ex:instant-20260929T050100Z ;
+    time:hasEnd ex:instant-20260929T050219Z .
+
+alt:obs-M072-2-20260929T050100Z-LAeq a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-LAeq ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-M072-2-20260929T050100Z ;
+    sosa:phenomenonTime ex:interval-M072-2-20260929T050100Z ;
+    sosa:hasResult alt:resultaat-M072-2-20260929T050100Z-LAeq ;
+    sosa:isMemberOf alt:eventcollectie-M072-2-20260929T050100Z .
+
+alt:resultaat-M072-2-20260929T050100Z-LAeq a qudt:QuantityValue ;
+    qudt:numericValue 55.849304 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-M072-2-20260929T050100Z-LAeq .
+
+alt:obs-M072-2-20260929T050100Z-LAmax a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-LAmax ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-M072-2-20260929T050100Z ;
+    sosa:phenomenonTime ex:instant-20260929T050143Z ;
+    sosa:hasResult alt:resultaat-M072-2-20260929T050100Z-LAmax ;
+    sosa:isMemberOf alt:eventcollectie-M072-2-20260929T050100Z .
+
+alt:resultaat-M072-2-20260929T050100Z-LAmax a qudt:QuantityValue ;
+    qudt:numericValue 62.34 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-M072-2-20260929T050100Z-LAmax .
+
+alt:obs-M072-2-20260929T050100Z-SEL a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-SEL ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-M072-2-20260929T050100Z ;
+    sosa:phenomenonTime ex:interval-M072-2-20260929T050100Z ;
+    sosa:hasResult alt:resultaat-M072-2-20260929T050100Z-SEL ;
+    sosa:isMemberOf alt:eventcollectie-M072-2-20260929T050100Z .
+
+alt:resultaat-M072-2-20260929T050100Z-SEL a qudt:QuantityValue ;
+    qudt:numericValue 74.82558 ;
+    qudt:hasUnit unit:DeciB_A ;
+    sosa:isResultOf alt:obs-M072-2-20260929T050100Z-SEL .
+
+alt:obs-M072-2-20260929T050100Z-duur a sosa:Observation , sosa:Execution ;
+    sosa:observedProperty ex:prop-duur ;
+    sosa:hasFeatureOfInterest ex:geluidsevent-M072-2-20260929T050100Z ;
+    sosa:phenomenonTime ex:interval-M072-2-20260929T050100Z ;
+    sosa:hasResult alt:resultaat-M072-2-20260929T050100Z-duur ;
+    sosa:isMemberOf alt:eventcollectie-M072-2-20260929T050100Z .
+
+alt:resultaat-M072-2-20260929T050100Z-duur a qudt:QuantityValue ;
+    qudt:numericValue 79 ;
+    qudt:hasUnit unit:SEC ;
+    sosa:isResultOf alt:obs-M072-2-20260929T050100Z-duur .
+
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/geluidsmeetnet.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

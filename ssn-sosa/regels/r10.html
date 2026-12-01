@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>R10 — IRI's: gezaghebbend, stabiel, niet in andermans namespace · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="IV. Regels" href="index.html">
+        <vl-nav-link href="r01.html">R1 Infrastructuurklasse</vl-nav-link>
+        <vl-nav-link href="r02.html">R2 Verplichte eigenschappen</vl-nav-link>
+        <vl-nav-link href="r03.html">R3 Resultaat met eenheid</vl-nav-link>
+        <vl-nav-link href="r04.html">R4 Drielaags model</vl-nav-link>
+        <vl-nav-link href="r05.html">R5 hasInput en prov:used</vl-nav-link>
+        <vl-nav-link href="r06.html">R6 ML-model als artefact</vl-nav-link>
+        <vl-nav-link href="r07.html">R7 Afgeleide waarnemingen</vl-nav-link>
+        <vl-nav-link href="r08.html">R8 Bemonsteringsketens</vl-nav-link>
+        <vl-nav-link href="r09.html">R9 Niet-kalendertijd</vl-nav-link>
+        <vl-nav-link href="r10.html" active>R10 IRI's</vl-nav-link>
+        <vl-nav-link href="r11.html">R11 Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="r12.html">R12 Tijd</vl-nav-link>
+        <vl-nav-link href="r13.html">R13 Afgeleid en geaggregeerd</vl-nav-link>
+        <vl-nav-link href="r14.html">R14 Termen van SSN/SOSA 2023</vl-nav-link>
+        <vl-nav-link href="r15.html">R15 Geen SKOS tussen klassen</vl-nav-link>
+        <vl-nav-link href="r16.html">R16 Activiteit of entiteit</vl-nav-link>
+        <vl-nav-link href="r17.html">R17 Vocabularia kiezen</vl-nav-link>
+        <vl-nav-link href="r18.html">R18 Begrip of klasse</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="R10 — IRI's: gezaghebbend, stabiel, niet in andermans namespace">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-alert type="info" icon="info-circle" title="In het kort" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>productiedata: de gezaghebbende basis-IRI van het domein;</li>
+<li>illustratieve voorbeelden: deelpaden van <code>https://example.org/</code>, met betekenisvolle namen;</li>
+<li>geen blanco knoop voor wat van buitenaf aanspreekbaar moet zijn;</li>
+<li>grote datasets: deterministische skolem-IRI's voor intervallen, tijdstippen, resultaten en
+geometrieën, afgeleid van de ouder;</li>
+<li>scripts leiden IRI's af van een deterministische sleutel, nooit van een willekeurige waarde;</li>
+<li>geen nieuwe resources in de namespace van een geladen vocabularium.</li>
+</ul>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom" no-space-bottom>Waarom</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een IRI is een belofte: <em>hier kan je naar verwijzen</em>. Een blanco knoop kan niet aangesproken
+worden van buiten het bestand. Een IRI die bij elke run van een script verandert, kan niet het
+doel van een verwijzing zijn en breekt een versieketen. Een IRI in de namespace van een ander
+(<code>unit:EUR</code> in QUDT) is een uitspraak die je niet mag doen: de eigenaar van de namespace bepaalt
+wat erin bestaat.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="goed" no-space-bottom>Goed</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix sensor: &lt;https://aquafin.be/id/sensor/&gt; .
+sensor:4c314f066bea53f212495cb8c1eaca0b a sosa:Sensor .   # MD5 van het toestelnummer
+
+ex:uurtelling-08 sosa:phenomenonTime ex:interval-uurtelling-08 .   # skolem-IRI in een gescripte dataset
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="fout" no-space-bottom>Fout</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-sparql">BIND(IRI(CONCAT(&quot;https://aquafin.be/id/sensor/&quot;, STRUUID())) AS ?sensor)   # elke run anders
+</code></pre>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">unit:EUR a qudt:Unit .                       # gemunt in de namespace van QUDT
+ex:waarneming sosa:madeBySensor [ a sosa:Sensor ] .   # een sensor waarnaar niemand kan verwijzen
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="in-de-casussen" no-space-bottom>In de casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/overstort.html">Overstort</a>: <code>STRUUID()</code> → MD5 van het toestelnummer.</li>
+<li><a href="../casussen/r-factor.html">R-factor</a>: skolem-IRI's voor alle geneste resources.</li>
+<li><a href="../casussen/waterkwaliteit.html">Waterkwaliteit</a>: IRI's afgeleid van identificaties in de bron.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="zie-ook" no-space-bottom>Zie ook</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><a href="../modelleren/iris.html">IRI's</a></p>
+</vl-typography>
+<vl-accordion-next toggle-text="Normatieve tekst (modelleergids, Engels)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>R10 — IRI construction</em> — uit <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/linked-data.md"><code>guide/linked-data.md</code></a>, kit 0.3.12</p>
+<ul>
+<li><strong>Production data:</strong> use the authoritative base IRI of the domain (e.g.
+<code>https://www.dov.vlaanderen.be/data/filter/</code>).</li>
+<li><strong>Illustrative instances:</strong> use sub-paths of <code>https://example.org/</code> with meaningful local names
+(e.g. <code>https://example.org/&lt;domain&gt;/…</code>). Not <code>example.com</code>.</li>
+<li><strong>Never use blank nodes for resources that must be referenced from outside</strong> by IRI.</li>
+<li><strong>Large datasets</strong> (generated by a script, many observations): give nested resources a
+deterministic <em>skolem IRI</em> instead of a blank node as well: <code>time:Interval</code>, <code>time:Instant</code>,
+results (<code>qudt:QuantityValue</code>) and <code>geo:Geometry</code>. Derive the IRI from the parent
+observation or station, e.g. <code>ex:interval-{obs-id}</code>, <code>ex:instant-{obs-id}-begin</code>,
+<code>ex:result-{obs-id}</code>, <code>ex:geom-{station}</code> (a geometry may be shared per station). Blank nodes are
+hard to query in SPARQL and join badly across graphs. In small hand-written examples an inline
+blank node is fine.</li>
+<li><strong>Exception:</strong> when describing an <em>external</em> dataset (one you do not own), do not invent IRIs in
+someone else's namespace; a blank node is acceptable there.</li>
+<li><strong>Stable IRIs in pipelines.</strong> A script or pipeline derives each IRI from a deterministic key
+(an identifier from the source, or a hash of the fields that identify the resource), never from a
+random value such as <code>STRUUID()</code> or <code>UUID()</code> per run. A random IRI changes at every run: other
+resources cannot refer to it, and a version chain (<code>dct:isVersionOf</code>) points to a new base IRI
+each time. Example: a sensor IRI <code>…/sensor/{MD5(device id)}</code>, which the observations can build
+from the same field.</li>
+<li><strong>Do not mint resources in a vocabulary's namespace.</strong> A data file must not describe new
+resources in a namespace that a loaded vocabulary owns (e.g. <code>unit:EUR a qudt:Unit</code>, or a
+building in the namespace of a building ontology). Use an IRI of your own or an existing term.</li>
+</ul>
+</vl-typography>
+<vl-title type="h3" id="http-versus-https-versus" no-space-bottom><code>http</code> versus <code>https</code>, <code>#</code> versus <code>/</code></vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>The identifier of a vocabulary term is exactly the IRI its publisher defines. Many sites redirect
+<code>http</code> to <code>https</code>, but that does not make the <code>https</code> form the identifier: <code>http://qudt.org/schema/qudt/Unit</code>
+is the term, <code>https://qudt.org/schema/qudt/Unit</code> is not. The same goes for a namespace ending in
+<code>#</code> versus <code>/</code>. Check the prefix declaration first: one wrong <code>@prefix</code> breaks every term that uses
+it.</p>
+</vl-typography>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/regels/r10.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>
