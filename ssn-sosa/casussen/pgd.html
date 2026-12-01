@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Geschiktheidskaart PGD · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html" active>Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Geschiktheidskaart PGD">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Een geschiktheidskaart voor peilgestuurde drainage (OP-PEIL), afgeleid uit andere kaartlagen:
+per rastercel van 100 m drie factorscores en een kansrijkheid.</em></p>
+</vl-typography>
+<vl-table aria-label="Geschiktheidskaart PGD" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>landbouw, water; Bodemkundige Dienst van België, VLAIO-project OP-PEIL (augustus 2024)</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>drielaags</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>technische fiche en dataset op Zenodo (<a href="https://doi.org/10.5281/zenodo.17803699">10.5281/zenodo.17803699</a>); kaart op <a href="https://waterradar.be/map">waterradar.be</a></td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/PGD_geschiktheidskaart/README.md">README</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/PGD_geschiktheidskaart/bespreking.md">bespreking</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus" no-space-bottom>Waarom deze casus</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een kaartlaag is ook een verzameling waarnemingen: per cel een waarde van een eigenschap, bepaald
+volgens een werkwijze. Deze casus toont dat met een berekende kaart, waar de &quot;sensor&quot; een
+QGIS-model is en de &quot;metingen&quot; andere kaartlagen.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Drielaags</strong>: drie factorscores uit drie kaartlagen en een beslissingsmodel dat ze combineert
+(meerdere stappen); twee QGIS-modellen (Binnen-Vlaanderen en polders) die stappen delen
+(hergebruik); en de herkomst van elke cel moet tot het plan te herleiden zijn
+(<a href="../regels/r04.html">R4</a>).</li>
+<li><strong>Twee plannen</strong>, één per QGIS-model, met hun stappen en variabelen; <strong>de QGIS-modellen zijn
+sensoren</strong>; de uitvoering voor Binnen-Vlaanderen is een inzet, met de gebruikte kaartlagen en
+het outputraster als PROV-entiteiten.</li>
+<li><strong>Een berekende score is een waarneming</strong>: de waarde van een eigenschap (waterdoorlaatbaarheid,
+grondwateraanvoer, helling) van een studieobject (de rastercel), bepaald volgens een procedure.</li>
+<li><strong>De rastercel is een ruimtelijk monster</strong> van Binnen-Vlaanderen, geen platform: er staat niets
+op (<a href="../regels/r11.html">R11</a>).</li>
+<li><strong>De kansrijkheid is een afgeleide waarneming</strong> met de drie scores als inputwaarde
+(<a href="../regels/r13.html">R13</a>).</li>
+<li><strong>Scores en kansrijkheid uit twee kleine SKOS-codelijsten</strong>; de helling als
+<code>qudt:QuantityValue</code> met een QUDT-eenheid.</li>
+<li><strong>Een stap in twee plannen</strong> levert via de ketens van <a href="../samenhang/pplan-sosa.html">P-PLAN en SOSA</a>
+twee procedures op; daarom staat <code>sosa:usedProcedure</code> expliciet op de stap.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart RL
+
+subgraph PLANNING[&quot;PLANNING&quot;]
+    PlanBin[&quot;plan:pgd-binnen-vlaanderen\na p-plan:Plan&quot;]
+    PlanPol[&quot;plan:pgd-polders\na p-plan:Plan&quot;]
+    StapWdBin[&quot;step:score-waterdoorlaatbaarheid-binvla\na p-plan:Step&quot;]
+    StapGwBin[&quot;step:score-grondwateraanvoer-binvla\na p-plan:Step&quot;]
+    StapWdPol[&quot;step:score-waterdoorlaatbaarheid-polders\na p-plan:Step&quot;]
+    StapGwPol[&quot;step:score-grondwateraanvoer-polders\na p-plan:Step&quot;]
+    StapHel[&quot;step:score-helling\na p-plan:Step&quot;]
+    StapSam[&quot;step:samengestelde-score\na p-plan:Step&quot;]
+    VarText[&quot;var:bodemtextuur&quot;]
+    VarDrain[&quot;var:drainageklasse&quot;]
+    VarTs2a1[&quot;var:topsoil-2a1&quot;]
+    VarTs2b[&quot;var:topsoil-2b&quot;]
+    VarTs2d[&quot;var:topsoil-2d&quot;]
+    VarHel[&quot;var:helling&quot;]
+    VarScWd[&quot;var:score-waterdoorlaatbaarheid&quot;]
+    VarScGw[&quot;var:score-grondwateraanvoer&quot;]
+    VarScHel[&quot;var:score-helling&quot;]
+    VarKans[&quot;var:kansrijkheid&quot;]
+end
+
+subgraph DEPLOYMENT[&quot;DEPLOYMENT&quot;]
+    ModelBin[&quot;inst:qgis-model-pgd-binvla\na sosa:Sensor&quot;]
+    ModelPol[&quot;inst:qgis-model-pgd-polders\na sosa:Sensor&quot;]
+    Inzet[&quot;exec:inzet-pgd-binvla-v082024\na sosa:Deployment&quot;]
+    Gewest[&quot;geb:vlaams-gewest\na sosa:FeatureOfInterest&quot;]
+    BinVla[&quot;geb:binnen-vlaanderen\na sosa:SpatialSample&quot;]
+    Cel[&quot;geb:cel-200000-210000\na sosa:SpatialSample&quot;]
+    Bodemkaart[&quot;ent:bodemkaart-joined-042024\na prov:Entity&quot;]
+    Hellingskaart[&quot;ent:hellingskaart-100m\na prov:Entity&quot;]
+    Dtm[&quot;ent:dhmv2-dtm\na prov:Entity&quot;]
+    Stack[&quot;ent:pgd-stack-binvla-v082024\na prov:Entity&quot;]
+    PropWd[&quot;prop:score-waterdoorlaatbaarheid&quot;]
+    PropGw[&quot;prop:score-grondwateraanvoer&quot;]
+    PropHel[&quot;prop:score-helling&quot;]
+    PropKans[&quot;prop:pgd-kansrijkheid&quot;]
+end
+
+subgraph EXECUTION[&quot;EXECUTION&quot;]
+    InText[&quot;ent:bodemtextuur-cel-200000-210000\nS&quot;]
+    InDrain[&quot;ent:drainageklasse-cel-200000-210000\nd&quot;]
+    InHel[&quot;ent:helling-cel-200000-210000\n0.3 %&quot;]
+    ObsWd[&quot;exec:obs-waterdoorlaatbaarheid-cel-200000-210000\na sosa:Observation&quot;]
+    ObsGw[&quot;exec:obs-grondwateraanvoer-cel-200000-210000\na sosa:Observation&quot;]
+    ObsHel[&quot;exec:obs-helling-cel-200000-210000\na sosa:Observation&quot;]
+    ResWd[&quot;ent:score-waterdoorlaatbaarheid-cel-200000-210000\ngoed (3)&quot;]
+    ResGw[&quot;ent:score-grondwateraanvoer-cel-200000-210000\nvoldoende (2)&quot;]
+    ResHel[&quot;ent:score-helling-cel-200000-210000\ngoed (3)&quot;]
+    subgraph DERIVATION[&quot;DERIVATION&quot;]
+        ObsKans[&quot;exec:obs-kansrijkheid-cel-200000-210000\na sosa:Observation&quot;]
+        ResKans[&quot;ent:kansrijkheid-cel-200000-210000\nkansrijk (3)&quot;]
+    end
+end
+
+%% Stijlen subgrafen
+style PLANNING fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style DEPLOYMENT fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style EXECUTION fill:#e7a3be,stroke:#2E5C8A,color:#000
+style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+
+%% Stijlen planning-nodes
+style PlanBin fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style PlanPol fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapWdBin fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapGwBin fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapWdPol fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapGwPol fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapHel fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style StapSam fill:#7f59ae,stroke:#2E5C8A,color:#fff
+style VarText fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarDrain fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarTs2a1 fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarTs2b fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarTs2d fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarHel fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarScWd fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarScGw fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarScHel fill:#fe7130,stroke:#2E5C8A,color:#000
+style VarKans fill:#fe7130,stroke:#2E5C8A,color:#000
+
+%% Stijlen deployment-nodes
+style ModelBin fill:#60c4e4,stroke:#2E5C8A,color:#000
+style ModelPol fill:#60c4e4,stroke:#2E5C8A,color:#000
+style Inzet fill:#e54b89,stroke:#2E5C8A,color:#fff
+style Gewest fill:#60c4e4,stroke:#2E5C8A,color:#000
+style BinVla fill:#60c4e4,stroke:#2E5C8A,color:#000
+style Cel fill:#60c4e4,stroke:#2E5C8A,color:#000
+style Bodemkaart fill:#f8b622,stroke:#2E5C8A,color:#000
+style Hellingskaart fill:#f8b622,stroke:#2E5C8A,color:#000
+style Dtm fill:#f8b622,stroke:#2E5C8A,color:#000
+style Stack fill:#f8b622,stroke:#2E5C8A,color:#000
+style PropWd fill:#fe7130,stroke:#2E5C8A,color:#000
+style PropGw fill:#fe7130,stroke:#2E5C8A,color:#000
+style PropHel fill:#fe7130,stroke:#2E5C8A,color:#000
+style PropKans fill:#fe7130,stroke:#2E5C8A,color:#000
+
+%% Stijlen execution-nodes
+style InText fill:#f8b622,stroke:#2E5C8A,color:#000
+style InDrain fill:#f8b622,stroke:#2E5C8A,color:#000
+style InHel fill:#f8b622,stroke:#2E5C8A,color:#000
+style ObsWd fill:#e54b89,stroke:#2E5C8A,color:#fff
+style ObsGw fill:#e54b89,stroke:#2E5C8A,color:#fff
+style ObsHel fill:#e54b89,stroke:#2E5C8A,color:#fff
+style ResWd fill:#f8b622,stroke:#2E5C8A,color:#000
+style ResGw fill:#f8b622,stroke:#2E5C8A,color:#000
+style ResHel fill:#f8b622,stroke:#2E5C8A,color:#000
+style ObsKans fill:#e54b89,stroke:#2E5C8A,color:#fff
+style ResKans fill:#f8b622,stroke:#2E5C8A,color:#000
+
+%% Planning-relaties
+StapWdBin --&gt;|isStepOfPlan| PlanBin
+StapGwBin --&gt;|isStepOfPlan| PlanBin
+StapWdPol --&gt;|isStepOfPlan| PlanPol
+StapGwPol --&gt;|isStepOfPlan| PlanPol
+StapHel --&gt;|isStepOfPlan| PlanBin
+StapHel --&gt;|isStepOfPlan| PlanPol
+StapSam --&gt;|isStepOfPlan| PlanBin
+StapSam --&gt;|isStepOfPlan| PlanPol
+StapSam -.-&gt;|isPrecededBy| StapWdBin
+StapSam -.-&gt;|isPrecededBy| StapGwBin
+StapSam -.-&gt;|isPrecededBy| StapWdPol
+StapSam -.-&gt;|isPrecededBy| StapGwPol
+StapSam -.-&gt;|isPrecededBy| StapHel
+VarText -.-&gt;|isInputVarOf| StapWdBin
+VarDrain -.-&gt;|isInputVarOf| StapGwBin
+VarTs2a1 -.-&gt;|isInputVarOf| StapWdPol
+VarTs2b -.-&gt;|isInputVarOf| StapWdPol
+VarTs2d -.-&gt;|isInputVarOf| StapGwPol
+VarHel -.-&gt;|isInputVarOf| StapHel
+VarScWd --&gt;|isOutputVarOf| StapWdBin
+VarScWd --&gt;|isOutputVarOf| StapWdPol
+VarScGw --&gt;|isOutputVarOf| StapGwBin
+VarScGw --&gt;|isOutputVarOf| StapGwPol
+VarScHel --&gt;|isOutputVarOf| StapHel
+VarScWd -.-&gt;|isInputVarOf| StapSam
+VarScGw -.-&gt;|isInputVarOf| StapSam
+VarScHel -.-&gt;|isInputVarOf| StapSam
+VarKans --&gt;|isOutputVarOf| StapSam
+
+%% Deployment-relaties
+ModelBin --&gt;|implements| PlanBin
+ModelPol --&gt;|implements| PlanPol
+Inzet --&gt;|deployedSystem| ModelBin
+Inzet --&gt;|hasFeatureOfInterest| BinVla
+Inzet --&gt;|prov:used| Bodemkaart
+Inzet --&gt;|prov:used| Hellingskaart
+Hellingskaart --&gt;|wasDerivedFrom| Dtm
+Stack --&gt;|wasGeneratedBy| Inzet
+BinVla --&gt;|isSampleOf| Gewest
+Cel --&gt;|isSampleOf| BinVla
+Cel --&gt;|hasProperty| PropWd
+Cel --&gt;|hasProperty| PropGw
+Cel --&gt;|hasProperty| PropHel
+Cel --&gt;|hasProperty| PropKans
+
+%% Execution-relaties
+InText --&gt;|wasDerivedFrom| Bodemkaart
+InDrain --&gt;|wasDerivedFrom| Bodemkaart
+InHel --&gt;|wasDerivedFrom| Hellingskaart
+InText --&gt;|correspondsToVariable| VarText
+InDrain --&gt;|correspondsToVariable| VarDrain
+InHel --&gt;|correspondsToVariable| VarHel
+ObsWd --&gt;|hasInputValue| InText
+ObsGw --&gt;|hasInputValue| InDrain
+ObsHel --&gt;|hasInputValue| InHel
+ObsWd --&gt;|correspondsToStep| StapWdBin
+ObsGw --&gt;|correspondsToStep| StapGwBin
+ObsHel --&gt;|correspondsToStep| StapHel
+ObsWd --&gt;|madeBySensor| ModelBin
+ObsGw --&gt;|madeBySensor| ModelBin
+ObsHel --&gt;|madeBySensor| ModelBin
+ObsWd --&gt;|hasFeatureOfInterest| Cel
+ObsGw --&gt;|hasFeatureOfInterest| Cel
+ObsHel --&gt;|hasFeatureOfInterest| Cel
+ObsWd --&gt;|observedProperty| PropWd
+ObsGw --&gt;|observedProperty| PropGw
+ObsHel --&gt;|observedProperty| PropHel
+ObsWd --&gt;|hasResult| ResWd
+ObsGw --&gt;|hasResult| ResGw
+ObsHel --&gt;|hasResult| ResHel
+ResWd --&gt;|correspondsToVariable| VarScWd
+ResGw --&gt;|correspondsToVariable| VarScGw
+ResHel --&gt;|correspondsToVariable| VarScHel
+ObsKans --&gt;|hasInputValue| ResWd
+ObsKans --&gt;|hasInputValue| ResGw
+ObsKans --&gt;|hasInputValue| ResHel
+ObsKans -.-&gt;|relatedObservation| ObsWd
+ObsKans -.-&gt;|relatedObservation| ObsGw
+ObsKans -.-&gt;|relatedObservation| ObsHel
+ObsKans --&gt;|correspondsToStep| StapSam
+ObsKans --&gt;|madeBySensor| ModelBin
+ObsKans --&gt;|hasFeatureOfInterest| Cel
+ObsKans --&gt;|observedProperty| PropKans
+ObsKans --&gt;|hasResult| ResKans
+ResKans --&gt;|correspondsToVariable| VarKans
+ResWd --&gt;|isPartOf| Stack
+ResGw --&gt;|isPartOf| Stack
+ResHel --&gt;|isPartOf| Stack
+ResKans --&gt;|isPartOf| Stack
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="pgd-geschiktheidskaart.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix plan:   &lt;https://example.org/pgd-geschiktheidskaart/plan/&gt; .
+@prefix step:   &lt;https://example.org/pgd-geschiktheidskaart/step/&gt; .
+@prefix var:    &lt;https://example.org/pgd-geschiktheidskaart/var/&gt; .
+@prefix exec:   &lt;https://example.org/pgd-geschiktheidskaart/exec/&gt; .
+@prefix ent:    &lt;https://example.org/pgd-geschiktheidskaart/ent/&gt; .
+@prefix inst:   &lt;https://example.org/pgd-geschiktheidskaart/inst/&gt; .
+@prefix prop:   &lt;https://example.org/pgd-geschiktheidskaart/prop/&gt; .
+@prefix geb:    &lt;https://example.org/pgd-geschiktheidskaart/gebied/&gt; .
+@prefix cl:     &lt;https://example.org/pgd-geschiktheidskaart/concept/&gt; .
+
+@prefix sosa:   &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix prov:   &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix p-plan: &lt;http://purl.org/net/p-plan#&gt; .
+@prefix qudt:   &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:   &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix geo:    &lt;http://www.opengis.net/ont/geosparql#&gt; .
+@prefix skos:   &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix dct:    &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd:    &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdf:    &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+# Geschiktheidskaart voor peilgestuurde drainage (PGD), VLAIO OP-PEIL, versie augustus 2024.
+# Bron: technische fiche WP1 (BDB) en dataset op Zenodo (DOI 10.5281/zenodo.17803699).
+# Eén illustratieve rastercel van 100 m x 100 m in Binnen-Vlaanderen; de waarden zijn niet
+# uit het echte raster gelezen.
+
+
+# *********************************************
+# PLANNING
+# *********************************************
+
+# Twee QGIS-modellen, één per regio. Ze delen de stappen voor de helling en de samengestelde
+# score; de factoren waterdoorlaatbaarheid en grondwateraanvoer worden per regio uit andere
+# kaartlagen afgeleid.
+
+plan:pgd-binnen-vlaanderen a p-plan:Plan , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;PGD-geschiktheid Binnen-Vlaanderen (QGIS-model PGDv082024_binVla.model3)&quot;@nl .
+
+plan:pgd-polders a p-plan:Plan , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;PGD-geschiktheid poldergebieden (QGIS-model PGDv082024_polders.model3)&quot;@nl .
+
+# --- Stappen Binnen-Vlaanderen ---
+
+step:score-waterdoorlaatbaarheid-binvla a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Score waterdoorlaatbaarheid uit de bodemtextuurletter van de Bodemkaart&quot;@nl ;
+    rdfs:comment &quot;Zandige bodems (Z, S, S-Z) 3; lemige bodems (P, L, A, G, …) 2; kleiige bodems (U, E, V, …) 1; n.v.t. 0.&quot;@nl ;
+    p-plan:isStepOfPlan plan:pgd-binnen-vlaanderen ;
+    sosa:hasInput var:bodemtextuur ;
+    sosa:hasOutput var:score-waterdoorlaatbaarheid .
+
+step:score-grondwateraanvoer-binvla a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Score grondwateraanvoer uit de drainageklasse van de Bodemkaart&quot;@nl ;
+    rdfs:comment &quot;e, f, g, F 3; h, i, d, G, I 2; c, D 1; a, b, A, B 0.&quot;@nl ;
+    p-plan:isStepOfPlan plan:pgd-binnen-vlaanderen ;
+    sosa:hasInput var:drainageklasse ;
+    sosa:hasOutput var:score-grondwateraanvoer .
+
+# --- Stappen poldergebieden ---
+
+step:score-waterdoorlaatbaarheid-polders a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Score waterdoorlaatbaarheid uit TOPSOIL-lagen 2A.1 en 2B&quot;@nl ;
+    rdfs:comment &quot;2A.1 = 1 en 2B = 1: 3; 2A.1 = 1 of 2B = 1: 2; 2A.1 = 0 en 2B = 0: 1; n.v.t. 0.&quot;@nl ;
+    p-plan:isStepOfPlan plan:pgd-polders ;
+    sosa:hasInput var:topsoil-2a1 , var:topsoil-2b ;
+    sosa:hasOutput var:score-waterdoorlaatbaarheid .
+
+step:score-grondwateraanvoer-polders a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Score grondwateraanvoer uit TOPSOIL-laag 2D (kwel of wegzijging)&quot;@nl ;
+    rdfs:comment &quot;Kwel (2D = 1 of 3) 3; wegzijging (2D = 0 of 2) 1.&quot;@nl ;
+    p-plan:isStepOfPlan plan:pgd-polders ;
+    sosa:hasInput var:topsoil-2d ;
+    sosa:hasOutput var:score-grondwateraanvoer .
+
+# --- Gedeelde stappen ---
+
+step:score-helling a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Score helling uit de hellingskaart (DHMV II, 100 m)&quot;@nl ;
+    rdfs:comment &quot;Klassen min &lt;= waarde &lt; max: 0-0,5 % 3; 0,5-1 % 2; 1-2 % 1; &gt;= 2 % 0.&quot;@nl ;
+    p-plan:isStepOfPlan plan:pgd-binnen-vlaanderen , plan:pgd-polders ;
+    sosa:hasInput var:helling ;
+    sosa:hasOutput var:score-helling .
+
+step:samengestelde-score a p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Mate van kansrijkheid uit de drie factorscores (beslissingsmodel)&quot;@nl ;
+    rdfs:comment &quot;Zeer kansrijk: alle factoren 3. Kansrijk: twee factoren 3 en één 2. Mogelijk kansrijk: minstens twee factoren 2 en geen 0. Weinig kansrijk: minstens twee factoren 1, of minstens één factor 0.&quot;@nl ;
+    p-plan:isStepOfPlan plan:pgd-binnen-vlaanderen , plan:pgd-polders ;
+    p-plan:isPrecededBy step:score-waterdoorlaatbaarheid-binvla , step:score-grondwateraanvoer-binvla ,
+        step:score-waterdoorlaatbaarheid-polders , step:score-grondwateraanvoer-polders , step:score-helling ;
+    sosa:hasInput var:score-waterdoorlaatbaarheid , var:score-grondwateraanvoer , var:score-helling ;
+    sosa:hasOutput var:kansrijkheid .
+
+# --- Variabelen ---
+
+var:bodemtextuur a p-plan:Variable ;
+    rdfs:label &quot;Bodemtextuurletter(combinatie) volgens de Bodemkaart van België&quot;@nl ;
+    p-plan:isVariableOfPlan plan:pgd-binnen-vlaanderen ;
+    p-plan:isInputVarOf step:score-waterdoorlaatbaarheid-binvla .
+
+var:drainageklasse a p-plan:Variable ;
+    rdfs:label &quot;Drainageklasse (letter) volgens de Bodemkaart van België&quot;@nl ;
+    p-plan:isVariableOfPlan plan:pgd-binnen-vlaanderen ;
+    p-plan:isInputVarOf step:score-grondwateraanvoer-binvla .
+
+var:topsoil-2a1 a p-plan:Variable ;
+    rdfs:label &quot;TOPSOIL 2A.1: klei of veen in de bovenste 1,5 m (0) of overwegend zand (1)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:pgd-polders ;
+    p-plan:isInputVarOf step:score-waterdoorlaatbaarheid-polders .
+
+var:topsoil-2b a p-plan:Variable ;
+    rdfs:label &quot;TOPSOIL 2B: klei of veen (0) of zand (1) in de bovenste meter&quot;@nl ;
+    p-plan:isVariableOfPlan plan:pgd-polders ;
+    p-plan:isInputVarOf step:score-waterdoorlaatbaarheid-polders .
+
+var:topsoil-2d a p-plan:Variable ;
+    rdfs:label &quot;TOPSOIL 2D: wegzijging (0, 2) of kwel (1, 3)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:pgd-polders ;
+    p-plan:isInputVarOf step:score-grondwateraanvoer-polders .
+
+var:helling a p-plan:Variable ;
+    rdfs:label &quot;Helling in procent (hellingskaart, 100 m)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:pgd-binnen-vlaanderen , plan:pgd-polders ;
+    p-plan:isInputVarOf step:score-helling .
+
+var:score-waterdoorlaatbaarheid a p-plan:Variable ;
+    rdfs:label &quot;Score waterdoorlaatbaarheid bodem (0-3)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:pgd-binnen-vlaanderen , plan:pgd-polders ;
+    p-plan:isOutputVarOf step:score-waterdoorlaatbaarheid-binvla , step:score-waterdoorlaatbaarheid-polders ;
+    p-plan:isInputVarOf step:samengestelde-score .
+
+var:score-grondwateraanvoer a p-plan:Variable ;
+    rdfs:label &quot;Score grondwateraanvoer (0-3)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:pgd-binnen-vlaanderen , plan:pgd-polders ;
+    p-plan:isOutputVarOf step:score-grondwateraanvoer-binvla , step:score-grondwateraanvoer-polders ;
+    p-plan:isInputVarOf step:samengestelde-score .
+
+var:score-helling a p-plan:Variable ;
+    rdfs:label &quot;Score helling (0-3)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:pgd-binnen-vlaanderen , plan:pgd-polders ;
+    p-plan:isOutputVarOf step:score-helling ;
+    p-plan:isInputVarOf step:samengestelde-score .
+
+var:kansrijkheid a p-plan:Variable ;
+    rdfs:label &quot;Mate van kansrijkheid voor PGD (1-4)&quot;@nl ;
+    p-plan:isVariableOfPlan plan:pgd-binnen-vlaanderen , plan:pgd-polders ;
+    p-plan:isOutputVarOf step:samengestelde-score .
+
+
+# *********************************************
+# CODELIJSTEN
+# *********************************************
+
+# Geen bestaand register gevonden voor deze klassen; ze komen letterlijk uit de technische fiche.
+
+cl:factorscore a skos:ConceptScheme ;
+    skos:prefLabel &quot;Beoordeling van een PGD-factor&quot;@nl .
+
+cl:factorscore-goed a skos:Concept ;
+    skos:inScheme cl:factorscore ; skos:notation &quot;3&quot; ; skos:prefLabel &quot;goed&quot;@nl .
+cl:factorscore-voldoende a skos:Concept ;
+    skos:inScheme cl:factorscore ; skos:notation &quot;2&quot; ; skos:prefLabel &quot;voldoende&quot;@nl .
+cl:factorscore-matig a skos:Concept ;
+    skos:inScheme cl:factorscore ; skos:notation &quot;1&quot; ; skos:prefLabel &quot;matig&quot;@nl .
+cl:factorscore-slecht a skos:Concept ;
+    skos:inScheme cl:factorscore ; skos:notation &quot;0&quot; ; skos:prefLabel &quot;slecht&quot;@nl .
+
+cl:kansrijkheid a skos:ConceptScheme ;
+    skos:prefLabel &quot;Mate van kansrijkheid voor peilgestuurde drainage&quot;@nl .
+
+cl:kansrijkheid-zeer-kansrijk a skos:Concept ;
+    skos:inScheme cl:kansrijkheid ; skos:notation &quot;4&quot; ; skos:prefLabel &quot;zeer kansrijk&quot;@nl .
+cl:kansrijkheid-kansrijk a skos:Concept ;
+    skos:inScheme cl:kansrijkheid ; skos:notation &quot;3&quot; ; skos:prefLabel &quot;kansrijk&quot;@nl .
+cl:kansrijkheid-mogelijk-kansrijk a skos:Concept ;
+    skos:inScheme cl:kansrijkheid ; skos:notation &quot;2&quot; ; skos:prefLabel &quot;mogelijk kansrijk&quot;@nl .
+cl:kansrijkheid-weinig-kansrijk a skos:Concept ;
+    skos:inScheme cl:kansrijkheid ; skos:notation &quot;1&quot; ; skos:prefLabel &quot;weinig kansrijk&quot;@nl .
+
+
+# *********************************************
+# DEPLOYMENT
+# *********************************************
+
+# --- Systemen: de QGIS-modellen ---
+
+inst:qgis-model-pgd-binvla a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;QGIS-model PGDv082024_binVla.model3&quot;@nl ;
+    sosa:implements plan:pgd-binnen-vlaanderen , step:score-waterdoorlaatbaarheid-binvla ,
+        step:score-grondwateraanvoer-binvla , step:score-helling , step:samengestelde-score ;
+    rdfs:seeAlso &lt;https://doi.org/10.5281/zenodo.17803699&gt; .
+
+inst:qgis-model-pgd-polders a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;QGIS-model PGDv082024_polders.model3&quot;@nl ;
+    sosa:implements plan:pgd-polders , step:score-waterdoorlaatbaarheid-polders ,
+        step:score-grondwateraanvoer-polders , step:score-helling , step:samengestelde-score ;
+    rdfs:seeAlso &lt;https://doi.org/10.5281/zenodo.17803699&gt; .
+
+# --- Gebieden ---
+
+geb:vlaams-gewest a sosa:FeatureOfInterest ;
+    rdfs:label &quot;Vlaams Gewest&quot;@nl ;
+    sosa:hasSample geb:binnen-vlaanderen .
+
+geb:binnen-vlaanderen a sosa:SpatialSample , sosa:Sample , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Binnen-Vlaanderen (Vlaams Gewest zonder Kustpolders, Meetjesland en Antwerpse haven)&quot;@nl ;
+    rdfs:comment &quot;Afgebakend door Zone_BinVlaanderen2.shp; de geometrie zit in de dataset op Zenodo.&quot;@nl ;
+    sosa:isSampleOf geb:vlaams-gewest ;
+    sosa:hasSample geb:cel-200000-210000 .
+
+# Een rastercel van 100 m x 100 m, benoemd naar haar linkeronderhoek in Lambert 72 (EPSG:31370).
+geb:cel-200000-210000 a sosa:SpatialSample , sosa:Sample , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Rastercel 100 m (X 200000-200100, Y 210000-210100, Lambert 72)&quot;@nl ;
+    sosa:isSampleOf geb:binnen-vlaanderen ;
+    geo:hasGeometry geb:geom-cel-200000-210000 ;
+    sosa:hasProperty prop:score-waterdoorlaatbaarheid , prop:score-grondwateraanvoer ,
+        prop:score-helling , prop:pgd-kansrijkheid .
+
+geb:geom-cel-200000-210000 a geo:Geometry ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POLYGON((200000 210000, 200100 210000, 200100 210100, 200000 210100, 200000 210000))&quot;^^geo:wktLiteral .
+
+# --- Inzet en datasets ---
+
+exec:inzet-pgd-binvla-v082024 a sosa:Deployment , prov:Activity ;
+    rdfs:label &quot;Uitvoering van het QGIS-model voor Binnen-Vlaanderen, versie augustus 2024&quot;@nl ;
+    sosa:deployedSystem inst:qgis-model-pgd-binvla ;
+    sosa:hasFeatureOfInterest geb:binnen-vlaanderen ;
+    prov:used ent:bodemkaart-joined-042024 , ent:hellingskaart-100m .
+
+ent:bodemkaart-joined-042024 a prov:Entity ;
+    rdfs:label &quot;Bodemkaart_2_0_joined_042024.shp: Bodemkaart van België met aangepaste attributentabel&quot;@nl ;
+    rdfs:seeAlso &lt;https://www.dov.vlaanderen.be&gt; .
+
+ent:hellingskaart-100m a prov:Entity ;
+    rdfs:label &quot;Slope_100m.tif: helling in procent, 100 m, berekend uit het DTM van DHMV II&quot;@nl ;
+    prov:wasDerivedFrom ent:dhmv2-dtm .
+
+ent:dhmv2-dtm a prov:Entity ;
+    rdfs:label &quot;Digitaal Hoogtemodel Vlaanderen II, DTM, raster 1 m (Digitaal Vlaanderen, 2014)&quot;@nl ;
+    rdfs:seeAlso &lt;https://www.metadata.vlaanderen.be&gt; .
+
+ent:pgd-stack-binvla-v082024 a prov:Entity ;
+    rdfs:label &quot;PGDv082024_stack_binVla.tif: band 1 kansrijkheid, band 2-4 factorscores&quot;@nl ;
+    prov:wasGeneratedBy exec:inzet-pgd-binvla-v082024 ;
+    dct:issued &quot;2024-08&quot;^^xsd:gYearMonth ;
+    dct:isPartOf &lt;https://doi.org/10.5281/zenodo.17803699&gt; .
+
+
+# *********************************************
+# PROPERTIES
+# *********************************************
+
+prop:score-waterdoorlaatbaarheid a sosa:Property ;
+    rdfs:label &quot;Waterdoorlaatbaarheid van de bodem, als score voor PGD&quot;@nl .
+
+prop:score-grondwateraanvoer a sosa:Property ;
+    rdfs:label &quot;Grondwateraanvoer (kwel), als score voor PGD&quot;@nl .
+
+prop:score-helling a sosa:Property ;
+    rdfs:label &quot;Helling, als score voor PGD&quot;@nl .
+
+prop:pgd-kansrijkheid a sosa:Property ;
+    rdfs:label &quot;Geschiktheid of kansrijkheid voor peilgestuurde drainage&quot;@nl .
+
+
+# *********************************************
+# EXECUTION
+# *********************************************
+
+# --- Inputwaarden voor de cel, uit de kaartlagen ---
+
+ent:bodemtextuur-cel-200000-210000 a prov:Entity ;
+    rdfs:label &quot;Bodemtextuur S (lemig zand) voor de rastercel&quot;@nl ;
+    rdf:value &quot;S&quot; ;
+    p-plan:correspondsToVariable var:bodemtextuur ;
+    prov:wasDerivedFrom ent:bodemkaart-joined-042024 .
+
+ent:drainageklasse-cel-200000-210000 a prov:Entity ;
+    rdfs:label &quot;Drainageklasse d (matig natte grond) voor de rastercel&quot;@nl ;
+    rdf:value &quot;d&quot; ;
+    p-plan:correspondsToVariable var:drainageklasse ;
+    prov:wasDerivedFrom ent:bodemkaart-joined-042024 .
+
+ent:helling-cel-200000-210000 a qudt:QuantityValue , prov:Entity ;
+    rdfs:label &quot;Helling 0,3 % voor de rastercel&quot;@nl ;
+    qudt:numericValue &quot;0.3&quot;^^xsd:decimal ;
+    qudt:hasUnit unit:PERCENT ;
+    p-plan:correspondsToVariable var:helling ;
+    prov:wasDerivedFrom ent:hellingskaart-100m .
+
+# --- Factor waterdoorlaatbaarheid (band 2) ---
+
+exec:obs-waterdoorlaatbaarheid-cel-200000-210000 a sosa:Observation ;
+    rdfs:label &quot;Score waterdoorlaatbaarheid voor rastercel 200000-210000&quot;@nl ;
+    p-plan:correspondsToStep step:score-waterdoorlaatbaarheid-binvla ;
+    sosa:usedProcedure step:score-waterdoorlaatbaarheid-binvla ;
+    sosa:madeBySensor inst:qgis-model-pgd-binvla ;
+    sosa:observedProperty prop:score-waterdoorlaatbaarheid ;
+    sosa:hasFeatureOfInterest geb:cel-200000-210000 ;
+    sosa:hasUltimateFeatureOfInterest geb:vlaams-gewest ;
+    sosa:hasInputValue ent:bodemtextuur-cel-200000-210000 ;
+    sosa:hasResult ent:score-waterdoorlaatbaarheid-cel-200000-210000 .
+
+ent:score-waterdoorlaatbaarheid-cel-200000-210000 a prov:Entity ;
+    rdf:value cl:factorscore-goed ;
+    p-plan:correspondsToVariable var:score-waterdoorlaatbaarheid ;
+    dct:isPartOf ent:pgd-stack-binvla-v082024 .
+
+# --- Factor grondwateraanvoer (band 3) ---
+
+exec:obs-grondwateraanvoer-cel-200000-210000 a sosa:Observation ;
+    rdfs:label &quot;Score grondwateraanvoer voor rastercel 200000-210000&quot;@nl ;
+    p-plan:correspondsToStep step:score-grondwateraanvoer-binvla ;
+    sosa:usedProcedure step:score-grondwateraanvoer-binvla ;
+    sosa:madeBySensor inst:qgis-model-pgd-binvla ;
+    sosa:observedProperty prop:score-grondwateraanvoer ;
+    sosa:hasFeatureOfInterest geb:cel-200000-210000 ;
+    sosa:hasUltimateFeatureOfInterest geb:vlaams-gewest ;
+    sosa:hasInputValue ent:drainageklasse-cel-200000-210000 ;
+    sosa:hasResult ent:score-grondwateraanvoer-cel-200000-210000 .
+
+ent:score-grondwateraanvoer-cel-200000-210000 a prov:Entity ;
+    rdf:value cl:factorscore-voldoende ;
+    p-plan:correspondsToVariable var:score-grondwateraanvoer ;
+    dct:isPartOf ent:pgd-stack-binvla-v082024 .
+
+# --- Factor helling (band 4) ---
+
+exec:obs-helling-cel-200000-210000 a sosa:Observation ;
+    rdfs:label &quot;Score helling voor rastercel 200000-210000&quot;@nl ;
+    p-plan:correspondsToStep step:score-helling ;
+    sosa:usedProcedure step:score-helling ;
+    sosa:madeBySensor inst:qgis-model-pgd-binvla ;
+    sosa:observedProperty prop:score-helling ;
+    sosa:hasFeatureOfInterest geb:cel-200000-210000 ;
+    sosa:hasUltimateFeatureOfInterest geb:vlaams-gewest ;
+    sosa:hasInputValue ent:helling-cel-200000-210000 ;
+    sosa:hasResult ent:score-helling-cel-200000-210000 .
+
+ent:score-helling-cel-200000-210000 a prov:Entity ;
+    rdf:value cl:factorscore-goed ;
+    p-plan:correspondsToVariable var:score-helling ;
+    dct:isPartOf ent:pgd-stack-binvla-v082024 .
+
+# --- Samengestelde score (band 1): afgeleid uit de drie factorscores (R7, R13) ---
+# Twee factoren goed (3) en één voldoende (2): kansrijk (3).
+
+exec:obs-kansrijkheid-cel-200000-210000 a sosa:Observation ;
+    rdfs:label &quot;Mate van kansrijkheid voor PGD, rastercel 200000-210000&quot;@nl ;
+    p-plan:correspondsToStep step:samengestelde-score ;
+    sosa:usedProcedure step:samengestelde-score ;
+    sosa:madeBySensor inst:qgis-model-pgd-binvla ;
+    sosa:observedProperty prop:pgd-kansrijkheid ;
+    sosa:hasFeatureOfInterest geb:cel-200000-210000 ;
+    sosa:hasUltimateFeatureOfInterest geb:vlaams-gewest ;
+    sosa:hasInputValue ent:score-waterdoorlaatbaarheid-cel-200000-210000 ,
+        ent:score-grondwateraanvoer-cel-200000-210000 ,
+        ent:score-helling-cel-200000-210000 ;
+    sosa:relatedObservation exec:obs-waterdoorlaatbaarheid-cel-200000-210000 ,
+        exec:obs-grondwateraanvoer-cel-200000-210000 ,
+        exec:obs-helling-cel-200000-210000 ;
+    sosa:hasResult ent:kansrijkheid-cel-200000-210000 .
+
+ent:kansrijkheid-cel-200000-210000 a prov:Entity ;
+    rdf:value cl:kansrijkheid-kansrijk ;
+    p-plan:correspondsToVariable var:kansrijkheid ;
+    dct:isPartOf ent:pgd-stack-binvla-v082024 .
+
+
+# *********************************************
+# INVERSE RELATIES
+# *********************************************
+
+geb:cel-200000-210000
+    sosa:isFeatureOfInterestOf exec:obs-waterdoorlaatbaarheid-cel-200000-210000 ,
+        exec:obs-grondwateraanvoer-cel-200000-210000 ,
+        exec:obs-helling-cel-200000-210000 ,
+        exec:obs-kansrijkheid-cel-200000-210000 .
+
+ent:score-waterdoorlaatbaarheid-cel-200000-210000 sosa:isResultOf exec:obs-waterdoorlaatbaarheid-cel-200000-210000 .
+ent:score-grondwateraanvoer-cel-200000-210000     sosa:isResultOf exec:obs-grondwateraanvoer-cel-200000-210000 .
+ent:score-helling-cel-200000-210000               sosa:isResultOf exec:obs-helling-cel-200000-210000 .
+ent:kansrijkheid-cel-200000-210000                sosa:isResultOf exec:obs-kansrijkheid-cel-200000-210000 .
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/pgd.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paleoklimaat · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html" active>Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Paleoklimaat">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>De CO₂-concentratie van de atmosfeer, 7530 jaar geleden, gemeten in een luchtbel in een ijskern.</em></p>
+</vl-typography>
+<vl-table aria-label="Paleoklimaat" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>paleoklimatologie</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>plat, met een monsterketen en een afgeleide waarneming; twee alternatieven</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>illustratief</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/paleo/README.md">README</a> (met de diagrammen) · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/paleo/paleo_atmosfeer.ttl">alternatief 1</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/paleo/paleo_atmosfeer_alt.ttl">alternatief 2</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-vraag" no-space-bottom>De vraag</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een luchtbel in een ijskern wordt verondersteld een monster te zijn van de atmosfeer op een moment
+in het verleden. Twee waarnemingen op de luchtbel leveren de CO₂-concentratie en de C14-leeftijd;
+een reconstructiemodel combineert ze tot de concentratie in de atmosfeer op die leeftijd.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Een monsterketen</strong>: luchtbel <em>isSampleOf</em> ijskern <em>isSampleOf</em> aardkorst, en de luchtbel ook
+<em>isSampleOf</em> de atmosfeer. Elk monster is het resultaat van een bemonstering (de boring, de
+extractie) (<a href="../regels/r08.html">R8</a>, <a href="../patronen/monster.html">Monster en uiteindelijk studieobject</a>).</li>
+<li><strong>Niet-kalendertijd</strong>: de fenomeentijd is 7530 jaar <em>Before Present</em>, met een benoemd
+tijdreferentiesysteem <code>ex:BP</code> (<a href="../regels/r09.html">R9</a>).</li>
+<li><strong>Software als sensor</strong>: het reconstructiemodel maakt de afgeleide waarneming.</li>
+<li><strong>De afgeleide waarneming</strong> gebruikt de <em>resultaten</em> van de twee bronwaarnemingen
+(<code>sosa:hasInputValue</code>) en verwijst naar de bronwaarnemingen met <code>sosa:relatedObservation</code>
+(<a href="../regels/r07.html">R7</a>).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="twee-alternatieven" no-space-bottom>Twee alternatieven</vl-title>
+<vl-table aria-label="Twee alternatieven" zebra>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Alternatief 1</th>
+<th>Alternatief 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inputwaarden</td>
+<td>de twee resultaten</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>procedure</td>
+<td>beschrijft haar inputs in tekst</td>
+<td>heeft inputvariabelen (<code>sosa:hasInput</code>)</td>
+</tr>
+<tr>
+<td>koppeling waarde → variabele</td>
+<td>—</td>
+<td><code>p-plan:correspondsToVariable</code></td>
+</tr>
+<tr>
+<td>wat het oplevert</td>
+<td>eenvoud</td>
+<td>de gebruikte procedure is afleidbaar (<a href="../samenhang/pplan-sosa.html">P-PLAN en SOSA</a>)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-fout-die-rechtgezet-werd" no-space-bottom>De fout die rechtgezet werd</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De vorige versie van alternatief 1 gaf de <strong>bronwaarnemingen</strong> als inputwaarde. Een waarneming is
+een activiteit; met <code>sosa:hasInputValue ⊂ prov:used</code> wordt ze ook een entiteit, en PROV-O
+verklaart die twee disjunct. Rechtgezet op 2026-10-01, en mee de aanleiding voor de opname van
+het axioma in de W3C-module (<a href="../samenhang/sosa-prov.html#5-inputwaarde-en-resultaat-een-spiegel">SOSA en PROV-O</a>).</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># fout                                          # juist
+ex:Paleo sosa:hasInputValue ex:C14Observatie .  ex:Paleo sosa:hasInputValue ex:ResultaatC14Observatie ;
+                                                         sosa:relatedObservation ex:C14Observatie .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="paleo_atmosfeer.ttl (alternatief 1)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix ex: &lt;https://example.org/data/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix qudt: &lt;http://qudt.org/schema/qudt/&gt;.
+@prefix rdf:  &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix sosa: &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix time: &lt;http://www.w3.org/2006/time#&gt;.
+@prefix unit: &lt;http://qudt.org/vocab/unit/&gt;.
+@prefix xsd:  &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+
+## Voorbeeld 1: paleo atmosfeer
+## De concentratie van CO₂ kan worden gemeten in luchtbellen in ijskernen, waarvan wordt aangenomen dat ze een steekproef vormen van de atmosfeer op een bepaald moment in het verleden.
+## In dit geval zijn de concentratie en de leeftijd het resultaat van twee oorspronkelijke waarnemingen.
+## Deze leveren de invoerwaarden voor de uiteindelijke waarneming.
+## In dit voorbeeld krijgt de uiteindelijke observatie de resultaten van de 2 oorspronkelijke observaties als
+## inputwaarden (sosa:hasInputValue), en verwijst ze naar de oorspronkelijke observaties zelf met
+## sosa:relatedObservation. Een inputwaarde is een waarde (een prov:Entity, hasInputValue ⊂ prov:used), geen
+## observatie: een observatie is een activiteit (sosa:Execution ⊂ prov:Activity). Zonder p-plan-variabelen;
+## zie paleo_atmosfeer_alt.ttl voor de koppeling van de resultaten aan de inputvariabelen van de procedure.
+
+
+ex:AardAtmosfeer a sosa:FeatureOfInterest ;
+   sosa:isFeatureOfInterestOf ex:PaleoCO2Observatie ;
+.
+
+ex:AardKorst a sosa:FeatureOfInterest ;
+   sosa:isFeatureOfInterestOf ex:BoringIjsKern ;
+.
+
+ex:IjsKern a sosa:Sample, sosa:FeatureOfInterest ;
+   sosa:isSampleOf ex:AardKorst ;
+   sosa:isResultOf ex:BoringIjsKern ;
+   sosa:isFeatureOfInterestOf ex:ExtractieIjsBel ;
+.
+
+ex:IjsBel a sosa:Sample, sosa:FeatureOfInterest ;
+   sosa:isSampleOf ex:IjsKern, ex:AardAtmosfeer ;
+   sosa:isResultOf ex:ExtractieIjsBel ;
+   sosa:isFeatureOfInterestOf ex:C14Observatie , ex:CO2Observatie ;
+.
+
+## Bemonsteringen: een monster is het resultaat van een sosa:Sampling (R8). Zo is ook elk studieobject
+## in de bemonsteringsketen het FOI van een uitvoering.
+ex:BoringIjsKern a sosa:Sampling , sosa:Execution ;
+   rdfs:label &quot;Boring van de ijskern&quot;@nl ;
+   sosa:hasFeatureOfInterest ex:AardKorst ;
+   sosa:hasResult ex:IjsKern ;
+.
+
+ex:ExtractieIjsBel a sosa:Sampling , sosa:Execution ;
+   rdfs:label &quot;Extractie van een luchtbel uit de ijskern&quot;@nl ;
+   sosa:hasFeatureOfInterest ex:IjsKern ;
+   sosa:hasResult ex:IjsBel ;
+.
+
+ex:C14Observatie a sosa:Observation , sosa:Execution ;
+  sosa:observedProperty ex:C14Leeftijd ;
+  sosa:hasFeatureOfInterest ex:IjsBel ;
+  sosa:hasUltimateFeatureOfInterest ex:AardAtmosfeer ;
+  sosa:hasResult ex:ResultaatC14Observatie ;
+  sosa:usedProcedure ex:ProcedureC14Datering ;
+  sosa:madeBySensor ex:AMS ;
+  sosa:resultTime &quot;2026-02-01T14:15:00+00:00&quot;^^xsd:dateTime ;
+.
+
+ex:ResultaatC14Observatie a qudt:QuantityValue ;
+  sosa:isResultOf ex:C14Observatie ;
+  qudt:hasUnit unit:YR ;
+  qudt:numericValue 7530.0 ;
+.
+
+ex:CO2Observatie a sosa:Observation , sosa:Execution ;
+  sosa:observedProperty ex:CO2Concentratie ;
+  sosa:hasFeatureOfInterest ex:IjsBel ;
+  sosa:hasUltimateFeatureOfInterest ex:AardAtmosfeer ;
+  sosa:hasResult ex:ResultaatCO2Observatie ;
+  sosa:usedProcedure ex:ProcedureCO2Meting ;
+  sosa:madeBySensor ex:Laserspectrometer ;
+  sosa:resultTime &quot;2026-02-01T14:16:00+00:00&quot;^^xsd:dateTime ;
+.
+
+ex:ResultaatCO2Observatie a qudt:QuantityValue ;
+  sosa:isResultOf ex:CO2Observatie ;
+  qudt:hasUnit unit:PPM ;
+  qudt:numericValue 240.0 ;
+.
+
+ex:PaleoCO2Observatie a sosa:Observation , sosa:Execution ;
+  sosa:observedProperty ex:CO2Concentratie ;
+  sosa:hasFeatureOfInterest ex:AardAtmosfeer ;
+  sosa:hasResult [
+      a qudt:QuantityValue ;
+      qudt:hasUnit unit:PPM ; ## Parts per million (aantal deeltjes per miljoen deeltjes lucht
+      qudt:numericValue 240.0 ;
+  ] ;
+  sosa:phenomenonTime [
+    time:inTimePosition [
+    time:hasTRS ex:BP ;
+    time:numericPosition 7530 ;
+    ] ;
+  ] ;
+  sosa:resultTime &quot;2026-02-01T14:16:00+00:00&quot;^^xsd:dateTime ;
+  sosa:hasInputValue ex:ResultaatC14Observatie , ex:ResultaatCO2Observatie ;  ## de waarden
+  sosa:relatedObservation ex:C14Observatie , ex:CO2Observatie ;            ## de observaties die ze opleverden
+  sosa:usedProcedure ex:ProcedurePaleoCO2Contentratie ;
+  sosa:madeBySensor ex:PaleoReconstructie ;
+.
+
+ex:ProcedurePaleoCO2Contentratie a sosa:ObservingProcedure , sosa:Procedure ;
+   sosa:hasInput [
+       dcterms:description &quot;Resultaat van een observatie met als observedProperty de 'C14Leeftijd'&quot; ;
+   ] ;
+   sosa:hasInput [
+       dcterms:description &quot;Resultaat van een observatie met als observedProperty de 'CO2Concentratie'&quot; ;
+   ] ;
+   dcterms:description &quot;Het resultaat van de CO2Concentratie-observatie is de concentratie CO2 in de atmosfeer in het verleden (phenomenonTime) op tijdstip gegeven door C14Leeftijd-observatie&quot;@nl ;
+.
+
+## Procedures en sensoren (illustratief): welke methode en welk toestel elk resultaat opleverden (R2).
+ex:ProcedureC14Datering a sosa:ObservingProcedure , sosa:Procedure ;
+   rdfs:label &quot;Radiokoolstofdatering&quot;@nl ;
+   dcterms:description &quot;Bepaling van de C14-leeftijd: het aandeel 14C in de koolstof van het monster wordt gemeten met versnellermassaspectrometrie en omgerekend naar jaren voor 1950.&quot;@nl ;
+.
+
+ex:ProcedureCO2Meting a sosa:ObservingProcedure , sosa:Procedure ;
+   rdfs:label &quot;CO2-meting in ijskernlucht&quot;@nl ;
+   dcterms:description &quot;De lucht uit de luchtbel wordt droog geëxtraheerd (het ijs wordt onder vacuüm vermalen) en de CO2-concentratie wordt gemeten met laserabsorptiespectroscopie.&quot;@nl ;
+.
+
+ex:AMS a sosa:Sensor , sosa:System ;
+   rdfs:label &quot;Versnellermassaspectrometer (AMS)&quot;@nl ;
+   sosa:implements ex:ProcedureC14Datering ;
+   sosa:observes ex:C14Leeftijd ;
+.
+
+ex:Laserspectrometer a sosa:Sensor , sosa:System ;
+   rdfs:label &quot;Laserabsorptiespectrometer&quot;@nl ;
+   sosa:implements ex:ProcedureCO2Meting ;
+   sosa:observes ex:CO2Concentratie ;
+.
+
+## De afgeleide observatie wordt gemaakt door software die de twee resultaten combineert.
+ex:PaleoReconstructie a sosa:Sensor , sosa:System ;
+   rdfs:label &quot;Reconstructiemodel paleo-atmosfeer&quot;@nl ;
+   sosa:implements ex:ProcedurePaleoCO2Contentratie ;
+   sosa:observes ex:CO2Concentratie ;
+.
+
+ex:C14Leeftijd a sosa:Property ; ## p-plan:Variable?
+  skos:definition &quot;De ouderdom van een object, bepaald door middel van koolstofdatering, uitgedrukt ten opzichte van het jaar 1950&quot; ;
+  skos:prefLabel &quot;C14 leeftijd&quot; ;
+  skos:exactMatch &lt;http://vocab.nerc.ac.uk/collection/S06/current/S0600001/&gt; ;
+.
+
+ex:CO2Concentratie a sosa:Property ; ## p-plan:Variable?
+  skos:prefLabel &quot;Koolstofdioxide in lucht&quot; ;
+  skos:exactMatch &lt;http://purl.obolibrary.org/obo/ENVO_04000004&gt; ;
+.
+
+ex:BP
+  a time:TRS ;
+  skos:prefLabel &quot;Before Present&quot; ;
+  skos:definition &quot;Aantal kalenderjaren voor 1950&quot; ;
+.
+</code></pre>
+</div>
+</vl-accordion-next>
+<vl-accordion-next toggle-text="paleo_atmosfeer_alt.ttl (alternatief 2)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix ex: &lt;https://example.org/data/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix qudt: &lt;http://qudt.org/schema/qudt/&gt;.
+@prefix rdf:  &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix sosa: &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix time: &lt;http://www.w3.org/2006/time#&gt;.
+@prefix unit: &lt;http://qudt.org/vocab/unit/&gt;.
+@prefix xsd:  &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix prov:  &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix p-plan:  &lt;http://purl.org/net/p-plan#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+
+## Voorbeeld 2: paleo atmosfeer
+## De concentratie van CO₂ kan worden gemeten in luchtbellen in ijskernen, waarvan wordt aangenomen dat ze een steekproef vormen van de atmosfeer op een bepaald moment in het verleden.
+## In dit geval zijn de concentratie en de leeftijd het resultaat van twee oorspronkelijke waarnemingen.
+## Deze leveren de invoerwaarden voor de uiteindelijke waarneming.
+## In dit alternatief voorbeeld worden de resultaten van de oorspronkelijke observaties gelinkt met de uiteindelijke observatie.
+## Deze 2 resultaten komen overeen met de input variabelen gedefinieerd in de procedure.
+## Opmerking:
+## De 2 input variabelen zijn in dit voorbeeld apart gedefinieerd. Dit is niet noodzakelijk. We zouden als input variabelen de overeenkomende observedProperties kunnen specifieren.
+## - ex:VariabeleCO2Observatie -&gt; ex:CO2Concentratie
+## - ex:VariabeleC14Observatie -&gt; ex:C14Leeftijd
+
+ex:AardAtmosfeer a sosa:FeatureOfInterest ;
+   sosa:isFeatureOfInterestOf ex:PaleoCO2Observatie ;
+.
+
+ex:AardKorst a sosa:FeatureOfInterest ;
+   sosa:isFeatureOfInterestOf ex:BoringIjsKern ;
+.
+
+ex:IjsKern a sosa:Sample, sosa:FeatureOfInterest ;
+   sosa:isSampleOf ex:AardKorst ;
+   sosa:isResultOf ex:BoringIjsKern ;
+   sosa:isFeatureOfInterestOf ex:ExtractieIjsBel ;
+.
+
+ex:IjsBel a sosa:Sample, sosa:FeatureOfInterest ;
+   sosa:isSampleOf ex:IjsKern, ex:AardAtmosfeer ;
+   sosa:isResultOf ex:ExtractieIjsBel ;
+   sosa:isFeatureOfInterestOf ex:C14Observatie , ex:CO2Observatie ;
+.
+
+## Bemonsteringen: een monster is het resultaat van een sosa:Sampling (R8). Zo is ook elk studieobject
+## in de bemonsteringsketen het FOI van een uitvoering.
+ex:BoringIjsKern a sosa:Sampling , sosa:Execution ;
+   rdfs:label &quot;Boring van de ijskern&quot;@nl ;
+   sosa:hasFeatureOfInterest ex:AardKorst ;
+   sosa:hasResult ex:IjsKern ;
+.
+
+ex:ExtractieIjsBel a sosa:Sampling , sosa:Execution ;
+   rdfs:label &quot;Extractie van een luchtbel uit de ijskern&quot;@nl ;
+   sosa:hasFeatureOfInterest ex:IjsKern ;
+   sosa:hasResult ex:IjsBel ;
+.
+
+ex:C14Observatie a sosa:Observation , sosa:Execution ;
+   sosa:observedProperty ex:C14Leeftijd ;
+   sosa:hasFeatureOfInterest ex:IjsBel ;
+   sosa:hasUltimateFeatureOfInterest ex:AardAtmosfeer ;
+   sosa:hasResult ex:ResultaatC14Observatie ;
+   sosa:usedProcedure ex:ProcedureC14Datering ;
+   sosa:madeBySensor ex:AMS ;
+   sosa:resultTime &quot;2026-02-01T14:15:00+00:00&quot;^^xsd:dateTime ;
+.
+
+ex:CO2Observatie a sosa:Observation , sosa:Execution ;
+   sosa:observedProperty ex:CO2Concentratie ;
+   sosa:hasFeatureOfInterest ex:IjsBel ;
+   sosa:hasUltimateFeatureOfInterest ex:AardAtmosfeer ;
+   sosa:hasResult ex:ResultaatCO2Observatie ;
+   sosa:usedProcedure ex:ProcedureCO2Meting ;
+   sosa:madeBySensor ex:Laserspectrometer ;
+   sosa:resultTime &quot;2026-02-01T14:16:00+00:00&quot;^^xsd:dateTime ;
+.
+
+ex:PaleoCO2Observatie a sosa:Observation , sosa:Execution ;
+  sosa:observedProperty ex:CO2Concentratie ;
+  sosa:hasFeatureOfInterest ex:AardAtmosfeer ;
+  sosa:hasResult [
+      a qudt:QuantityValue ;
+      qudt:hasUnit unit:PPM ; ## Parts per million (aantal deeltjes per miljoen deeltjes lucht
+      qudt:numericValue 240.0 ;
+  ] ;
+  sosa:phenomenonTime [
+    time:inTimePosition [
+    time:hasTRS ex:BP ;
+    time:numericPosition 7530 ;
+    ] ;
+  ] ;
+  sosa:resultTime &quot;2026-02-01T14:16:00+00:00&quot;^^xsd:dateTime ;
+  sosa:usedProcedure ex:ProcedurePaleoCO2Contentratie ;
+  sosa:madeBySensor ex:PaleoReconstructie ;
+  ## prov:used naar de resultaten volgt uit sosa:hasInputValue ⊂ prov:used (sosa-prov)
+  sosa:hasInputValue ex:ResultaatC14Observatie, ex:ResultaatCO2Observatie ;
+.
+
+ex:ResultaatC14Observatie a qudt:QuantityValue ;
+  sosa:isResultOf ex:C14Observatie ;
+  a qudt:QuantityValue ;
+  qudt:hasUnit unit:YR ;
+  qudt:numericValue 7530.0 ;
+  p-plan:correspondsToVariable ex:VariabeleC14Observatie ;
+.
+
+ex:ResultaatCO2Observatie a qudt:QuantityValue ;
+  sosa:isResultOf ex:CO2Observatie ;
+   a qudt:QuantityValue ;
+   qudt:hasUnit unit:PPM ;
+   qudt:numericValue 240.0 ;
+   p-plan:correspondsToVariable ex:VariabeleCO2Observatie ;
+.
+
+## Optioneel de procedure zelf en zijn input variabelen
+ex:ProcedurePaleoCO2Contentratie a sosa:ObservingProcedure , sosa:Procedure ;
+   sosa:hasInput ex:VariabeleCO2Observatie, ex:VariabeleC14Observatie ; ## p-plan:IsVariableOfPlan
+   dcterms:description &quot;Het resultaat van de CO2Concentratie-observatie is de concentratie CO2 in de atmosfeer in het verleden (phenomenonTime) op tijdstip gegeven door C14Leeftijd-observatie&quot;@nl ;
+.
+
+ex:VariabeleCO2Observatie a p-plan:Variable ;
+   rdfs:label &quot;Gemeten CO2 concentratie&quot; ;
+.
+
+ex:VariabeleC14Observatie a p-plan:Variable ;
+   rdfs:label &quot;C14 ouderdomsbepaling&quot; ;
+.
+
+## Procedures en sensoren (illustratief): welke methode en welk toestel elk resultaat opleverden (R2).
+ex:ProcedureC14Datering a sosa:ObservingProcedure , sosa:Procedure ;
+   rdfs:label &quot;Radiokoolstofdatering&quot;@nl ;
+   dcterms:description &quot;Bepaling van de C14-leeftijd: het aandeel 14C in de koolstof van het monster wordt gemeten met versnellermassaspectrometrie en omgerekend naar jaren voor 1950.&quot;@nl ;
+.
+
+ex:ProcedureCO2Meting a sosa:ObservingProcedure , sosa:Procedure ;
+   rdfs:label &quot;CO2-meting in ijskernlucht&quot;@nl ;
+   dcterms:description &quot;De lucht uit de luchtbel wordt droog geëxtraheerd (het ijs wordt onder vacuüm vermalen) en de CO2-concentratie wordt gemeten met laserabsorptiespectroscopie.&quot;@nl ;
+.
+
+ex:AMS a sosa:Sensor , sosa:System ;
+   rdfs:label &quot;Versnellermassaspectrometer (AMS)&quot;@nl ;
+   sosa:implements ex:ProcedureC14Datering ;
+   sosa:observes ex:C14Leeftijd ;
+.
+
+ex:Laserspectrometer a sosa:Sensor , sosa:System ;
+   rdfs:label &quot;Laserabsorptiespectrometer&quot;@nl ;
+   sosa:implements ex:ProcedureCO2Meting ;
+   sosa:observes ex:CO2Concentratie ;
+.
+
+## De afgeleide observatie wordt gemaakt door software die de twee resultaten combineert.
+ex:PaleoReconstructie a sosa:Sensor , sosa:System ;
+   rdfs:label &quot;Reconstructiemodel paleo-atmosfeer&quot;@nl ;
+   sosa:implements ex:ProcedurePaleoCO2Contentratie ;
+   sosa:observes ex:CO2Concentratie ;
+.
+
+ex:C14Leeftijd a sosa:Property ; ## p-plan:Variable?
+  skos:definition &quot;De ouderdom van een object, bepaald door middel van koolstofdatering, uitgedrukt ten opzichte van het jaar 1950&quot; ;
+  skos:prefLabel &quot;C14 leeftijd&quot; ;
+  skos:exactMatch &lt;http://vocab.nerc.ac.uk/collection/S06/current/S0600001/&gt; ;
+.
+
+ex:CO2Concentratie a sosa:Property ; ## p-plan:Variable?
+  skos:prefLabel &quot;Koolstofdioxide in lucht&quot; ;
+  skos:exactMatch &lt;http://purl.obolibrary.org/obo/ENVO_04000004&gt; ;
+.
+
+ex:BP
+  a time:TRS ;
+  skos:prefLabel &quot;Before Present&quot; ;
+  skos:definition &quot;Aantal kalenderjaren voor 1950&quot; ;
+.
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/paleo.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

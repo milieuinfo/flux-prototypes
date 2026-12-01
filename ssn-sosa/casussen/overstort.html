@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overstort · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html" active>Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Overstort">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Een herziening van Aquafins LDES-mapping van overstortmeters en overstortevents, met een
+alternatieve lezing.</em></p>
+</vl-typography>
+<vl-table aria-label="Overstort" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>riolering, oppervlaktewater; ~1600 overstortmeters van Aquafin</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>plat</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>twee LDES-stromen (<code>overstort-sensor</code>, <code>overstort-event-cleansed</code>), de LDIO-mapping (SPARQL CONSTRUCT) en het resultaat op de LDES-server; <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/issues/1">issue #1</a></td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/overstort/README.md">README met verbeterpunten</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/overstort/bespreking.md">bespreking</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/overstort/alternatief/README.md">alternatief</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus" no-space-bottom>Waarom deze casus</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een echte mapping van een echte publicatie, door een organisatie die het goed wilde doen. Ze
+bevat de fouten die in productiemappings het vaakst voorkomen, en die enkel zichtbaar worden met
+de <a href="../samenhang/sosa-prov.html">alignment van SOSA met PROV-O</a>: record en waarneming door elkaar, en
+uitvoeringseigenschappen op een sensor. Ze toont ook hoe je vocabularia kiest
+(<a href="../regels/r17.html">R17</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-verbeterpunten" no-space-bottom>De verbeterpunten</vl-title>
+<vl-table aria-label="De verbeterpunten" zebra>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ontvangen</th>
+<th>Herzien</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>de LDES-member (een recordversie van 26/08/2025) is getypeerd als de waarneming (18/02/2024, 20:45–20:46), met <code>prov:generatedAtTime</code></td>
+<td>voorlopig oplossing A: geen PROV-recordeigenschappen op de waarneming; B (een apart record) ligt voor</td>
+<td><a href="../regels/r16.html">R16</a>, <a href="../modelleren/record.html">Waarneming of record?</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>sosa:madeBySensor &quot;4c314f…&quot;</code> (een literal)</td>
+<td>een sensor-IRI</td>
+<td><a href="../regels/r01.html">R1</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>IRI's uit <code>STRUUID()</code></td>
+<td>sensor-IRI uit de MD5 van het toestelnummer</td>
+<td><a href="../regels/r10.html">R10</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>aquafin:event_start_time</code>, <code>event_end_time</code></td>
+<td><code>sosa:phenomenonTime</code> → <code>time:Interval</code></td>
+<td><a href="../regels/r12.html">R12</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>sensor sosa:hasFeatureOfInterest meetpunt</code></td>
+<td><code>meetpunt sosa:hosts sensor</code> + een <code>sosa:Deployment</code></td>
+<td><a href="../regels/r16.html">R16</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>meetpunt en eigenschap zonder type</td>
+<td><code>sosa:Platform</code>, <code>sosa:FeatureOfInterest</code>; <code>sosa:Property</code></td>
+<td><a href="../regels/r01.html">R1</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>geo:lat</code>/<code>geo:long</code> (WGS84 Basic Geo) en Lambert-velden op de sensor</td>
+<td>twee <code>geo:Geometry</code> met WKT op het meetpunt, in WGS84 en Lambert 72</td>
+<td><a href="../regels/r11.html">R11</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Smart Data Models-termen zonder RDF-definitie</td>
+<td><code>rdfs:label</code>, <code>saref:hasManufacturer</code>, <code>adms:status</code>, na vergelijking</td>
+<td><a href="../regels/r17.html">R17</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>eigenaar, leverancier, gehasht serienummer, kwaliteitslabel</td>
+<td>niet overgenomen; vragen aan Aquafin</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De validatie van het origineel gaf 16 onbekende termen, 2 inconsistenties (punten 1 en 5) en 3
+schendingen van de regels.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes-van-de-herziening" no-space-bottom>De keuzes van de herziening</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Het meetpunt is platform en studieobject</strong>, geen ruimtelijk monster: de vraag gaat over de
+werking van dit ene kunstwerk, niet over een eigenschap van het rioleringsstelsel of de
+ontvangende waterloop waarvan het meetpunt een steekproef zou zijn.</li>
+<li><strong>Een inzet</strong> verbindt sensor, meetpunt en studieobject.</li>
+<li><strong>Het event is een waarneming</strong> van de eigenschap <em>overstort</em>, met de status als resultaat (een
+begrip) en de periode als interval.</li>
+<li><strong>Geen eenheden</strong>: er zijn geen numerieke resultaten.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="twee-lezingen" no-space-bottom>Twee lezingen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het alternatief leest een overstorting als <strong>emissie</strong>: een <code>wk:Emissie</code> als studieobject, het
+resultaat van een <code>sosa:Actuation</code> op de overstort (een passieve bron, zonder actuator), zoals de
+lozingen in <a href="waterkwaliteit.html">waterkwaliteit</a> (<a href="../patronen/emissie.html#passieve-bron">Emissie als studieobject</a>).
+Een argument tegen: de stroom meldt ook periodes <em>zonder</em> overstorting, die geen emissie hebben
+als studieobject. Status: beide <em>voorstel</em>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram-voor-en-na" no-space-bottom>Diagram: vóór en na</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram: vóór en na">
+<pre class="mermaid">flowchart LR
+
+subgraph ORIG[&quot;ORIGINEEL — source/overstort.trig&quot;]
+    OS[&quot;sensor:cfe90f61-…/2025-08-26T08:48:44…
+    sosa:Sensor · willekeurige UUID
+    geo:lat / geo:long (WGS84-vocabularium)
+    aquafin:lat_Lambert72 / long_Lambert72
+    aquafin:valid_from / valid_to / is_deleted&quot;]
+    OM[&quot;meetpunt:P_000000599187
+    (ongetypeerd)&quot;]
+    OO[&quot;event:4004f4ea-…/2025-08-26T08:49:13…
+    sosa:Observation
+    aquafin:event_start_time / event_end_time
+    prov:generatedAtTime ⚠ MODEL INVALID&quot;]
+    OL[&quot;&amp;quot;4c314f066bea53f212495cb8c1eaca0b&amp;quot;
+    literal&quot;]
+    OP[&quot;kenmerk:Overstort
+    (ongetypeerd)&quot;]
+    OR[&quot;overstortstatus:NietInWerking&quot;]
+end
+
+subgraph HERZ[&quot;HERZIEN — overstort_herzien.ttl&quot;]
+    HM[&quot;meetpunt:P_000000599187
+    sosa:Platform · sosa:FeatureOfInterest
+    geo:hasGeometry (WGS84 + Lambert72)&quot;]
+    HS[&quot;sensor:738d3a70cbc10bee4be120f70e377bc0
+    sosa:Sensor · IRI uit MD5(id)&quot;]
+    HD[&quot;inzet:738d3a…-P_000000599187
+    sosa:Deployment&quot;]
+    HM2[&quot;meetpunt:P_000000350733
+    sosa:Platform · sosa:FeatureOfInterest&quot;]
+    HS2[&quot;sensor:4c314f066bea53f212495cb8c1eaca0b
+    sosa:Sensor&quot;]
+    HO[&quot;event:4004f4ea-117d-4e01-9b7d-6b6af865ad52
+    sosa:Observation&quot;]
+    HT[&quot;event:4004f4ea-…-interval
+    time:Interval (begin/einde)&quot;]
+    HP[&quot;kenmerk:Overstort
+    sosa:Property&quot;]
+    HR[&quot;overstortstatus:NietInWerking&quot;]
+end
+
+style ORIG fill:#e7a3be,stroke:#2E5C8A,color:#000
+style HERZ fill:#b0d9e7,stroke:#2E5C8A,color:#000
+
+style OS fill:#60c4e4,stroke:#2E5C8A,color:#000
+style OM fill:#60c4e4,stroke:#2E5C8A,color:#000
+style OO fill:#e54b89,stroke:#2E5C8A,color:#fff
+style OL fill:#f8b622,stroke:#2E5C8A,color:#000
+style OP fill:#fe7130,stroke:#2E5C8A,color:#000
+style OR fill:#f8b622,stroke:#2E5C8A,color:#000
+
+style HM fill:#60c4e4,stroke:#2E5C8A,color:#000
+style HS fill:#60c4e4,stroke:#2E5C8A,color:#000
+style HD fill:#60c4e4,stroke:#2E5C8A,color:#000
+style HM2 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style HS2 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style HO fill:#e54b89,stroke:#2E5C8A,color:#fff
+style HT fill:#f8b622,stroke:#2E5C8A,color:#000
+style HP fill:#fe7130,stroke:#2E5C8A,color:#000
+style HR fill:#f8b622,stroke:#2E5C8A,color:#000
+
+%% origineel
+OS --&gt;|sosa:hasFeatureOfInterest ✗| OM
+OO --&gt;|sosa:madeBySensor ✗| OL
+OO --&gt;|sosa:observedProperty| OP
+OO --&gt;|sosa:hasResult| OR
+
+%% herzien
+HM --&gt;|sosa:hosts| HS
+HD --&gt;|sosa:deployedSystem| HS
+HD --&gt;|sosa:deployedOnPlatform| HM
+HD --&gt;|sosa:hasFeatureOfInterest| HM
+HO --&gt;|sosa:madeBySensor| HS2
+HO --&gt;|sosa:hasFeatureOfInterest| HM2
+HO --&gt;|sosa:observedProperty| HP
+HO --&gt;|sosa:hasResult| HR
+HO --&gt;|sosa:phenomenonTime| HT
+HS --&gt;|sosa:observes| HP
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram-de-herziening" no-space-bottom>Diagram: de herziening</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram: de herziening">
+<pre class="mermaid">flowchart LR
+
+subgraph PROC[&quot;PROCEDURE&quot;]
+    PA[&quot;kenmerk:Overstort
+    sosa:Property&quot;]
+end
+
+subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+    M1[&quot;meetpunt:P_000000599187
+    sosa:Platform · sosa:FeatureOfInterest&quot;]
+    G1[&quot;meetpunt:P_000000599187-geometrie-wgs84
+    geo:Geometry · POINT(4.2386 50.8685)&quot;]
+    G2[&quot;meetpunt:P_000000599187-geometrie-lambert72
+    geo:Geometry · EPSG:31370&quot;]
+    S1[&quot;sensor:738d3a70cbc10bee4be120f70e377bc0
+    sosa:Sensor · Ijinus
+    adms:status toestelstatus:Actief&quot;]
+    D1[&quot;inzet:738d3a…-P_000000599187
+    sosa:Deployment&quot;]
+    M2[&quot;meetpunt:P_000000350733
+    sosa:Platform · sosa:FeatureOfInterest&quot;]
+    S2[&quot;sensor:4c314f066bea53f212495cb8c1eaca0b
+    sosa:Sensor&quot;]
+end
+
+subgraph WAAR[&quot;WAARNEMING&quot;]
+    O1[&quot;event:4004f4ea-117d-4e01-9b7d-6b6af865ad52
+    sosa:Observation&quot;]
+    R1[&quot;overstortstatus:NietInWerking
+    resultaat (concept)&quot;]
+    T1[&quot;event:4004f4ea-…-interval
+    time:Interval&quot;]
+    TB[&quot;event:4004f4ea-…-begin
+    2024-02-18T20:45:00Z&quot;]
+    TE[&quot;event:4004f4ea-…-einde
+    2024-02-18T20:46:00Z&quot;]
+end
+
+style PROC  fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style WAAR  fill:#e7a3be,stroke:#2E5C8A,color:#000
+
+style PA fill:#fe7130,stroke:#2E5C8A,color:#000
+style M1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style G1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style G2 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style S1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style D1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style M2 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style S2 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style O1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style R1 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T1 fill:#f8b622,stroke:#2E5C8A,color:#000
+style TB fill:#f8b622,stroke:#2E5C8A,color:#000
+style TE fill:#f8b622,stroke:#2E5C8A,color:#000
+
+%% infrastructuur — sensorstroom
+M1 --&gt;|sosa:hosts| S1
+M1 --&gt;|geo:hasGeometry| G1
+M1 --&gt;|geo:hasGeometry| G2
+D1 --&gt;|sosa:deployedSystem| S1
+D1 --&gt;|sosa:deployedOnPlatform| M1
+D1 --&gt;|sosa:hasFeatureOfInterest| M1
+S1 --&gt;|sosa:observes| PA
+M1 --&gt;|sosa:hasProperty| PA
+
+%% infrastructuur — eventstroom
+S2 --&gt;|sosa:observes| PA
+M2 --&gt;|sosa:hasProperty| PA
+
+%% observatie
+O1 --&gt;|sosa:madeBySensor| S2
+O1 --&gt;|sosa:hasFeatureOfInterest| M2
+O1 --&gt;|sosa:observedProperty| PA
+O1 --&gt;|sosa:hasResult| R1
+O1 --&gt;|sosa:phenomenonTime| T1
+T1 --&gt;|time:hasBeginning| TB
+T1 --&gt;|time:hasEnd| TE
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="overstort_herzien.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix sosa:   &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix time:   &lt;http://www.w3.org/2006/time#&gt; .
+@prefix geo:    &lt;http://www.opengis.net/ont/geosparql#&gt; .
+@prefix dct:    &lt;http://purl.org/dc/terms/&gt; .
+@prefix adms:   &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix saref:  &lt;https://saref.etsi.org/core/&gt; .
+@prefix xsd:    &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+@prefix sensor:        &lt;https://aquafin.be/id/sensor/&gt; .
+@prefix event:         &lt;https://aquafin.be/id/event/&gt; .
+@prefix meetpunt:      &lt;https://aquafin.be/id/meetpunt/&gt; .
+@prefix inzet:         &lt;https://aquafin.be/id/inzet/&gt; .
+@prefix kenmerk:       &lt;https://aquafin.be/id/concept/Kenmerk/&gt; .
+@prefix overstortstatus: &lt;https://aquafin.be/id/concept/OverstortStatus/&gt; .
+@prefix toestelstatus: &lt;https://aquafin.be/id/concept/Toestelstatus/&gt; .
+
+# Herziene versie van de Aquafin-mapping (overstort-sensor en overstort-event-cleansed).
+# Origineel: source/overstort.trig (LDES-output) en source/overstort-mapping.rq (SPARQL CONSTRUCT).
+# De verbeterpunten staan in README.md, de modelleerkeuzes in bespreking.md.
+#
+# Dit bestand toont de toestand van de resources (zoals een LDES-client ze materialiseert),
+# zonder de versielaag: de versie-IRI's (…/&lt;tijdstip&gt;) met dct:isVersionOf zijn een zaak van de
+# LDES-server. Dit bestand volgt oplossing A uit README, verbeterpunt 1: dct:modified op de
+# observatie en de sensor, geen prov:generatedAtTime.
+#
+# De twee records in de bron horen niet bij elkaar: het event komt van een ander toestel
+# (MD5 4c314f…) op een ander meetpunt (P_000000350733) dan de beschreven sensor (MD5 738d3a…,
+# meetpunt P_000000599187). Beide worden getrouw omgezet.
+
+###############################################################################
+### INFRASTRUCTUUR
+###############################################################################
+
+# Meetpunt uit de sensorstroom: het overstortpunt (P-nummer uit de Rioolinventaris) dat het
+# toestel herbergt en waarvan de werking geobserveerd wordt.
+meetpunt:P_000000599187 a sosa:Platform , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Meetpunt P_000000599187&quot;@nl ;
+    dct:identifier &quot;P_000000599187&quot; ;
+    sosa:hosts sensor:738d3a70cbc10bee4be120f70e377bc0 ;
+    sosa:inDeployment inzet:738d3a70cbc10bee4be120f70e377bc0-P_000000599187 ;
+    sosa:isFeatureOfInterestOf inzet:738d3a70cbc10bee4be120f70e377bc0-P_000000599187 ;
+    sosa:hasProperty kenmerk:Overstort ;
+    geo:hasGeometry meetpunt:P_000000599187-geometrie-wgs84 ,
+                    meetpunt:P_000000599187-geometrie-lambert72 .
+
+meetpunt:P_000000599187-geometrie-wgs84 a geo:Geometry ;
+    geo:asWKT &quot;POINT(4.238606314746391 50.8685000001277)&quot;^^geo:wktLiteral .
+
+meetpunt:P_000000599187-geometrie-lambert72 a geo:Geometry ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POINT(140838.5979174557 173132.5603766878)&quot;^^geo:wktLiteral .
+
+# Overstortmeter: deterministische IRI op basis van de MD5 van het toestelnummer (bron: id),
+# zodat de eventstroom ernaar kan verwijzen (bron: is_observed_with, dezelfde MD5).
+sensor:738d3a70cbc10bee4be120f70e377bc0 a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;OSM OSgr. R. De Cuyperst. 11, S-M-Bodeg&quot; ;
+    rdfs:comment &quot;Overstortmeter&quot;@nl ;
+    dct:identifier &quot;738d3a70cbc10bee4be120f70e377bc0&quot; ;
+    saref:hasManufacturer &quot;Ijinus&quot; ;
+    adms:status toestelstatus:Actief ;
+    sosa:isHostedBy meetpunt:P_000000599187 ;
+    sosa:systemDeployment inzet:738d3a70cbc10bee4be120f70e377bc0-P_000000599187 ;
+    sosa:observes kenmerk:Overstort ;
+    dct:modified &quot;2025-06-04T16:28:58.057Z&quot;^^xsd:dateTime .
+
+# Inzet van de overstortmeter op het meetpunt. In de bron stond sosa:hasFeatureOfInterest
+# rechtstreeks op de sensor; SOSA 2023 kent die relatie vanaf een Deployment naar haar doelwit.
+inzet:738d3a70cbc10bee4be120f70e377bc0-P_000000599187 a sosa:Deployment ;
+    rdfs:label &quot;Inzet van overstortmeter 738d3a… op meetpunt P_000000599187&quot;@nl ;
+    sosa:deployedSystem sensor:738d3a70cbc10bee4be120f70e377bc0 ;
+    sosa:deployedOnPlatform meetpunt:P_000000599187 ;
+    sosa:hasFeatureOfInterest meetpunt:P_000000599187 .
+
+# Meetpunt en toestel uit de eventstroom; hun beschrijving staat in de sensorstroom.
+meetpunt:P_000000350733 a sosa:Platform , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Meetpunt P_000000350733&quot;@nl ;
+    dct:identifier &quot;P_000000350733&quot; ;
+    sosa:hasProperty kenmerk:Overstort ;
+    sosa:isFeatureOfInterestOf event:4004f4ea-117d-4e01-9b7d-6b6af865ad52 .
+
+sensor:4c314f066bea53f212495cb8c1eaca0b a sosa:Sensor , sosa:System ;
+    dct:identifier &quot;4c314f066bea53f212495cb8c1eaca0b&quot; ;
+    sosa:observes kenmerk:Overstort ;
+    sosa:madeObservation event:4004f4ea-117d-4e01-9b7d-6b6af865ad52 .
+
+###############################################################################
+### PROCEDURE EN PROPERTIES
+###############################################################################
+
+# Geen procedure: de bron vermeldt niet hoe start en einde van een event berekend worden
+# (zie bespreking, §5).
+
+kenmerk:Overstort a sosa:Property ;
+    rdfs:label &quot;Overstort&quot;@nl ;
+    rdfs:comment &quot;Werking van de overstort: stort het overstortpunt over naar het oppervlaktewater, niet, of is de werking onbekend (verstoord signaal).&quot;@nl ;
+    sosa:isPropertyOf meetpunt:P_000000599187 , meetpunt:P_000000350733 ;
+    sosa:isObservedBy sensor:738d3a70cbc10bee4be120f70e377bc0 , sensor:4c314f066bea53f212495cb8c1eaca0b .
+
+###############################################################################
+### OBSERVATIES
+###############################################################################
+
+# Eén overstortevent: een periode waarin de status van de overstort constant was.
+event:4004f4ea-117d-4e01-9b7d-6b6af865ad52 a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Overstortevent op P_000000350733, 18 februari 2024 20:45–20:46 UTC&quot;@nl ;
+    sosa:hasFeatureOfInterest meetpunt:P_000000350733 ;
+    sosa:observedProperty kenmerk:Overstort ;
+    sosa:madeBySensor sensor:4c314f066bea53f212495cb8c1eaca0b ;
+    sosa:phenomenonTime event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-interval ;
+    sosa:hasResult overstortstatus:NietInWerking ;
+    dct:modified &quot;2025-08-05T17:29:19.457Z&quot;^^xsd:dateTime .
+
+event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-interval a time:Interval ;
+    time:hasBeginning event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-begin ;
+    time:hasEnd       event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-einde .
+
+event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-begin a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2024-02-18T20:45:00Z&quot;^^xsd:dateTimeStamp .
+
+event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-einde a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2024-02-18T20:46:00Z&quot;^^xsd:dateTimeStamp .
+</code></pre>
+</div>
+</vl-accordion-next>
+<vl-accordion-next toggle-text="alternatief/overstort_emissie.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix sosa:   &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix prov:   &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix time:   &lt;http://www.w3.org/2006/time#&gt; .
+@prefix qudt:   &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:   &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix geo:    &lt;http://www.opengis.net/ont/geosparql#&gt; .
+@prefix dct:    &lt;http://purl.org/dc/terms/&gt; .
+@prefix wk:     &lt;https://data.vlaanderen.be/ns/waterkwaliteit#&gt; .
+@prefix xsd:    &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+@prefix sensor:          &lt;https://aquafin.be/id/sensor/&gt; .
+@prefix event:           &lt;https://aquafin.be/id/event/&gt; .
+@prefix meetpunt:        &lt;https://aquafin.be/id/meetpunt/&gt; .
+@prefix kenmerk:         &lt;https://aquafin.be/id/concept/Kenmerk/&gt; .
+@prefix overstortstatus: &lt;https://aquafin.be/id/concept/OverstortStatus/&gt; .
+@prefix alt:             &lt;https://example.org/overstort/alternatief/&gt; .
+
+# ALTERNATIEF — een overstorting als emissie (wk:Emissie, prov:Entity) en als FeatureOfInterest.
+#
+# Geen herziening: dit staat naast ../overstort_herzien.ttl, waarin het meetpunt het
+# FeatureOfInterest is. Zelfde patroon als de lozing in ../../waterkwaliteit/ en het geluidsevent
+# in ../../geluidsmeetnet/alternatief/ (oslo-ld-kit, patterns.md: &quot;Emission as feature of interest&quot;).
+#
+# Selectie:
+#  (a) het event uit de LDES-output (status NietInWerking, meetpunt P_000000350733), ongewijzigd
+#      t.o.v. het hoofdmodel: zonder overstorting is er geen emissie;
+#  (b) het record uit Aquafins doelmodel &quot;Observaties JSON Debiet &amp; Overstortduur&quot;
+#      (../source/overstort-debiet-overstortduur.json.txt): status InWerking, 27 juli 2024
+#      14:00–14:04 UTC, overstortduur 240, debiet 2.3. Het meetpunt P_000000217952 is afgeleid uit
+#      de coördinaten, die gelijk zijn aan die van meetpunt P_000000217952 in
+#      ../source/overstort-input-voorbeelden.md. De bron geeft het debiet zonder eenheid; m³/s is
+#      voor dit voorbeeld aangenomen (illustratief, niet bevestigd door Aquafin).
+#
+# Gedeelde resources houden de IRI's van het hoofdmodel (sensor:, event:, meetpunt:, kenmerk:,
+# overstortstatus:). Wat enkel in dit alternatief bestaat, staat onder alt:.
+
+###############################################################################
+### INFRASTRUCTUUR
+###############################################################################
+
+# Meetpunt van record (b). In dit alternatief niet het FeatureOfInterest van de observaties: dat
+# is de overstorting, die hier plaatsvindt en daarom dezelfde geometrieën deelt. Wel het
+# FeatureOfInterest van de werking van de overstort (de actuatie die de overstorting voortbrengt).
+meetpunt:P_000000217952 a sosa:Platform , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Meetpunt P_000000217952&quot;@nl ;
+    dct:identifier &quot;P_000000217952&quot; ;
+    sosa:hosts sensor:2c2491f0e1234a7200b561c65718b9b5 ;
+    sosa:hasProperty kenmerk:Overstort ;
+    sosa:isFeatureOfInterestOf alt:overstortwerking-P_000000217952-20240727T140000Z ;
+    geo:hasGeometry meetpunt:P_000000217952-geometrie-wgs84 ,
+                    meetpunt:P_000000217952-geometrie-lambert72 .
+
+meetpunt:P_000000217952-geometrie-wgs84 a geo:Geometry ;
+    geo:asWKT &quot;POINT(5.298607495000001 50.948995878)&quot;^^geo:wktLiteral .
+
+meetpunt:P_000000217952-geometrie-lambert72 a geo:Geometry ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POINT(235956.9331605651 193183.8663904309)&quot;^^geo:wktLiteral .
+
+# Meter van record (b): isWaargenomenMet 418858; IRI uit MD5(&quot;418858&quot;), zoals in het hoofdmodel.
+sensor:2c2491f0e1234a7200b561c65718b9b5 a sosa:Sensor , sosa:System ;
+    dct:identifier &quot;2c2491f0e1234a7200b561c65718b9b5&quot; ;
+    sosa:isHostedBy meetpunt:P_000000217952 ;
+    sosa:observes kenmerk:Overstort , alt:prop-overstortduur , alt:prop-debiet .
+
+# Meetpunt en meter van event (a), zoals in het hoofdmodel.
+meetpunt:P_000000350733 a sosa:Platform , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Meetpunt P_000000350733&quot;@nl ;
+    dct:identifier &quot;P_000000350733&quot; ;
+    sosa:hasProperty kenmerk:Overstort ;
+    sosa:isFeatureOfInterestOf event:4004f4ea-117d-4e01-9b7d-6b6af865ad52 .
+
+sensor:4c314f066bea53f212495cb8c1eaca0b a sosa:Sensor , sosa:System ;
+    dct:identifier &quot;4c314f066bea53f212495cb8c1eaca0b&quot; ;
+    sosa:observes kenmerk:Overstort ;
+    sosa:madeObservation event:4004f4ea-117d-4e01-9b7d-6b6af865ad52 .
+
+###############################################################################
+### PROCEDURE EN PROPERTIES
+###############################################################################
+
+kenmerk:Overstort a sosa:Property ;
+    rdfs:label &quot;Overstort&quot;@nl ;
+    rdfs:comment &quot;Werking van de overstort: stort het overstortpunt over naar het oppervlaktewater, niet, of is de werking onbekend (verstoord signaal).&quot;@nl .
+
+alt:prop-overstortduur a sosa:Property ;
+    rdfs:label &quot;Overstortduur&quot;@nl ;
+    rdfs:comment &quot;Duur van een overstorting, in seconden (bron: overstortduur 240 voor 14:00–14:04).&quot;@nl ;
+    sosa:isPropertyOf alt:overstorting-P_000000217952-20240727T140000Z .
+
+alt:prop-debiet a sosa:Property ;
+    rdfs:label &quot;Debiet van de overstorting&quot;@nl ;
+    rdfs:comment &quot;Debiet van het overgestorte rioolwater over de periode van de overstorting. Eenheid aangenomen (m³/s): de bron geeft er geen.&quot;@nl ;
+    sosa:isPropertyOf alt:overstorting-P_000000217952-20240727T140000Z .
+
+# De werking van het kunstwerk: bij overbelasting van de gemengde riolering stort het overtollige
+# rioolwater over naar het oppervlaktewater. wk:Emissie vraagt een procedure waarvan de emissie
+# is afgeleid (prov:wasDerivedFrom).
+alt:procedure-overstorten a sosa:ActuatingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Overstorten van de gemengde riolering&quot;@nl ;
+    rdfs:comment &quot;Afvoer van overtollig rioolwater uit de gemengde riolering naar het oppervlaktewater wanneer het waterpeil de overstortdrempel overschrijdt.&quot;@nl .
+
+###############################################################################
+### EMISSIE
+###############################################################################
+
+# De overstorting: het overgestorte rioolwater, als entiteit. Tijdloos; de periode staat op de
+# observaties (sosa:phenomenonTime). De plaats is een geometrie (geo:hasGeometry, R11), gedeeld
+# met het meetpunt: de coördinaten zijn bekend, dus geen omweg via prov:atLocation.
+alt:overstorting-P_000000217952-20240727T140000Z a wk:Emissie , prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Overstorting op meetpunt P_000000217952, 27 juli 2024 vanaf 14:00 UTC&quot;@nl ;
+    prov:wasGeneratedBy alt:overstortwerking-P_000000217952-20240727T140000Z ;
+    sosa:isResultOf alt:overstortwerking-P_000000217952-20240727T140000Z ;
+    prov:wasDerivedFrom alt:procedure-overstorten ;
+    geo:hasGeometry meetpunt:P_000000217952-geometrie-wgs84 ,
+                    meetpunt:P_000000217952-geometrie-lambert72 ;
+    sosa:hasProperty alt:prop-overstortduur , alt:prop-debiet ;
+    sosa:isFeatureOfInterestOf alt:collectie-P_000000217952-20240727T140000Z .
+
+# Het overstorten zelf: de handeling waarvan de overstorting het resultaat is. Ze werkt in op de
+# werking van het kunstwerk (kenmerk:Overstort), dezelfde property die het hoofdmodel observeert.
+# Geen sosa:madeByActuator: het kunstwerk is een passieve drempel, geen aangestuurd toestel.
+alt:overstortwerking-P_000000217952-20240727T140000Z a sosa:Actuation , sosa:Execution , prov:Activity ;
+    rdfs:label &quot;Werking van de overstort op meetpunt P_000000217952, 27 juli 2024&quot;@nl ;
+    sosa:hasFeatureOfInterest meetpunt:P_000000217952 ;
+    sosa:actsOnProperty kenmerk:Overstort ;
+    sosa:usedProcedure alt:procedure-overstorten ;
+    sosa:hasResult alt:overstorting-P_000000217952-20240727T140000Z ;
+    prov:atLocation meetpunt:P_000000217952 .
+
+###############################################################################
+### OBSERVATIES
+###############################################################################
+
+# (b) De observaties van de overstorting. De collectie draagt wat de leden delen.
+alt:collectie-P_000000217952-20240727T140000Z a sosa:ObservationCollection , sosa:ExecutionCollection ;
+    rdfs:label &quot;Observaties van de overstorting op P_000000217952, 27 juli 2024 14:00–14:04 UTC&quot;@nl ;
+    sosa:hasFeatureOfInterest alt:overstorting-P_000000217952-20240727T140000Z ;
+    sosa:madeBySensor sensor:2c2491f0e1234a7200b561c65718b9b5 ;
+    sosa:phenomenonTime alt:interval-P_000000217952-20240727T140000Z ;
+    sosa:hasMember alt:obs-P_000000217952-20240727T140000Z-status ,
+                   alt:obs-P_000000217952-20240727T140000Z-overstortduur ,
+                   alt:obs-P_000000217952-20240727T140000Z-debiet .
+
+alt:interval-P_000000217952-20240727T140000Z a time:Interval ;
+    time:hasBeginning alt:instant-P_000000217952-20240727T140000Z-begin ;
+    time:hasEnd       alt:instant-P_000000217952-20240727T140000Z-einde .
+
+alt:instant-P_000000217952-20240727T140000Z-begin a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2024-07-27T14:00:00Z&quot;^^xsd:dateTimeStamp .
+
+alt:instant-P_000000217952-20240727T140000Z-einde a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2024-07-27T14:04:00Z&quot;^^xsd:dateTimeStamp .
+
+# De status uit de bron. Op een emissie is ze altijd InWerking: zonder overstorting geen emissie.
+alt:obs-P_000000217952-20240727T140000Z-status a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest alt:overstorting-P_000000217952-20240727T140000Z ;
+    sosa:observedProperty kenmerk:Overstort ;
+    sosa:hasResult overstortstatus:InWerking ;
+    sosa:isMemberOf alt:collectie-P_000000217952-20240727T140000Z .
+
+alt:obs-P_000000217952-20240727T140000Z-overstortduur a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest alt:overstorting-P_000000217952-20240727T140000Z ;
+    sosa:observedProperty alt:prop-overstortduur ;
+    sosa:hasResult alt:resultaat-P_000000217952-20240727T140000Z-overstortduur ;
+    sosa:isMemberOf alt:collectie-P_000000217952-20240727T140000Z .
+
+alt:resultaat-P_000000217952-20240727T140000Z-overstortduur a qudt:QuantityValue ;
+    qudt:numericValue 240 ;
+    qudt:hasUnit unit:SEC ;
+    sosa:isResultOf alt:obs-P_000000217952-20240727T140000Z-overstortduur .
+
+alt:obs-P_000000217952-20240727T140000Z-debiet a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest alt:overstorting-P_000000217952-20240727T140000Z ;
+    sosa:observedProperty alt:prop-debiet ;
+    sosa:hasResult alt:resultaat-P_000000217952-20240727T140000Z-debiet ;
+    sosa:isMemberOf alt:collectie-P_000000217952-20240727T140000Z .
+
+alt:resultaat-P_000000217952-20240727T140000Z-debiet a qudt:QuantityValue ;
+    qudt:numericValue 2.3 ;
+    qudt:hasUnit unit:M3-PER-SEC ;      # aangenomen eenheid, zie de kop van dit bestand
+    sosa:isResultOf alt:obs-P_000000217952-20240727T140000Z-debiet .
+
+# (a) Het event uit de LDES-output, zoals in het hoofdmodel: zonder overstorting is er geen
+# emissie, dus blijft het meetpunt het FeatureOfInterest.
+event:4004f4ea-117d-4e01-9b7d-6b6af865ad52 a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Overstortevent op P_000000350733, 18 februari 2024 20:45–20:46 UTC&quot;@nl ;
+    sosa:hasFeatureOfInterest meetpunt:P_000000350733 ;
+    sosa:observedProperty kenmerk:Overstort ;
+    sosa:madeBySensor sensor:4c314f066bea53f212495cb8c1eaca0b ;
+    sosa:phenomenonTime event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-interval ;
+    sosa:hasResult overstortstatus:NietInWerking ;
+    dct:modified &quot;2025-08-05T17:29:19.457Z&quot;^^xsd:dateTime .
+
+event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-interval a time:Interval ;
+    time:hasBeginning event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-begin ;
+    time:hasEnd       event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-einde .
+
+event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-begin a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2024-02-18T20:45:00Z&quot;^^xsd:dateTimeStamp .
+
+event:4004f4ea-117d-4e01-9b7d-6b6af865ad52-einde a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2024-02-18T20:46:00Z&quot;^^xsd:dateTimeStamp .
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/overstort.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

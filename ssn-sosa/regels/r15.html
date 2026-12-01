@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>R15 — Geen SKOS tussen klassen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="IV. Regels" href="index.html">
+        <vl-nav-link href="r01.html">R1 Infrastructuurklasse</vl-nav-link>
+        <vl-nav-link href="r02.html">R2 Verplichte eigenschappen</vl-nav-link>
+        <vl-nav-link href="r03.html">R3 Resultaat met eenheid</vl-nav-link>
+        <vl-nav-link href="r04.html">R4 Drielaags model</vl-nav-link>
+        <vl-nav-link href="r05.html">R5 hasInput en prov:used</vl-nav-link>
+        <vl-nav-link href="r06.html">R6 ML-model als artefact</vl-nav-link>
+        <vl-nav-link href="r07.html">R7 Afgeleide waarnemingen</vl-nav-link>
+        <vl-nav-link href="r08.html">R8 Bemonsteringsketens</vl-nav-link>
+        <vl-nav-link href="r09.html">R9 Niet-kalendertijd</vl-nav-link>
+        <vl-nav-link href="r10.html">R10 IRI's</vl-nav-link>
+        <vl-nav-link href="r11.html">R11 Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="r12.html">R12 Tijd</vl-nav-link>
+        <vl-nav-link href="r13.html">R13 Afgeleid en geaggregeerd</vl-nav-link>
+        <vl-nav-link href="r14.html">R14 Termen van SSN/SOSA 2023</vl-nav-link>
+        <vl-nav-link href="r15.html" active>R15 Geen SKOS tussen klassen</vl-nav-link>
+        <vl-nav-link href="r16.html">R16 Activiteit of entiteit</vl-nav-link>
+        <vl-nav-link href="r17.html">R17 Vocabularia kiezen</vl-nav-link>
+        <vl-nav-link href="r18.html">R18 Begrip of klasse</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="R15 — Geen SKOS tussen klassen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-alert type="info" icon="info-circle" title="In het kort" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Gebruik geen SKOS-relaties tussen klassen (<code>skos:broader</code>/<code>narrower</code>/<code>related</code>,
+<code>skos:exactMatch</code>/<code>closeMatch</code>/<code>broadMatch</code>/<code>narrowMatch</code>/<code>relatedMatch</code>). Een klasse is geen
+registerbegrip. Lijn klassen uit met <code>rdfs:subClassOf</code> of OWL-axioma's, of niet (hoogstens
+<code>rdfs:seeAlso</code> als wegwijzer). SKOS-documentatie (<code>skos:definition</code>, <code>skos:scopeNote</code>, …) mag
+wel op klassen.</p>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom" no-space-bottom>Waarom</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>SKOS beschrijft <strong>begrippen</strong> in codelijsten en thesauri: &quot;milligram fosfor per liter&quot; is smaller
+dan &quot;milligram per liter&quot;. OWL beschrijft <strong>klassen</strong> van dingen: elke waarneming is een
+activiteit. Een redeneerder doet niets met <code>skos:broader</code> tussen klassen: geen overerving, geen
+controle. Wie klassen met SKOS ordent, heeft een hiërarchie die enkel een mens ziet.</p>
+<p>Erger: één IRI die tegelijk <code>owl:Class</code> en <code>skos:Concept</code> is, krijgt twee betekenissen. Het
+tegenvoorbeeld is OGC HY_Features, dat zijn featuretypes zo publiceert, met de hiërarchie enkel in
+<code>skos:broader</code>.</p>
+<p>Uitlijnen is de kern van dit werk. Juist daarom moet het met de middelen die een redeneerder
+begrijpt (<a href="../samenhang/index.html#een-alignment-lezen">II. Samenhang</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="goed" no-space-bottom>Goed</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">wk:WaterkwaliteitObservatie rdfs:subClassOf sosa:Observation ;
+    skos:definition &quot;Een waarneming van een eigenschap van water of afvalwater.&quot;@nl .
+
+csor-eenheid:E_131 skos:broadMatch unit:MilliGM-PER-L .   # tussen begrippen: in orde
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="fout" no-space-bottom>Fout</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">wk:WaterkwaliteitObservatie skos:broader sosa:Observation .
+csor:ParameterAspect skos:exactMatch iadopt:Variable .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="in-de-casussen" no-space-bottom>In de casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/waterkwaliteit.html">Waterkwaliteit</a>: eigen klassen als subklasse van SOSA en QUDT.</li>
+<li><a href="../samenhang/register-iadopt.html">Register en I-ADOPT</a>: het voorstel lijnt CSOR-klassen uit met
+subklassen, niet met SKOS.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="zie-ook" no-space-bottom>Zie ook</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><a href="../modelleren/codelijsten.html">Codelijsten en registers</a></p>
+</vl-typography>
+<vl-accordion-next toggle-text="Normatieve tekst (modelleergids, Engels)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>R15 — Align classes without SKOS relations</em> — uit <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/linked-data.md"><code>guide/linked-data.md</code></a>, kit 0.3.12</p>
+<p>Do not use SKOS relations between classes (<code>skos:broader</code>/<code>narrower</code>/<code>related</code>,
+<code>skos:exactMatch</code>/<code>closeMatch</code>/<code>broadMatch</code>/<code>narrowMatch</code>/<code>relatedMatch</code>). A class is not a
+register term. Align classes with <code>rdfs:subClassOf</code> or OWL axioms, or not at all (at most
+<code>rdfs:seeAlso</code> as a pointer). The counter-example is OGC HY_Features: one IRI as both <code>owl:Class</code>
+and <code>skos:Concept</code>, with the hierarchy expressed only through <code>skos:broader</code>.</p>
+<ul>
+<li>SKOS relations belong between <em>concepts</em> in code lists (e.g. a register unit
+<code>skos:exactMatch</code> a QUDT unit, see R3).</li>
+<li>SKOS documentation properties (<code>skos:definition</code>, <code>skos:scopeNote</code>, <code>skos:note</code>,
+<code>skos:example</code>) may be used on classes: SKOS Reference §7.5.1 gives them no domain.</li>
+</ul>
+</vl-typography>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/regels/r15.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

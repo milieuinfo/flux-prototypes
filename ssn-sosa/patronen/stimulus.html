@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stimulus · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="V. Patronen" href="index.html">
+        <vl-nav-link href="emissie.html">Emissie als studieobject</vl-nav-link>
+        <vl-nav-link href="stimulus.html" active>Stimulus</vl-nav-link>
+        <vl-nav-link href="emissie-immissie.html">Emissie en immissie</vl-nav-link>
+        <vl-nav-link href="monster.html">Monster en uiteindelijk studieobject</vl-nav-link>
+        <vl-nav-link href="ruimtelijk-monster.html">Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="afgeleide-waarneming.html">Afgeleide waarneming</vl-nav-link>
+        <vl-nav-link href="rapportagegrens.html">Rapportagegrens</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Stimulus">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>De gebeurtenis die een sensor doet meten.</strong> SOSA 2023 definieert een stimulus als &quot;een
+gebeurtenis in de echte wereld die een sensor activeert&quot;. Het studieobject blijft de plaats waar
+het effect gemeten wordt. Zo blijven de <em>bron</em> en de <em>plaats van meting</em> gescheiden.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="het-patroon" no-space-bottom>Het patroon</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:geluidsevent-0123 a sosa:Stimulus , prov:Entity ;
+    prov:wasGeneratedBy ex:vlucht-BCS6TP ;
+    sosa:isDetectedBy ex:geluidsmeter-M072 .
+
+ex:eventcollectie-0123 a sosa:ObservationCollection ;
+    sosa:wasOriginatedBy ex:geluidsevent-0123 ;
+    sosa:hasFeatureOfInterest ex:meetpost-M072 ;
+    sosa:hasMember ex:laeq-0123 , ex:lamax-0123 , ex:sel-0123 , ex:duur-0123 .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>de stimulus wordt gedetecteerd door de sensor (<code>sosa:isDetectedBy</code>);</li>
+<li>de waarnemingen (of hun collectie) zijn veroorzaakt door de stimulus (<code>sosa:wasOriginatedBy</code>);</li>
+<li>het studieobject is de meetpost;</li>
+<li>de bron (de vlucht) genereert de stimulus.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-het-samenhangt-met-de-kernvocabularia" no-space-bottom>Waarom het samenhangt met de kernvocabularia</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het volgt de sensorketen van SOSA zelf: stimulus → sensor → waarneming. De stimulus is een
+entiteit gegenereerd door een activiteit (de vlucht), dus de herkomst van een meetwaarde tot de
+vlucht is opvraagbaar, zonder de plaats van meting op te geven als studieobject.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="kiezen" no-space-bottom>Kiezen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Kies het</strong> wanneer de gebeurtenis een meting veroorzaakt op een vaste plaats, en de toestand van
+die plaats de vraag is: hoeveel geluid krijgt deze meetpost, hoe vaak wordt een drempel
+overschreden?</p>
+<p><strong>Liever niet</strong> wanneer het effect continu is in plaats van een gebeurtenis. Het magnetische veld
+van een hoogspanningslijn (<a href="../casussen/elf.html">ELF-meetnet</a>) is er altijd, en de sensor meet het
+elke minuut: niets veroorzaakt een meting. Houd bron en plaats toch gescheiden, via de bemonsterde
+omgeving van de bron (<a href="ruimtelijk-monster.html#een-monster-van-wat">Ruimtelijk monster</a>).</p>
+<p><strong>De stimulus is de immissie bij de sensor.</strong> De keten die er vanaf de bron naartoe leidt, staat in
+<a href="emissie-immissie.html">Emissie en immissie</a>.</p>
+<p><strong>Vergelijk</strong> met <a href="emissie.html">Emissie als studieobject</a>: daar is de gebeurtenis zelf het
+studieobject. In dit project bestaan beide lezingen van de geluidsdata naast elkaar.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="gebruikt-in" no-space-bottom>Gebruikt in</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/geluidsmeetnet.html">Geluidsmeetnet</a> (hoofdmodel).</li>
+</ul>
+</vl-typography>
+<vl-accordion-next toggle-text="Normatieve tekst (modelleergids, Engels)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Stimulus</em> — uit <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/patterns.md"><code>guide/patterns.md</code></a></p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:noise-event-… a sosa:Stimulus , prov:Entity ;
+    prov:wasGeneratedBy ex:flight-… ;
+    sosa:isDetectedBy ex:sound-level-meter-M072 .
+ex:event-collection-… sosa:wasOriginatedBy ex:noise-event-… ;
+    sosa:hasFeatureOfInterest ex:monitoring-station-M072 .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>SOSA 2023 defines a stimulus as the real-world event that makes a sensor observe. The feature of
+interest stays the place where the effect is measured, which keeps the <em>source</em> apart from the
+<em>place of measurement</em>. It follows SOSA's own sensing chain (stimulus → sensor → observation).</p>
+<p><em>Choose it</em> when the event triggers a measurement at a fixed station and the station's state is the
+question. Compare with the emission pattern: in OSLOthema-SSNSOSA-VL both readings of the noise
+data exist side by side (<code>geluidsmeetnet/</code> and <code>geluidsmeetnet/alternatief/</code>).</p>
+<p><em>Rather not</em> when the effect is continuous rather than an event: the magnetic field of a power line
+(<code>elf/</code>) is always there and the sensor samples it every minute, so nothing triggers a measurement.
+Keep the source apart from the place all the same, through the sampled area (see
+<a href="ruimtelijk-monster.html">Spatial sample</a>).</p>
+<p>The stimulus is the immission at the sensor: the chain that leads to it from the source is
+<a href="emissie-immissie.html">Emission and immission</a>.</p>
+</vl-typography>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/patronen/stimulus.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

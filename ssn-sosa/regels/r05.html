@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>R5 — sosa:hasInput op de procedure, waarden op de uitvoering · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="IV. Regels" href="index.html">
+        <vl-nav-link href="r01.html">R1 Infrastructuurklasse</vl-nav-link>
+        <vl-nav-link href="r02.html">R2 Verplichte eigenschappen</vl-nav-link>
+        <vl-nav-link href="r03.html">R3 Resultaat met eenheid</vl-nav-link>
+        <vl-nav-link href="r04.html">R4 Drielaags model</vl-nav-link>
+        <vl-nav-link href="r05.html" active>R5 hasInput en prov:used</vl-nav-link>
+        <vl-nav-link href="r06.html">R6 ML-model als artefact</vl-nav-link>
+        <vl-nav-link href="r07.html">R7 Afgeleide waarnemingen</vl-nav-link>
+        <vl-nav-link href="r08.html">R8 Bemonsteringsketens</vl-nav-link>
+        <vl-nav-link href="r09.html">R9 Niet-kalendertijd</vl-nav-link>
+        <vl-nav-link href="r10.html">R10 IRI's</vl-nav-link>
+        <vl-nav-link href="r11.html">R11 Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="r12.html">R12 Tijd</vl-nav-link>
+        <vl-nav-link href="r13.html">R13 Afgeleid en geaggregeerd</vl-nav-link>
+        <vl-nav-link href="r14.html">R14 Termen van SSN/SOSA 2023</vl-nav-link>
+        <vl-nav-link href="r15.html">R15 Geen SKOS tussen klassen</vl-nav-link>
+        <vl-nav-link href="r16.html">R16 Activiteit of entiteit</vl-nav-link>
+        <vl-nav-link href="r17.html">R17 Vocabularia kiezen</vl-nav-link>
+        <vl-nav-link href="r18.html">R18 Begrip of klasse</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="R5 — sosa:hasInput op de procedure, waarden op de uitvoering">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-alert type="info" icon="info-circle" title="In het kort" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>sosa:hasInput</code> hoort <strong>enkel</strong> op een <code>sosa:Procedure</code>, om abstracte inputtypes te beschrijven.
+Op uitvoeringsniveau verwijzen <code>sosa:hasInputValue</code> (voor de waarde van een input van de
+procedure) of <code>prov:used</code> (voor wat anders gebruikt wordt) naar concrete entiteiten. Nooit
+<code>sosa:hasInput</code> met een concrete waarde op een waarneming.</p>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom" no-space-bottom>Waarom</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>SOSA beschrijft input en output op twee niveaus, als paar:</p>
+</vl-typography>
+<vl-table aria-label="Waarom" zebra>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>input</th>
+<th>output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>procedure (het type)</td>
+<td><code>sosa:hasInput</code></td>
+<td><code>sosa:hasOutput</code></td>
+</tr>
+<tr>
+<td>uitvoering (de waarde)</td>
+<td><code>sosa:hasInputValue</code> (⊂ <code>prov:used</code>)</td>
+<td><code>sosa:hasResult</code> (⊂ <code>prov:generated</code>)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>sosa:hasInput</code> zegt <em>welk soort</em> input de werkwijze vraagt (&quot;een temperatuur&quot;),
+<code>sosa:hasInputValue</code> <em>welke waarde</em> een uitvoering gebruikte (&quot;21,4 °C om 09:30&quot;). Wie het type op
+de uitvoering zet, haalt twee niveaus door elkaar (<a href="../samenhang/sosa-prov.html#5-inputwaarde-en-resultaat-een-spiegel">SOSA en PROV-O</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="goed" no-space-bottom>Goed</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:afwijkingsprocedure a sosa:ObservingProcedure ;
+    sosa:hasInput ex:gemeten-temperatuur ;           # het type
+    sosa:hasOutput ex:afwijking .
+
+ex:afwijking-0930 a sosa:Observation ;
+    sosa:usedProcedure ex:afwijkingsprocedure ;
+    sosa:hasInputValue ex:temperatuur-0930 ;          # de waarde
+    sosa:hasResult ex:afwijking-resultaat-0930 .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="fout" no-space-bottom>Fout</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:afwijking-0930 a sosa:Observation ;
+    sosa:hasInput ex:temperatuur-0930 .   # een concrete waarde als type
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="sosahasinputvalue-of-provused" no-space-bottom><code>sosa:hasInputValue</code> of <code>prov:used</code>?</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong><code>sosa:hasInputValue</code></strong> voor de waarde van een input die de procedure definieert.</li>
+<li><strong><code>prov:used</code></strong> voor wat de uitvoering gebruikt zonder dat het een input van de procedure is: een
+machinaal-leermodel, een referentiebestand (<a href="r06.html">R6</a>).</li>
+</ul>
+<p>Beide zijn <code>prov:used</code> voor een PROV-toepassing; het verschil is de precisie.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="in-de-casussen" no-space-bottom>In de casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/ems.html">Energiemanagement</a>: inputvariabelen in een drielaags model; de
+voorbeelden gebruikten tot 2026-10-01 <code>prov:used</code> voor inputwaarden en zijn toen naar
+<code>sosa:hasInputValue</code> omgezet.</li>
+<li><a href="../casussen/temperatuur-raam.html">Temperatuur en raam</a>, <a href="../casussen/elektrisch-raam.html">elektrisch raam</a>:
+<code>sosa:hasInput</code> naar de variabele op de stap, <code>sosa:hasInputValue</code> naar het resultaat op de
+uitvoering.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="zie-ook" no-space-bottom>Zie ook</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><a href="../modelleren/plan.html">Volgens welk plan?</a> · <a href="../samenhang/pplan-sosa.html">P-PLAN en SOSA</a></p>
+</vl-typography>
+<vl-accordion-next toggle-text="Normatieve tekst (modelleergids, Engels)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>R5 — <code>sosa:hasInput</code> versus <code>prov:used</code></em> — uit <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/ssn-sosa.md"><code>guide/ssn-sosa.md</code></a>, kit 0.3.12</p>
+<p><code>sosa:hasInput</code> belongs <strong>only</strong> on <code>sosa:Procedure</code> nodes, to describe abstract input types. At
+execution level, use <code>prov:used</code> on the activity, observation or actuation to refer to concrete
+<code>prov:Entity</code> instances. Violation: putting <code>sosa:hasInput</code> with a concrete value directly on an
+observation.</p>
+</vl-typography>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/regels/r05.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

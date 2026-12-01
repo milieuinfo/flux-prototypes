@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>R13 — Een afgeleide waarneming staat buiten de collectie van haar bronnen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="IV. Regels" href="index.html">
+        <vl-nav-link href="r01.html">R1 Infrastructuurklasse</vl-nav-link>
+        <vl-nav-link href="r02.html">R2 Verplichte eigenschappen</vl-nav-link>
+        <vl-nav-link href="r03.html">R3 Resultaat met eenheid</vl-nav-link>
+        <vl-nav-link href="r04.html">R4 Drielaags model</vl-nav-link>
+        <vl-nav-link href="r05.html">R5 hasInput en prov:used</vl-nav-link>
+        <vl-nav-link href="r06.html">R6 ML-model als artefact</vl-nav-link>
+        <vl-nav-link href="r07.html">R7 Afgeleide waarnemingen</vl-nav-link>
+        <vl-nav-link href="r08.html">R8 Bemonsteringsketens</vl-nav-link>
+        <vl-nav-link href="r09.html">R9 Niet-kalendertijd</vl-nav-link>
+        <vl-nav-link href="r10.html">R10 IRI's</vl-nav-link>
+        <vl-nav-link href="r11.html">R11 Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="r12.html">R12 Tijd</vl-nav-link>
+        <vl-nav-link href="r13.html" active>R13 Afgeleid en geaggregeerd</vl-nav-link>
+        <vl-nav-link href="r14.html">R14 Termen van SSN/SOSA 2023</vl-nav-link>
+        <vl-nav-link href="r15.html">R15 Geen SKOS tussen klassen</vl-nav-link>
+        <vl-nav-link href="r16.html">R16 Activiteit of entiteit</vl-nav-link>
+        <vl-nav-link href="r17.html">R17 Vocabularia kiezen</vl-nav-link>
+        <vl-nav-link href="r18.html">R18 Begrip of klasse</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="R13 — Een afgeleide waarneming staat buiten de collectie van haar bronnen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-alert type="info" icon="info-circle" title="In het kort" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een waarneming berekend uit andere (een dagsom uit uurtellingen, een afwijking uit een
+meting):</p>
+<ul>
+<li>is <strong>geen</strong> <code>sosa:hasMember</code> van de collectie van de bronnen;</li>
+<li>verwijst met <code>sosa:hasInputValue</code> naar de <strong>resultaten</strong> van de bronnen (elke inputwaarde
+hoort bij een <code>sosa:hasInput</code> van de procedure), niet naar de waarnemingen of de collectie;</li>
+<li>verwijst met <code>sosa:relatedObservation</code> naar de bronwaarnemingen of de collectie;</li>
+<li>geeft alle verplichte eigenschappen expliciet: ze erft niets van een collectie;</li>
+<li>in een drielaags model: <code>sosa:hasInputValue</code> voor de entiteiten die een inputvariabele
+invullen, <code>prov:used</code> enkel voor wat geen inputvariabele is.</li>
+</ul>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom" no-space-bottom>Waarom</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Niet in de collectie</strong>, omdat de leden van een collectie de waarden van de collectie erven:
+dezelfde sensor, dezelfde procedure, vaak dezelfde eigenschap. Een dagsom heeft een andere
+procedure (optellen), vaak een andere sensor (een aggregatiemodule), en een andere periode. Als lid
+zou ze erven wat niet klopt.</p>
+<p><strong>Resultaten, niet de collectie</strong>, om dezelfde reden als <a href="r07.html">R7</a>, met een extra wending: een
+collectie met <code>sosa:hasFeatureOfInterest</code> wordt via het domein van <code>prov:used</code> een
+<code>prov:Activity</code>. Als inputwaarde wordt ze een <code>prov:Entity</code>. Tegenspraak.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="goed" no-space-bottom>Goed</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:dagsom a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:meetpunt ;
+    sosa:observedProperty ex:verkeersintensiteit ;
+    sosa:madeBySensor ex:aggregatiemodule ;
+    sosa:usedProcedure ex:dagsomprocedure ;
+    sosa:hasInputValue ex:resultaat-00 , ex:resultaat-01 ;    # … alle 24
+    sosa:relatedObservation ex:dagcollectie ;
+    sosa:hasResult ex:resultaat-dagsom .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="fout" no-space-bottom>Fout</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:dagcollectie sosa:hasMember ex:dagsom .         # de dagsom als 25ste uurtelling
+ex:dagsom sosa:hasInputValue ex:dagcollectie .     # de collectie als waarde
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="in-de-casussen" no-space-bottom>In de casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/verkeersmetingen.html">Verkeersmetingen</a>: de dagsom.</li>
+<li><a href="../casussen/geluidsmeetnet.html">Geluidsmeetnet</a>: dagindicatoren uit events; Lden uit Ld, Le, Ln.</li>
+<li><a href="../casussen/waterkwaliteit.html">Waterkwaliteit</a>: vrachten uit concentratie en debiet.</li>
+<li><a href="../casussen/elektrisch-raam.html">Elektrisch raam</a>: een afwijking, in een drielaags model.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="zie-ook" no-space-bottom>Zie ook</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><a href="r07.html">R7</a> · <a href="../modelleren/afgeleid.html">Hoe is het berekend?</a> · <a href="../patronen/afgeleide-waarneming.html">Afgeleide waarneming</a></p>
+</vl-typography>
+<vl-accordion-next toggle-text="Normatieve tekst (modelleergids, Engels)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>R13 — Derived and aggregated observations</em> — uit <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/ssn-sosa.md"><code>guide/ssn-sosa.md</code></a>, kit 0.3.12</p>
+<p>When an observation is computed from other observations (daily total from hourly counts, a
+deviation from a raw measurement):</p>
+<ul>
+<li>do <strong>not</strong> make it a <code>sosa:hasMember</code> of the source observations' collection;</li>
+<li>link it with <code>sosa:hasInputValue</code> to the <strong>results</strong> of the source observations (each input value
+matches a <code>sosa:hasInput</code> of the procedure), not to the observations or the collection: those are
+activities, not values;</li>
+<li>link it with <code>sosa:relatedObservation</code> to the source observations or collection;</li>
+<li>state all required properties (<code>sosa:madeBySensor</code>, <code>sosa:usedProcedure</code>,
+<code>sosa:hasFeatureOfInterest</code>, <code>sosa:observedProperty</code>) explicitly on the derived observation: it
+does not inherit them from a collection;</li>
+<li>in a three-layer model, use <code>sosa:hasInputValue</code> (⊂ <code>prov:used</code>) on the execution-level
+observation or actuation for the concrete entities that fill an input variable
+(<code>p-plan:correspondsToVariable</code>), not <code>sosa:hasInput</code> (R5); use <code>prov:used</code> only for what is not an
+input variable of the step (e.g. a machine learning model, R6).</li>
+</ul>
+</vl-typography>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/regels/r13.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codelijsten en registers · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="III. Modelleren" href="index.html">
+        <vl-nav-link href="studieobject.html">Wat bestudeer ik?</vl-nav-link>
+        <vl-nav-link href="systemen.html">Wie of wat meet of handelt?</vl-nav-link>
+        <vl-nav-link href="resultaat.html">Wat is het resultaat?</vl-nav-link>
+        <vl-nav-link href="tijd.html">Wanneer?</vl-nav-link>
+        <vl-nav-link href="plaats.html">Waar?</vl-nav-link>
+        <vl-nav-link href="afgeleid.html">Hoe is het berekend?</vl-nav-link>
+        <vl-nav-link href="plan.html">Volgens welk plan?</vl-nav-link>
+        <vl-nav-link href="record.html">Waarneming of record?</vl-nav-link>
+        <vl-nav-link href="codelijsten.html" active>Codelijsten en registers</vl-nav-link>
+        <vl-nav-link href="iris.html">IRI's</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Codelijsten en registers">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Veel waarden komen uit een lijst: een eigenschap, een eenheid, een status, een klasse, een
+procedure, een matrix. In linked data is zo'n lijst een <strong>SKOS-begrippenschema</strong>, en elke waarde
+een <strong>begrip</strong> met een eigen IRI.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-abstracte-kern-businesstaal-erbij" no-space-bottom>Een abstracte kern, businesstaal erbij</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>SOSA, PROV-O en P-PLAN zijn bewust abstract. Ze kennen systemen, entiteiten, activiteiten,
+procedures, stappen en variabelen, maar geen schouwen, lozingen of brownies. Dat is geen gemis:
+precies daardoor passen ze op elk domein, en sluiten de domeinen op elkaar aan. Een vraag als
+&quot;welke waarnemingen hangen af van deze meting?&quot; werkt in waterkwaliteit en in verkeer op dezelfde
+manier, omdat beide dezelfde abstracte structuur gebruiken (<a href="../samenhang/index.html">II. Samenhang</a>).</p>
+<p>De businesstaal komt er pas bij, en op twee manieren:</p>
+<ul>
+<li><strong>in een codelijst</strong>, als begrippen waarnaar de data verwijst. Dat is de gewone weg: het model
+blijft abstract, en de lijst kan groeien zonder dat het model verandert;</li>
+<li><strong>in een eigen ontologie</strong>, als subklassen met eigen regels. Dat is de uitzondering, voor soorten
+die meer moeten dan een naam dragen (<a href="#typeren-begrip-of-klasse">Typeren: begrip of klasse?</a>).</li>
+</ul>
+<p>Waar de businesstaal terechtkomt, bepaalt wat er in de codelijsten staat. Wat in de ontologie als
+klasse staat, hoort niet nog eens als begrip in een lijst.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waar-begrippen-in-het-model-staan" no-space-bottom>Waar begrippen in het model staan</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een begrip uit een codelijst kan op drie plaatsen staan:</p>
+<ul>
+<li>als <strong>type</strong>: <code>dct:type</code> zegt wat voor iets een resource is (een lozingspunt, een geleide
+emissie, een ingrediënt);</li>
+<li>als <strong>waarde van een rol</strong>: het begrip <em>is</em> de eigenschap, de eenheid of de procedure
+(<code>sosa:observedProperty</code>, <code>qudt:hasUnit</code>, <code>sosa:usedProcedure</code>);</li>
+<li>als <strong>resultaat</strong>: de uitkomst van een waarneming is zelf een begrip (een score, een klasse).</li>
+</ul>
+<p>Over de lagen heen, met voorbeelden uit de casussen:</p>
+</vl-typography>
+<vl-table aria-label="Waar begrippen in het model staan" zebra>
+<table>
+<thead>
+<tr>
+<th>Laag</th>
+<th>Resource</th>
+<th>Type (<code>dct:type</code>)</th>
+<th>Waarde van een rol</th>
+<th>Resultaat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plan</td>
+<td>stap, procedure</td>
+<td>soort proces zonder eigen regels: hoofdactiviteit, transport (voorzien in de ontologie van <a href="../casussen/riepr.html">RIE-IEPR</a>); bepalingsmethode <em>berekend</em> op een procedure (RIE-IEPR)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>plan</td>
+<td>variabele</td>
+<td>soort ingrediënt: <code>ingredient:butter</code> op <code>var:butter</code> (<a href="../casussen/brownies.html">Brownies</a>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>inzet</td>
+<td>systeem, platform</td>
+<td>installatietype, emissiepunttype (RIE-IEPR); toesteltype en energiebron van een warmtepomp (<a href="../casussen/ems.html">Energiemanagement</a>); meetputtype (voorstel bij <a href="../casussen/waterkwaliteit.html">Waterkwaliteit</a>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>studieobject</td>
+<td>emissie, staal</td>
+<td>emissietype <code>riepr-emissie:geleide</code> (RIE-IEPR); matrix <code>matrix:afvalwater</code> (Waterkwaliteit)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>uitvoering</td>
+<td>waarneming</td>
+<td></td>
+<td>eigenschap: een CSOR-parameteraspect (Waterkwaliteit, RIE-IEPR); procedure: een analysemethode, <code>procedure:WAC_I_A_003_2024</code> (Waterkwaliteit)</td>
+<td></td>
+</tr>
+<tr>
+<td>uitvoering</td>
+<td>resultaat</td>
+<td></td>
+<td>eenheid: <code>qudt:hasUnit csor-eenheid:…</code> (Waterkwaliteit)</td>
+<td>score of kansrijkheid: <code>rdf:value cl:kansrijkheid-kansrijk</code> (<a href="../casussen/pgd.html">Geschiktheidskaart PGD</a>)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het patroon: <strong>typen</strong> staan vooral in plan, inzet en studieobject, waar dingen benoemd worden;
+<strong>rollen en resultaten</strong> in de uitvoering, waar ze gemeten worden. Een activiteit krijgt zelden
+een <code>dct:type</code>: wat ze doet, zegt haar procedure.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="eerst-hergebruiken" no-space-bottom>Eerst hergebruiken</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ol>
+<li><strong>Bestaat er een register?</strong> Vlaanderen beheert er veel: CSOR (parameters, eenheden, dragers),
+VHA (waterlopen), RIE-IEPR (inrichtingen), de VLAREM-indelingslijst, NACE-BEL
+(bedrijfsactiviteiten). Europese en internationale lijsten (QUDT-eenheden, INSPIRE-codelijsten)
+komen daarna. Verwijs naar hun begrippen.</li>
+<li><strong>Past het register bij je model?</strong> Een register is opgesteld voor een bepaald model. Toets
+zijn granulariteit aan je klassen: bevat het soorten die jouw model als subklasse heeft, dan
+gebruik je die begrippen niet als type, enkel de fijnere (<a href="#typeren-begrip-of-klasse">Typeren: begrip of
+klasse?</a>). Een register met de verkeerde granulariteit is een vraag
+aan de beheerder, geen reden om het te kopiëren.</li>
+<li><strong>Pas dan een nieuwe lijst</strong>, enkel voor waarden die geen register dekt, en enkel wanneer de
+mapping ze echt nodig heeft. Een codelijst is geen voorwaarde om resultaten te kunnen mappen.</li>
+</ol>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:waarneming sosa:observedProperty csor-parameteraspect:PAS_1789 .   # een begrip uit het register
+ex:resultaat qudt:hasUnit csor-eenheid:E_131 .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-nieuwe-lijst" no-space-bottom>Een nieuwe lijst</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Eerst het model, dan de lijst.</strong> Welke begrippen een lijst nodig heeft, hangt af van welke soorten
+het model al als klasse kent. Stel de lijst dus op nadat de klassen vastliggen, en onderhoud
+ontologie en lijst samen: een nieuwe subklasse kan begrippen overbodig maken, een klasse die
+vervalt kan er nieuwe vragen.</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">score:kansrijkheid a skos:ConceptScheme ;
+    skos:prefLabel &quot;Kansrijkheid peilgestuurde drainage&quot;@nl .
+
+score:kansrijk a skos:Concept ;
+    skos:inScheme score:kansrijkheid ;
+    skos:topConceptOf score:kansrijkheid ;
+    skos:prefLabel &quot;kansrijk&quot;@nl ;
+    skos:definition &quot;…&quot;@nl .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>elk begrip met <code>skos:prefLabel</code> en liefst <code>skos:definition</code>;</li>
+<li><code>skos:inScheme</code> naar de lijst;</li>
+<li>een stabiele IRI onder een namespace van de beheerder.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-data-verwijst-het-register-beschrijft" no-space-bottom>De data verwijst, het register beschrijft</vl-title>
+<vl-alert type="info" icon="info-circle" title="Uitspraken over een begrip horen in het register" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Data verwijst naar de IRI van een begrip. Ze kopieert het register niet en breidt het niet
+uit: labels, definities en mappings (<code>skos:exactMatch</code> naar QUDT, …) staan in het register,
+in zijn namespace. Ontbreekt een begrip of een mapping, dan is dat een vraag aan de beheerder.</p>
+</vl-typography>
+</vl-alert>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Grote registers horen daarom niet tussen de datavoorbeelden. Is een lokaal uittreksel nodig
+(voor documentatie), dan buiten de gevalideerde data. Een klein register waartegen de data
+gecontroleerd moet worden (zoals de CSOR-eenheden), mag als vocabularium geladen worden.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="skos-tussen-begrippen-niet-tussen-klassen" no-space-bottom>SKOS tussen begrippen, niet tussen klassen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>SKOS-relaties (<code>skos:broader</code>, <code>skos:exactMatch</code>, …) zijn voor begrippen in codelijsten. Een
+<strong>klasse</strong> is geen registerbegrip: klassen worden uitgelijnd met <code>rdfs:subClassOf</code> of OWL-axioma's,
+of niet (<a href="../regels/r15.html">R15</a>).</p>
+</vl-typography>
+<vl-alert type="warning" icon="warning" title="Eén IRI als klasse én als begrip" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>OGC HY_Features publiceert zijn featuretypes als <code>owl:Class</code> én als <code>skos:Concept</code>, met de
+hiërarchie enkel in <code>skos:broader</code>. Een redeneerder ziet dan geen subklassen; een mens twee
+betekenissen voor één IRI.</p>
+</vl-typography>
+</vl-alert>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>SKOS-documentatie-eigenschappen (<code>skos:definition</code>, <code>skos:scopeNote</code>, <code>skos:note</code>,
+<code>skos:example</code>) mogen wel op klassen: SKOS geeft ze geen domein.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="typeren-begrip-of-klasse" no-space-bottom>Typeren: begrip of klasse?</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De businesstaal (schouw, huis, gaswasser, lozingspunt) komt erbij als <strong>begrip</strong>, met <code>dct:type</code>
+naar een codelijst, of als <strong>klasse</strong>, een eigen subklasse met <code>rdf:type</code>. Vaak volstaat een
+begrip. Een klasse is nodig zodra de soort eigen regels heeft: eigen eigenschappen, kardinaliteiten, of een eis zoals <em>een
+emissieproces wordt uitgevoerd door een emissiepunt</em> (<a href="../regels/r18.html">R18</a>).</p>
+<p>Die keuze bepaalt de inhoud van de codelijst:</p>
+</vl-typography>
+<vl-table aria-label="Typeren: begrip of klasse?" zebra>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Typering</th>
+<th>Wat in de codelijst staat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>enkel abstracte klassen</td>
+<td><code>a sosa:System ; dct:type systeemtype:schouw</code></td>
+<td>alle soorten: schouw, installatie, emissiepunt, …</td>
+</tr>
+<tr>
+<td>subklassen voor soorten met eigen regels</td>
+<td><code>a riepr:Emissiepunt , sosa:System ; dct:type emissiepunt-type:lozingspunt</code></td>
+<td>enkel de fijnere soorten binnen elke klasse</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># abstract: de soort zit volledig in de codelijst
+ex:schouw-12 a sosa:Platform ;
+    dct:type platformtype:schouw .
+
+# met subklassen: de klasse draagt de regels, het begrip verfijnt
+ex:lozingspunt-LP01 a riepr:Emissiepunt , sosa:System ;
+    dct:type emissiepunt-type:lozingspunt .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een regel die aan een waarde van <code>dct:type</code> hangt, of een ontologie die begrippen uit een codelijst
+kopieert om er regels aan te hangen, wijst op een begrip dat een klasse had moeten zijn.</p>
+</vl-typography>
+<vl-title type="h3" id="voorbeeld-de-soorten-processen-van-rie-iepr" no-space-bottom>Voorbeeld: de soorten processen van RIE-IEPR</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De codelijst <code>procedure_type</code> van RIE-IEPR heeft zeven begrippen. Welke ervan het model nodig
+heeft, hangt af van hoe het model processen typeert:</p>
+</vl-typography>
+<vl-table aria-label="Voorbeeld: de soorten processen van RIE-IEPR" zebra>
+<table>
+<thead>
+<tr>
+<th>Begrip in <code>procedure_type</code></th>
+<th>Ontvangen model: één klasse <code>riepr:Proces</code>, soort via <code>dct:type</code></th>
+<th>Herzien model: subklassen voor soorten met eigen regels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>emissie</td>
+<td>begrip (met een regel eraan gehangen)</td>
+<td>klasse <code>riepr:Emissieproces</code>, uitgevoerd door een emissiepunt</td>
+</tr>
+<tr>
+<td>verwerking</td>
+<td>begrip (idem)</td>
+<td>klasse <code>riepr:Verwerkingsproces</code>, uitgevoerd door een installatie</td>
+</tr>
+<tr>
+<td>onttrekking</td>
+<td>begrip (idem)</td>
+<td>klasse <code>riepr:Onttrekkingsproces</code>, uitgevoerd door een onttrekkingspunt</td>
+</tr>
+<tr>
+<td>meting</td>
+<td>begrip (idem)</td>
+<td>klasse <code>riepr:Meetproces</code>, uitgevoerd door een meetpunt</td>
+</tr>
+<tr>
+<td>uitwissel</td>
+<td>begrip (idem)</td>
+<td>klasse <code>riepr:Uitwisselproces</code>, uitgevoerd door een uitwisselpunt</td>
+</tr>
+<tr>
+<td>hoofdactiviteit</td>
+<td>begrip</td>
+<td>begrip (<code>dct:type</code>)</td>
+</tr>
+<tr>
+<td>transport</td>
+<td>begrip</td>
+<td>begrip (<code>dct:type</code>)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het ontvangen model had alle zeven nodig, en hing aan vijf ervan toch een regel, in axioma's die
+niet gecontroleerd werden. Het herziene model heeft er twee nodig. De andere vijf zeggen nu
+hetzelfde als de klassen; of ze in de lijst blijven, voor andere gebruikers, is een vraag aan de
+beheerder van de lijst (<a href="../casussen/riepr.html">casus RIE-IEPR</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-eigenschap-als-begrip" no-space-bottom>Een eigenschap als begrip</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een <code>sosa:Property</code> kan tegelijk een begrip uit een codelijst zijn. In CSOR is
+<code>csor:ParameterAspect</code> een subklasse van <code>sosa:Property</code>, en elk parameteraspect een
+<code>skos:Concept</code>. Dat is geen klasse-als-begrip: een parameteraspect is een individu (een
+eigenschap), geen klasse van dingen.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/modelleren/codelijsten.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Erosiepoel · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html" active>Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Erosiepoel">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Een veldwaarneming van het sedimentvolume in een erosiepoel na een nachtelijke regenbui.</em></p>
+</vl-typography>
+<vl-table aria-label="Erosiepoel" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>erosiebeheer, Stad Mechelen</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>plat, met een <code>sosa:ObservationCollection</code></td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>een aangeleverd scenario met een eerste Turtle-versie (geen externe databron)</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/erosiepoel/README.md">README</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/erosiepoel/bespreking.md">bespreking</a> · <a href="../oefenen/erosiepoel.html">opdracht</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus-eerst" no-space-bottom>Waarom deze casus eerst</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Ze bevat het hele skelet van een waarneming (studieobject, eigenschap, resultaat met eenheid,
+sensor, procedure, tijd) in één kleine graaf, en ze toont zeven fouten die in een eerste versie
+typisch voorkomen.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>De poel is platform én studieobject.</strong> Ze herbergt de veldwaarnemer (<code>sosa:Platform</code>) en is
+het ding waarvan het sedimentvolume bepaald wordt (<code>sosa:FeatureOfInterest</code>) (<a href="../regels/r01.html">R1</a>).</li>
+<li><strong>Een mens is een sensor.</strong> SOSA definieert een sensor als agent die een waarnemingsprocedure
+uitvoert; een veldwaarnemer van de stad is dat (<a href="../modelleren/systemen.html">Wie of wat meet?</a>).</li>
+<li><strong>Een collectie, ook voor één waarneming.</strong> Sensor, procedure en tijdstip staan op de collectie;
+een tweede meting kan erbij zonder iets te herhalen (<a href="../regels/r02.html">R2</a>).</li>
+<li><strong>Het resultaat als <code>qudt:QuantityValue</code></strong> met kubieke meter, niet als literal (<a href="../regels/r03.html">R3</a>).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wat-er-verbeterd-werd" no-space-bottom>Wat er verbeterd werd</vl-title>
+<vl-table aria-label="Wat er verbeterd werd" zebra>
+<table>
+<thead>
+<tr>
+<th>Ontvangen</th>
+<th>Herzien</th>
+<th>Waarom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ep:Erosiepoel</code> (enkel domeinklasse)</td>
+<td><code>sosa:Platform</code>, <code>sosa:FeatureOfInterest</code></td>
+<td>de SOSA-rol moet expliciet zijn (<a href="../regels/r01.html">R1</a>)</td>
+</tr>
+<tr>
+<td><code>sosa:ObservableProperty</code></td>
+<td><code>sosa:Property</code></td>
+<td>term van SSN/SOSA 2023 (<a href="../regels/r14.html">R14</a>)</td>
+</tr>
+<tr>
+<td><code>qudt:unit</code></td>
+<td><code>qudt:hasUnit</code></td>
+<td><code>qudt:unit</code> bestaat niet (<a href="../regels/r03.html">R3</a>)</td>
+</tr>
+<tr>
+<td><code>prov:startedAtTime</code>/<code>prov:endedAtTime</code></td>
+<td><code>sosa:phenomenonTime</code>, <code>sosa:resultTime</code></td>
+<td>PROV-tijden zeggen wanneer de activiteit liep, niet wanneer het verschijnsel plaatsvond (<a href="../samenhang/sosa-time.html">SOSA en OWL-Time</a>)</td>
+</tr>
+<tr>
+<td>geen sensor</td>
+<td><code>ex:Waarnemer_X a sosa:Sensor</code></td>
+<td>nodig voor <code>sosa:madeBySensor</code> en <code>sosa:implements</code></td>
+</tr>
+<tr>
+<td>geen collectie</td>
+<td><code>sosa:ObservationCollection</code></td>
+<td>gedeelde context, uitbreidbaar</td>
+</tr>
+<tr>
+<td>geen procedure</td>
+<td><code>ex:VeldmeetProcedure a sosa:ObservingProcedure</code></td>
+<td>sterk aanbevolen, voor reproduceerbaarheid</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart LR
+
+subgraph PROC[&quot;PROCEDURE&quot;]
+    VP[&quot;ex:VeldmeetProcedure\nsosa:ObservingProcedure&quot;]
+    SV[&quot;ex:SedimentVolume\nsosa:Property&quot;]
+end
+
+subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+    EP[&quot;ex:Erosiepoel_Mechelen\nsosa:Platform\nsosa:FeatureOfInterest&quot;]
+
+end
+
+    WX[&quot;ex:Waarnemer_X\nsosa:Sensor&quot;]
+
+subgraph WAAR[&quot;WAARNEMING&quot;]
+    OC[&quot;ex:ObsCollection_EM_20240901\nsosa:ObservationCollection&quot;]
+    OB[&quot;ex:Obs_SedimentVolume_EM_20240901\nsosa:Observation&quot;]
+    RES[&quot;ex:Result_SedimentVolume_EM_20240901\n245.000 L\nqudt:QuantityValue&quot;]
+    TI[&quot;ex:Instant_20240901_09u\n2024-09-01T09:00\ntime:Instant&quot;]
+end
+
+%% subgraaf-stijlen
+style PROC fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style WAAR fill:#e7a3be,stroke:#2E5C8A,color:#000
+
+%% node-stijlen
+style VP fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style SV fill:#fe7130,stroke:#2E5C8A,color:#000
+style EP fill:#60c4e4,stroke:#2E5C8A,color:#000
+style WX fill:#60c4e4,stroke:#2E5C8A,color:#000
+style OC fill:#e54b89,stroke:#2E5C8A,color:#fff
+style OB fill:#e54b89,stroke:#2E5C8A,color:#fff
+style RES fill:#f8b622,stroke:#2E5C8A,color:#000
+style TI fill:#f8b622,stroke:#2E5C8A,color:#000
+
+%% relaties
+WX --&gt;|sosa:implements| VP
+OC --&gt;|sosa:hasMember| OB
+OC --&gt;|sosa:hasFeatureOfInterest| EP
+OC --&gt;|sosa:madeBySensor| WX
+OC --&gt;|sosa:usedProcedure| VP
+OC --&gt;|sosa:phenomenonTime| TI
+OB --&gt;|sosa:observedProperty| SV
+OB --&gt;|sosa:hasFeatureOfInterest| EP
+OB --&gt;|sosa:phenomenonTime| TI
+OB --&gt;|sosa:hasResult| RES
+EP --&gt;|sosa:isFeatureOfInterestOf| OC
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="erosiepoel.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix sosa:   &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix ssn:    &lt;http://www.w3.org/ns/ssn/&gt; .
+@prefix time:   &lt;http://www.w3.org/2006/time#&gt; .
+@prefix skos:   &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix qudt:   &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:   &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix xsd:    &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdf:    &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix ex:     &lt;https://example.org/erosiepoel/&gt; .
+
+### INFRASTRUCTUUR
+
+ex:Erosiepoel_Mechelen
+    a sosa:Platform, sosa:FeatureOfInterest ;
+    rdfs:label &quot;Erosiepoel Mechelen&quot;@nl ;
+    rdfs:comment &quot;Retentiepoel voor erosiesediment, beheerd door Stad Mechelen. Afmetingen: 10 m × 5 m × 5 m, maximaal volume: 250.000 liter.&quot;@nl ;
+    sosa:isFeatureOfInterestOf ex:ObsCollection_EM_20240901 .
+
+ex:Waarnemer_X
+    a sosa:Sensor, sosa:System ;
+    rdfs:label &quot;Veldwaarnemer X&quot;@nl ;
+    sosa:implements ex:VeldmeetProcedure .
+
+### PROCEDURE &amp; OBSERVEERBARE EIGENSCHAPPEN
+
+ex:VeldmeetProcedure
+    a sosa:ObservingProcedure, sosa:Procedure ;
+    rdfs:label &quot;Visuele veldmeetprocedure erosiepoel&quot;@nl ;
+    rdfs:comment &quot;Manuele schatting van het sedimentvolume door een veldwaarnemer ter plaatse, na een neerslagepisode.&quot;@nl .
+
+ex:SedimentVolume
+    a sosa:Property ;
+    rdfs:label &quot;Sedimentvolume&quot;@nl ;
+    rdfs:comment &quot;Volume van neergeslagen erosiemateriaal (slib, modder) in de erosiepoel, uitgedrukt in liter.&quot;@nl .
+
+### OBSERVATIES / ACTUATIES
+
+ex:ObsCollection_EM_20240901
+    a sosa:ObservationCollection, sosa:ExecutionCollection ;
+    rdfs:label &quot;Ochtendcontrole erosiepoel Mechelen — 1 september 2024&quot;@nl ;
+    sosa:hasMember ex:Obs_SedimentVolume_EM_20240901 ;
+    sosa:hasFeatureOfInterest ex:Erosiepoel_Mechelen ;
+    sosa:madeBySensor ex:Waarnemer_X ;
+    sosa:usedProcedure ex:VeldmeetProcedure ;
+    sosa:phenomenonTime ex:Instant_20240901_09u ;
+    sosa:resultTime &quot;2024-09-01T09:00:00&quot;^^xsd:dateTime .
+
+ex:Obs_SedimentVolume_EM_20240901
+    a sosa:Observation, sosa:Execution ;
+    sosa:observedProperty ex:SedimentVolume ;
+    sosa:hasFeatureOfInterest ex:Erosiepoel_Mechelen ;
+    sosa:phenomenonTime ex:Instant_20240901_09u ;
+    sosa:hasResult ex:Result_SedimentVolume_EM_20240901 .
+
+ex:Result_SedimentVolume_EM_20240901
+    a qudt:QuantityValue ;
+    qudt:numericValue &quot;245000&quot;^^xsd:decimal ;
+    qudt:hasUnit unit:L .
+
+ex:Instant_20240901_09u
+    a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2024-09-01T09:00:00+02:00&quot;^^xsd:dateTimeStamp .
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/erosiepoel.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

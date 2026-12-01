@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brondata in fases mappen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VI. Werkwijze" href="index.html">
+        <vl-nav-link href="bespreking.html">De bespreking in negen vragen</vl-nav-link>
+        <vl-nav-link href="diagrammen.html">Diagrammen</vl-nav-link>
+        <vl-nav-link href="herzien.html">Een mapping herzien</vl-nav-link>
+        <vl-nav-link href="alternatief.html">Een alternatief uitwerken</vl-nav-link>
+        <vl-nav-link href="brondata.html" active>Brondata in fases mappen</vl-nav-link>
+        <vl-nav-link href="ontologie.html">Ontologie en toepassingsprofiel</vl-nav-link>
+        <vl-nav-link href="aligneren.html">Ontologieën aligneren</vl-nav-link>
+        <vl-nav-link href="beslisdocument.html">Het beslisdocument</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Brondata in fases mappen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Voor een mapping van echte data, groter dan één illustratief voorbeeld: spreadsheets, CSV- of
+JSON-exports van een databeheerder. Het uitgewerkte voorbeeld is
+<a href="../casussen/waterkwaliteit.html">waterkwaliteit</a>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="principes" no-space-bottom>Principes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ol>
+<li><strong>Eerst de scope, met de eigenaar.</strong> Wat telt eerst, wat niet nu? Typisch: eerst de gemeten
+resultaten; normen, beoordelingen en interpretaties later; beschrijvingen van bedrijven en
+stations enkel voor zover nodig als studieobject of identificatie. Schrijf de scope op met haar
+bron (wie, wanneer).</li>
+<li><strong>Hergebruiken vóór uitvinden.</strong> Registers voor wat gemeten wordt en in welke eenheid,
+bestaande datasets voor de studieobjecten (verwijs naar hun IRI's), bestaande ontologieën voor
+het domein. Een nieuwe codelijst enkel voor wat niets dekt, en enkel als de mapping ze nodig
+heeft. Een ontologie buiten de kern na een vergelijking (<a href="../regels/r17.html">R17</a>).</li>
+<li><strong>Alles in een script.</strong> De omzetting is een script dat alle uitvoer opnieuw maakt uit de
+bronbestanden. Een beslissing wordt in het script veranderd, daarna wordt alles opnieuw
+gegenereerd en getoetst. Geen handmatige wijzigingen aan gegenereerde Turtle.</li>
+<li><strong>Volledige data en een toetsdeel.</strong> Het script schrijft de volledige dataset (in Vlaamse
+projecten als <code>.trig</code>, buiten de bulkvalidatie) en een klein, representatief deel als <code>.ttl</code>
+dat getoetst wordt, gekozen met een variabele in het script.</li>
+<li><strong>De conventies gelden</strong>: termen van SSN/SOSA 2023, <code>qudt:numericValue</code>, skolem-IRI's voor
+geneste resources, tijdzone.</li>
+</ol>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stappen" no-space-bottom>Stappen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ol>
+<li><strong>Inventariseer de bron</strong>: per bestand en tabblad de inhoud en het aantal rijen; welke kolommen
+objecten identificeren (sleutels voor IRI's); eenheden en tekens (<code>&lt;</code>-waarden); tijdkolommen
+en of ze een tijdzone hebben.</li>
+<li><strong>Plan in fases</strong>, in een plandocument: fase 0 voorbereiding, fase 1 de resultaten (één stap per
+resultaatset), latere fases voor normen en kenmerken. Per stap: bronbestand, doelpatroon,
+studieobjecten, open punten.</li>
+<li><strong>Beslis de studieobjecten</strong>: waarover elke waarneming gaat (een staal, een lozing, een
+meetplaats), en hoe je koppelt aan externe datasets (een stationsnummer dat gelijk is aan een
+identificatie in een ander register). Controleer externe datasets op fouten voor je ze
+hergebruikt, en meld die fouten aan hun eigenaar.</li>
+<li><strong>Koppel aan registers</strong>: met welk registerbegrip elke bronwaarde overeenkomt (parameter,
+eenheid, matrix, procedure). Maak de koppeling reproduceerbaar (een query of script over het
+register) en lijst de waarden zonder overeenkomst op.</li>
+<li><strong>Map fase per fase</strong>, één script per resultaatset met een gedeelde module; toets het toetsdeel
+van elk.</li>
+<li><strong>Noteer beslissingen en vragen</strong>: modelkeuzes als voorstel met verworpen alternatieven (in de
+bespreking of een <a href="beslisdocument.html">beslisdocument</a>); vragen over de betekenis van de
+brondata in een lijst voor de eigenaar.</li>
+</ol>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wat-het-oplevert" no-space-bottom>Wat het oplevert</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>een plandocument met principes, fases en stappen;</li>
+<li>een map per resultaatset (toetsdeel, volledige data, diagram, README, bespreking);</li>
+<li>de scripts en een gedeelde module;</li>
+<li>documenten over studieobjecten en codelijsten waar uitleg nodig is;</li>
+<li>een vragenlijst voor de eigenaar;</li>
+<li>wanneer een werkgroep moet beslissen: een beslisdocument.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="grote-datasets" no-space-bottom>Grote datasets</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een toetsing wordt onpraktisch traag bij bestanden van tientallen megabytes. Houd de volledige
+dataset in een bestand dat de bulkvalidatie overslaat, en een klein representatief deel (één
+station, één staal) als bestand dat getoetst wordt. <a href="../casussen/r-factor.html">R-factor</a> (42 MB),
+<a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a> (145 000 triples) en
+<a href="../casussen/waterkwaliteit.html">waterkwaliteit</a> doen dat.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/werkwijze/brondata.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brownies · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html" active>Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Brownies">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Brownies bakken volgens het recept van Nigella Lawson, als demonstratie van het volledige
+drielaagse patroon: het recept als plan, de inzet van het keukengerei, één concrete uitvoering met
+de herkomst van elk tussenproduct.</em></p>
+</vl-typography>
+<vl-table aria-label="Brownies" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>bewust alledaags: een recept</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>drielaags, met deelplannen</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/Nigella-Lawson-Brownies/README.md">README</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/Nigella-Lawson-Brownies/bespreking.md">bespreking</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-een-recept" no-space-bottom>Waarom een recept</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het domein is alledaags, zodat de aandacht naar het patroon gaat en niet naar de vakkennis. Het
+patroon is hetzelfde als bij een laboratoriumanalyse of een productieproces: stappen, variabelen,
+systemen die stappen uitvoeren, en een afleidingsketen van grondstof tot eindproduct.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Drie lagen</strong>: het recept is een plan met stappen (smelten, hakken, mengen, bakken), het
+keukengerei wordt ingezet in één keuken, en één uitvoering (10 februari 2026) is gedocumenteerd
+(<a href="../regels/r04.html">R4</a>).</li>
+<li><strong>Een plan is ook een procedure</strong> (<code>p-plan:Plan ⊂ sosa:Procedure</code>, <a href="../samenhang/pplan-sosa.html">P-PLAN en SOSA</a>).</li>
+<li><strong>Een stap én een deelplan</strong>: elke stap (<code>step:melting</code>) is uitgewerkt in een eigen plan
+(<code>plan:melting</code>), verbonden met <code>p-plan:isDecomposedAsPlan</code>. Bewust twee resources en geen
+<code>p-plan:MultiStep</code> in één: zo blijft het onderscheid tussen de plaats in het recept en de
+uitgewerkte instructies zichtbaar. De uitvoering gebruikt het deelplan, de herbruikbare definitie
+(<a href="../samenhang/pplan-sosa.html#3-welke-procedure-de-stap-of-het-definitieplan">Welke procedure?</a>).</li>
+<li><strong>Het keukengerei als systeem dat handelt</strong>: elk stuk gerei implementeert een stap, is de agent
+van zijn deelactiviteit (<code>prov:wasAssociatedWith</code>) en handelt namens de kok
+(<code>prov:actedOnBehalfOf</code>). Verworpen: de kok als enige agent en het gerei als gebruikte entiteit.
+Gevolg: <code>prov:used</code> en <code>sosa:hasResult</code> bevatten enkel wat omgevormd wordt, zodat de herkomst
+van de brownies uit die twee relaties alleen te reconstrueren is.</li>
+<li><strong>Een collectie als studieobject</strong>: smelten en mengen werken in op een verzameling ingrediënten
+(<code>prov:Collection</code>).</li>
+<li><strong>De kleurcontrole is een waarneming met een mens als sensor</strong>.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart RL
+
+%% =====================================================
+%% PLANNING
+%% =====================================================
+    subgraph PLANNING[&quot;PLANNING&quot;]
+        PLAN0([Plan: Nigella Brownies])
+
+        STEP_smelt([Step: Melting])
+        STEP_hak([Step: Chopping])
+        STEP_meng([Step: Mixing])
+        STEP_bak([Step: Baking])
+        STEP_afkoelen([Step: Cooling Down])
+        STEP_controle([Step: Quality Check])
+
+        PLAN_SMELT[&quot;Melting&quot;]
+        PLAN_CHOP[&quot;Chopping&quot;]
+        PLAN_MIX[&quot;Mixing&quot;]
+        PLAN_BAK[&quot;Baking&quot;]
+        PLAN_OBS[&quot;Quality Check&quot;]
+
+        V_boter([var:butter])
+        V_choc([var:dark-chocolate])
+        V_walnoten([var:walnuts])
+        V_suiker([var:sugar])
+        V_eieren([var:eggs])
+        V_bloem([var:flour])
+        V_smelt([var:melted-mixture])
+        V_hak([var:chopped-walnuts])
+        V_beslag([var:batter])
+        V_brownies([var:brownies])
+        V_kleur([var:colour])
+
+    end
+
+    style PLANNING fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style PLAN0 fill:#7f59ae,stroke:#2E5C8A,color:#000
+    style STEP_smelt fill:#7f59ae,stroke:#2E5C8A,color:#000
+    style STEP_hak fill:#7f59ae,stroke:#2E5C8A,color:#000
+    style STEP_meng fill:#7f59ae,stroke:#2E5C8A,color:#000
+    style STEP_bak fill:#7f59ae,stroke:#2E5C8A,color:#000
+    style STEP_afkoelen fill:#7f59ae,stroke:#2E5C8A,color:#000
+    style STEP_controle fill:#7f59ae,stroke:#2E5C8A,color:#000
+    style PLAN_SMELT fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style PLAN_CHOP fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style PLAN_MIX fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style PLAN_BAK fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style PLAN_OBS fill:#c6a0f5,stroke:#2E5C8A,color:#000
+
+    style V_boter fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_choc fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_walnoten fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_suiker fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_eieren fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_bloem fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_smelt fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_hak fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_beslag fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_brownies fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_kleur fill:#fe7130,stroke:#2E5C8A,color:#000
+
+%% Plan structure — top-level steps of plan:nigella-brownies
+    PLAN0 --&gt;|hasStep| STEP_smelt
+    PLAN0 --&gt;|hasStep| STEP_hak
+    PLAN0 --&gt;|hasStep| STEP_meng
+    PLAN0 --&gt;|hasStep| STEP_bak
+
+    PLAN0 --&gt;|hasSubPlan| PLAN_SMELT
+    PLAN0 --&gt;|hasSubPlan| PLAN_CHOP
+    PLAN0 --&gt;|hasSubPlan| PLAN_MIX
+    PLAN0 --&gt;|hasSubPlan| PLAN_BAK
+    PLAN0 --&gt;|hasSubPlan| PLAN_OBS
+
+    STEP_smelt --&gt;|isDecomposedAsPlan| PLAN_SMELT
+    STEP_hak --&gt;|isDecomposedAsPlan| PLAN_CHOP
+    STEP_meng --&gt;|isDecomposedAsPlan| PLAN_MIX
+    STEP_bak --&gt;|isDecomposedAsPlan| PLAN_BAK
+    STEP_controle --&gt;|isDecomposedAsPlan| PLAN_OBS
+
+%% Top-level sequence
+    STEP_bak -.-&gt;|isPrecededBy| STEP_meng -.-&gt;|isPrecededBy| STEP_hak -.-&gt;|isPrecededBy| STEP_smelt
+
+%% Steps of plan:baking (sub-level)
+    PLAN_BAK --&gt;|hasStep| STEP_controle
+    PLAN_BAK --&gt;|hasStep| STEP_afkoelen
+    STEP_afkoelen -.-&gt;|isPrecededBy| STEP_controle
+
+%% Variables
+    V_boter --&gt;|isInputVarOf| STEP_smelt
+    V_choc --&gt;|isInputVarOf| STEP_smelt
+    V_smelt --&gt;|isOutputVarOf| STEP_smelt
+
+    V_walnoten --&gt;|isInputVarOf| STEP_hak
+    V_hak --&gt;|isOutputVarOf| STEP_hak
+
+    V_smelt --&gt;|isInputVarOf| STEP_meng
+    V_hak --&gt;|isInputVarOf| STEP_meng
+    V_suiker --&gt;|isInputVarOf| STEP_meng
+    V_eieren --&gt;|isInputVarOf| STEP_meng
+    V_bloem --&gt;|isInputVarOf| STEP_meng
+    V_beslag --&gt;|isOutputVarOf| STEP_meng
+
+    V_beslag --&gt;|isInputVarOf| STEP_bak
+    V_brownies --&gt;|isOutputVarOf| STEP_bak
+    V_kleur --&gt;|isOutputVarOf| STEP_controle
+    V_kleur --&gt;|isInputVarOf| STEP_afkoelen
+    V_brownies --&gt;|isInputVarOf| STEP_afkoelen
+    V_brownies --&gt;|isOutputVarOf| STEP_afkoelen
+
+
+%% =====================================================
+%% DEPLOYMENT
+%% =====================================================
+    subgraph DEPLOYMENT[&quot;DEPLOYMENT&quot;]
+        Platform([Platform: Kitchen])
+        Deployment([Deployment])
+
+        SYS_smelt([System: Melting System])
+        SYS_hak([System: Chopping System])
+        SYS_robot([System: Kitchen Robot])
+        SYS_oven([System: Oven])
+        SYS_Sensor([System: Sensor])
+    end
+
+    style DEPLOYMENT fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style Platform fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style Deployment fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style SYS_smelt fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style SYS_hak fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style SYS_Sensor fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style SYS_robot fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style SYS_oven fill:#60c4e4,stroke:#2E5C8A,color:#000
+
+    Deployment --&gt;|deployedOnPlatform| Platform
+    Deployment --&gt;|deployedAsset| SYS_smelt
+    Deployment --&gt;|deployedAsset| SYS_hak
+    Deployment --&gt;|deployedAsset| SYS_robot
+    Deployment --&gt;|deployedAsset| SYS_oven
+    Deployment --&gt;|deployedAsset| SYS_Sensor
+
+    SYS_smelt --&gt;|implements| PLAN_SMELT
+    SYS_hak --&gt;|implements| PLAN_CHOP
+    SYS_robot --&gt;|implements| PLAN_MIX
+    SYS_oven --&gt;|implements| PLAN_BAK
+    SYS_Sensor --&gt;|implements| STEP_controle
+
+
+%% =====================================================
+%% EXECUTION
+%% =====================================================
+    subgraph EXECUTION[&quot;EXECUTION — 10 Feb 2026&quot;]
+
+        Activity_smelt([Activity: Melting])
+        Activity_hak([Activity: Chopping])
+        Activity_meng([Activity: Mixing])
+        Activity_bak([Activity: Baking])
+        Activity_obs([Observation: Colour])
+
+        subgraph DERIVATION[&quot;DERIVATION — 10 Feb 2026&quot;]
+            I_boter([Entity: Butter])
+            I_choc([Entity: Chocolate])
+            I_wal([Entity: Walnuts])
+            I_suiker([Entity: Sugar])
+            I_eieren([Entity: Eggs])
+            I_bloem([Entity: Flour])
+            T_smelt([Entity: Melted Mixture])
+            T_hak([Entity: Chopped Walnuts])
+            T_beslag([Entity: Batter])
+            R_brownies([Entity: Brownies])
+            O_kleur([Entity: Light Brown Colour])
+        end
+    end
+
+    style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+    style EXECUTION fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style Activity_smelt fill:#e54b89,stroke:#2E5C8A,color:#000
+    style Activity_hak fill:#e54b89,stroke:#2E5C8A,color:#000
+    style Activity_meng fill:#e54b89,stroke:#2E5C8A,color:#000
+    style Activity_bak fill:#e54b89,stroke:#2E5C8A,color:#000
+    style Activity_obs fill:#e54b89,stroke:#2E5C8A,color:#000
+
+    style I_boter fill:#f8b622,stroke:#2E5C8A,color:#000
+    style I_choc fill:#f8b622,stroke:#2E5C8A,color:#000
+    style I_wal fill:#f8b622,stroke:#2E5C8A,color:#000
+    style I_suiker fill:#f8b622,stroke:#2E5C8A,color:#000
+    style I_eieren fill:#f8b622,stroke:#2E5C8A,color:#000
+    style I_bloem fill:#f8b622,stroke:#2E5C8A,color:#000
+    style T_smelt fill:#f8b622,stroke:#2E5C8A,color:#000
+    style T_hak fill:#f8b622,stroke:#2E5C8A,color:#000
+    style T_beslag fill:#f8b622,stroke:#2E5C8A,color:#000
+    style R_brownies fill:#f8b622,stroke:#2E5C8A,color:#000
+    style O_kleur fill:#f8b622,stroke:#2E5C8A,color:#000
+
+%% Activity relations
+    Activity_smelt --&gt;|correspondsToStep| STEP_smelt
+    Activity_hak --&gt;|correspondsToStep| STEP_hak
+    Activity_meng --&gt;|correspondsToStep| STEP_meng
+    Activity_bak --&gt;|correspondsToStep| STEP_bak
+    Activity_obs --&gt;|correspondsToStep| STEP_controle
+
+    Activity_smelt --&gt;|madeBySystem| SYS_smelt
+    Activity_hak --&gt;|madeBySystem| SYS_hak
+    Activity_meng --&gt;|madeBySystem| SYS_robot
+    Activity_bak --&gt;|madeBySystem| SYS_oven
+    Activity_obs --&gt;|madeBySystem| SYS_Sensor
+
+    Activity_smelt --&gt;|used| I_boter
+    Activity_smelt --&gt;|used| I_choc
+    Activity_smelt --&gt;|hasResult| T_smelt
+
+    Activity_hak --&gt;|used| I_wal
+    Activity_hak --&gt;|hasResult| T_hak
+
+    Activity_meng --&gt;|used| T_smelt
+    Activity_meng --&gt;|used| T_hak
+    Activity_meng --&gt;|used| I_suiker
+    Activity_meng --&gt;|used| I_eieren
+    Activity_meng --&gt;|used| I_bloem
+    Activity_meng --&gt;|hasResult| T_beslag
+
+    Activity_bak --&gt;|used| T_beslag
+    Activity_bak --&gt;|hasResult| R_brownies
+
+    Activity_obs --&gt;|hasResult| O_kleur
+
+%% Derivation
+    T_smelt --&gt;|wasDerivedFrom| I_boter
+    T_smelt --&gt;|wasDerivedFrom| I_choc
+    T_hak --&gt;|wasDerivedFrom| I_wal
+    T_beslag --&gt;|wasDerivedFrom| T_smelt
+    T_beslag --&gt;|wasDerivedFrom| T_hak
+    T_beslag --&gt;|wasDerivedFrom| I_suiker
+    T_beslag --&gt;|wasDerivedFrom| I_eieren
+    T_beslag --&gt;|wasDerivedFrom| I_bloem
+    R_brownies --&gt;|wasDerivedFrom| T_beslag
+
+%% Entity ↔ Variable
+    I_boter --&gt;|correspondsToVariable| V_boter
+    I_choc --&gt;|correspondsToVariable| V_choc
+    I_wal --&gt;|correspondsToVariable| V_walnoten
+    I_suiker --&gt;|correspondsToVariable| V_suiker
+    I_eieren --&gt;|correspondsToVariable| V_eieren
+    I_bloem --&gt;|correspondsToVariable| V_bloem
+    T_smelt --&gt;|correspondsToVariable| V_smelt
+    T_hak --&gt;|correspondsToVariable| V_hak
+    T_beslag --&gt;|correspondsToVariable| V_beslag
+    R_brownies --&gt;|correspondsToVariable| V_brownies
+    O_kleur --&gt;|correspondsToVariable| V_kleur
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="Nigella-Lawson-Brownies.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix plan: &lt;https://example.org/plan/&gt; .
+@prefix step: &lt;https://example.org/step/&gt; .
+@prefix var: &lt;https://example.org/variable/&gt; .
+@prefix exec: &lt;https://example.org/execution/&gt; .
+@prefix attr: &lt;https://example.org/attribution/&gt; .
+@prefix ent: &lt;https://example.org/entity/&gt; .
+@prefix colour: &lt;https://example.org/concept/colour/&gt; .
+@prefix role: &lt;https://example.org/concept/role/&gt; .
+@prefix inst: &lt;https://example.org/installation/&gt; .
+@prefix kitchen: &lt;https://example.org/platform/&gt; .
+@prefix agent: &lt;https://example.org/agent/&gt; .
+@prefix ingredient: &lt;https://example.org/concept/ingredient/&gt; .
+@prefix finalproduct: &lt;https://example.org/concept/finalproduct/&gt; .
+@prefix parameter: &lt;https://example.org/concept/parameter/&gt; .
+@prefix intermediateproduct: &lt;https://example.org/concept/intermediateproduct/&gt; .
+@prefix attribute: &lt;https://example.org/concept/attribute/&gt; .
+@prefix prop: &lt;https://example.org/concept/property/&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+@prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix p-plan: &lt;http://purl.org/net/p-plan#&gt; .
+@prefix sosa: &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix time: &lt;http://www.w3.org/2006/time#&gt; .
+@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix qudt: &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit: &lt;http://qudt.org/vocab/unit/&gt; .
+
+# *********************************************
+# PLANNING
+# *********************************************
+
+# *********************************************
+# 1 The Plan – the brownie recipe
+#
+#   A Step is an abstract intention;
+#   a Plan is the explicit elaboration of it;
+#   an Execution realises that intention in the world
+#   and leaves traces in data.
+# *********************************************
+
+plan:nigella-brownies
+    a p-plan:Plan, sosa:Procedure, sosa:ActuatingProcedure ;
+    rdfs:label &quot;Nigella Lawson Brownies&quot;@en ;
+    rdfs:label &quot;Nigella Lawson Brownies&quot;@nl ;
+    dct:source &lt;https://www.nigella.com/recipes/brownies&gt; ;
+    dct:creator agent:nigella-lawson ;
+.
+
+plan:melting
+    a p-plan:Plan, sosa:Procedure, sosa:ActuatingProcedure ;
+    rdfs:label &quot;Melt butter and chocolate&quot;@en ;
+    rdfs:label &quot;Boter en chocolade smelten&quot;@nl ;
+    p-plan:isSubPlanOfPlan plan:nigella-brownies .
+
+plan:chopping
+    a p-plan:Plan, sosa:Procedure, sosa:ActuatingProcedure ;
+    rdfs:label &quot;Chop the walnuts&quot;@en ;
+    rdfs:label &quot;De walnoten hakken&quot;@nl ;
+    p-plan:isSubPlanOfPlan plan:nigella-brownies .
+
+plan:baking
+    a p-plan:Plan, sosa:Procedure, sosa:ActuatingProcedure ;
+    rdfs:label &quot;Bake the batter&quot;@en ;
+    rdfs:label &quot;Het beslag bakken&quot;@nl ;
+    p-plan:isSubPlanOfPlan plan:nigella-brownies .
+
+plan:mixing
+    a p-plan:Plan, sosa:Procedure, sosa:ActuatingProcedure ;
+    rdfs:label &quot;Mix all ingredients&quot;@en ;
+    rdfs:label &quot;Alle ingrediënten mengen&quot;@nl ;
+    p-plan:isSubPlanOfPlan plan:nigella-brownies .
+
+plan:bake_until_light_brown_top
+    a p-plan:Plan, sosa:Procedure, sosa:ObservingProcedure ;
+    rdfs:label &quot;Bake for approximately 25 minutes until the top is light brown&quot;@en ;
+    rdfs:label &quot;Bak ongeveer 25 minuten tot de bovenkant lichtbruin is&quot;@nl ;
+    p-plan:isSubPlanOfPlan plan:nigella-brownies .
+
+plan:remove_from_oven_and_cool_down
+    a p-plan:Plan, sosa:Procedure, sosa:ActuatingProcedure ;
+    rdfs:label &quot;Remove brownies from the oven and let them cool down&quot;@en ;
+    rdfs:label &quot;Haal de brownies uit de oven en laat ze afkoelen&quot;@nl ;
+    p-plan:isSubPlanOfPlan plan:nigella-brownies .
+
+
+
+
+# *********************************************
+# 2 Steps in the plan (recipe logic)
+# *********************************************
+
+step:melting
+    a p-plan:Step ;
+    rdfs:label &quot;Melt butter and chocolate&quot;@en ;
+    rdfs:label &quot;Boter en chocolade smelten&quot;@nl ;
+    p-plan:isDecomposedAsPlan plan:melting ;
+    p-plan:isStepOfPlan plan:nigella-brownies .
+
+step:butter_and_chocolate_in_pan
+    a p-plan:Step, sosa:Procedure ;
+    rdfs:label &quot;Put the butter and chocolate in a pan&quot;@en ;
+    rdfs:label &quot;Doe de boter en chocolade in een pan&quot;@nl ;
+    p-plan:isStepOfPlan plan:melting .
+
+step:heat_pan
+    a p-plan:Step, sosa:Procedure ;
+    rdfs:label &quot;Heat the pan on the stove&quot;@en ;
+    rdfs:label &quot;Verwarm de pan op het fornuis&quot;@nl ;
+    p-plan:isPrecededBy step:butter_and_chocolate_in_pan ;
+    p-plan:isStepOfPlan plan:melting .
+
+step:stir_until_homogeneous_liquid_mixture
+    a p-plan:Step, sosa:Procedure ;
+    rdfs:label &quot;Stir until homogeneous mixture&quot;@en ;
+    rdfs:label &quot;Roer tot een homogeen mengsel&quot;@nl ;
+    p-plan:isPrecededBy step:heat_pan ;
+    p-plan:isStepOfPlan plan:melting .
+
+step:chopping
+    a p-plan:Step ;
+    rdfs:label &quot;Chop the walnuts&quot;@en ;
+    rdfs:label &quot;De walnoten hakken&quot;@nl ;
+    p-plan:isPrecededBy step:melting ;
+    p-plan:isDecomposedAsPlan plan:chopping ;
+    p-plan:isStepOfPlan plan:nigella-brownies .
+
+step:mixing
+    a p-plan:Step ;
+    rdfs:label &quot;Mix all ingredients&quot;@en ;
+    rdfs:label &quot;Alle ingrediënten mengen&quot;@nl ;
+    p-plan:isPrecededBy step:chopping ;
+    p-plan:isDecomposedAsPlan plan:mixing ;
+    p-plan:isStepOfPlan plan:nigella-brownies .
+
+step:baking
+    a p-plan:Step ;
+    rdfs:label &quot;Bake the batter&quot;@en ;
+    rdfs:label &quot;Het beslag bakken&quot;@nl ;
+    p-plan:isPrecededBy step:mixing ;
+    p-plan:isDecomposedAsPlan plan:baking ;
+    p-plan:isStepOfPlan plan:nigella-brownies .
+
+step:preheating
+    a p-plan:Step ;
+    rdfs:label &quot;Preheat the oven to 180 degrees&quot;@en ;
+    rdfs:label &quot;Verwarm de oven voor op 180 graden&quot;@nl ;
+    p-plan:isStepOfPlan plan:baking .
+
+step:batter_in_baking_tin
+    a p-plan:Step, sosa:Procedure ;
+    rdfs:label &quot;Fill the baking tin with batter&quot;@en ;
+    rdfs:label &quot;Doe het beslag in de bakvorm&quot;@nl ;
+    p-plan:isPrecededBy step:preheating ;
+    p-plan:isStepOfPlan plan:baking .
+
+step:baking_tin_in_oven
+    a p-plan:Step ;
+    rdfs:label &quot;Place the baking tin in the oven&quot;@en ;
+    rdfs:label &quot;Zet de bakvorm in de oven&quot;@nl ;
+    p-plan:isPrecededBy step:batter_in_baking_tin ;
+    p-plan:isStepOfPlan plan:baking .
+
+step:bake_until_light_brown_top
+    a p-plan:Step, sosa:Procedure, sosa:ObservingProcedure ;
+    rdfs:label &quot;Bake for approximately 25 minutes until the top is light brown&quot;@en ;
+    rdfs:label &quot;Bak ongeveer 25 minuten tot de bovenkant lichtbruin is&quot;@nl ;
+    p-plan:isPrecededBy step:baking_tin_in_oven ;
+    p-plan:isDecomposedAsPlan plan:bake_until_light_brown_top ;
+    p-plan:isStepOfPlan plan:baking .
+
+step:remove_from_oven_and_cool_down
+    a p-plan:Step ;
+    rdfs:label &quot;Remove brownies from the oven when the top is light brown and let them cool down&quot;@en ;
+    rdfs:label &quot;Haal de brownies uit de oven als de bovenkant lichtbruin is en laat ze afkoelen&quot;@nl ;
+    p-plan:isPrecededBy step:bake_until_light_brown_top ;
+    p-plan:isDecomposedAsPlan plan:remove_from_oven_and_cool_down ;
+    p-plan:isStepOfPlan plan:baking .
+
+
+
+# *********************************************
+# 3 Variables with exact quantities in the plan
+# *********************************************
+
+# ---------------------------------------------
+# Variables as output variables of steps implemented by sensors
+# ---------------------------------------------
+
+var:colour
+    a p-plan:Variable ;
+    rdfs:label &quot;Colour&quot;@en ;
+    rdfs:label &quot;Kleur&quot;@nl ;
+    p-plan:isInputVarOf step:remove_from_oven_and_cool_down ;
+    p-plan:isOutputVarOf step:bake_until_light_brown_top ;
+    sosa:inputFor plan:remove_from_oven_and_cool_down ;
+    sosa:outputFor plan:bake_until_light_brown_top ;
+    p-plan:isVariableOfPlan plan:nigella-brownies .
+
+# ---------------------------------------------
+# Ingredients (input variables)
+# ---------------------------------------------
+
+var:butter
+    a p-plan:Variable ;
+    rdfs:label &quot;Butter&quot;@en ;
+    rdfs:label &quot;Boter&quot;@nl ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 375 ;
+            qudt:hasUnit unit:GM
+        ] ;
+    dct:type ingredient:butter ;
+    p-plan:isInputVarOf step:melting ;
+    sosa:inputFor plan:melting ;
+    p-plan:isVariableOfPlan plan:nigella-brownies .
+
+var:dark-chocolate
+    a p-plan:Variable ;
+    rdfs:label &quot;Dark chocolate&quot;@en ;
+    rdfs:label &quot;Pure chocolade&quot;@nl ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 375 ;
+            qudt:hasUnit unit:GM
+        ] ;
+    dct:type ingredient:dark_chocolate ;
+    p-plan:isInputVarOf step:melting ;
+    sosa:inputFor plan:melting ;
+    p-plan:isVariableOfPlan plan:nigella-brownies .
+
+var:sugar
+    a p-plan:Variable ;
+    rdfs:label &quot;Sugar&quot;@en ;
+    rdfs:label &quot;Suiker&quot;@nl ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 500 ;
+            qudt:hasUnit unit:GM
+        ] ;
+    dct:type ingredient:sugar ;
+    p-plan:isInputVarOf step:mixing ;
+    sosa:inputFor plan:mixing ;
+    p-plan:isVariableOfPlan plan:nigella-brownies .
+
+var:eggs
+    a p-plan:Variable ;
+    rdfs:label &quot;Eggs&quot;@en ;
+    rdfs:label &quot;Eieren&quot;@nl ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 6 ;
+            qudt:hasUnit unit:UNITLESS
+        ] ;
+    dct:type ingredient:eggs ;
+    p-plan:isInputVarOf step:mixing ;
+    sosa:inputFor plan:mixing ;
+    p-plan:isVariableOfPlan plan:nigella-brownies .
+
+var:flour
+    a p-plan:Variable ;
+    rdfs:label &quot;Flour&quot;@en ;
+    rdfs:label &quot;Bloem&quot;@nl ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 225 ;
+            qudt:hasUnit unit:GM
+        ] ;
+    dct:type ingredient:flour ;
+    p-plan:isInputVarOf step:mixing ;
+    sosa:inputFor plan:mixing ;
+    p-plan:isVariableOfPlan plan:nigella-brownies .
+
+var:walnuts
+    a p-plan:Variable ;
+    rdfs:label &quot;Walnuts&quot;@en ;
+    rdfs:label &quot;Walnoten&quot;@nl ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 300 ;
+            qudt:hasUnit unit:GM
+        ] ;
+    dct:type ingredient:walnuts ;
+    p-plan:isInputVarOf step:chopping ;
+    sosa:inputFor plan:chopping ;
+    p-plan:isVariableOfPlan plan:nigella-brownies .
+
+
+# ---------------------------------------------
+# Intermediate and final products (output variables)
+#  Variables as output variables of steps implemented by actuators
+# ---------------------------------------------
+
+var:melted-mixture
+    a p-plan:Variable ;
+    rdfs:label &quot;Melted butter-chocolate&quot;@en ;
+    rdfs:label &quot;Gesmolten boter-chocolade&quot;@nl ;
+    dct:type intermediateproduct:melted-mixture ;
+    p-plan:isOutputVarOf step:melting ;
+    p-plan:isInputVarOf step:mixing ;
+    sosa:inputFor plan:mixing ;
+    sosa:outputFor plan:melting ;
+    p-plan:isVariableOfPlan plan:nigella-brownies .
+
+var:chopped-walnuts
+    a p-plan:Variable ;
+    rdfs:label &quot;Chopped walnuts&quot;@en ;
+    rdfs:label &quot;Gehakte walnoten&quot;@nl ;
+    dct:type intermediateproduct:chopped-walnuts ;
+    p-plan:isOutputVarOf step:chopping ;
+    p-plan:isInputVarOf step:mixing ;
+    sosa:inputFor plan:mixing ;
+    sosa:outputFor plan:chopping ;
+    p-plan:isVariableOfPlan plan:nigella-brownies .
+
+var:batter
+    a p-plan:Variable ;
+    rdfs:label &quot;Brownie batter&quot;@en ;
+    rdfs:label &quot;Browniebeslag&quot;@nl ;
+    dct:type intermediateproduct:batter ;
+    p-plan:isOutputVarOf step:mixing ;
+    p-plan:isInputVarOf step:baking ;
+    sosa:inputFor plan:baking ;
+    sosa:outputFor plan:mixing ;
+    p-plan:isVariableOfPlan plan:nigella-brownies .
+
+var:brownies
+    a p-plan:Variable ;
+    dct:type finalproduct:brownies ;
+    rdfs:label &quot;Baked brownies&quot;@en ;
+    rdfs:label &quot;Gebakken brownies&quot;@nl ;
+    p-plan:isOutputVarOf step:baking ;
+    p-plan:isInputVarOf  step:remove_from_oven_and_cool_down ;
+    p-plan:isOutputVarOf step:remove_from_oven_and_cool_down ;
+    sosa:outputFor plan:baking ;
+    p-plan:isVariableOfPlan plan:nigella-brownies .
+
+# *********************************************
+# *********************************************
+# DEPLOYMENT
+# *********************************************
+# *********************************************
+
+# *********************************************
+# 4 Platform – the kitchen as the place where kitchen appliances are located
+# *********************************************
+
+kitchen:kitchen-geert
+    a sosa:Platform ;
+    prov:wasAttributedTo agent:geert ;
+    prov:qualifiedAttribution attr:relation-kitchen-geert ;
+    rdfs:label &quot;Geert Van Haute's kitchen.&quot;@en ;
+    rdfs:label &quot;Keuken van Geert Van Haute.&quot;@nl .
+
+
+# *********************************************
+# 5 Deployment – placing or installing the appliances and utensils in the kitchen
+# *********************************************
+
+exec:brownies-baking-for-demo-on-wednesday
+    a sosa:Deployment ;
+    rdfs:label &quot;Baking brownies for the demo&quot;@en ;
+    rdfs:label &quot;Brownies bakken voor de demo&quot;@nl ;
+    sosa:deployedAsset
+        inst:melting-system-geert,
+        inst:chopping-system-geert,
+        inst:pan-geert,
+        inst:whisk-geert,
+        inst:gas-stove-geert,
+        inst:kitchen-robot-geert,
+        inst:knife-geert,
+        inst:cutting-board-geert,
+        inst:oven-geert,
+        inst:baking-tin-geert ;
+    sosa:deployedOnPlatform kitchen:kitchen-geert ;
+    sosa:startTime &quot;2010-01-01T00:00:00Z&quot;^^xsd:dateTime .
+
+# *********************************************
+# 6 Installations – the appliances and utensils in the kitchen (Geert's kitchen equipment)
+# *********************************************
+
+
+inst:melting-system-geert
+    a sosa:System, sosa:Actuator ;
+    sosa:hasSubSystem inst:pan-geert, inst:whisk-geert, inst:gas-stove-geert ;
+    sosa:implements plan:melting ;
+    prov:actedOnBehalfOf agent:geert ; # after the system has operated
+    rdfs:label &quot;Geert's system that can make mixtures homogeneously liquid&quot;@en ;
+    rdfs:label &quot;Geerts systeem dat mengsels homogeen vloeibaar kan maken&quot;@nl .
+
+inst:pan-geert
+    a sosa:System ;
+    sosa:implements step:butter_and_chocolate_in_pan ;
+    prov:actedOnBehalfOf agent:geert ; # after the system has operated
+    rdfs:label &quot;Geert's cast iron pan&quot;@en ;
+    rdfs:label &quot;Geerts gietijzeren pan&quot;@nl .
+
+inst:whisk-geert
+    a sosa:System ;
+    sosa:implements step:stir_until_homogeneous_liquid_mixture ;
+    prov:actedOnBehalfOf agent:geert ; # after the system has operated
+    rdfs:label &quot;Whisk in Geert's kitchen.&quot;@en ;
+    rdfs:label &quot;Garde in Geerts keuken.&quot;@nl .
+
+inst:knife-geert
+    a sosa:System ;
+    prov:actedOnBehalfOf agent:geert ; # after the system has operated
+    rdfs:label &quot;Geert's system that can cut.&quot;@en ;
+    rdfs:label &quot;Geerts systeem dat kan snijden.&quot;@nl .
+
+inst:cutting-board-geert
+    a sosa:System ;
+    prov:actedOnBehalfOf agent:geert ; # after the system has operated
+    rdfs:label &quot;Geert's system on which you can cut and chop.&quot;@en ;
+    rdfs:label &quot;Geerts systeem waarop je kunt snijden en hakken.&quot;@nl .
+
+inst:chopping-system-geert
+    a sosa:System, sosa:Actuator ;
+    sosa:hasSubSystem inst:cutting-board-geert, inst:knife-geert ;
+    sosa:implements plan:chopping ;
+    prov:actedOnBehalfOf agent:geert ; # after the system has operated
+    rdfs:label &quot;Geert's system that can chop nuts.&quot;@en ;
+    rdfs:label &quot;Geerts systeem dat noten kan hakken.&quot;@nl .
+
+inst:gas-stove-geert
+    a sosa:System ;
+    sosa:implements step:heat_pan ;
+    prov:actedOnBehalfOf agent:geert ; # after the system has operated
+    rdfs:label &quot;Gas stove in Geert's kitchen.&quot;@en ;
+    rdfs:label &quot;Gasfornuis in Geerts keuken.&quot;@nl .
+
+inst:kitchen-robot-geert
+    a sosa:System, sosa:Actuator ;
+    sosa:implements plan:mixing ;
+    prov:actedOnBehalfOf agent:geert ; # after the system has operated
+    rdfs:label &quot;Geert's kitchen robot.&quot;@en ;
+    rdfs:label &quot;Geerts keukenmachine.&quot;@nl .
+
+inst:oven-geert
+    a sosa:System, sosa:Actuator ;
+    sosa:implements plan:baking ;
+    prov:actedOnBehalfOf agent:geert ; # after the system has operated
+    rdfs:label &quot;Oven in Geert's kitchen.&quot;@en ;
+    rdfs:label &quot;Oven in Geerts keuken.&quot;@nl .
+
+inst:baking-tin-geert
+    a sosa:System ;
+    sosa:implements step:batter_in_baking_tin ;
+    prov:actedOnBehalfOf agent:geert ;
+    rdfs:label &quot;Geert's large aluminium baking tin.&quot;@en ;
+    rdfs:label &quot;Geerts grote aluminium bakvorm.&quot;@nl ;
+    dct:type attribute:baking-tin .
+
+# *********************************************
+# 7 Agents
+# *********************************************
+
+agent:nigella-lawson
+    a prov:Agent ;
+    rdfs:label &quot;Nigella Lawson&quot;@en ;
+    rdfs:label &quot;Nigella Lawson&quot;@nl .
+
+agent:geert
+    a prov:Agent, sosa:Sensor, sosa:System ;
+    rdfs:label &quot;Geert Van Haute&quot;@en ;
+    rdfs:label &quot;Geert Van Haute&quot;@nl ;
+    sosa:implements step:bake_until_light_brown_top .
+
+
+
+# *********************************************
+# *********************************************
+# EXECUTION
+# *********************************************
+# *********************************************
+
+
+# *********************************************
+# 8 Activities – The actual execution (one-time activity)
+# *********************************************
+
+exec:brownies-baking-2026-02-10
+    a sosa:ActuationCollection ;
+    rdfs:label &quot;Geert bakes brownies for the demo of 11 February.&quot;@en ;
+    rdfs:label &quot;Geert bakt brownies voor de demo van 11 februari.&quot;@nl ;
+    sosa:usedProcedure plan:nigella-brownies ;
+    sosa:hasUltimateFeatureOfInterest ent:brownies_001 ;
+    prov:wasAssociatedWith agent:geert ;
+    sosa:hasMember
+        exec:melting-2026-02-10,
+        exec:mixing-2026-02-10,
+        exec:chopping-2026-02-10,
+        exec:baking-2026-02-10 ;
+    sosa:startTime &quot;2026-02-10T20:00:00Z&quot;^^xsd:dateTime ;
+    sosa:endTime &quot;2026-02-10T21:30:00Z&quot;^^xsd:dateTime .
+
+# Sub-activities of melting (not members of the collection, but part of the execution)
+exec:acting-as-recipient-2026-02-10 a prov:Activity ;
+    rdfs:label &quot;Performing the function of recipient.&quot;@en ;
+    rdfs:label &quot;De functie van recipiënt uitvoeren.&quot;@nl ;
+    prov:wasAssociatedWith inst:pan-geert ;
+.
+
+exec:heating-2026-02-10 a prov:Activity ;
+    rdfs:label &quot;Heating the recipient and its contents.&quot;@en ;
+    rdfs:label &quot;De recipiënt en zijn inhoud verwarmen.&quot;@nl ;
+    prov:wasAssociatedWith inst:gas-stove-geert ;
+.
+
+exec:homogenising-2026-02-10 a prov:Activity ;
+    rdfs:label &quot;Homogenising liquid chocolate and butter.&quot;@en ;
+    rdfs:label &quot;Vloeibare chocolade en boter homogeniseren.&quot;@nl ;
+    prov:wasAssociatedWith inst:whisk-geert ;
+.
+
+exec:melting-2026-02-10 a sosa:Actuation , sosa:Execution ;
+    rdfs:label &quot;Heating&quot;@en ;
+    rdfs:label &quot;Verwarmen&quot;@nl ;
+    p-plan:correspondsToStep step:melting ;
+    sosa:usedProcedure plan:melting ;
+    sosa:hasFeatureOfInterest ent:mixture_001 ;   # sosa:hasFeatureOfInterest rdfs:subPropertyOf prov:used . Message: maxCount[1]: Invalid cardinality: expected max 1:
+    sosa:actsOnProperty prop:state-butter-chocolate ;
+    sosa:resultTime &quot;2026-02-10T20:30:00Z&quot;^^xsd:dateTime ;
+    prov:wasInformedBy exec:acting-as-recipient-2026-02-10, exec:heating-2026-02-10, exec:homogenising-2026-02-10 ;
+    prov:used ent:butter_001, ent:chocolate_001 ; # sosa:hasFeatureOfInterest rdfs:subPropertyOf prov:used .
+    sosa:hasResult ent:melted-mixture_001 ;
+    sosa:madeByActuator inst:melting-system-geert ;
+.
+
+
+exec:mixing-2026-02-10 a sosa:Actuation , sosa:Execution ;
+    rdfs:label &quot;Mixing&quot;@en ;
+    rdfs:label &quot;Mengen&quot;@nl ;
+    p-plan:correspondsToStep step:mixing ;
+    sosa:usedProcedure plan:mixing ;
+    sosa:hasFeatureOfInterest ent:mixture_002 ;   # sosa:hasFeatureOfInterest rdfs:subPropertyOf prov:used . Message: maxCount[1]: Invalid cardinality: expected max 1:
+    sosa:actsOnProperty prop:state-components ;
+    sosa:resultTime &quot;2026-02-10T20:45:00Z&quot;^^xsd:dateTime ;
+    prov:used ent:melted-mixture_001, ent:chopped-walnuts_001, ent:sugar_001, ent:eggs_001, ent:flour_001 ;  # sosa:hasFeatureOfInterest rdfs:subPropertyOf prov:used . Message: maxCount[1]: Invalid cardinality: expected max 1:
+    sosa:hasResult ent:batter_001 ;
+    sosa:madeByActuator inst:kitchen-robot-geert ;
+.
+
+exec:chopping-2026-02-10 a sosa:Actuation , sosa:Execution ;
+    rdfs:label &quot;Chopping walnuts.&quot;@en ;
+    rdfs:label &quot;Walnoten hakken.&quot;@nl ;
+    p-plan:correspondsToStep step:chopping ;
+    sosa:usedProcedure plan:chopping ;
+    sosa:hasFeatureOfInterest ent:walnuts_001 ; # sosa:hasFeatureOfInterest rdfs:subPropertyOf prov:used .
+    sosa:actsOnProperty prop:state-walnuts ;
+    sosa:resultTime &quot;2026-02-10T20:50:00Z&quot;^^xsd:dateTime ;
+    prov:used ent:walnuts_001 ; # sosa:hasFeatureOfInterest rdfs:subPropertyOf prov:used .
+    sosa:hasResult ent:chopped-walnuts_001 ;
+    sosa:madeByActuator inst:chopping-system-geert ;
+.
+
+exec:baking-2026-02-10 a sosa:Actuation , sosa:Execution ;
+    rdfs:label &quot;Baking&quot;@en ;
+    rdfs:label &quot;Bakken&quot;@nl ;
+    p-plan:correspondsToStep step:baking ;
+    sosa:usedProcedure plan:baking ;
+    sosa:hasFeatureOfInterest ent:batter_001 ;# sosa:hasFeatureOfInterest rdfs:subPropertyOf prov:used .
+    sosa:actsOnProperty prop:state-batter, parameter:the_colour_of_the_top_of_the_brownie ;
+    sosa:resultTime &quot;2026-02-10T21:25:00Z&quot;^^xsd:dateTime ;
+    prov:used ent:batter_001 ; # sosa:hasFeatureOfInterest rdfs:subPropertyOf prov:used .
+    sosa:hasResult ent:brownies_001 ;
+    sosa:madeByActuator inst:oven-geert ;
+.
+
+exec:check_when_brownies_are_done a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Check when brownies are done.&quot;@en ;
+    rdfs:label &quot;Controleer wanneer de brownies klaar zijn.&quot;@nl ;
+    p-plan:correspondsToStep step:bake_until_light_brown_top ;
+    sosa:usedProcedure plan:bake_until_light_brown_top ;
+    sosa:hasFeatureOfInterest ent:brownies_001 ;
+    sosa:observedProperty parameter:the_colour_of_the_top_of_the_brownie ;
+    sosa:hasResult ent:colour_001 ;
+    sosa:madeBySensor agent:geert ;
+    sosa:resultTime &quot;2026-02-10T21:30:00Z&quot;^^xsd:dateTime ;
+    sosa:phenomenonTime exec:phenomenon-colour-2026-02-10 ;
+    sosa:startTime &quot;2026-02-10T21:29:30Z&quot;^^xsd:dateTime ;
+    sosa:endTime &quot;2026-02-10T21:30:00Z&quot;^^xsd:dateTime .
+
+exec:phenomenon-colour-2026-02-10
+    a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2026-02-10T21:30:00Z&quot;^^xsd:dateTimeStamp .
+
+
+# *********************************************
+# 9 Entities –
+# *********************************************
+
+# ----------------------------------------------------------
+#  Concrete ingredients used in Activities/Actuations (instantiations of plan variables)
+# ----------------------------------------------------------
+
+ent:mixture_001
+    a prov:Collection, sosa:FeatureOfInterest ;
+    rdfs:label &quot;butter + chocolate&quot;@en ;
+    rdfs:label &quot;boter + chocolade&quot;@nl ;
+    sosa:hasProperty prop:state-butter-chocolate ;
+    sosa:isFeatureOfInterestOf exec:melting-2026-02-10 ;
+    prov:hadMember ent:butter_001, ent:chocolate_001 .
+
+ent:mixture_002
+    a prov:Collection, sosa:FeatureOfInterest ;
+    rdfs:label &quot;Homogenised butter and chocolate, chopped walnuts, sugar, eggs and flour&quot;@en ;
+    rdfs:label &quot;Gehomogeniseerde boter en chocolade, gehakte walnoten, suiker, eieren en bloem&quot;@nl ;
+    sosa:hasProperty prop:state-components ;
+    sosa:isFeatureOfInterestOf exec:mixing-2026-02-10 ;
+    prov:hadMember ent:melted-mixture_001, ent:chopped-walnuts_001, ent:sugar_001, ent:eggs_001, ent:flour_001 .
+
+ent:butter_001
+    a prov:Entity ;
+    rdfs:label &quot;Butter&quot;@en ;
+    rdfs:label &quot;Boter&quot;@nl ;
+    dct:type ingredient:butter ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 375 ;
+            qudt:hasUnit unit:GM
+        ] ;
+    p-plan:correspondsToVariable var:butter .
+
+ent:chocolate_001
+    a prov:Entity ;
+    rdfs:label &quot;Dark chocolate&quot;@en ;
+    rdfs:label &quot;Pure chocolade&quot;@nl ;
+    dct:type ingredient:dark_chocolate ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 375 ;
+            qudt:hasUnit unit:GM
+        ] ;
+    p-plan:correspondsToVariable var:dark-chocolate .
+
+ent:sugar_001
+    a prov:Entity ;
+    rdfs:label &quot;Sugar&quot;@en ;
+    rdfs:label &quot;Suiker&quot;@nl ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 500 ;
+            qudt:hasUnit unit:GM
+        ] ;
+    dct:type ingredient:sugar ;
+    p-plan:correspondsToVariable var:sugar .
+
+ent:flour_001
+    a prov:Entity ;
+    rdfs:label &quot;Flour&quot;@en ;
+    rdfs:label &quot;Bloem&quot;@nl ;
+    dct:type ingredient:flour ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 225 ;
+            qudt:hasUnit unit:GM
+        ] ;
+    p-plan:correspondsToVariable var:flour .
+
+ent:eggs_001
+    a prov:Entity ;
+    rdfs:label &quot;Eggs&quot;@en ;
+    rdfs:label &quot;Eieren&quot;@nl ;
+    dct:type ingredient:eggs ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 6 ;
+            qudt:hasUnit unit:UNITLESS
+        ] ;
+    p-plan:correspondsToVariable var:eggs .
+
+ent:walnuts_001
+    a prov:Entity, sosa:FeatureOfInterest ;
+    sosa:isFeatureOfInterestOf exec:chopping-2026-02-10 ;
+    rdfs:label &quot;Walnuts&quot;@en ;
+    rdfs:label &quot;Walnoten&quot;@nl ;
+    sosa:hasProperty prop:state-walnuts ;
+    dct:type ingredient:walnuts ;
+    qudt:quantityValue
+        [
+            qudt:numericValue 300 ;
+            qudt:hasUnit unit:GM
+        ] ;
+    p-plan:correspondsToVariable var:walnuts .
+
+# ------------------------------------------------------------------------------------------------------------
+# Concrete intermediate products used and made in Activities/Actuations (instantiations of plan variables)
+# ------------------------------------------------------------------------------------------------------------
+
+ent:melted-mixture_001
+    a prov:Entity ;
+    sosa:isResultOf exec:melting-2026-02-10 ;
+    rdfs:label &quot;Melted butter-chocolate&quot;@en ;
+    rdfs:label &quot;Gesmolten boter-chocolade&quot;@nl ;
+    dct:type intermediateproduct:melted-mixture ;
+    prov:wasDerivedFrom ent:butter_001, ent:chocolate_001 ;
+    p-plan:correspondsToVariable var:melted-mixture .
+
+ent:chopped-walnuts_001
+    a prov:Entity ;
+    sosa:isResultOf exec:chopping-2026-02-10 ;
+    rdfs:label &quot;Chopped walnuts&quot;@en ;
+    rdfs:label &quot;Gehakte walnoten&quot;@nl ;
+    dct:type intermediateproduct:chopped-walnuts ;
+    prov:wasDerivedFrom ent:walnuts_001 ;
+    p-plan:correspondsToVariable var:chopped-walnuts .
+
+ent:batter_001
+    a prov:Entity, sosa:FeatureOfInterest ;
+    sosa:isResultOf exec:mixing-2026-02-10 ;
+    sosa:isFeatureOfInterestOf exec:baking-2026-02-10 ;
+    sosa:hasProperty prop:state-batter ;
+    rdfs:label &quot;Brownie batter&quot;@en ;
+    rdfs:label &quot;Browniebeslag&quot;@nl ;
+    dct:type intermediateproduct:batter ;
+    prov:wasDerivedFrom ent:melted-mixture_001, ent:chopped-walnuts_001, ent:sugar_001, ent:eggs_001, ent:flour_001 ;
+    p-plan:correspondsToVariable var:batter .
+
+
+
+# ----------------------------------------------------------------------------------------------
+# Concrete result made in Activity/Actuation (instantiations of plan variables)
+# ----------------------------------------------------------------------------------------------
+
+ent:brownies_001
+    a prov:Entity, sosa:FeatureOfInterest ;
+    sosa:isResultOf exec:baking-2026-02-10 ;
+    sosa:isFeatureOfInterestOf exec:check_when_brownies_are_done ;
+    rdfs:label &quot;Brownies&quot;@en ;
+    rdfs:label &quot;Brownies&quot;@nl ;
+    sosa:hasProperty parameter:the_colour_of_the_top_of_the_brownie ;
+    dct:type finalproduct:brownies ;
+    prov:wasDerivedFrom ent:batter_001 ;
+    p-plan:correspondsToVariable var:brownies .
+
+# ----------------------------------------------------------------------------------------------
+# Result of Observation (instantiations of plan variables)
+# ----------------------------------------------------------------------------------------------
+
+ent:colour_001
+    a prov:Entity ;
+    sosa:isResultOf exec:check_when_brownies_are_done ;
+    rdfs:label &quot;Colour of Brownies&quot;@en ;
+    rdfs:label &quot;Kleur van de brownies&quot;@nl ;
+    dct:type colour:light-brown ;
+    p-plan:correspondsToVariable var:colour .
+
+
+# *********************************************
+# 10 Associations and attributions
+# *********************************************
+
+attr:relation-kitchen-geert
+    a prov:Attribution ;
+    prov:agent agent:geert ;
+    prov:hadRole role:user ;
+    rdfs:label &quot;The relation between the kitchen and Geert&quot;@en ;
+    rdfs:label &quot;De relatie tussen de keuken en Geert&quot;@nl .
+
+# *********************************************
+# 11 Concepts, elements in coded lists
+# *********************************************
+
+parameter:the_colour_of_the_top_of_the_brownie
+    a sosa:Property;
+    sosa:hasProcedure plan:bake_until_light_brown_top ;
+    rdfs:label &quot;Colour of the top of the brownie&quot;@en ;
+    rdfs:label &quot;Kleur van de bovenkant van de brownie&quot;@nl .
+
+prop:state-butter-chocolate
+    a  sosa:Property ;
+    rdfs:label &quot;State of butter and chocolate (solid → liquid)&quot;@en ;
+    rdfs:label &quot;Toestand van boter en chocolade (vast → vloeibaar)&quot;@nl .
+
+prop:state-walnuts
+    a  sosa:Property ;
+    rdfs:label &quot;State of walnuts (whole → chopped)&quot;@en ;
+    rdfs:label &quot;Toestand van walnoten (heel → gehakt)&quot;@nl .
+
+prop:state-components
+    a  sosa:Property ;
+    rdfs:label &quot;State of the components (separate → mixed)&quot;@en ;
+    rdfs:label &quot;Toestand van de componenten (gescheiden → gemengd)&quot;@nl .
+
+prop:state-batter
+    a  sosa:Property ;
+    rdfs:label &quot;State of the batter (raw → baked)&quot;@en ;
+    rdfs:label &quot;Toestand van het beslag (rauw → gebakken)&quot;@nl .
+
+role:user
+    a prov:Role ;
+    rdfs:label &quot;User&quot;@en ;
+    rdfs:label &quot;Gebruiker&quot;@nl .
+
+ingredient:flour
+    a skos:Concept ;
+    rdfs:label &quot;Flour&quot;@en ;
+    rdfs:label &quot;Bloem&quot;@nl .
+
+ingredient:butter
+    a skos:Concept ;
+    rdfs:label &quot;Butter&quot;@en ;
+    rdfs:label &quot;Boter&quot;@nl .
+
+ingredient:dark_chocolate
+    a skos:Concept ;
+    rdfs:label &quot;Dark chocolate&quot;@en ;
+    rdfs:label &quot;Pure chocolade&quot;@nl .
+
+ingredient:eggs
+    a skos:Concept ;
+    rdfs:label &quot;Eggs&quot;@en ;
+    rdfs:label &quot;Eieren&quot;@nl .
+
+ingredient:sugar
+    a skos:Concept ;
+    rdfs:label &quot;Sugar&quot;@en ;
+    rdfs:label &quot;Suiker&quot;@nl .
+
+ingredient:walnuts
+    a skos:Concept ;
+    rdfs:label &quot;Walnuts&quot;@en ;
+    rdfs:label &quot;Walnoten&quot;@nl .
+
+intermediateproduct:chopped-walnuts
+    a skos:Concept ;
+    rdfs:label &quot;Chopped walnuts&quot;@en ;
+    rdfs:label &quot;Gehakte walnoten&quot;@nl .
+
+intermediateproduct:melted-mixture
+    a skos:Concept ;
+    rdfs:label &quot;Melted mixture&quot;@en ;
+    rdfs:label &quot;Gesmolten mengsel&quot;@nl .
+
+intermediateproduct:batter
+    a skos:Concept ;
+    rdfs:label &quot;Batter&quot;@en ;
+    rdfs:label &quot;Beslag&quot;@nl .
+
+finalproduct:brownies
+    a skos:Concept ;
+    rdfs:label &quot;Brownies&quot;@en ;
+    rdfs:label &quot;Brownies&quot;@nl .
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/brownies.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

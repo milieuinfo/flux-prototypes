@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modelleeroefening: Erosiepoel Mechelen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VIII. Oefenen" href="index.html">
+        <vl-nav-link href="erosiepoel.html" active>Erosiepoel</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Modelleeroefening: Erosiepoel Mechelen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="use-case" no-space-bottom>Use case</vl-title>
+<vl-title type="h3" id="context" no-space-bottom>Context</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Stad Mechelen beheert op haar grondgebied een aantal <strong>erosiepoelen</strong>: retentiebekkens die
+erosiemateriaal (slib, modder) opvangen dat tijdens regenepisodes van omliggende percelen
+afspoelt. Na elke significante neerslagepisode controleert een veldwaarnemer de
+vullingsgraad van de poel. Op basis van die metingen beslist de dienst Groenbeheer of een
+ruimingsoperatie noodzakelijk is.</p>
+</vl-typography>
+<vl-title type="h3" id="beschrijving-van-het-systeem" no-space-bottom>Beschrijving van het systeem</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De erosiepoel aan de Mechelse ringweg heeft volgende afmetingen en kenmerken:</p>
+</vl-typography>
+<vl-table aria-label="Beschrijving van het systeem" zebra>
+<table>
+<thead>
+<tr>
+<th>Eigenschap</th>
+<th>Waarde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Afmetingen</td>
+<td>10 m × 5 m × 5 m</td>
+</tr>
+<tr>
+<td>Maximaal volume</td>
+<td>250.000 liter</td>
+</tr>
+<tr>
+<td>Beheerder</td>
+<td>Stad Mechelen</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De veldwaarnemer (aangeduid als <strong>Waarnemer X</strong>) voert ter plaatse een visuele schatting
+uit van het sedimentvolume. Er is geen elektronische sensor: de meting is volledig manueel,
+gebaseerd op een gestandaardiseerde <strong>visuele veldmeetprocedure</strong> (peilmarkering aan de
+wand, vuistregels voor dichtheid).</p>
+</vl-typography>
+<vl-title type="h3" id="concrete-meetgegevens" no-space-bottom>Concrete meetgegevens</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Op 1 september 2024, na een nachtelijke regenbui, voert Waarnemer X 's ochtends een
+controle uit:</p>
+</vl-typography>
+<vl-table aria-label="Concrete meetgegevens" zebra>
+<table>
+<thead>
+<tr>
+<th>Tijdstip</th>
+<th>Gemeten sedimentvolume</th>
+<th>Opmerking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024-09-01 09:00</td>
+<td><strong>245.000 liter</strong></td>
+<td>Bijna volledige capaciteit bereikt</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De meting wordt onmiddellijk geregistreerd. Het resultaat wordt gebruikt om een
+spoedruiming te plannen.</p>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-1-identificeer-de-sosa-concepten" no-space-bottom>Stap 1 — Identificeer de SOSA-concepten</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Individueel — 10 minuten</em></p>
+<p>Lees de use case en vul onderstaande vragen in. Geef waar van toepassing de bijbehorende klasse aan en maak hierbij gebruik van de volgende SOSA-klassen <code>Platform</code>,
+<code>FeatureOfInterest</code>, <code>Sensor</code>, <code>System</code>, <code>ObservingProcedure</code>, <code>Property</code>,
+<code>Observation</code> en <code>Result</code>.</p>
+</vl-typography>
+<vl-table aria-label="Stap 1 — Identificeer de SOSA-concepten" zebra>
+<table>
+<thead>
+<tr>
+<th>Vraag</th>
+<th>Antwoord</th>
+<th>Klasse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wat is het <strong>geobserveerde object</strong>?</td>
+<td>Erosiepoel / Sediment</td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is het <strong>geobserveerde kenmerk</strong>?</td>
+<td>Sedimentvolume / Water / is het vol?...</td>
+<td></td>
+</tr>
+<tr>
+<td>Welk <strong>systeem</strong> doet de observatie?</td>
+<td>Waarnemer X</td>
+<td></td>
+</tr>
+<tr>
+<td>Welke <strong>procedure</strong> volgt de waarnemer?</td>
+<td>Visuele veldmeetprocedure</td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is het <strong>resultaat</strong> van de observatie?</td>
+<td>245.000 liter / 'Ja, bijna vol'</td>
+<td></td>
+</tr>
+<tr>
+<td>Hoeveel <strong>observaties</strong> zijn er in deze dataset?</td>
+<td>2: Volumemeting, opmerking</td>
+<td></td>
+</tr>
+<tr>
+<td>Kan de erosiepoel ook als <code>Platform</code> fungeren? Waarom?</td>
+<td>Ja --&gt; Bijvoorbeeld sensoren / meetstok zijn gedeployed op het platform (Erosiepoel)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-2-schets-een-diagram" no-space-bottom>Stap 2 — Schets een diagram</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>In groepjes van 2 — 15 minuten</em></p>
+<p>Teken een diagram met de volgende drie zones:</p>
+<ul>
+<li><strong>PROCEDURE</strong> — procedure en observeerbare eigenschap</li>
+<li><strong>INFRASTRUCTUUR</strong> — platform, feature of interest, sensor</li>
+<li><strong>WAARNEMING</strong> — observatie, resultaat, tijdstip</li>
+</ul>
+<p>Gebruik pijlen om relaties te tonen en label elke pijl met de bijhorende property.
+(bijv. <code>sosa:hasFeatureOfInterest</code>, <code>sosa:observedProperty</code>, <code>sosa:usedProcedure</code>, <code>sosa:madeBySensor</code>, <code>sosa:hasResult</code>, <code>sosa:hasProperty</code>, <code>sosa:phenomenonTime</code>).</p>
+<p>Beantwoord bij het tekenen:</p>
+<ul>
+<li>Kan de erosiepoel tegelijk <code>sosa:Platform</code> <strong>en</strong> <code>sosa:FeatureOfInterest</code> zijn?</li>
+<li>Waarnemer X is een persoon, geen elektronisch instrument. Welke klasse ken je toe?</li>
+<li>Is een collectie van observaties zinvol hier?</li>
+</ul>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-3-schrijf-de-turtle" no-space-bottom>Stap 3 — Schrijf de Turtle</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Individueel of in groepjes — 20 minuten</em></p>
+<p>Schrijf een Turtle-bestand met minstens:</p>
+<ol>
+<li>De erosiepoel als <code>sosa:Platform</code> én <code>sosa:FeatureOfInterest</code></li>
+<li>Waarnemer X als <code>sosa:Sensor</code> die de veldmeetprocedure implementeert</li>
+<li>De <code>sosa:ObservationCollection</code> met gedeelde metadata
+(<code>sosa:hasFeatureOfInterest</code>, <code>sosa:madeBySensor</code>, <code>sosa:usedProcedure</code>,
+<code>sosa:phenomenonTime</code>, <code>sosa:resultTime</code>)</li>
+<li>Één volledige <code>sosa:Observation</code> met <code>sosa:observedProperty</code> en <code>sosa:hasResult</code></li>
+<li>Het resultaat als <code>qudt:QuantityValue</code> met waarde 245.000 en eenheid <code>unit:L</code></li>
+<li>Het tijdstip als <code>time:Instant</code> met <code>time:inXSDDateTimeStamp</code> (met tijdzone, bv. <code>+02:00</code>)</li>
+</ol>
+<p>Gebruik <code>https://example.org/erosiepoel/</code> als basis-IRI.</p>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-4-plenaire-bespreking" no-space-bottom>Stap 4 — Plenaire bespreking</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Plenair — 15 minuten</em></p>
+<ol>
+<li>De erosiepoel is tegelijk <code>sosa:Platform</code> en <code>sosa:FeatureOfInterest</code>. Waarom als FeatureOfInterest? Waarom als Platform?</li>
+<li>Waarom is Waarnemer X een <code>sosa:Sensor</code> en geen <code>prov:Agent</code>?
+Wat win je daarmee ten opzichte van een generieke agentrol?</li>
+<li>Waarom <code>sosa:hasResult</code> met een <code>qudt:QuantityValue</code>-object in plaats van
+<code>sosa:hasSimpleResult &quot;245000&quot;^^xsd:decimal</code>?</li>
+<li>De <code>sosa:ObservationCollection</code> bevat nu één observatie (sedimentvolume). Stel dat
+de veldwaarnemer ook de troebelheid en de waterstand noteert. Wat moet je aanpassen
+in het model?</li>
+</ol>
+<hr>
+<p><em>Referentieoplossing: <code>erosiepoel.ttl</code> en <code>erosiepoel.mmd</code></em></p>
+</vl-typography>
+<vl-alert type="success" icon="check" title="Referentieoplossing" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De casus <a href="../casussen/erosiepoel.html">Erosiepoel</a> is de referentieoplossing, met het diagram en de Turtle. Kijk
+pas na stap 3.</p>
+</vl-typography>
+</vl-alert>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/oefenen/erosiepoel.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

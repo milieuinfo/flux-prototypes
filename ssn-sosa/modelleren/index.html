@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>III. Modelleren per vraag · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="III. Modelleren" href="index.html" active>
+        <vl-nav-link href="studieobject.html">Wat bestudeer ik?</vl-nav-link>
+        <vl-nav-link href="systemen.html">Wie of wat meet of handelt?</vl-nav-link>
+        <vl-nav-link href="resultaat.html">Wat is het resultaat?</vl-nav-link>
+        <vl-nav-link href="tijd.html">Wanneer?</vl-nav-link>
+        <vl-nav-link href="plaats.html">Waar?</vl-nav-link>
+        <vl-nav-link href="afgeleid.html">Hoe is het berekend?</vl-nav-link>
+        <vl-nav-link href="plan.html">Volgens welk plan?</vl-nav-link>
+        <vl-nav-link href="record.html">Waarneming of record?</vl-nav-link>
+        <vl-nav-link href="codelijsten.html">Codelijsten en registers</vl-nav-link>
+        <vl-nav-link href="iris.html">IRI's</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="III. Modelleren per vraag">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een modelleerder vertrekt niet van een vocabularium, maar van een dataset en een paar vragen. Dit
+hoofdstuk volgt die vragen. Elke pagina geeft het antwoord van de kernvocabularia, de keuzes die
+verdedigbaar zijn, en hoe je kiest.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-vragen" no-space-bottom>De vragen</vl-title>
+<vl-table aria-label="De vragen" zebra>
+<table>
+<thead>
+<tr>
+<th>Vraag</th>
+<th>Begrippen</th>
+<th>Pagina</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wat bestudeer ik?</strong> Waarover gaat de waarde?</td>
+<td>studieobject, monster, uiteindelijk studieobject, eigenschap</td>
+<td><a href="studieobject.html">Wat bestudeer ik?</a></td>
+</tr>
+<tr>
+<td><strong>Wie of wat meet of handelt?</strong></td>
+<td>sensor, actuator, bemonsteraar, platform, inzet</td>
+<td><a href="systemen.html">Wie of wat meet of handelt?</a></td>
+</tr>
+<tr>
+<td><strong>Wat is het resultaat?</strong></td>
+<td>grootheidswaarde, eenheid, eenvoudig resultaat, rapportagegrens</td>
+<td><a href="resultaat.html">Wat is het resultaat?</a></td>
+</tr>
+<tr>
+<td><strong>Wanneer?</strong></td>
+<td>fenomeentijd, resultaattijd, tijdstip, interval</td>
+<td><a href="tijd.html">Wanneer?</a></td>
+</tr>
+<tr>
+<td><strong>Waar?</strong></td>
+<td>geometrie, ruimtelijk monster, locatie</td>
+<td><a href="plaats.html">Waar?</a></td>
+</tr>
+<tr>
+<td><strong>Hoe is het berekend?</strong></td>
+<td>afgeleide waarneming, inputwaarde, gerelateerde waarneming</td>
+<td><a href="afgeleid.html">Hoe is het berekend?</a></td>
+</tr>
+<tr>
+<td><strong>Volgens welk plan?</strong></td>
+<td>procedure, plan, stap, variabele; plat of drielaags</td>
+<td><a href="plan.html">Volgens welk plan?</a></td>
+</tr>
+<tr>
+<td><strong>Publiceer ik de waarneming of een record erover?</strong></td>
+<td>waarneming, record, versie</td>
+<td><a href="record.html">Waarneming of record?</a></td>
+</tr>
+<tr>
+<td><strong>Welke waarden komen uit een lijst?</strong></td>
+<td>codelijst, register, SKOS</td>
+<td><a href="codelijsten.html">Codelijsten en registers</a></td>
+</tr>
+<tr>
+<td><strong>Hoe noem ik de dingen?</strong></td>
+<td>IRI, blanco knoop, skolem-IRI</td>
+<td><a href="iris.html">IRI's</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="het-skelet-van-elke-waarneming" no-space-bottom>Het skelet van elke waarneming</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Wat de vragen ook opleveren, het skelet blijft hetzelfde:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:waarneming a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:studieobject ;   # waarover        (verplicht)
+    sosa:observedProperty     ex:eigenschap ;     # wat             (verplicht)
+    sosa:hasResult            ex:resultaat ;      # de waarde       (verplicht: dit of hasSimpleResult)
+    sosa:madeBySensor         ex:sensor ;         # door wie        (sterk aanbevolen)
+    sosa:usedProcedure        ex:procedure ;      # volgens welke werkwijze (sterk aanbevolen)
+    sosa:phenomenonTime       ex:periode ;        # wanneer
+    sosa:resultTime           &quot;2026-04-28T09:00:05+02:00&quot;^^xsd:dateTime . # wanneer beschikbaar
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De eerste drie zijn verplicht (<a href="../regels/r02.html">R2</a>); sensor en procedure zijn sterk aanbevolen,
+want zonder kan niemand de waarde beoordelen. Een actuatie (<code>sosa:Actuation</code>) en een bemonstering
+(<code>sosa:Sampling</code>) hebben hetzelfde skelet, met <code>sosa:actsOnProperty</code> en <code>sosa:madeByActuator</code>,
+respectievelijk een monster als resultaat en <code>sosa:madeBySampler</code>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="collecties" no-space-bottom>Collecties</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Komen veel waarnemingen met dezelfde context (dezelfde sensor, hetzelfde studieobject, dezelfde
+eigenschap), zet die context dan op een <code>sosa:ObservationCollection</code>. SOSA 2023 bepaalt dat de
+leden de enkelvoudige waarden van de collectie erven:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:dagcollectie a sosa:ObservationCollection ;
+    sosa:hasFeatureOfInterest ex:meetpunt ;
+    sosa:observedProperty ex:verkeersintensiteit ;
+    sosa:madeBySensor ex:teller ;
+    sosa:usedProcedure ex:telprocedure ;
+    sosa:hasMember ex:uurtelling-00 , ex:uurtelling-01 , ex:uurtelling-02 .   # …
+
+ex:uurtelling-08 a sosa:Observation ;
+    sosa:phenomenonTime ex:interval-08 ;
+    sosa:hasResult ex:resultaat-08 .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een collectie loont van zodra er gedeelde context is, ook bij één waarneming die later kan
+aangroeien. Een afgeleide waarneming (een dagsom) hoort <strong>niet</strong> in de collectie van haar bronnen
+(<a href="afgeleid.html">Hoe is het berekend?</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="plat-of-drielaags" no-space-bottom>Plat of drielaags</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De meeste datasets passen in het <strong>platte model</strong>: infrastructuur, procedure en waarneming. Het
+<strong>drielaagse model</strong> (planning, inzet, uitvoering) is er voor processen in meerdere stappen, voor
+een werkwijze die op meerdere plaatsen draait, of wanneer traceerbaarheid naar een plan vereist
+is (<a href="plan.html">Volgens welk plan?</a>).</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/modelleren/index.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

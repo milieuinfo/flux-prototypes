@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wat is het resultaat? · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="III. Modelleren" href="index.html">
+        <vl-nav-link href="studieobject.html">Wat bestudeer ik?</vl-nav-link>
+        <vl-nav-link href="systemen.html">Wie of wat meet of handelt?</vl-nav-link>
+        <vl-nav-link href="resultaat.html" active>Wat is het resultaat?</vl-nav-link>
+        <vl-nav-link href="tijd.html">Wanneer?</vl-nav-link>
+        <vl-nav-link href="plaats.html">Waar?</vl-nav-link>
+        <vl-nav-link href="afgeleid.html">Hoe is het berekend?</vl-nav-link>
+        <vl-nav-link href="plan.html">Volgens welk plan?</vl-nav-link>
+        <vl-nav-link href="record.html">Waarneming of record?</vl-nav-link>
+        <vl-nav-link href="codelijsten.html">Codelijsten en registers</vl-nav-link>
+        <vl-nav-link href="iris.html">IRI's</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Wat is het resultaat?">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het resultaat is wat de waarneming opleverde: een getal met een eenheid, een code, een tekst, een
+monster. Het hoofdstuk <a href="../samenhang/sosa-qudt.html">SOSA en QUDT</a> legt uit waarom het patroon is wat
+het is; deze pagina helpt kiezen.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="kiezen" no-space-bottom>Kiezen</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Kiezen">
+<pre class="mermaid">flowchart TD
+    q1{&quot;Is het een grootheid&lt;br/&gt;met een eenheid?&quot;}
+    q2{&quot;Kan het inputwaarde worden,&lt;br/&gt;of horen er onzekerheid,&lt;br/&gt;herkomst of grenzen bij?&quot;}
+    q3{&quot;Is het een waarde&lt;br/&gt;onder de rapportagegrens?&quot;}
+    q4{&quot;Is het een begrip&lt;br/&gt;uit een lijst?&quot;}
+    a1[&quot;sosa:hasResult →&lt;br/&gt;qudt:QuantityValue&lt;br/&gt;numericValue + hasUnit&quot;]
+    a2[&quot;sosa:hasResult →&lt;br/&gt;qudt:QuantityValue&lt;br/&gt;lowerBound + upperBound + hasUnit&quot;]
+    a3[&quot;sosa:hasResult →&lt;br/&gt;skos:Concept&quot;]
+    a4[&quot;sosa:hasSimpleResult&lt;br/&gt;literal&quot;]
+    a5[&quot;sosa:hasResult →&lt;br/&gt;eigen resource&quot;]
+    q1 --&gt;|ja| q3
+    q3 --&gt;|ja| a2
+    q3 --&gt;|nee| a1
+    q1 --&gt;|nee| q4
+    q4 --&gt;|ja| a3
+    q4 --&gt;|nee| q2
+    q2 --&gt;|ja| a5
+    q2 --&gt;|nee| a4
+
+    style a1 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style a2 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style a3 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style a4 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style a5 fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-grootheid" no-space-bottom>Een grootheid</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:waarneming sosa:hasResult ex:resultaat-1 .
+ex:resultaat-1 a qudt:QuantityValue ;
+    qudt:numericValue 214 ;
+    qudt:hasUnit unit:NUM .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het getal in <code>qudt:numericValue</code>, de eenheid in <code>qudt:hasUnit</code>, uit QUDT of uit een register
+(<a href="../regels/r03.html">R3</a>, <a href="../samenhang/register-qudt.html">Register en QUDT</a>). Een blanco knoop
+volstaat in een klein voorbeeld; een IRI wanneer het resultaat inputwaarde wordt of van buitenaf
+aanspreekbaar moet zijn.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="onder-de-rapportagegrens" no-space-bottom>Onder de rapportagegrens</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een labo rapporteert &quot;&lt; 0,0125 µg/L&quot;: de stof is niet aangetoond boven die grens. Dat is geen
+meting van 0,0125, en ook geen nul. Het resultaat krijgt <strong>geen</strong> <code>qudt:numericValue</code>, maar het
+interval:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:resultaat-2 a qudt:QuantityValue ;
+    qudt:lowerBound 0.0 ;
+    qudt:upperBound 0.0125 ;
+    qudt:hasUnit unit:MicroGM-PER-L .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het teken volgt uit wat er staat: <code>numericValue</code> voor een gemeten waarde, enkel grenzen voor
+&quot;kleiner dan&quot;. Een aparte codelijst voor het teken is niet nodig. Het patroon staat in
+<a href="../patronen/rapportagegrens.html">Rapportagegrens</a>. Het is geen randgeval: in de
+oppervlaktewaterdata van de casus <a href="../casussen/waterkwaliteit.html">waterkwaliteit</a> liggen 834 van
+de 999 resultaten onder de grens.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-begrip-uit-een-lijst" no-space-bottom>Een begrip uit een lijst</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een kwalitatieve uitkomst (een geschiktheidsklasse, een status &quot;overstort in werking&quot;, een
+score &quot;goed&quot;) is een <code>skos:Concept</code> uit een codelijst:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:waarneming-score sosa:hasResult score:kansrijk .
+score:kansrijk a skos:Concept ;
+    skos:prefLabel &quot;kansrijk&quot;@nl ;
+    skos:inScheme score:kansrijkheid .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-literal" no-space-bottom>Een literal</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>sosa:hasSimpleResult</code> geeft het resultaat als literal, zonder eenheid of verdere beschrijving.
+Het volstaat voor een tekst, een booleaanse waarde, een identificatie. Het kan <strong>geen
+inputwaarde</strong> zijn van een afgeleide waarneming (een literal is geen entiteit), en een eenheid kan
+er niet bij. In twijfel: een resource.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wat-het-resultaat-niet-is" no-space-bottom>Wat het resultaat niet is</vl-title>
+<vl-alert type="warning" icon="warning" title="Een andere waarneming" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>sosa:hasResult</code> is een subproperty van <code>prov:generated</code>, met als bereik <code>prov:Entity</code>. Een
+waarneming als resultaat wordt zo een entiteit, terwijl ze een activiteit is
+(<a href="../regels/r16.html">R16</a>). Wat je wil zeggen, is meestal dat een waarneming <em>afgeleid</em> is van
+een andere (<a href="afgeleid.html">Hoe is het berekend?</a>).</p>
+</vl-typography>
+</vl-alert>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Niet <code>sosa:Result</code></strong>: verouderd in SSN/SOSA 2023.</li>
+<li><strong>Niet <code>qudt:value</code></strong>: bestaat, maar het is <code>qudt:numericValue</code>.</li>
+<li><strong>Niet <code>qudt:unit</code></strong>: bestaat niet; het is <code>qudt:hasUnit</code>.</li>
+<li><strong>Bij een bemonstering</strong> is het resultaat een monster (<code>sosa:Sample</code>), geen grootheid.</li>
+<li><strong>Bij een actuatie</strong> is het resultaat de toestand na de actuatie (bv. raamstand 100 %), of, bij
+een passieve bron, de emissie die ze veroorzaakte (<a href="../patronen/emissie.html">Emissie als studieobject</a>).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-stijl-per-voorbeeld" no-space-bottom>Eén stijl per voorbeeld</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Gebruik binnen één dataset één vorm voor vergelijkbare resultaten: alle numerieke resultaten als
+<code>qudt:QuantityValue</code>, niet de ene keer een literal en de andere keer een resource. Een query moet
+niet twee vormen naast elkaar verwachten.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/modelleren/resultaat.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

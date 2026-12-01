@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="./assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="./assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-sub slot="nav-main" label="Start" href="index.html" active>
+        <vl-nav-link href="start/leeswijzer.html">Leeswijzer</vl-nav-link>
+        <vl-nav-link href="start/over.html">Over dit werk</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="SSN/SOSA in Vlaanderen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Een referentiewerk over hoe je data uitdrukt met SOSA, PROV-O, P-PLAN, QUDT, GeoSPARQL en
+OWL-Time, als eerste reflex.</strong></p>
+<p>Wie in Vlaanderen meetgegevens, berekeningen, procesdata of kaartlagen als linked data publiceert,
+stelt telkens dezelfde vragen. Waarover gaat deze waarde? Wie of wat heeft ze bepaald, volgens
+welke werkwijze? In welke eenheid, waar en wanneer? Waar komt ze vandaan? Voor elk van die vragen
+bestaat een open, internationale standaard, en die standaarden zijn op elkaar afgestemd. Dit werk
+legt uit hoe ze samen één model vormen, welke regels daaruit volgen, en hoe je stap voor stap tot
+een goed model komt.</p>
+</vl-typography>
+<div class="vl-grid">
+    <vl-doormat href="inleiding/index.html" full-height class="vl-column vl-column--6 vl-column--s-12 vl-column--align-self-stretch">
+        <span slot="title">I. Waarom</span>
+        <span slot="text">Waarom deze vocabularia de eerste reflex zijn, en hoe ze zich verhouden tot OSLO.</span>
+    </vl-doormat>
+    <vl-doormat href="samenhang/index.html" full-height class="vl-column vl-column--6 vl-column--s-12 vl-column--align-self-stretch">
+        <span slot="title">II. Samenhang</span>
+        <span slot="text">Hoe de vocabularia op elkaar aansluiten: de alignments, axioma per axioma, met wat eruit volgt.</span>
+    </vl-doormat>
+    <vl-doormat href="modelleren/index.html" full-height class="vl-column vl-column--6 vl-column--s-12 vl-column--align-self-stretch">
+        <span slot="title">III. Modelleren</span>
+        <span slot="text">Vanuit de vragen van de modelleerder: wat bestudeer ik, wat is het resultaat, wanneer en waar?</span>
+    </vl-doormat>
+    <vl-doormat href="regels/index.html" full-height class="vl-column vl-column--6 vl-column--s-12 vl-column--align-self-stretch">
+        <span slot="title">IV. Regels</span>
+        <span slot="text">Achtien regels, elk met het waarom, een goed en een fout voorbeeld.</span>
+    </vl-doormat>
+    <vl-doormat href="patronen/index.html" full-height class="vl-column vl-column--6 vl-column--s-12 vl-column--align-self-stretch">
+        <span slot="title">V. Patronen</span>
+        <span slot="text">Oplossingen die in meer dan één domein terugkomen, met wanneer je ze kiest en wanneer niet.</span>
+    </vl-doormat>
+    <vl-doormat href="werkwijze/index.html" full-height class="vl-column vl-column--6 vl-column--s-12 vl-column--align-self-stretch">
+        <span slot="title">VI. Werkwijze</span>
+        <span slot="text">Van vraag tot gedragen model in acht stappen, met trajecten voor herzieningen en alternatieven.</span>
+    </vl-doormat>
+    <vl-doormat href="casussen/index.html" full-height class="vl-column vl-column--6 vl-column--s-12 vl-column--align-self-stretch">
+        <span slot="title">VII. Casussen</span>
+        <span slot="text">Veertien uitgewerkte voorbeelden uit Vlaamse domeinen, van eenvoudig naar complex.</span>
+    </vl-doormat>
+    <vl-doormat href="oefenen/index.html" full-height class="vl-column vl-column--6 vl-column--s-12 vl-column--align-self-stretch">
+        <span slot="title">VIII. Oefenen</span>
+        <span slot="text">Workshopopdrachten met een referentieoplossing.</span>
+    </vl-doormat>
+</div>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="in-een-oogopslag" no-space-bottom>In één oogopslag</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: In één oogopslag">
+<pre class="mermaid">flowchart LR
+    subgraph PROC[&quot;PROCEDURE&quot;]
+        proc[&quot;werkwijze&lt;br/&gt;sosa:Procedure&lt;br/&gt;(⊂ prov:Plan)&quot;]
+        prop[&quot;eigenschap&lt;br/&gt;sosa:Property&quot;]
+    end
+    subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+        sensor[&quot;sensor&lt;br/&gt;sosa:Sensor&lt;br/&gt;(⊂ prov:Agent)&quot;]
+        platform[&quot;platform&lt;br/&gt;sosa:Platform&quot;]
+    end
+    subgraph WAAR[&quot;WAARNEMING&quot;]
+        obs[&quot;waarneming&lt;br/&gt;sosa:Observation&lt;br/&gt;(⊂ prov:Activity)&quot;]
+        res[&quot;resultaat&lt;br/&gt;qudt:QuantityValue&lt;br/&gt;(⊂ prov:Entity)&quot;]
+        tijd[&quot;fenomeentijd&lt;br/&gt;time:Interval&quot;]
+    end
+    foi[&quot;studieobject&lt;br/&gt;sosa:FeatureOfInterest&lt;br/&gt;(⊂ prov:Entity)&quot;]
+    geom[&quot;geometrie&lt;br/&gt;geo:Geometry&quot;]
+    unit[&quot;eenheid&lt;br/&gt;qudt:Unit&quot;]
+
+    platform --&gt;|sosa:hosts| sensor
+    sensor --&gt;|sosa:implements| proc
+    obs --&gt;|sosa:madeBySensor| sensor
+    obs --&gt;|sosa:usedProcedure| proc
+    obs --&gt;|sosa:observedProperty| prop
+    obs --&gt;|&quot;sosa:hasFeatureOfInterest&lt;br/&gt;(⊂ prov:used)&quot;| foi
+    obs --&gt;|&quot;sosa:hasResult&lt;br/&gt;(⊂ prov:generated)&quot;| res
+    obs --&gt;|sosa:phenomenonTime| tijd
+    res --&gt;|qudt:hasUnit| unit
+    foi --&gt;|geo:hasGeometry| geom
+
+    style PROC fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style WAAR fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style proc fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style prop fill:#fe7130,stroke:#2E5C8A,color:#000
+    style sensor fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style platform fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style obs fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style res fill:#f8b622,stroke:#2E5C8A,color:#000
+    style tijd fill:#f8b622,stroke:#2E5C8A,color:#000
+    style foi fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style geom fill:#f8b622,stroke:#2E5C8A,color:#000
+    style unit fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Eén waarneming verbindt zes vocabularia. SOSA geeft de structuur; PROV-O zegt dat de waarneming
+een activiteit is die het studieobject <em>gebruikt</em> en het resultaat <em>genereert</em>; QUDT drukt het
+resultaat uit als getal met eenheid; OWL-Time geeft de periode, GeoSPARQL de plaats. Voor een
+proces in meerdere stappen komt P-PLAN erbij. De haakjes tonen de alignments: zonder die
+verbanden zijn het zes losse vocabularia, met die verbanden één model. Hoofdstuk
+<a href="samenhang/index.html">II. Samenhang</a> werkt ze uit.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="voor-wie" no-space-bottom>Voor wie</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Modelleerders en ontologen</strong> die een domein voor het eerst in linked data uitdrukken, of een
+bestaande mapping willen toetsen.</li>
+<li><strong>Data-architecten</strong> die moeten beslissen welke vocabularia een organisatie hergebruikt en hoe
+een toepassingsprofiel daarop aansluit.</li>
+<li><strong>Deelnemers aan een OSLO-traject</strong> die de achtergrond zoeken bij een voorstel.</li>
+<li><strong>Geïnteresseerden</strong> die willen begrijpen waarom een waarneming een activiteit is en een
+meetwaarde een entiteit.</li>
+</ul>
+<p>De <a href="start/leeswijzer.html">leeswijzer</a> stelt per lezer een route voor.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wat-dit-werk-niet-is" no-space-bottom>Wat dit werk niet is</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het is niet de OSLO-standaard zelf: die wordt in een OSLO-traject vastgelegd en verschijnt in het
+<a href="https://data.vlaanderen.be/standaarden">Standaardenregister</a>. Het is evenmin een handleiding van
+software. Hulpmiddelen komen aan bod waar ze helpen (in kaders <em>Hulpmiddel</em> en in de
+<a href="bijlagen/hulpmiddelen.html">bijlage</a>), maar het werk is geschreven voor mensen die modelleren, met
+pen en papier als het moet.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/index.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

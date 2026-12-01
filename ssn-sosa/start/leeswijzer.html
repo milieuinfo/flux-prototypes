@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leeswijzer · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-sub slot="nav-main" label="Start" href="../index.html">
+        <vl-nav-link href="leeswijzer.html" active>Leeswijzer</vl-nav-link>
+        <vl-nav-link href="over.html">Over dit werk</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Leeswijzer">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het werk is opgebouwd als leerpad: van het waarom (I), over de samenhang van de vocabularia (II)
+en het modelleren per vraag (III), naar regels (IV), patronen (V), werkwijze (VI), casussen (VII)
+en oefeningen (VIII). Je hoeft het niet van voor naar achter te lezen.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="routes" no-space-bottom>Routes</vl-title>
+<vl-table aria-label="Routes" zebra>
+<table>
+<thead>
+<tr>
+<th>Je bent …</th>
+<th>Lees eerst</th>
+<th>Dan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>nieuw in linked data voor waarnemingen</strong></td>
+<td><a href="../inleiding/index.html">I. Waarom</a>, <a href="../inleiding/kernvocabularia.html">De kernvocabularia</a></td>
+<td><a href="../casussen/erosiepoel.html">Casus erosiepoel</a>, <a href="../modelleren/index.html">III. Modelleren</a>, <a href="../oefenen/erosiepoel.html">Oefening erosiepoel</a></td>
+</tr>
+<tr>
+<td><strong>modelleerder met een concrete dataset</strong></td>
+<td><a href="../modelleren/index.html">III. Modelleren</a>, <a href="../werkwijze/index.html">Werkwijze</a></td>
+<td>de <a href="../patronen/index.html">patronen</a>, de casus die het dichtst bij je domein ligt (<a href="../casussen/index.html">overzicht</a>)</td>
+</tr>
+<tr>
+<td><strong>ontoloog</strong></td>
+<td><a href="../samenhang/index.html">II. Samenhang</a>, <a href="../samenhang/alignment-vinden.html">Een alignment vinden en beoordelen</a></td>
+<td><a href="../regels/r15.html">R15</a>, <a href="../regels/r16.html">R16</a>, <a href="../regels/r17.html">R17</a>, <a href="../werkwijze/ontologie.html">Ontologie en toepassingsprofiel</a></td>
+</tr>
+<tr>
+<td><strong>data-architect</strong></td>
+<td><a href="../inleiding/oslo.html">Plaats binnen OSLO</a>, <a href="../regels/r17.html">R17</a></td>
+<td><a href="../modelleren/record.html">Waarneming of record?</a>, <a href="../modelleren/iris.html">IRI's</a>, <a href="../modelleren/codelijsten.html">Codelijsten en registers</a></td>
+</tr>
+<tr>
+<td><strong>lid van een OSLO-werkgroep</strong></td>
+<td><a href="../werkwijze/beslisdocument.html">Het beslisdocument</a></td>
+<td>de casussen <a href="../casussen/waterkwaliteit.html">waterkwaliteit</a>, <a href="../casussen/overstort.html">overstort</a> en <a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a></td>
+</tr>
+<tr>
+<td><strong>lesgever</strong></td>
+<td><a href="../oefenen/index.html">VIII. Oefenen</a></td>
+<td>de casussen die bij de oefeningen horen</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="conventies-in-de-tekst" no-space-bottom>Conventies in de tekst</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Termen.</strong> Een klasse of eigenschap staat in code met haar gebruikelijke prefix:
+<code>sosa:Observation</code>, <code>prov:used</code>. De Nederlandse benaming volgt de labels van de
+Nederlandse vertaling in dit project (<em>waarneming</em>, <em>studieobject</em>, <em>monster</em>); de
+<a href="../bijlagen/woordenlijst.html">woordenlijst</a> zet ze naast de Engelse. Waar het Engelse woord in
+Vlaanderen gangbaar is (<em>feature of interest</em>, <em>sensor</em>), staat het er soms naast.</p>
+<p><strong>Regels en patronen</strong> hebben vaste nummers en namen (R1–R18), dezelfde als in de
+<a href="https://github.com/milieuinfo/oslo-ld-kit/tree/main/guide">modelleergids</a> waar ze normatief
+beschreven staan. Elke regelpagina bevat die normatieve tekst (Engels) in een uitklapbaar kader.</p>
+<p><strong>Kaders.</strong></p>
+</vl-typography>
+<vl-alert type="info" icon="info-circle" title="Regel" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een regel uit de gids, kort samengevat.</p>
+</vl-typography>
+</vl-alert>
+<vl-alert type="warning" icon="warning" title="Valkuil" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een fout die in de praktijk terugkomt, meestal uit een herziene mapping.</p>
+</vl-typography>
+</vl-alert>
+<vl-alert type="info" icon="info-circle" title="Hulpmiddel" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Waar een hulpmiddel het werk verlicht. Nooit een voorwaarde: elke stap kan ook zonder.</p>
+</vl-typography>
+</vl-alert>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Diagrammen</strong> volgen één kleurconventie (<a href="../werkwijze/diagrammen.html">Diagrammen</a>):</p>
+</vl-typography>
+<vl-table aria-label="Conventies in de tekst" zebra>
+<table>
+<thead>
+<tr>
+<th>Kleur</th>
+<th>Wat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="swatch" style="background:#60c4e4"></span> blauw</td>
+<td>infrastructuur en studieobject: platform, systeem, sensor</td>
+</tr>
+<tr>
+<td><span class="swatch" style="background:#e54b89"></span> roze</td>
+<td>uitvoering: waarneming, actuatie, bemonstering, activiteit</td>
+</tr>
+<tr>
+<td><span class="swatch" style="background:#f8b622"></span> oranje</td>
+<td>waarden en tijdstippen: resultaat, entiteit, <code>time:Instant</code></td>
+</tr>
+<tr>
+<td><span class="swatch" style="background:#c6a0f5"></span> lila</td>
+<td>procedure</td>
+</tr>
+<tr>
+<td><span class="swatch" style="background:#7f59ae"></span> paars</td>
+<td>plan en stap (P-PLAN)</td>
+</tr>
+<tr>
+<td><span class="swatch" style="background:#fe7130"></span> oranjerood</td>
+<td>eigenschap of variabele</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Turtle.</strong> Fragmenten laten de <code>@prefix</code>-regels weg; de <a href="../bijlagen/prefixen.html">prefixtabel</a>
+geeft ze. <code>ex:</code> staat voor een illustratieve namespace onder <code>https://example.org/</code>.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/start/leeswijzer.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

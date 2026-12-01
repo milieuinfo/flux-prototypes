@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monster en uiteindelijk studieobject · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="V. Patronen" href="index.html">
+        <vl-nav-link href="emissie.html">Emissie als studieobject</vl-nav-link>
+        <vl-nav-link href="stimulus.html">Stimulus</vl-nav-link>
+        <vl-nav-link href="emissie-immissie.html">Emissie en immissie</vl-nav-link>
+        <vl-nav-link href="monster.html" active>Monster en uiteindelijk studieobject</vl-nav-link>
+        <vl-nav-link href="ruimtelijk-monster.html">Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="afgeleide-waarneming.html">Afgeleide waarneming</vl-nav-link>
+        <vl-nav-link href="rapportagegrens.html">Rapportagegrens</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Monster en uiteindelijk studieobject">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Het geanalyseerde monster is het studieobject van de analyse; het bemonsterde ding is het
+uiteindelijke studieobject.</strong> Het monster ontstaat in een bemonstering, met het monster als
+resultaat.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="het-patroon" no-space-bottom>Het patroon</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Het patroon">
+<pre class="mermaid">flowchart LR
+    samp[&quot;staalname&lt;br/&gt;sosa:Sampling&quot;]
+    staal[&quot;staal&lt;br/&gt;sosa:MaterialSample&quot;]
+    loz[&quot;lozing&lt;br/&gt;sosa:FeatureOfInterest&quot;]
+    obs[&quot;analyse P-totaal&lt;br/&gt;sosa:Observation&quot;]
+    samp --&gt;|sosa:hasFeatureOfInterest| loz
+    samp --&gt;|sosa:hasResult| staal
+    staal --&gt;|sosa:isSampleOf| loz
+    obs --&gt;|sosa:hasFeatureOfInterest| staal
+    obs --&gt;|sosa:hasUltimateFeatureOfInterest| loz
+
+    style samp fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style obs fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style staal fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style loz fill:#60c4e4,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:staalname-1 a sosa:Sampling ;
+    sosa:hasFeatureOfInterest ex:lozing-2400006 ;
+    sosa:madeBySampler ex:meetput-2400006 ;
+    sosa:hasResult ex:staal-1 .
+
+ex:staal-1 a sosa:MaterialSample , sosa:FeatureOfInterest ;
+    sosa:isSampleOf ex:lozing-2400006 .
+
+ex:analyse-ptot a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:staal-1 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2400006 .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-het-samenhangt-met-de-kernvocabularia" no-space-bottom>Waarom het samenhangt met de kernvocabularia</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><code>sosa:isSampleOf ⊂ prov:wasDerivedFrom</code>: het monster is afgeleid van wat het vertegenwoordigt;
+de monsterketen is herkomst.</li>
+<li>Het resultaat van een bemonstering is een monster; via <code>sosa:hasResult ⊂ prov:generated</code> is het
+een entiteit, gegenereerd door de staalname.</li>
+<li>Het uiteindelijke studieobject maakt de meest gestelde vraag (<em>alles over deze lozing</em>) kort,
+ook als er veel stalen zijn.</li>
+</ul>
+<p>Ketens mogen langer zijn: luchtbel → ijskern → aardkorst (<a href="../regels/r08.html">R8</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="gebruikt-in" no-space-bottom>Gebruikt in</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/waterkwaliteit.html">Waterkwaliteit</a>: staal → lozing, met staalname en meetput.</li>
+<li><a href="../casussen/paleo.html">Paleoklimaat</a>: luchtbel → ijskern → aardkorst, met twee bemonsteringen.</li>
+</ul>
+</vl-typography>
+<vl-accordion-next toggle-text="Normatieve tekst (modelleergids, Engels)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Sample with ultimate feature of interest</em> — uit <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/patterns.md"><code>guide/patterns.md</code></a></p>
+<p>The analysed sample is the feature of interest of the analysis; the sampled object (a discharge, a
+river, an ice core) is reachable with <code>sosa:isSampleOf</code> and stated as
+<code>sosa:hasUltimateFeatureOfInterest</code> for short query paths (R8). The sampling is a <code>sosa:Sampling</code>
+with the sample as its result.</p>
+</vl-typography>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/patronen/monster.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

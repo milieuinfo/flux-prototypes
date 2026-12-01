@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Omgevingsvergunning · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html" active>Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Omgevingsvergunning">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>De gewone vergunningsprocedure als plan met procedurestappen, gekoppeld aan de dienst en het
+product uit de producten- en dienstencatalogus, met een fictief dossier dat haar uitvoert.</em></p>
+</vl-typography>
+<vl-table aria-label="Omgevingsvergunning" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>omgevingsvergunning; procedures en publieke dienstverlening</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>drielaags, zonder deploymentlaag</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>Omgevingsvergunningsdecreet (art. 18-36), <a href="https://data.vlaanderen.be/doc/applicatieprofiel/omgevingsvergunning/">AP Omgevingsvergunning</a>, PDC van het Departement Omgeving (CPSV-AP)</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/omgevingsvergunning/README.md">README met verbeterpunten</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/omgevingsvergunning/bespreking.md">bespreking</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/omgevingsvergunning/stand-van-de-zaak.rq">stand van een zaak (SPARQL)</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus" no-space-bottom>Waarom deze casus</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Zijn procedurestappen een codelijst? Deze casus zegt nee. Een stap heeft een volgorde, een
+termijn, een rechtsgrond, substappen en in- en uitvoer: regels van zichzelf, dus een resource en
+geen concept (<a href="../regels/r18.html">R18</a>). De casus brengt drie modellen samen op één IRI per begrip.
+Het AP Omgevingsvergunning levert de begrippen van het domein, P-PLAN de structuur van het plan, en
+SOSA zegt wat een stap met de werkelijkheid doet. Ze toont ook dat een toestand als &quot;in
+voorbereiding&quot; geen procedurestap is: die volgt uit de stappen die al uitgevoerd zijn.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Procedure = plan.</strong> <code>plan:gewone-procedure</code> is <code>ov:Procedure</code>, <code>p-plan:Plan</code>,
+<code>sosa:Procedure</code> en <code>cpsv:Rule</code>. De dienst volgt haar (<code>cpsv:follows</code>).</li>
+<li><strong>Procedurestap = stap,</strong> met volgorde (<code>p-plan:isPrecededBy</code>), termijn (<code>ov:termijn</code>, een
+<code>time:Duration</code>) en rechtsgrond per artikel (<code>dct:source</code>).</li>
+<li><strong>Substappen</strong> als <code>p-plan:MultiStep</code> met een deelplan: het ontvankelijkheids- en
+volledigheidsonderzoek. In het dossier is de uitvoering ervan één activiteit die het deelplan
+volgt, met de handelingen van de substappen als delen.</li>
+<li><strong>Een advies is een waarneming</strong> van de verenigbaarheid van het project, het GOVC-advies een
+afgeleide (<a href="../regels/r13.html">R13</a>). <strong>De beslissing is een actuatie</strong> op de vergunde toestand,
+met een <code>ov:VergundeToestand</code> als resultaat en het besluit als apart document
+(<a href="../regels/r16.html">R16</a>).</li>
+<li><strong>Eén ambt, twee rollen.</strong> De omgevingsambtenaar onderzoekt én beslist: een <code>sosa:System</code> met een
+sensor en een actuator als deelsystemen (<a href="../regels/r01.html">R1</a>).</li>
+<li><strong>Het product is een variabele</strong> van de procedure: het besluit
+<code>p-plan:correspondsToVariable output:P-0098</code>.</li>
+<li><strong>Geen deploymentlaag:</strong> de regelgeving wijst de actoren aan; de zaak draagt het plan
+(<code>prov:hadPlan</code>).</li>
+<li><strong>De zaak komt overeen met haar blauwdruk:</strong> de zaak met het plan (<code>prov:hadPlan</code>), elke
+zaakhandeling met een stap (<code>p-plan:correspondsToStep</code>), elk document met een variabele
+(<code>p-plan:correspondsToVariable</code>).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="p-plan-en-de-pdc" no-space-bottom>P-PLAN en de PDC</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De PDC (CPSV-AP) en P-PLAN beschrijven allebei typeniveau: wat bij elke aanvraag gebeurt. Het
+dossier is één uitvoering daarvan. Zes links verbinden de drie lagen:</p>
+</vl-typography>
+<vl-table aria-label="P-PLAN en de PDC" zebra>
+<table>
+<thead>
+<tr>
+<th>Van</th>
+<th>Eigenschap</th>
+<th>Naar</th>
+<th>Niveau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>publicservice:D3-0098</code></td>
+<td><code>cpsv:produces</code></td>
+<td><code>output:P-0098</code></td>
+<td>dienst (overgenomen uit de PDC)</td>
+</tr>
+<tr>
+<td><code>publicservice:D3-0098</code></td>
+<td><code>cpsv:follows</code></td>
+<td><code>plan:gewone-procedure</code></td>
+<td>dienst (voorstel voor de PDC)</td>
+</tr>
+<tr>
+<td><code>publicservice:D3-0098</code></td>
+<td><code>cv:hasLegalResource</code></td>
+<td><code>wet:ovd</code></td>
+<td>dienst (voorstel voor de PDC)</td>
+</tr>
+<tr>
+<td><code>step:beslissing</code></td>
+<td><code>sosa:hasOutput</code></td>
+<td><code>output:P-0098</code></td>
+<td>plan</td>
+</tr>
+<tr>
+<td><code>output:P-0098</code></td>
+<td><code>p-plan:isOutputVarOf</code> / <code>p-plan:isInputVarOf</code></td>
+<td><code>step:beslissing</code> / <code>step:bekendmaking</code>, <code>step:beroep-rvvb</code></td>
+<td>plan</td>
+</tr>
+<tr>
+<td><code>ent:besluit-1</code></td>
+<td><code>p-plan:correspondsToVariable</code></td>
+<td><code>output:P-0098</code></td>
+<td>dossier</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Er zijn twee bruggen. De eerste is het product: <code>output:P-0098</code> is zowel <code>cv:Output</code> van de dienst
+als <code>p-plan:Variable</code> van de beslissing. Dat kan omdat beide op typeniveau staan: de variabele
+is een plaatshouder die elk besluit invult. De tweede is <code>cpsv:follows</code>: de dienst volgt de
+procedure, en de regel is dezelfde IRI als het plan. Een dossier bereikt de dienst zo langs twee
+wegen. Langs het product loopt de weg van het besluit (<code>correspondsToVariable</code>, dan
+<code>cpsv:produces</code>). Langs de procedure loopt hij van de zaak (<code>ov:procedure</code>, dan <code>cpsv:follows</code>).
+Geen van beide vocabularia legt op dat het product van de dienst ook de uitvoer van een stap uit
+haar plan is. Een SPARQL-controle in de bespreking doet dat wel. De invoerkant is niet gekoppeld:
+de PDC beschrijft het aanvraagdossier niet als <code>cv:hasInput</code> van de dienst.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wat-het-ap-omgevingsvergunning-mist" no-space-bottom>Wat het AP Omgevingsvergunning mist</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De casus laadt het AP-vocabularium en CPSV-AP 3.2.0 (<a href="../regels/r17.html">R17</a>). Daarbij kwamen zes
+verbeterpunten voor het AP naar boven. De belangrijkste: de rechtsgrond kan niet per stap, volgorde
+en substappen ontbreken, en <code>ov:Vergunning</code> is tegelijk handeling en werk. De volledige lijst staat
+in de README.</p>
+<p>Voor het AP en de PDC samen: een zaak verwijst niet naar de dienst die ze levert. De enige
+rechtstreekse link van een dossier naar de PDC is die van het besluit naar het product
+(<code>p-plan:correspondsToVariable output:P-0098</code>). De zaak bereikt de dienst enkel via de procedure
+die de dienst volgt, en dat breekt zodra meerdere diensten dezelfde procedure volgen. CPSV-AP en
+het AP hebben geen eigenschap van een zaak naar een dienst; de casus stelt er een voor.</p>
+<p>Volgorde en substappen lost de casus op met een alignering, als voorstel voor het AP:
+<code>ov:Procedure ⊂ p-plan:Plan</code>, <code>ov:Procedurestap ⊂ p-plan:Step</code>, <code>ov:Zaakhandeling ⊂ prov:Activity</code>,
+<code>ov:VergundeToestand ⊂ prov:Entity</code> en <code>ov:procedurestap ⊑ p-plan:correspondsToStep</code>
+(<code>src/main/resources/be/vlaanderen/data/ns/omgevingsvergunning/alignments/ov-pplan-prov.ttl</code>).
+Juridisch Werk en Rechtshandeling blijven bewust buiten de alignering: zolang <code>ov:Vergunning</code> zowel
+handeling als werk is, zou een koppeling met PROV haar inconsistent maken.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="zaak-en-blauwdruk-wat-het-ap-dossier-mist" no-space-bottom>Zaak en blauwdruk: wat het AP Dossier mist</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het AP Omgevingsvergunning steunt op het <a href="https://data.vlaanderen.be/doc/applicatieprofiel/dossier/">AP Dossier</a>
+(<code>ov:dossier</code> heeft als bereik <code>dossier:Dossier</code>). Daar is een Zaak een <em>Eenheid van werk</em>
+(<code>dbo:UnitOfWork</code>), die volgens de definitie &quot;verschilt van Activiteit&quot;. Activiteiten &quot;vinden
+plaats tijdens&quot; een zaak, en de procedure van een zaak is een string. Zo kan een zaak niet
+overeenkomen met de blauwdruk die ze uitvoert. Het enige middel in de kern om een uitvoering als
+geheel aan een plan te binden, <code>prov:hadPlan</code>, vraagt een activiteit. Een string heeft geen
+stappen om mee te vergelijken.</p>
+<p>Ook &quot;Procedurestap&quot; betekent in beide AP's iets anders:</p>
+</vl-typography>
+<vl-table aria-label="Zaak en blauwdruk: wat het AP Dossier mist" zebra>
+<table>
+<thead>
+<tr>
+<th>AP Omgevingsvergunning</th>
+<th>AP Dossier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;een voorgeschreven handeling binnen een Procedure&quot;: de blauwdruk</td>
+<td>&quot;het geheel aan werk gedaan binnen een […] onderdeel van een procedure&quot;, met datums: de uitvoering, zonder link naar de voorgeschreven stap</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het voorstel legt de blauwdruk in de kern en het domein eronder:</p>
+</vl-typography>
+<vl-table aria-label="Zaak en blauwdruk: wat het AP Dossier mist" zebra>
+<table>
+<thead>
+<tr>
+<th>Laag</th>
+<th>Blauwdruk</th>
+<th>Uitvoering → blauwdruk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kern</td>
+<td><code>p-plan:Plan</code>, <code>p-plan:Step</code> (ook <code>sosa:Procedure</code>, <code>prov:Plan</code>)</td>
+<td>zaak <code>prov:hadPlan</code>, handeling <code>p-plan:correspondsToStep</code></td>
+</tr>
+<tr>
+<td>AP Dossier</td>
+<td>bereik <code>p-plan:Plan</code> en <code>p-plan:Step</code></td>
+<td>Zaak → plan, Activiteit <code>p-plan:correspondsToStep</code></td>
+</tr>
+<tr>
+<td>AP Omgevingsvergunning</td>
+<td><code>ov:Procedure ⊂ p-plan:Plan</code>, <code>ov:Procedurestap ⊂ p-plan:Step</code></td>
+<td><code>ov:procedure</code> en <code>ov:procedurestap</code> als subproperty</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een <code>sosa:ExecutionCollection</code> is geen alternatief voor de zaak. Ze bevat enkel waarnemingen,
+actuaties en bemonsteringen, en een procedure op de collectie moet voor elk lid gelden. De
+uitwerking staat in de bespreking (§6) en als verbeterpunten 10 tot 13 in de README.</p>
+<p><strong>Deelhandelingen.</strong> De uitvoering van een stap met substappen omvat de handelingen van die
+substappen. PROV heeft daar bewust geen eigenschap voor en raadt <code>dcterms:hasPart</code> aan (Moreau 2015,
+<em>The rationale of PROV</em>, Requirement VI8). <code>sosa:hasMember</code> past niet: het verbindt een collectie met
+uitvoeringen, niet een activiteit met haar delen. Omdat <code>dct:hasPart</code> zelf niets zegt over tijd of
+plan, controleert <code>samenhang-deelhandelingen.rq</code> twee regels. Een deel valt binnen de tijd van het
+geheel, en komt overeen met een stap van het plan dat het geheel volgt.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart RL
+    subgraph PLANNING[&quot;PLANNING&quot;]
+        D3_0098[&quot;publicservice:D3-0098&lt;br/&gt;cpsv:PublicService&lt;br/&gt;verlenen omgevingsvergunning&lt;br/&gt;projecten Vlaamse lijst&quot;]
+        PLAN[&quot;plan:gewone-procedure&lt;br/&gt;ov:Procedure · p-plan:Plan&lt;br/&gt;sosa:Procedure · cpsv:Rule&lt;br/&gt;termijn 120 dagen&quot;]
+        S_IND[&quot;step:indienen&lt;br/&gt;ov:Procedurestap&quot;]
+        S_ONT[&quot;step:ontvankelijkheid&lt;br/&gt;ov:Procedurestap · p-plan:MultiStep&quot;]
+        S_OO[&quot;step:openbaar-onderzoek&lt;br/&gt;ov:Procedurestap · 30 dagen&quot;]
+        S_ADV[&quot;step:advies-adviesinstanties&lt;br/&gt;sosa:ObservingProcedure · 30 dagen&quot;]
+        S_GOVC[&quot;step:advies-govc&lt;br/&gt;sosa:ObservingProcedure&quot;]
+        S_BES[&quot;step:beslissing&lt;br/&gt;sosa:ActuatingProcedure · 120 dagen&quot;]
+        S_BEK[&quot;step:bekendmaking&lt;br/&gt;ov:Procedurestap&quot;]
+        S_BER[&quot;step:beroep-rvvb&lt;br/&gt;ov:Beroepsmogelijkheid · 45 dagen&quot;]
+        PLAN_ONT[&quot;plan:ontvankelijkheidsonderzoek&lt;br/&gt;p-plan:Plan (deelplan)&quot;]
+        SS_OND[&quot;step:onderzoek-ontvankelijkheid&lt;br/&gt;sosa:ObservingProcedure&quot;]
+        SS_MER[&quot;step:mer-screening&lt;br/&gt;ov:Procedurestap&quot;]
+        SS_MED[&quot;step:mededeling-resultaat&lt;br/&gt;ov:Procedurestap · 30 dagen&quot;]
+        V_AANV[&quot;var:aanvraag&quot;]
+        V_GOVC[&quot;var:govc-advies&quot;]
+        P_0098[&quot;output:P-0098&lt;br/&gt;cv:Output · p-plan:Variable&lt;br/&gt;beslissing omgevingsvergunning&quot;]
+        V_VT[&quot;var:vergunde-toestand&quot;]
+    end
+
+    subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+        VR[&quot;inst:vlaamse-regering&lt;br/&gt;cv:PublicOrganisation&quot;]
+        GOA[&quot;inst:gewestelijke-omgevingsambtenaar&lt;br/&gt;sosa:System&quot;]
+        GOA_O[&quot;inst:goa-ontvankelijkheid&lt;br/&gt;sosa:Sensor&quot;]
+        GOA_B[&quot;inst:goa-beslissing&lt;br/&gt;sosa:Actuator&quot;]
+        GOVC[&quot;inst:govc&lt;br/&gt;sosa:Sensor&quot;]
+        ADVI[&quot;inst:adviesinstantie&lt;br/&gt;sosa:Sensor&quot;]
+        RVVB[&quot;inst:rvvb&lt;br/&gt;ov:Rechtscollege&quot;]
+        GEM[&quot;inst:gemeente&lt;br/&gt;cv:PublicOrganisation&quot;]
+    end
+
+    subgraph EXECUTION[&quot;EXECUTION&quot;]
+        ZAAK[&quot;exec:zaak-1&lt;br/&gt;dbo:Case · prov:Activity&quot;]
+        PROJ[&quot;obj:project-1&lt;br/&gt;ov:Activiteit · sosa:FeatureOfInterest&quot;]
+        E_IND[&quot;exec:indiening-1&lt;br/&gt;ov:Aanvraag · p-plan:Activity&quot;]
+        E_ONT[&quot;exec:ontvankelijkheid-1&lt;br/&gt;p-plan:Activity (MultiStep)&quot;]
+        E_OND[&quot;exec:onderzoek-ontvankelijkheid-1&lt;br/&gt;sosa:Observation · resultaat true&quot;]
+        E_MED[&quot;exec:mededeling-ontvankelijkheid-1&lt;br/&gt;p-plan:Activity&quot;]
+        E_OO[&quot;exec:openbaar-onderzoek-1&lt;br/&gt;p-plan:Activity&lt;br/&gt;2026-03-05 – 2026-04-04&quot;]
+        E_ADV[&quot;exec:advies-1&lt;br/&gt;sosa:Observation&quot;]
+        E_BEK[&quot;exec:bekendmaking-1&lt;br/&gt;ov:Bekendmaking&quot;]
+        EN_AANV[&quot;ent:aanvraag-1&lt;br/&gt;foaf:Document · FOI&quot;]
+        EN_ADV[&quot;ent:advies-1&lt;br/&gt;voorwaardelijk gunstig&quot;]
+        subgraph DERIVATION[&quot;DERIVATION&quot;]
+            E_GOVC[&quot;exec:advies-govc-1&lt;br/&gt;sosa:Observation&quot;]
+            EN_GOVC[&quot;ent:advies-govc-1&lt;br/&gt;voorwaardelijk gunstig&quot;]
+            E_BES[&quot;exec:beslissing-1&lt;br/&gt;sosa:Actuation · ov:Vergunning&lt;br/&gt;2026-06-18&quot;]
+            EN_BES[&quot;ent:besluit-1&lt;br/&gt;foaf:Document&quot;]
+            EN_VT[&quot;ent:vergunde-toestand-1&lt;br/&gt;ov:VergundeToestand&quot;]
+        end
+    end
+
+    %% uitvoering door de gemeente
+    E_OO --&gt;|prov:wasAssociatedWith| GEM
+
+    %% planning
+    D3_0098 --&gt;|cpsv:follows| PLAN
+    D3_0098 --&gt;|cpsv:produces| P_0098
+    S_IND --&gt;|isStepOfPlan| PLAN
+    S_ONT --&gt;|isStepOfPlan| PLAN
+    S_OO --&gt;|isStepOfPlan| PLAN
+    S_ADV --&gt;|isStepOfPlan| PLAN
+    S_GOVC --&gt;|isStepOfPlan| PLAN
+    S_BES --&gt;|isStepOfPlan| PLAN
+    S_BEK --&gt;|isStepOfPlan| PLAN
+    S_BER --&gt;|isStepOfPlan| PLAN
+    S_ONT -.-&gt;|isPrecededBy| S_IND
+    S_OO -.-&gt;|isPrecededBy| S_ONT
+    S_ADV -.-&gt;|isPrecededBy| S_ONT
+    S_GOVC -.-&gt;|isPrecededBy| S_OO
+    S_GOVC -.-&gt;|isPrecededBy| S_ADV
+    S_BES -.-&gt;|isPrecededBy| S_GOVC
+    S_BEK -.-&gt;|isPrecededBy| S_BES
+    S_BER -.-&gt;|isPrecededBy| S_BEK
+    S_ONT --&gt;|isDecomposedAsPlan| PLAN_ONT
+    SS_OND --&gt;|isStepOfPlan| PLAN_ONT
+    SS_MER --&gt;|isStepOfPlan| PLAN_ONT
+    SS_MED --&gt;|isStepOfPlan| PLAN_ONT
+    SS_MED -.-&gt;|isPrecededBy| SS_OND
+    SS_MED -.-&gt;|isPrecededBy| SS_MER
+    V_AANV --&gt;|isOutputVarOf| S_IND
+    V_GOVC --&gt;|isOutputVarOf| S_GOVC
+    V_GOVC --&gt;|isInputVarOf| S_BES
+    P_0098 --&gt;|isOutputVarOf| S_BES
+    V_VT --&gt;|isOutputVarOf| S_BES
+
+    %% infrastructuur
+    GOA --&gt;|hasSubSystem| GOA_O
+    GOA --&gt;|hasSubSystem| GOA_B
+    GOA --&gt;|actedOnBehalfOf| VR
+
+    %% cross-layer
+    PLAN --&gt;|ov:bevoegdeOverheid| VR
+    S_BER --&gt;|ov:bevoegdeOverheid| RVVB
+    GOA_O --&gt;|sosa:implements| SS_OND
+    GOA_B --&gt;|sosa:implements| S_BES
+    GOVC --&gt;|sosa:implements| S_GOVC
+    ADVI --&gt;|sosa:implements| S_ADV
+
+    ZAAK --&gt;|ov:procedure| PLAN
+    ZAAK --&gt;|ov:zaakhandeling| E_IND
+    ZAAK --&gt;|ov:zaakhandeling| E_BES
+    E_IND --&gt;|correspondsToStep| S_IND
+    E_IND --&gt;|prov:generated| EN_AANV
+    EN_AANV --&gt;|correspondsToVariable| V_AANV
+    E_ONT --&gt;|correspondsToStep| S_ONT
+    E_ONT --&gt;|prov:hadPlan| PLAN_ONT
+    E_ONT --&gt;|dct:hasPart| E_OND
+    E_ONT --&gt;|dct:hasPart| E_MED
+    E_OND --&gt;|correspondsToStep| SS_OND
+    E_OND --&gt;|madeBySensor| GOA_O
+    E_OND --&gt;|hasFeatureOfInterest| EN_AANV
+    E_MED --&gt;|correspondsToStep| SS_MED
+    E_MED --&gt;|wasInformedBy| E_OND
+    E_OO --&gt;|correspondsToStep| S_OO
+    E_ADV --&gt;|correspondsToStep| S_ADV
+    E_ADV --&gt;|madeBySensor| ADVI
+    E_ADV --&gt;|hasFeatureOfInterest| PROJ
+    E_ADV --&gt;|hasResult| EN_ADV
+    E_GOVC --&gt;|correspondsToStep| S_GOVC
+    E_GOVC --&gt;|madeBySensor| GOVC
+    E_GOVC --&gt;|hasInputValue| EN_ADV
+    E_GOVC --&gt;|hasResult| EN_GOVC
+    EN_GOVC --&gt;|correspondsToVariable| V_GOVC
+    E_BES --&gt;|correspondsToStep| S_BES
+    E_BES --&gt;|madeByActuator| GOA_B
+    E_BES --&gt;|hasFeatureOfInterest| PROJ
+    E_BES --&gt;|hasInputValue| EN_GOVC
+    E_BES --&gt;|hasResult| EN_VT
+    E_BES --&gt;|prov:generated| EN_BES
+    E_BES --&gt;|ov:bekendmaking| E_BEK
+    EN_BES --&gt;|correspondsToVariable| P_0098
+    EN_VT --&gt;|correspondsToVariable| V_VT
+    E_BEK --&gt;|correspondsToStep| S_BEK
+    E_BEK --&gt;|prov:used| EN_BES
+
+    style PLANNING fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style EXECUTION fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+
+    style D3_0098 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style PLAN fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style S_IND fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style S_ONT fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style S_OO fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style S_ADV fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style S_GOVC fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style S_BES fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style S_BEK fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style S_BER fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style PLAN_ONT fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style SS_OND fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style SS_MER fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style SS_MED fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style V_AANV fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_GOVC fill:#fe7130,stroke:#2E5C8A,color:#000
+    style P_0098 fill:#fe7130,stroke:#2E5C8A,color:#000
+    style V_VT fill:#fe7130,stroke:#2E5C8A,color:#000
+
+    style VR fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style GOA fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style GOA_O fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style GOA_B fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style GOVC fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style ADVI fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style RVVB fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style GEM fill:#60c4e4,stroke:#2E5C8A,color:#000
+
+    style ZAAK fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style E_IND fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style E_ONT fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style E_OND fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style E_MED fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style E_OO fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style E_ADV fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style E_GOVC fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style E_BES fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style E_BEK fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style PROJ fill:#f8b622,stroke:#2E5C8A,color:#000
+    style EN_AANV fill:#f8b622,stroke:#2E5C8A,color:#000
+    style EN_ADV fill:#f8b622,stroke:#2E5C8A,color:#000
+    style EN_GOVC fill:#f8b622,stroke:#2E5C8A,color:#000
+    style EN_BES fill:#f8b622,stroke:#2E5C8A,color:#000
+    style EN_VT fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="omgevingsvergunning.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix plan:   &lt;https://example.org/omgevingsvergunning/plan/&gt; .
+@prefix step:   &lt;https://example.org/omgevingsvergunning/step/&gt; .
+@prefix var:    &lt;https://example.org/omgevingsvergunning/var/&gt; .
+@prefix exec:   &lt;https://example.org/omgevingsvergunning/exec/&gt; .
+@prefix ent:    &lt;https://example.org/omgevingsvergunning/ent/&gt; .
+@prefix inst:   &lt;https://example.org/omgevingsvergunning/inst/&gt; .
+@prefix prop:   &lt;https://example.org/omgevingsvergunning/prop/&gt; .
+@prefix obj:    &lt;https://example.org/omgevingsvergunning/object/&gt; .
+@prefix cl:     &lt;https://example.org/omgevingsvergunning/concept/&gt; .
+@prefix wet:    &lt;https://example.org/omgevingsvergunning/wet/&gt; .
+
+@prefix ov:     &lt;https://data.vlaanderen.be/ns/omgevingsvergunning#&gt; .
+@prefix cpsv:   &lt;http://purl.org/vocab/cpsv#&gt; .
+@prefix cv:     &lt;http://data.europa.eu/m8g/&gt; .
+@prefix dbo:    &lt;http://dbpedia.org/ontology/&gt; .
+@prefix publicservice: &lt;https://data.omgeving.vlaanderen.be/id/publicservice/producten_en_diensten/&gt; .
+@prefix output: &lt;https://data.omgeving.vlaanderen.be/id/output/producten_en_diensten/&gt; .
+@prefix pd:     &lt;https://data.omgeving.vlaanderen.be/id/concept/producten_en_diensten/&gt; .
+@prefix ovo:    &lt;http://data.vlaanderen.be/id/organisatie/&gt; .
+
+@prefix sosa:   &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix prov:   &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix p-plan: &lt;http://purl.org/net/p-plan#&gt; .
+@prefix time:   &lt;http://www.w3.org/2006/time#&gt; .
+@prefix foaf:   &lt;http://xmlns.com/foaf/0.1/&gt; .
+@prefix skos:   &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix dct:    &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd:    &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdf:    &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+# De gewone vergunningsprocedure voor de omgevingsvergunning in eerste administratieve aanleg,
+# voor een project op de Vlaamse lijst (Omgevingsvergunningsdecreet van 25 april 2014, OVD,
+# titel III, hoofdstuk II, afdeling 2, art. 18-36), gekoppeld aan de dienst en het product uit
+# de producten- en dienstencatalogus (PDC) van het Departement Omgeving.
+#
+# Drie modellen op één IRI per begrip:
+#   - AP Omgevingsvergunning (ov:)  Procedure, Procedurestap, Zaak, Zaakhandeling;
+#   - P-PLAN (p-plan:)              plan, stappen, substappen, volgorde, in- en uitvoer;
+#   - SSN/SOSA 2023 (sosa:)         wat een stap met de werkelijkheid doet: een advies is
+#                                   een waarneming, de beslissing een actuatie.
+# CPSV-AP 3.2.0 (cpsv:, cv:) koppelt de dienst aan de procedure.
+#
+# De procedure (PLANNING) volgt de tekst van het OVD zoals geconsolideerd na het decreet van
+# 26 januari 2024. Het dossier (EXECUTION) is fictief.
+
+
+# *********************************************
+# RECHTSGROND
+# *********************************************
+
+# Juridische werken. Voorlopige IRI's: zie bespreking §8 (ELI per artikel).
+wet:ovd a ov:JuridischWerk ;
+    rdfs:label &quot;Decreet van 25 april 2014 betreffende de omgevingsvergunning (Omgevingsvergunningsdecreet)&quot;@nl ;
+    rdfs:seeAlso &lt;https://www.ejustice.just.fgov.be/eli/decreet/2014/04/25/2014036510/justel&gt; .
+
+wet:ovb a ov:JuridischWerk ;
+    rdfs:label &quot;Besluit van de Vlaamse Regering van 27 november 2015 tot uitvoering van het decreet van 25 april 2014 betreffende de omgevingsvergunning (Omgevingsvergunningsbesluit)&quot;@nl ;
+    rdfs:seeAlso &lt;https://www.ejustice.just.fgov.be/eli/besluit/2015/11/27/2016035143/justel&gt; .
+
+wet:dbrc a ov:JuridischWerk ;
+    rdfs:label &quot;Decreet van 4 april 2014 betreffende de organisatie en de rechtspleging van sommige Vlaamse bestuursrechtscolleges (DBRC-decreet)&quot;@nl .
+
+wet:ovd-art-52 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 52 (administratief beroep: enkel tegen beslissingen van de deputatie en het college)&quot;@nl .
+wet:ovd-art-105 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 105 (beroep bij de Raad voor Vergunningsbetwistingen; §3: vervaltermijn van vijfenveertig dagen)&quot;@nl .
+
+wet:ovb-art-16 a ov:JuridischWerk ; dct:isPartOf wet:ovb ;
+    rdfs:label &quot;OVB, art. 16 (openbaar onderzoek: dertig dagen, begin binnen tien dagen na de ontvankelijk- en volledigverklaring)&quot;@nl .
+wet:ovb-art-56 a ov:JuridischWerk ; dct:isPartOf wet:ovb ;
+    rdfs:label &quot;OVB, art. 56 (wijzen van bekendmaking van de beslissing)&quot;@nl .
+wet:ovb-art-59 a ov:JuridischWerk ; dct:isPartOf wet:ovb ;
+    rdfs:label &quot;OVB, art. 59 (aanplakking uiterlijk tien dagen na de ontvangst van de beslissing, gedurende dertig dagen)&quot;@nl .
+wet:ovb-art-67 a ov:JuridischWerk ; dct:isPartOf wet:ovb ;
+    rdfs:label &quot;OVB, art. 67 (gewone procedure in eerste aanleg: opdracht aan de gemeente voor het openbaar onderzoek, adviesvragen en adviestermijnen)&quot;@nl .
+
+wet:ovd-art-15 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 15 (bevoegde overheid in eerste aanleg)&quot;@nl .
+wet:ovd-art-18 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 18 (indiening)&quot;@nl .
+wet:ovd-art-19 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 19 (ontvankelijkheids- en volledigheidsonderzoek)&quot;@nl .
+wet:ovd-art-20 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 20 (project-m.e.r.-screeningsnota)&quot;@nl .
+wet:ovd-art-21 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 21 (mededeling van het resultaat, dertig dagen)&quot;@nl .
+wet:ovd-art-23 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 23 (openbaar onderzoek)&quot;@nl .
+wet:ovd-art-24 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 24 (adviesinstanties)&quot;@nl .
+wet:ovd-art-25 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 25 (advies van de omgevingsvergunningscommissie)&quot;@nl .
+wet:ovd-art-26 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 26 (adviestermijnen; geen advies is gunstig)&quot;@nl .
+wet:ovd-art-27 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 27 (hoorrecht bij de omgevingsvergunningscommissie)&quot;@nl .
+wet:ovd-art-32 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 32 (beslissingstermijnen, verlenging, stilzwijgende weigering)&quot;@nl .
+wet:ovd-art-33 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 33 (inhoud van de beslissing)&quot;@nl .
+wet:ovd-art-35 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 35 (gebruik van de vergunning)&quot;@nl .
+wet:ovd-art-36 a ov:JuridischWerk ; dct:isPartOf wet:ovd ;
+    rdfs:label &quot;OVD, art. 36 (nadere regels, o.a. bekendmaking)&quot;@nl .
+
+
+# *********************************************
+# PLANNING
+# *********************************************
+
+# Eén IRI, vier lezingen: de Procedure van het AP Omgevingsvergunning, een p-plan:Plan (en
+# daarmee een sosa:Procedure, zie pplan-sosa.ttl), en de cpsv:Rule die de dienst volgt.
+plan:gewone-procedure a ov:Procedure , p-plan:Plan , sosa:Procedure , cpsv:Rule ;
+    rdfs:label &quot;Gewone vergunningsprocedure in eerste administratieve aanleg, project op de Vlaamse lijst&quot;@nl ;
+    rdfs:comment &quot;Blauwdruk voor de afhandeling van een aanvraag tot omgevingsvergunning voor een project op de Vlaamse lijst, met openbaar onderzoek en advies van de gewestelijke omgevingsvergunningscommissie (GOVC).&quot;@nl ;
+    ov:rechtsgrond wet:ovd , wet:ovb ;
+    cpsv:implements wet:ovd ;
+    ov:bevoegdeOverheid inst:vlaamse-regering ;
+    dct:source wet:ovd-art-15 ;
+    # Beslissingstermijn met advies van een omgevingsvergunningscommissie (art. 32, §1).
+    ov:termijn [ a time:Duration ; time:numericDuration &quot;120&quot;^^xsd:decimal ; time:unitType time:unitDay ] ;
+    dct:hasPart step:indienen , step:ontvankelijkheid , step:openbaar-onderzoek ,
+        step:advies-adviesinstanties , step:advies-govc , step:beslissing ,
+        step:bekendmaking , step:beroep-rvvb .
+
+# --- Procedurestappen ---
+
+# Elke stap is tegelijk ov:Procedurestap (voorgeschreven handeling) en p-plan:Step. De
+# rechtsgrond per stap staat in dct:source: ov:rechtsgrond heeft als domein ov:Procedure
+# (bespreking §6).
+
+step:indienen a ov:Procedurestap , p-plan:Step ;
+    rdfs:label &quot;Indienen van de aanvraag&quot;@nl ;
+    rdfs:comment &quot;De aanvrager dient de aanvraag per beveiligde zending in bij de bevoegde overheid (in de praktijk via het omgevingsloket).&quot;@nl ;
+    dct:source wet:ovd-art-18 ;
+    p-plan:isStepOfPlan plan:gewone-procedure ;
+    sosa:hasOutput var:aanvraag .
+
+# Een stap met substappen: p-plan:MultiStep, uitgewerkt in een eigen (deel)plan.
+step:ontvankelijkheid a ov:Procedurestap , p-plan:MultiStep , p-plan:Step , p-plan:Plan ;
+    rdfs:label &quot;Ontvankelijkheids- en volledigheidsonderzoek&quot;@nl ;
+    dct:source wet:ovd-art-19 , wet:ovd-art-20 , wet:ovd-art-21 ;
+    p-plan:isStepOfPlan plan:gewone-procedure ;
+    p-plan:isPrecededBy step:indienen ;
+    p-plan:isDecomposedAsPlan plan:ontvankelijkheidsonderzoek ;
+    sosa:hasInput var:aanvraag ;
+    sosa:hasOutput var:ontvankelijkheidsbeslissing .
+
+step:openbaar-onderzoek a ov:Procedurestap , p-plan:Step ;
+    rdfs:label &quot;Openbaar onderzoek&quot;@nl ;
+    rdfs:comment &quot;Iedereen kan standpunten, opmerkingen en bezwaren indienen. Het bevoegde bestuur geeft de gemeente waar het project ligt de opdracht het openbaar onderzoek in te stellen (OVB art. 67, §1). Het duurt dertig dagen en begint binnen tien dagen na de ontvankelijk- en volledigverklaring (OVB art. 16).&quot;@nl ;
+    dct:source wet:ovd-art-23 , wet:ovb-art-16 , wet:ovb-art-67 ;
+    ov:termijn [ a time:Duration ; time:numericDuration &quot;30&quot;^^xsd:decimal ; time:unitType time:unitDay ] ;
+    p-plan:isStepOfPlan plan:gewone-procedure ;
+    p-plan:isPrecededBy step:ontvankelijkheid ;
+    sosa:hasInput var:aanvraag ;
+    sosa:hasOutput var:bezwaren .
+
+# Een advies is een oordeel over het project: een waarnemingsprocedure.
+step:advies-adviesinstanties a ov:Procedurestap , p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Advies van de adviesinstanties&quot;@nl ;
+    rdfs:comment &quot;De GOVC vraagt de adviesinstanties en het college van burgemeester en schepenen om advies (OVD art. 25; OVB art. 67, §2). Vervaltermijn in een eerste adviesronde: vijftig dagen, zestig dagen voor de afdelingen RO en Milieu van het Departement Omgeving (OVB art. 67, §3). Een advies dat niet binnen de termijn komt, wordt geacht gunstig te zijn (OVD art. 26).&quot;@nl ;
+    dct:source wet:ovd-art-24 , wet:ovd-art-25 , wet:ovd-art-26 , wet:ovb-art-67 ;
+    # Termijn voor de overige adviesinstanties (OVB art. 67, §3, 2°).
+    ov:termijn [ a time:Duration ; time:numericDuration &quot;50&quot;^^xsd:decimal ; time:unitType time:unitDay ] ;
+    p-plan:isStepOfPlan plan:gewone-procedure ;
+    p-plan:isPrecededBy step:ontvankelijkheid ;
+    sosa:hasInput var:aanvraag ;
+    sosa:hasOutput var:advies .
+
+step:advies-govc a ov:Procedurestap , p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Geïntegreerd advies van de gewestelijke omgevingsvergunningscommissie (GOVC)&quot;@nl ;
+    rdfs:comment &quot;De GOVC verwerkt de adviezen en het openbaar onderzoek tot een geïntegreerd advies; de aanvrager kan vragen te worden gehoord (OVD art. 27). Het advies gaat naar de bevoegde overheid binnen negentig dagen na de ontvangst van de adviesvraag, in een eerste adviesronde (OVB art. 67, §4).&quot;@nl ;
+    dct:source wet:ovd-art-25 , wet:ovd-art-27 , wet:ovb-art-67 ;
+    ov:termijn [ a time:Duration ; time:numericDuration &quot;90&quot;^^xsd:decimal ; time:unitType time:unitDay ] ;
+    p-plan:isStepOfPlan plan:gewone-procedure ;
+    p-plan:isPrecededBy step:openbaar-onderzoek , step:advies-adviesinstanties ;
+    sosa:hasInput var:aanvraag , var:advies , var:bezwaren ;
+    sosa:hasOutput var:govc-advies .
+
+# De beslissing verandert de rechtstoestand van het project: een actuatieprocedure.
+step:beslissing a ov:Procedurestap , p-plan:Step , sosa:ActuatingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Beslissing over de aanvraag&quot;@nl ;
+    rdfs:comment &quot;Binnen 120 dagen na de dag waarop de aanvraag ontvankelijk en volledig is verklaard (zonder die verklaring: vanaf de dertigste dag na de indiening). Eenmaal verlengbaar met zestig dagen (art. 32, §2). Geen beslissing binnen de termijn: de vergunning wordt geacht te zijn geweigerd (art. 32, §4).&quot;@nl ;
+    dct:source wet:ovd-art-32 , wet:ovd-art-33 ;
+    ov:termijn [ a time:Duration ; time:numericDuration &quot;120&quot;^^xsd:decimal ; time:unitType time:unitDay ] ;
+    p-plan:isStepOfPlan plan:gewone-procedure ;
+    p-plan:isPrecededBy step:advies-govc ;
+    sosa:hasInput var:aanvraag , var:govc-advies ;
+    sosa:hasOutput output:P-0098 , var:vergunde-toestand .
+
+step:bekendmaking a ov:Procedurestap , p-plan:Step ;
+    rdfs:label &quot;Bekendmaking van de beslissing&quot;@nl ;
+    rdfs:comment &quot;Aanplakking op de plaats van het project, publicatie op de website van de gemeente, terinzagelegging in het gemeentehuis en in voorkomend geval publicatie in een dag- of weekblad en individuele kennisgeving (OVB art. 56). De affiche hangt uiterlijk tien dagen na de ontvangst van de beslissing en blijft dertig dagen hangen (OVB art. 59, §2). Een vergunning van de Vlaamse Regering of de gewestelijke omgevingsambtenaar mag meteen gebruikt worden (OVD art. 35).&quot;@nl ;
+    dct:source wet:ovd-art-35 , wet:ovd-art-36 , wet:ovb-art-56 , wet:ovb-art-59 ;
+    # Uiterste termijn voor de aanplakking (OVB art. 59, §2).
+    ov:termijn [ a time:Duration ; time:numericDuration &quot;10&quot;^^xsd:decimal ; time:unitType time:unitDay ] ;
+    p-plan:isStepOfPlan plan:gewone-procedure ;
+    p-plan:isPrecededBy step:beslissing ;
+    sosa:hasInput output:P-0098 .
+
+step:beroep-rvvb a ov:Beroepsmogelijkheid , ov:Procedurestap , p-plan:Step ;
+    rdfs:label &quot;Jurisdictioneel beroep bij de Raad voor Vergunningsbetwistingen&quot;@nl ;
+    rdfs:comment &quot;Tegen een beslissing van de Vlaamse Regering of de gewestelijke omgevingsambtenaar in eerste aanleg staat geen administratief beroep open: OVD art. 52 kent enkel beroep tegen beslissingen van de deputatie en van het college. De beslissing is dus genomen in laatste administratieve aanleg en kan bij de Raad voor Vergunningsbetwistingen bestreden worden (OVD art. 105, §1). Vervaltermijn: vijfenveertig dagen, vanaf de dag na de betekening voor wie de beslissing betekend krijgt, en vanaf de dag na de eerste dag van de aanplakking voor de anderen (OVD art. 105, §3). De rechtspleging volgt het DBRC-decreet.&quot;@nl ;
+    dct:source wet:ovd-art-52 , wet:ovd-art-105 , wet:dbrc ;
+    ov:bevoegdeOverheid inst:rvvb ;
+    # Aanwendingstermijn (AP: aanwendingstermijn = ov:termijn).
+    ov:termijn [ a time:Duration ; time:numericDuration &quot;45&quot;^^xsd:decimal ; time:unitType time:unitDay ] ;
+    p-plan:isStepOfPlan plan:gewone-procedure ;
+    p-plan:isPrecededBy step:bekendmaking ;
+    sosa:hasInput output:P-0098 .
+
+# --- Proceduresubstappen: het deelplan van het ontvankelijkheidsonderzoek ---
+
+plan:ontvankelijkheidsonderzoek a p-plan:Plan , sosa:Procedure ;
+    rdfs:label &quot;Ontvankelijkheids- en volledigheidsonderzoek (deelplan)&quot;@nl ;
+    dct:hasPart step:onderzoek-ontvankelijkheid , step:mer-screening , step:mededeling-resultaat .
+
+step:onderzoek-ontvankelijkheid a ov:Procedurestap , p-plan:Step , sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Onderzoek van de ontvankelijkheid en volledigheid&quot;@nl ;
+    rdfs:comment &quot;Is de aanvraag onvolledig, dan kan de bevoegde overheid ontbrekende stukken opvragen en daarvoor een termijn bepalen.&quot;@nl ;
+    dct:source wet:ovd-art-19 ;
+    p-plan:isStepOfPlan plan:ontvankelijkheidsonderzoek ;
+    sosa:hasInput var:aanvraag .
+
+step:mer-screening a ov:Procedurestap , p-plan:Step ;
+    rdfs:label &quot;Beoordeling van de project-m.e.r.-screeningsnota&quot;@nl ;
+    rdfs:comment &quot;Enkel als bij de aanvraag een project-m.e.r.-screeningsnota zit. Moet een MER opgemaakt worden, dan is de aanvraag onvolledig.&quot;@nl ;
+    dct:source wet:ovd-art-20 ;
+    p-plan:isStepOfPlan plan:ontvankelijkheidsonderzoek ;
+    sosa:hasInput var:aanvraag .
+
+step:mededeling-resultaat a ov:Procedurestap , p-plan:Step ;
+    rdfs:label &quot;Mededeling van het resultaat aan de aanvrager&quot;@nl ;
+    rdfs:comment &quot;Binnen dertig dagen vanaf de dag na de indiening (of na de ontvangst van de ontbrekende stukken), per beveiligde zending.&quot;@nl ;
+    dct:source wet:ovd-art-21 ;
+    ov:termijn [ a time:Duration ; time:numericDuration &quot;30&quot;^^xsd:decimal ; time:unitType time:unitDay ] ;
+    p-plan:isStepOfPlan plan:ontvankelijkheidsonderzoek ;
+    p-plan:isPrecededBy step:onderzoek-ontvankelijkheid , step:mer-screening ;
+    sosa:hasOutput var:ontvankelijkheidsbeslissing .
+
+# --- Variabelen ---
+
+var:aanvraag a p-plan:Variable ;
+    rdfs:label &quot;Aanvraagdossier&quot;@nl ;
+    p-plan:isVariableOfPlan plan:gewone-procedure , plan:ontvankelijkheidsonderzoek ;
+    p-plan:isOutputVarOf step:indienen ;
+    p-plan:isInputVarOf step:ontvankelijkheid , step:onderzoek-ontvankelijkheid , step:mer-screening ,
+        step:openbaar-onderzoek , step:advies-adviesinstanties , step:advies-govc , step:beslissing .
+
+var:ontvankelijkheidsbeslissing a p-plan:Variable ;
+    rdfs:label &quot;Beslissing over de ontvankelijkheid en volledigheid&quot;@nl ;
+    p-plan:isVariableOfPlan plan:gewone-procedure , plan:ontvankelijkheidsonderzoek ;
+    p-plan:isOutputVarOf step:ontvankelijkheid , step:mededeling-resultaat .
+
+var:bezwaren a p-plan:Variable ;
+    rdfs:label &quot;Standpunten, opmerkingen en bezwaren uit het openbaar onderzoek&quot;@nl ;
+    p-plan:isVariableOfPlan plan:gewone-procedure ;
+    p-plan:isOutputVarOf step:openbaar-onderzoek ;
+    p-plan:isInputVarOf step:advies-govc .
+
+var:advies a p-plan:Variable ;
+    rdfs:label &quot;Advies van een adviesinstantie&quot;@nl ;
+    p-plan:isVariableOfPlan plan:gewone-procedure ;
+    p-plan:isOutputVarOf step:advies-adviesinstanties ;
+    p-plan:isInputVarOf step:advies-govc .
+
+var:govc-advies a p-plan:Variable ;
+    rdfs:label &quot;Geïntegreerd advies van de GOVC&quot;@nl ;
+    p-plan:isVariableOfPlan plan:gewone-procedure ;
+    p-plan:isOutputVarOf step:advies-govc ;
+    p-plan:isInputVarOf step:beslissing .
+
+var:vergunde-toestand a p-plan:Variable ;
+    rdfs:label &quot;Vergunde toestand van het project na de beslissing&quot;@nl ;
+    p-plan:isVariableOfPlan plan:gewone-procedure ;
+    p-plan:isOutputVarOf step:beslissing .
+
+# Het product uit de PDC is de uitvoervariabele van de beslissing (bespreking §6).
+output:P-0098 a cv:Output , p-plan:Variable ;
+    dct:identifier &quot;P-0098&quot; ;
+    dct:title &quot;beslissing omgevingsvergunning projecten op Vlaamse lijst&quot;@nl ;
+    p-plan:isVariableOfPlan plan:gewone-procedure ;
+    p-plan:isOutputVarOf step:beslissing ;
+    p-plan:isInputVarOf step:bekendmaking , step:beroep-rvvb .
+
+
+# *********************************************
+# DIENST (CPSV-AP)
+# *********************************************
+
+# Overgenomen uit codelijst-producten_en_diensten (PDC van het Departement Omgeving).
+# Nieuw, als voorstel voor de PDC: cpsv:follows naar de procedure en cv:hasLegalResource.
+publicservice:D3-0098 a cpsv:PublicService ;
+    dct:identifier &quot;D3-0098&quot; ;
+    dct:title &quot;verlenen omgevingsvergunning voor projecten op Vlaamse lijst&quot;@nl ;
+    cv:hasCompetentAuthority ovo:OVO003323 ;
+    cv:isClassifiedBy pd:D3-0098 ;
+    cpsv:produces output:P-0098 ;
+    cpsv:follows plan:gewone-procedure ;
+    cv:hasLegalResource wet:ovd .
+
+ovo:OVO003323 a cv:PublicOrganisation ;
+    rdfs:label &quot;Departement Omgeving&quot;@nl .
+
+
+# *********************************************
+# CODELIJST
+# *********************************************
+
+# Strekking van een advies. Illustratief: een bestaande lijst van het omgevingsloket heeft
+# voorrang (bespreking §6).
+cl:adviesstrekking a skos:ConceptScheme ;
+    skos:prefLabel &quot;Strekking van een advies&quot;@nl .
+
+cl:gunstig a skos:Concept ; skos:inScheme cl:adviesstrekking ;
+    skos:prefLabel &quot;gunstig&quot;@nl .
+cl:voorwaardelijk-gunstig a skos:Concept ; skos:inScheme cl:adviesstrekking ;
+    skos:prefLabel &quot;voorwaardelijk gunstig&quot;@nl .
+cl:ongunstig a skos:Concept ; skos:inScheme cl:adviesstrekking ;
+    skos:prefLabel &quot;ongunstig&quot;@nl .
+
+
+# *********************************************
+# INFRASTRUCTUUR (actoren)
+# *********************************************
+
+# Wie een advies geeft, waarneemt (sosa:Sensor); wie beslist, verandert de rechtstoestand
+# (sosa:Actuator). R1: een agent die waarneemt of de wereld verandert.
+
+inst:vlaamse-regering a cv:PublicOrganisation , prov:Organization , prov:Agent ;
+    rdfs:label &quot;Vlaamse Regering&quot;@nl .
+
+# Eén ambt, twee rollen: SOSA laat een systeem niet tegelijk een waarnemings- en een
+# actuatieprocedure uitvoeren, dus twee deelsystemen (bespreking §3).
+inst:gewestelijke-omgevingsambtenaar a sosa:System , prov:Agent ;
+    rdfs:label &quot;Gewestelijke omgevingsambtenaar (Departement Omgeving)&quot;@nl ;
+    prov:actedOnBehalfOf inst:vlaamse-regering ;
+    sosa:hasSubSystem inst:goa-ontvankelijkheid , inst:goa-beslissing .
+
+inst:goa-ontvankelijkheid a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Gewestelijke omgevingsambtenaar, in de rol van onderzoeker van de ontvankelijkheid&quot;@nl ;
+    sosa:implements step:onderzoek-ontvankelijkheid .
+
+inst:goa-beslissing a sosa:Actuator , sosa:System ;
+    rdfs:label &quot;Gewestelijke omgevingsambtenaar, in de rol van beslisser (bij delegatie van de Vlaamse Regering)&quot;@nl ;
+    sosa:implements step:beslissing .
+
+inst:govc a sosa:Sensor , sosa:System , prov:Agent ;
+    rdfs:label &quot;Gewestelijke omgevingsvergunningscommissie (GOVC)&quot;@nl ;
+    sosa:implements step:advies-govc .
+
+inst:adviesinstantie a sosa:Sensor , sosa:System , prov:Organization , prov:Agent ;
+    rdfs:label &quot;Adviesinstantie (fictief)&quot;@nl ;
+    sosa:implements step:advies-adviesinstanties .
+
+inst:rvvb a ov:Rechtscollege , cv:PublicOrganisation , prov:Organization , prov:Agent ;
+    rdfs:label &quot;Raad voor Vergunningsbetwistingen&quot;@nl .
+
+# De gemeente stelt het openbaar onderzoek in, in opdracht van het bevoegde bestuur (OVB art. 67, §1).
+inst:gemeente a cv:PublicOrganisation , prov:Organization , prov:Agent ;
+    rdfs:label &quot;Gemeente waar het project ligt (fictief)&quot;@nl .
+
+inst:aanvrager a prov:Organization , prov:Agent ;
+    rdfs:label &quot;Aanvrager (fictief)&quot;@nl .
+
+
+# *********************************************
+# PROPERTIES
+# *********************************************
+
+prop:ontvankelijk-en-volledig a sosa:Property ;
+    rdfs:label &quot;Ontvankelijk en volledig (van een aanvraag)&quot;@nl .
+
+prop:verenigbaarheid a sosa:Property ;
+    rdfs:label &quot;Verenigbaarheid van een project met de regelgeving en de goede ruimtelijke ordening&quot;@nl .
+
+prop:vergunde-toestand a sosa:Property ;
+    rdfs:label &quot;Vergunde toestand: de rechten en plichten die op een project van toepassing zijn&quot;@nl .
+
+
+# *********************************************
+# EXECUTION (fictief dossier)
+# *********************************************
+
+# --- Het project en de zaak ---
+
+# Het voorwerp van de aanvraag: in het AP een Activiteit, in SOSA het studieobject van de
+# adviezen en van de beslissing.
+obj:project-1 a ov:Activiteit , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Project op de Vlaamse lijst (fictief)&quot;@nl .
+
+exec:zaak-1 a dbo:Case , prov:Activity ;
+    rdfs:label &quot;Zaak OMV_2026000001 (fictief)&quot;@nl ;
+    ov:procedure plan:gewone-procedure ;
+    prov:qualifiedAssociation [ a prov:Association ;
+        prov:agent inst:gewestelijke-omgevingsambtenaar ;
+        prov:hadPlan plan:gewone-procedure
+    ] ;
+    prov:startedAtTime &quot;2026-02-02T10:14:00+01:00&quot;^^xsd:dateTime ;
+    ov:zaakhandeling exec:indiening-1 , exec:ontvankelijkheid-1 , exec:onderzoek-ontvankelijkheid-1 ,
+        exec:mededeling-ontvankelijkheid-1 ,
+        exec:openbaar-onderzoek-1 , exec:advies-1 , exec:advies-govc-1 , exec:beslissing-1 ,
+        exec:bekendmaking-1 .
+
+# --- Zaakhandelingen ---
+
+# Elke zaakhandeling verwijst naar haar procedurestap twee keer: ov:procedurestap (AP) en
+# p-plan:correspondsToStep (P-PLAN).
+
+exec:indiening-1 a ov:Aanvraag , ov:Zaakhandeling , p-plan:Activity , prov:Activity ;
+    rdfs:label &quot;Indiening van de aanvraag&quot;@nl ;
+    ov:zaak exec:zaak-1 ;
+    ov:procedurestap step:indienen ;
+    p-plan:correspondsToStep step:indienen ;
+    prov:wasAssociatedWith inst:aanvrager ;
+    prov:generated ent:aanvraag-1 ;
+    ov:document ent:aanvraag-1 ;
+    prov:endedAtTime &quot;2026-02-02T10:14:00+01:00&quot;^^xsd:dateTime .
+
+ent:aanvraag-1 a foaf:Document , prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:label &quot;Aanvraagdossier OMV_2026000001 (fictief)&quot;@nl ;
+    dct:identifier &quot;OMV_2026000001&quot; ;
+    p-plan:correspondsToVariable var:aanvraag .
+
+# De uitvoering van de MultiStep: één activiteit die met step:ontvankelijkheid overeenkomt en het
+# deelplan volgt, met de zaakhandelingen van de substappen als delen. Dat is wat het AP Dossier een
+# procedurestap noemt (werk gedaan binnen een onderdeel van een procedure), hier met de link naar de
+# voorgeschreven stap die het AP Dossier mist (bespreking §6).
+exec:ontvankelijkheid-1 a ov:Zaakhandeling , p-plan:Activity , prov:Activity ;
+    rdfs:label &quot;Ontvankelijkheids- en volledigheidsonderzoek van aanvraag OMV_2026000001&quot;@nl ;
+    ov:zaak exec:zaak-1 ;
+    ov:procedurestap step:ontvankelijkheid ;
+    p-plan:correspondsToStep step:ontvankelijkheid ;
+    prov:qualifiedAssociation [ a prov:Association ;
+        prov:agent inst:gewestelijke-omgevingsambtenaar ;
+        prov:hadPlan plan:ontvankelijkheidsonderzoek
+    ] ;
+    dct:hasPart exec:onderzoek-ontvankelijkheid-1 , exec:mededeling-ontvankelijkheid-1 ;
+    prov:startedAtTime &quot;2026-02-03T00:00:00+01:00&quot;^^xsd:dateTime ;
+    prov:endedAtTime &quot;2026-02-25T09:00:00+01:00&quot;^^xsd:dateTime .
+
+# Geen project-m.e.r.-screeningsnota bij de aanvraag: step:mer-screening heeft geen uitvoering.
+exec:onderzoek-ontvankelijkheid-1 a sosa:Observation , ov:Zaakhandeling ;
+    rdfs:label &quot;Onderzoek van de ontvankelijkheid en volledigheid&quot;@nl ;
+    ov:zaak exec:zaak-1 ;
+    ov:procedurestap step:onderzoek-ontvankelijkheid ;
+    p-plan:correspondsToStep step:onderzoek-ontvankelijkheid ;
+    sosa:usedProcedure step:onderzoek-ontvankelijkheid ;
+    sosa:madeBySensor inst:goa-ontvankelijkheid ;
+    sosa:observedProperty prop:ontvankelijk-en-volledig ;
+    sosa:hasFeatureOfInterest ent:aanvraag-1 ;
+    sosa:resultTime &quot;2026-02-24T15:30:00+01:00&quot;^^xsd:dateTime ;
+    sosa:hasSimpleResult true .
+
+exec:mededeling-ontvankelijkheid-1 a ov:Zaakhandeling , p-plan:Activity , prov:Activity ;
+    rdfs:label &quot;Mededeling: aanvraag ontvankelijk en volledig&quot;@nl ;
+    ov:zaak exec:zaak-1 ;
+    ov:procedurestap step:mededeling-resultaat ;
+    p-plan:correspondsToStep step:mededeling-resultaat ;
+    prov:wasAssociatedWith inst:gewestelijke-omgevingsambtenaar ;
+    prov:wasInformedBy exec:onderzoek-ontvankelijkheid-1 ;
+    prov:generated ent:ontvankelijkheidsbeslissing-1 ;
+    prov:endedAtTime &quot;2026-02-25T09:00:00+01:00&quot;^^xsd:dateTime .
+
+ent:ontvankelijkheidsbeslissing-1 a foaf:Document , prov:Entity ;
+    rdfs:label &quot;Beslissing: aanvraag OMV_2026000001 ontvankelijk en volledig&quot;@nl ;
+    p-plan:correspondsToVariable var:ontvankelijkheidsbeslissing .
+
+# Dertig dagen (OVB art. 16), begin binnen tien dagen na de ontvankelijk- en volledigverklaring
+# van 25 februari. Half-open: van 5 maart 2026 tot en met 3 april 2026 (zomertijd vanaf 29 maart).
+exec:openbaar-onderzoek-1 a ov:Zaakhandeling , p-plan:Activity , prov:Activity ;
+    rdfs:label &quot;Openbaar onderzoek&quot;@nl ;
+    ov:zaak exec:zaak-1 ;
+    ov:procedurestap step:openbaar-onderzoek ;
+    p-plan:correspondsToStep step:openbaar-onderzoek ;
+    prov:wasAssociatedWith inst:gemeente ;
+    prov:used ent:aanvraag-1 ;
+    prov:generated ent:bezwaren-1 ;
+    prov:startedAtTime &quot;2026-03-05T00:00:00+01:00&quot;^^xsd:dateTime ;
+    prov:endedAtTime &quot;2026-04-04T00:00:00+02:00&quot;^^xsd:dateTime .
+
+ent:bezwaren-1 a foaf:Document , prov:Entity ;
+    rdfs:label &quot;Bundel van de bezwaren en opmerkingen (twee bezwaarschriften, fictief)&quot;@nl ;
+    p-plan:correspondsToVariable var:bezwaren .
+
+exec:advies-1 a sosa:Observation , ov:Zaakhandeling ;
+    rdfs:label &quot;Advies van de adviesinstantie&quot;@nl ;
+    ov:zaak exec:zaak-1 ;
+    ov:procedurestap step:advies-adviesinstanties ;
+    p-plan:correspondsToStep step:advies-adviesinstanties ;
+    sosa:usedProcedure step:advies-adviesinstanties ;
+    sosa:madeBySensor inst:adviesinstantie ;
+    sosa:observedProperty prop:verenigbaarheid ;
+    sosa:hasFeatureOfInterest obj:project-1 ;
+    sosa:hasInputValue ent:aanvraag-1 ;
+    sosa:resultTime &quot;2026-03-30T11:00:00+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult ent:advies-1 .
+
+ent:advies-1 a foaf:Document , prov:Entity ;
+    rdfs:label &quot;Advies van de adviesinstantie (fictief)&quot;@nl ;
+    p-plan:correspondsToVariable var:advies ;
+    rdf:value cl:voorwaardelijk-gunstig .
+
+exec:advies-govc-1 a sosa:Observation , ov:Zaakhandeling ;
+    rdfs:label &quot;Geïntegreerd advies van de GOVC&quot;@nl ;
+    ov:zaak exec:zaak-1 ;
+    ov:procedurestap step:advies-govc ;
+    p-plan:correspondsToStep step:advies-govc ;
+    sosa:usedProcedure step:advies-govc ;
+    sosa:madeBySensor inst:govc ;
+    sosa:observedProperty prop:verenigbaarheid ;
+    sosa:hasFeatureOfInterest obj:project-1 ;
+    sosa:hasInputValue ent:aanvraag-1 , ent:advies-1 , ent:bezwaren-1 ;
+    sosa:relatedObservation exec:advies-1 ;
+    sosa:resultTime &quot;2026-05-20T16:00:00+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult ent:advies-govc-1 .
+
+ent:advies-govc-1 a foaf:Document , prov:Entity ;
+    rdfs:label &quot;Geïntegreerd advies van de GOVC (fictief)&quot;@nl ;
+    p-plan:correspondsToVariable var:govc-advies ;
+    rdf:value cl:voorwaardelijk-gunstig .
+
+# Beslissingstermijn: 120 dagen vanaf 26 februari 2026, dus uiterlijk 25 juni 2026.
+exec:beslissing-1 a sosa:Actuation , ov:Vergunning , ov:Zaakhandeling ;
+    rdfs:label &quot;Beslissing: vergunning verleend onder voorwaarden&quot;@nl ;
+    ov:zaak exec:zaak-1 ;
+    ov:procedurestap step:beslissing ;
+    p-plan:correspondsToStep step:beslissing ;
+    sosa:usedProcedure step:beslissing ;
+    sosa:madeByActuator inst:goa-beslissing ;
+    sosa:actsOnProperty prop:vergunde-toestand ;
+    sosa:hasFeatureOfInterest obj:project-1 ;
+    sosa:hasInputValue ent:aanvraag-1 , ent:advies-govc-1 ;
+    sosa:relatedObservation exec:advies-govc-1 ;
+    sosa:resultTime &quot;2026-06-18T14:00:00+02:00&quot;^^xsd:dateTime ;
+    sosa:hasResult ent:vergunde-toestand-1 ;
+    prov:generated ent:besluit-1 ;
+    ov:document ent:besluit-1 ;
+    ov:bekendmaking exec:bekendmaking-1 .
+
+ent:besluit-1 a foaf:Document , prov:Entity ;
+    rdfs:label &quot;Besluit over aanvraag OMV_2026000001 (fictief)&quot;@nl ;
+    p-plan:correspondsToVariable output:P-0098 .
+
+ent:vergunde-toestand-1 a ov:VergundeToestand , prov:Entity ;
+    rdfs:label &quot;Vergunde toestand van project 1 na de beslissing van 18 juni 2026&quot;@nl ;
+    p-plan:correspondsToVariable var:vergunde-toestand ;
+    ov:toestandDatum &quot;2026-06-18&quot;^^xsd:date .
+
+# Eerste dag van de aanplakking. De beroepstermijn bij de RvVb loopt vanaf de dag erna.
+exec:bekendmaking-1 a ov:Bekendmaking , ov:Zaakhandeling , p-plan:Activity , prov:Activity ;
+    rdfs:label &quot;Bekendmaking van de beslissing (aanplakking)&quot;@nl ;
+    ov:zaak exec:zaak-1 ;
+    ov:procedurestap step:bekendmaking ;
+    p-plan:correspondsToStep step:bekendmaking ;
+    prov:used ent:besluit-1 ;
+    prov:startedAtTime &quot;2026-06-24T00:00:00+02:00&quot;^^xsd:dateTime .
+</code></pre>
+</div>
+</vl-accordion-next>
+<vl-accordion-next toggle-text="stand-van-de-zaak.rq">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-sparql">PREFIX ov:     &lt;https://data.vlaanderen.be/ns/omgevingsvergunning#&gt;
+PREFIX p-plan: &lt;http://purl.org/net/p-plan#&gt;
+PREFIX rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+
+# Een stap is uitgevoerd als een zaakhandeling ermee overeenkomt. Ook een stap met substappen
+# (p-plan:MultiStep) heeft zo'n zaakhandeling: de activiteit die het deelplan volgt.
+SELECT ?zaak ?volgendeStap ?label WHERE {
+  ?zaak ov:procedure ?plan .
+  ?volgendeStap p-plan:isStepOfPlan ?plan ; rdfs:label ?label .
+  FILTER NOT EXISTS { ?h ov:zaak ?zaak ; p-plan:correspondsToStep ?volgendeStap }   # zelf nog niet uitgevoerd
+  FILTER NOT EXISTS {                                                               # een voorganger nog niet uitgevoerd
+    ?volgendeStap p-plan:isPrecededBy ?voor .
+    FILTER NOT EXISTS { ?h ov:zaak ?zaak ; p-plan:correspondsToStep ?voor }
+  }
+}
+</code></pre>
+</div>
+</vl-accordion-next>
+<vl-accordion-next toggle-text="samenhang-deelhandelingen.rq">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-sparql">PREFIX dct:    &lt;http://purl.org/dc/terms/&gt;
+PREFIX p-plan: &lt;http://purl.org/net/p-plan#&gt;
+PREFIX prov:   &lt;http://www.w3.org/ns/prov#&gt;
+PREFIX sosa:   &lt;http://www.w3.org/ns/sosa/&gt;
+
+# dct:hasPart tussen activiteiten zegt zelf niets over tijd of plan (Moreau 2015, VI8: de toepassing
+# bewaakt de samenhang). Deze query geeft elke schending van de twee regels die het voorbeeld eraan
+# hangt; geen resultaat betekent: samenhangend. Elk deel van de UNION bindt zelf ?deel, omdat
+# SPARQL een FILTER NOT EXISTS binnen een groep evalueert zonder de bindingen van erbuiten.
+#  1. tijd: elk tijdstip van een deel ligt binnen het begin en het einde van het geheel;
+#  2. blauwdruk: volgt het geheel een plan, dan komt elk deel overeen met een stap van dat plan.
+SELECT ?geheel ?deel ?probleem WHERE {
+  {
+    ?geheel dct:hasPart ?deel .
+    ?deel prov:startedAtTime|prov:endedAtTime|sosa:resultTime ?t .
+    OPTIONAL { ?geheel prov:startedAtTime ?begin }
+    OPTIONAL { ?geheel prov:endedAtTime ?einde }
+    FILTER ((BOUND(?begin) &amp;&amp; ?t &lt; ?begin) || (BOUND(?einde) &amp;&amp; ?t &gt; ?einde))
+    BIND (CONCAT(&quot;tijdstip &quot;, STR(?t), &quot; valt buiten het geheel&quot;) AS ?probleem)
+  }
+  UNION
+  {
+    ?geheel dct:hasPart ?deel ; prov:qualifiedAssociation/prov:hadPlan ?plan .
+    FILTER NOT EXISTS { ?deel p-plan:correspondsToStep/p-plan:isStepOfPlan ?plan }
+    BIND (CONCAT(&quot;komt niet overeen met een stap van &quot;, STR(?plan)) AS ?probleem)
+  }
+}
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/omgevingsvergunning.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

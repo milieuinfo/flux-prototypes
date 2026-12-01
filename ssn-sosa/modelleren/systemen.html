@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wie of wat meet of handelt? · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="III. Modelleren" href="index.html">
+        <vl-nav-link href="studieobject.html">Wat bestudeer ik?</vl-nav-link>
+        <vl-nav-link href="systemen.html" active>Wie of wat meet of handelt?</vl-nav-link>
+        <vl-nav-link href="resultaat.html">Wat is het resultaat?</vl-nav-link>
+        <vl-nav-link href="tijd.html">Wanneer?</vl-nav-link>
+        <vl-nav-link href="plaats.html">Waar?</vl-nav-link>
+        <vl-nav-link href="afgeleid.html">Hoe is het berekend?</vl-nav-link>
+        <vl-nav-link href="plan.html">Volgens welk plan?</vl-nav-link>
+        <vl-nav-link href="record.html">Waarneming of record?</vl-nav-link>
+        <vl-nav-link href="codelijsten.html">Codelijsten en registers</vl-nav-link>
+        <vl-nav-link href="iris.html">IRI's</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Wie of wat meet of handelt?">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="systemen" no-space-bottom>Systemen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>SOSA noemt wie of wat een uitvoering doet een <strong>systeem</strong> (<code>sosa:System</code>), met drie concrete
+soorten:</p>
+</vl-typography>
+<vl-table aria-label="Systemen" zebra>
+<table>
+<thead>
+<tr>
+<th>Klasse</th>
+<th>Doet</th>
+<th>Voorbeelden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sosa:Sensor</code></td>
+<td>waarnemen: de waarde van een eigenschap bepalen</td>
+<td>een drukopnemer, een fietsteller, een laboranalist, een rekenmodel, een veldwaarnemer</td>
+</tr>
+<tr>
+<td><code>sosa:Actuator</code></td>
+<td>handelen: de toestand van iets wijzigen</td>
+<td>een raamopener, een klep, een stuurprogramma</td>
+</tr>
+<tr>
+<td><code>sosa:Sampler</code></td>
+<td>bemonsteren: een monster nemen</td>
+<td>een staalnemer, een boortoestel</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een sensor is <strong>niet noodzakelijk een toestel</strong>. SOSA definieert hem als een agent die een
+waarnemingsprocedure uitvoert: &quot;een toestel, een stuk infrastructuur, een agent (ook een mens) of
+een softwaresysteem, ook voor simulaties&quot;. In de voorbeelden is een sensor:</p>
+<ul>
+<li>een veldwaarnemer van de stad (<a href="../casussen/erosiepoel.html">erosiepoel</a>);</li>
+<li>de rekenmodule van Aerovision die dagindicatoren berekent (<a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a>);</li>
+<li>een QGIS-model dat een geschiktheidskaart maakt (<a href="../casussen/pgd.html">PGD</a>).</li>
+</ul>
+<p><code>sosa:System</code> zelf is abstract: type een concreet systeem als sensor, actuator of bemonsteraar.</p>
+<p>Een systeem kan uit delen bestaan (<code>sosa:hasSubSystem</code>), en implementeert een procedure
+(<code>sosa:implements</code>). Wat het waarneemt of waarop het inwerkt, zeg je met <code>sosa:observes</code>
+(sensor), <code>sosa:actsOn</code> (actuator) of het algemene <code>sosa:forProperty</code>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="platformen" no-space-bottom>Platformen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een <strong>platform</strong> (<code>sosa:Platform</code>) draagt of herbergt systemen: een meetpost, een paal, een
+gebouw, een boei, een satelliet, een erosiepoel waar een waarnemer staat.</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:meetpost-M072 a sosa:Platform ;
+    sosa:hosts ex:geluidsmeter-M072 .
+ex:geluidsmeter-M072 a sosa:Sensor ;
+    sosa:isHostedBy ex:meetpost-M072 ;
+    sosa:observes ex:geluidsdrukniveau .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Platformen kunnen genest zijn: een gebouw herbergt een lokaal, dat een sensor herbergt.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="inzet" no-space-bottom>Inzet</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een <strong>inzet</strong> (<code>sosa:Deployment</code>) is de opstelling van systemen op een platform, voor een doel,
+gedurende een periode. Het is de plaats om te zeggen waarop een systeem gericht is:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:campagne-M072-2 a sosa:Deployment ;
+    sosa:deployedSystem ex:geluidsmeter-M072 ;
+    sosa:deployedOnPlatform ex:meetpost-M072 ;
+    sosa:hasFeatureOfInterest ex:meetpost-M072 .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een inzet is een <code>prov:Activity</code> (<a href="../samenhang/sosa-prov.html">SOSA en PROV-O</a>): ze loopt over een
+periode. Een meetcampagne is daar een goed voorbeeld van.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wat-niet-op-een-systeem-hoort" no-space-bottom>Wat niet op een systeem hoort</vl-title>
+<vl-alert type="warning" icon="warning" title="Uitvoeringseigenschappen op een sensor" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>ex:sensor sosa:hasFeatureOfInterest ex:meetpunt</code> lijkt logisch (de sensor meet het meetpunt),
+maar <code>sosa:hasFeatureOfInterest</code> is een subproperty van <code>prov:used</code>, met als domein
+<code>prov:Activity</code>. De sensor wordt zo een activiteit, terwijl hij als systeem een entiteit is:
+een tegenspraak. Hetzelfde geldt voor <code>sosa:usedProcedure</code>, <code>sosa:hasResult</code>,
+<code>prov:startedAtTime</code> op een sensor of platform.</p>
+</vl-typography>
+</vl-alert>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Wat je wilde zeggen, heeft een eigen plaats:</p>
+</vl-typography>
+<vl-table aria-label="Wat niet op een systeem hoort" zebra>
+<table>
+<thead>
+<tr>
+<th>Je wil zeggen</th>
+<th>Gebruik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>welke eigenschap de sensor waarneemt</td>
+<td><code>sosa:observes</code> (of <code>sosa:forProperty</code>)</td>
+</tr>
+<tr>
+<td>waarop de actuator inwerkt</td>
+<td><code>sosa:actsOn</code></td>
+</tr>
+<tr>
+<td>waarop het systeem gericht is</td>
+<td>een <code>sosa:Deployment</code> met <code>sosa:hasFeatureOfInterest</code></td>
+</tr>
+<tr>
+<td>waar het systeem staat</td>
+<td><code>sosa:isHostedBy</code> het platform</td>
+</tr>
+<tr>
+<td>welke werkwijze het volgt</td>
+<td><code>sosa:implements</code> de procedure</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>sosa:observedProperty</code> op een sensor geeft geen tegenspraak (die eigenschap heeft geen
+PROV-domein), maar is tegen de definitie: ze hoort op de waarneming (<a href="../regels/r16.html">R16</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-getraind-model" no-space-bottom>Een getraind model</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een machinaal-leermodel is geen sensor. Het is een <strong>artefact</strong>, een <code>prov:Entity</code> gegenereerd door
+een trainingsactiviteit. De software die het model gebruikt om voorspellingen te maken, is de
+sensor; elke voorspelling (een waarneming) <strong>gebruikt</strong> het model (<a href="../regels/r06.html">R6</a>):</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:voorspellingsmodel a it6:MachineLearningModel , prov:Entity ;
+    prov:wasGeneratedBy [ a prov:Activity ; prov:used ex:trainingsdata ] .
+
+ex:voorspeller a sosa:Sensor ;
+    sosa:implements ex:voorspellingsprocedure .
+
+ex:voorspelling-1 a sosa:Observation ;
+    sosa:madeBySensor ex:voorspeller ;
+    prov:used ex:voorspellingsmodel ;
+    sosa:hasInputValue ex:historische-data ;
+    sosa:hasResult ex:voorspeld-tijdstip .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>prov:used</code> en niet <code>sosa:hasInputValue</code>, omdat het model geen waarde is voor een input die de
+procedure definieert, maar een hulpmiddel van de uitvoering. De casus
+<a href="../casussen/ems.html">energiemanagement</a> (voorverwarming) werkt het uit.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/modelleren/systemen.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

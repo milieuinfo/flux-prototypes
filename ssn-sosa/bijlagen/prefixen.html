@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prefixen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="Bijlagen">
+        <vl-nav-link href="woordenlijst.html">Woordenlijst</vl-nav-link>
+        <vl-nav-link href="prefixen.html" active>Prefixen</vl-nav-link>
+        <vl-nav-link href="vocabularia.html">Geladen vocabularia</vl-nav-link>
+        <vl-nav-link href="hulpmiddelen.html">Hulpmiddelen</vl-nav-link>
+        <vl-nav-link href="bronnen.html">Bronnen</vl-nav-link>
+    </vl-nav-sub>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Prefixen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De Turtle-fragmenten in dit werk laten de prefixen weg. Dit zijn ze.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="kern" no-space-bottom>Kern</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix sosa:   &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix ssn:    &lt;http://www.w3.org/ns/ssn/&gt; .
+@prefix prov:   &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix p-plan: &lt;http://purl.org/net/p-plan#&gt; .
+@prefix time:   &lt;http://www.w3.org/2006/time#&gt; .
+@prefix qudt:   &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:   &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix geo:    &lt;http://www.opengis.net/ont/geosparql#&gt; .
+@prefix skos:   &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix dct:    &lt;http://purl.org/dc/terms/&gt; .
+@prefix rdf:    &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix owl:    &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix xsd:    &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><code>qudt:</code> voor schematermen (<code>qudt:QuantityValue</code>, <code>qudt:hasUnit</code>, <code>qudt:numericValue</code>), <code>unit:</code>
+voor eenheden (<code>unit:M</code>, <code>unit:PPM</code>).</li>
+<li><code>geo:</code> is GeoSPARQL, niet het oudere WGS84 Basic Geo.</li>
+<li><code>ssn:</code> enkel voor termen die nog in SSN staan; de verhuisde termen gebruiken <code>sosa:</code>
+(<a href="../regels/r14.html">R14</a>).</li>
+<li>Alles is <code>http</code>, niet <code>https</code>: zo definiëren de uitgevers hun termen.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="registers-en-vlaamse-vocabularia" no-space-bottom>Registers en Vlaamse vocabularia</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix csor:                 &lt;https://data.omgeving.vlaanderen.be/ns/csor#&gt; .
+@prefix csor-eenheid:         &lt;https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/&gt; .
+@prefix csor-parameteraspect: &lt;https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/&gt; .
+@prefix wk:                   &lt;https://data.vlaanderen.be/ns/waterkwaliteit#&gt; .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="andere" no-space-bottom>Andere</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix adms:   &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix foaf:   &lt;http://xmlns.com/foaf/0.1/&gt; .
+@prefix saref:  &lt;https://saref.etsi.org/core/&gt; .
+@prefix s4syst: &lt;https://saref.etsi.org/saref4syst/&gt; .
+@prefix it6:    &lt;http://data.europa.eu/it6/&gt; .
+@prefix iadopt: &lt;https://w3id.org/iadopt/ont/&gt; .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="voorbeelden" no-space-bottom>Voorbeelden</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Illustratieve resources gebruiken deelpaden van <code>https://example.org/</code>
+(<a href="../regels/r10.html">R10</a>):</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix ex:     &lt;https://example.org/&lt;domein&gt;/&gt; .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Drielaagse voorbeelden geven elke laag een eigen prefix:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix plan:   &lt;https://example.org/&lt;domein&gt;/plan/&gt; .
+@prefix step:   &lt;https://example.org/&lt;domein&gt;/step/&gt; .
+@prefix var:    &lt;https://example.org/&lt;domein&gt;/var/&gt; .
+@prefix exec:   &lt;https://example.org/&lt;domein&gt;/exec/&gt; .
+@prefix ent:    &lt;https://example.org/&lt;domein&gt;/ent/&gt; .
+@prefix inst:   &lt;https://example.org/&lt;domein&gt;/inst/&gt; .
+@prefix prop:   &lt;https://example.org/&lt;domein&gt;/prop/&gt; .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Gedeelde infrastructuur die in meerdere voorbeelden terugkomt, krijgt een eigen prefix, bv.
+<code>htg:</code> voor het Herman Teirlinckgebouw.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/bijlagen/prefixen.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

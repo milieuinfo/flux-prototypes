@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IV. Regels · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="IV. Regels" href="index.html" active>
+        <vl-nav-link href="r01.html">R1 Infrastructuurklasse</vl-nav-link>
+        <vl-nav-link href="r02.html">R2 Verplichte eigenschappen</vl-nav-link>
+        <vl-nav-link href="r03.html">R3 Resultaat met eenheid</vl-nav-link>
+        <vl-nav-link href="r04.html">R4 Drielaags model</vl-nav-link>
+        <vl-nav-link href="r05.html">R5 hasInput en prov:used</vl-nav-link>
+        <vl-nav-link href="r06.html">R6 ML-model als artefact</vl-nav-link>
+        <vl-nav-link href="r07.html">R7 Afgeleide waarnemingen</vl-nav-link>
+        <vl-nav-link href="r08.html">R8 Bemonsteringsketens</vl-nav-link>
+        <vl-nav-link href="r09.html">R9 Niet-kalendertijd</vl-nav-link>
+        <vl-nav-link href="r10.html">R10 IRI's</vl-nav-link>
+        <vl-nav-link href="r11.html">R11 Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="r12.html">R12 Tijd</vl-nav-link>
+        <vl-nav-link href="r13.html">R13 Afgeleid en geaggregeerd</vl-nav-link>
+        <vl-nav-link href="r14.html">R14 Termen van SSN/SOSA 2023</vl-nav-link>
+        <vl-nav-link href="r15.html">R15 Geen SKOS tussen klassen</vl-nav-link>
+        <vl-nav-link href="r16.html">R16 Activiteit of entiteit</vl-nav-link>
+        <vl-nav-link href="r17.html">R17 Vocabularia kiezen</vl-nav-link>
+        <vl-nav-link href="r18.html">R18 Begrip of klasse</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="IV. Regels">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Achttien regels, met vaste nummers. Ze staan normatief, in het Engels, in de
+<a href="https://github.com/milieuinfo/oslo-ld-kit/tree/main/guide">modelleergids</a> van de kit; elke pagina
+hier geeft de regel kort, <strong>het waarom</strong>, een goed en een fout voorbeeld, de casussen waarin ze
+speelt, en de normatieve tekst in een uitklapbaar kader. Een nieuwe regel krijgt het volgende
+vrije nummer; een ingetrokken regel houdt zijn nummer.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="overzicht" no-space-bottom>Overzicht</vl-title>
+<vl-table aria-label="Overzicht" zebra>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Regel</th>
+<th>Waarom, in één zin</th>
+<th>Volgt uit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="r01.html">R1</a></td>
+<td>Kies de infrastructuurklasse naar de rol</td>
+<td>platform, systeem, sensor, actuator, studieobject en monster zijn verschillende rollen, en één ding kan er meerdere hebben</td>
+<td>SOSA-definities</td>
+</tr>
+<tr>
+<td><a href="r02.html">R2</a></td>
+<td>Een waarneming heeft studieobject, eigenschap en resultaat</td>
+<td>zonder die drie zegt een waarneming niets; sensor en procedure maken ze beoordeelbaar</td>
+<td>SOSA-definities</td>
+</tr>
+<tr>
+<td><a href="r03.html">R3</a></td>
+<td>Een resultaat met eenheid is een <code>qudt:QuantityValue</code></td>
+<td>de eenheid hoort bij de waarde, en een resource kan inputwaarde zijn</td>
+<td><a href="../samenhang/sosa-qudt.html">SOSA en QUDT</a>, <a href="../samenhang/sosa-prov.html">SOSA en PROV-O</a></td>
+</tr>
+<tr>
+<td><a href="r04.html">R4</a></td>
+<td>Drielaags enkel bij meerdere stappen, hergebruik of traceerbaarheid</td>
+<td>een plan dat niemand nodig heeft, is ballast</td>
+<td><a href="../samenhang/pplan-sosa.html">P-PLAN en SOSA</a></td>
+</tr>
+<tr>
+<td><a href="r05.html">R5</a></td>
+<td><code>sosa:hasInput</code> op de procedure, waarden op de uitvoering</td>
+<td>type en waarde zijn verschillende niveaus</td>
+<td><a href="../samenhang/sosa-prov.html">SOSA en PROV-O</a> §5</td>
+</tr>
+<tr>
+<td><a href="r06.html">R6</a></td>
+<td>Een ML-model is een artefact, geen sensor</td>
+<td>het model wordt gebruikt; de software die het toepast, waarneemt</td>
+<td>PROV-O</td>
+</tr>
+<tr>
+<td><a href="r07.html">R7</a></td>
+<td>Afgeleide waarnemingen gebruiken resultaten</td>
+<td>een inputwaarde is een entiteit, een waarneming een activiteit</td>
+<td><a href="../samenhang/sosa-prov.html">SOSA en PROV-O</a></td>
+</tr>
+<tr>
+<td><a href="r08.html">R8</a></td>
+<td>Monsterketens lopen naar boven</td>
+<td>elk monster is een monster <em>van</em> iets</td>
+<td>SOSA, PROV-O (<code>isSampleOf ⊂ wasDerivedFrom</code>)</td>
+</tr>
+<tr>
+<td><a href="r09.html">R9</a></td>
+<td>Niet-kalendertijd via een benoemd tijdreferentiesysteem</td>
+<td>jaren BP zijn geen kalenderjaren</td>
+<td><a href="../samenhang/sosa-time.html">SOSA en OWL-Time</a></td>
+</tr>
+<tr>
+<td><a href="r10.html">R10</a></td>
+<td>IRI's: gezaghebbend, stabiel, niet in andermans namespace</td>
+<td>anderen moeten kunnen verwijzen, ook morgen</td>
+<td>linked-dataprincipes</td>
+</tr>
+<tr>
+<td><a href="r11.html">R11</a></td>
+<td>Een meetpunt voor een groter gebied is een ruimtelijk monster</td>
+<td>het studieobject is wat gemeten werd, het gebied wat het vertegenwoordigt</td>
+<td><a href="../samenhang/sosa-geosparql.html">SOSA en GeoSPARQL</a></td>
+</tr>
+<tr>
+<td><a href="r12.html">R12</a></td>
+<td>Tijd: interval voor een periode, altijd een tijdzone</td>
+<td>een uurtelling is geen ogenblik; een tijdstip zonder zone is dubbelzinnig</td>
+<td><a href="../samenhang/sosa-time.html">SOSA en OWL-Time</a></td>
+</tr>
+<tr>
+<td><a href="r13.html">R13</a></td>
+<td>Een afgeleide waarneming staat buiten de collectie van haar bronnen</td>
+<td>ze is geen bron, en erft niets</td>
+<td><a href="../samenhang/sosa-prov.html">SOSA en PROV-O</a></td>
+</tr>
+<tr>
+<td><a href="r14.html">R14</a></td>
+<td>Gebruik de termen van SSN/SOSA 2023</td>
+<td>oude <code>ssn:</code>-termen bestaan niet meer in de kern</td>
+<td>SSN/SOSA 2023</td>
+</tr>
+<tr>
+<td><a href="r15.html">R15</a></td>
+<td>Geen SKOS tussen klassen</td>
+<td>een klasse is geen registerbegrip</td>
+<td>SKOS, OWL</td>
+</tr>
+<tr>
+<td><a href="r16.html">R16</a></td>
+<td>Houd activiteiten en entiteiten uit elkaar</td>
+<td>PROV-O verklaart ze disjunct</td>
+<td><a href="../samenhang/sosa-prov.html">SOSA en PROV-O</a></td>
+</tr>
+<tr>
+<td><a href="r17.html">R17</a></td>
+<td>Kies vocabularia bewust</td>
+<td>elke term buiten de kern brengt verbintenissen mee</td>
+<td><a href="../samenhang/alignment-vinden.html">Een alignment vinden</a></td>
+</tr>
+<tr>
+<td><a href="r18.html">R18</a></td>
+<td>Typeer met een begrip, of met een klasse als de soort eigen regels heeft</td>
+<td>alleen op een klasse kan een regel staan; het model bepaalt wat in de codelijst hoort</td>
+<td>OWL, SKOS</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waar-de-regels-vandaan-komen" no-space-bottom>Waar de regels vandaan komen</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Waar de regels vandaan komen">
+<pre class="mermaid">flowchart LR
+    sp[&quot;sosa-prov&lt;br/&gt;activiteit ≠ entiteit&quot;]
+    def[&quot;definities van SOSA&quot;]
+    pp[&quot;pplan-sosa&quot;]
+    qt[&quot;QUDT&quot;]
+    gs[&quot;GeoSPARQL&quot;]
+    ot[&quot;OWL-Time&quot;]
+    ld[&quot;linked-dataprincipes&quot;]
+    sp --&gt; R3 &amp; R5 &amp; R6 &amp; R7 &amp; R13 &amp; R16
+    def --&gt; R1 &amp; R2 &amp; R8 &amp; R14
+    pp --&gt; R4 &amp; R5
+    qt --&gt; R3
+    gs --&gt; R11
+    ot --&gt; R9 &amp; R12
+    ld --&gt; R10 &amp; R15 &amp; R17 &amp; R18
+
+    style sp fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style def fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style pp fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style qt fill:#f8b622,stroke:#2E5C8A,color:#000
+    style gs fill:#f8b622,stroke:#2E5C8A,color:#000
+    style ot fill:#f8b622,stroke:#2E5C8A,color:#000
+    style ld fill:#60c4e4,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Zes regels volgen uit één alignment: die van SOSA met PROV-O. Wie
+<a href="../samenhang/sosa-prov.html">dat hoofdstuk</a> begrijpt, hoeft ze niet van buiten te leren.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="controleerbaar-of-niet" no-space-bottom>Controleerbaar of niet</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Tien regels zijn ook als SHACL-vorm geformuleerd en dus automatisch te controleren (R2, R3, R5,
+R7, R9, R11, R12, R13, R15, R16), in
+<a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/rules/ssn-sosa-rules.ttl"><code>rules/ssn-sosa-rules.ttl</code></a>
+van de kit. De andere vragen een oordeel: een klasse kiezen (R1), een architectuur (R4), een
+vocabularium (R17), een begrip of een klasse (R18). De <a href="../bijlagen/hulpmiddelen.html">bijlage Hulpmiddelen</a> toont hoe de controle
+werkt; geen controle vervangt het lezen van de definitie.</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/regels/index.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

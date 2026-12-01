@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hulpmiddelen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="Bijlagen">
+        <vl-nav-link href="woordenlijst.html">Woordenlijst</vl-nav-link>
+        <vl-nav-link href="prefixen.html">Prefixen</vl-nav-link>
+        <vl-nav-link href="vocabularia.html">Geladen vocabularia</vl-nav-link>
+        <vl-nav-link href="hulpmiddelen.html" active>Hulpmiddelen</vl-nav-link>
+        <vl-nav-link href="bronnen.html">Bronnen</vl-nav-link>
+    </vl-nav-sub>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Hulpmiddelen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Alles in dit werk kan met pen en papier. Hulpmiddelen maken het sneller en vangen fouten die een
+mens mist. Deze bijlage beschrijft wat dit project gebruikt, en toont het op een voorbeeld.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-validatieserver-ld-vocab" no-space-bottom>De validatieserver <code>ld-vocab</code></vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><a href="https://github.com/milieuinfo/ld-mcp"><code>milieuinfo/ld-mcp</code></a> is een open-sourcehulpmiddel dat de
+geladen vocabularia, de regels en de alignments van dit project kent. Het werkt op twee manieren:</p>
+<ul>
+<li>als <strong>MCP-server</strong> voor een AI-assistent (Claude Code en andere MCP-clients): opzoeken, zoeken en
+valideren tijdens het modelleren;</li>
+<li>als <strong>opdrachtregelprogramma</strong>, voor één bestand of alle voorbeelden in één keer, ook in een
+automatische controle.</li>
+</ul>
+<p>Het vraagt Java 21 of later; de jar staat op de
+<a href="https://github.com/milieuinfo/ld-mcp/releases/latest">releasepagina</a>.</p>
+</vl-typography>
+<vl-title type="h3" id="wat-het-controleert" no-space-bottom>Wat het controleert</vl-title>
+<vl-table aria-label="Wat het controleert" zebra>
+<table>
+<thead>
+<tr>
+<th>Stap</th>
+<th>Wat</th>
+<th>Wat je ermee doet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[VOCAB]</code></td>
+<td>bestaat elke term in het vocabularium dat hij noemt? juiste rol (klasse of eigenschap), datatype, niet verouderd, niet gemunt in een vreemde namespace?</td>
+<td>elke <code>[error]</code> oplossen; elke <code>[suspect]</code> nakijken (vaak <code>http</code>/<code>https</code> of <code>#</code>/<code>/</code> in een prefix)</td>
+</tr>
+<tr>
+<td><code>[INFERENCE]</code></td>
+<td>afleidingen uit domein, bereik en subproperties</td>
+<td>(informatief)</td>
+</tr>
+<tr>
+<td><code>[DISJOINTNESS]</code></td>
+<td>na afleiding: een resource in twee disjuncte klassen, zoals activiteit en entiteit</td>
+<td>oplossen; hier wordt de <a href="../samenhang/index.html">samenhang</a> een controle</td>
+</tr>
+<tr>
+<td><code>[SHACL]</code></td>
+<td>de regels van de kit (R2, R3, R5, R7 …) en de vormen die uit de OWL-restricties gegenereerd worden</td>
+<td>elke schending oplossen; een <code>[warning]</code> mag blijven als de bron de informatie niet heeft, vermeld in de bespreking</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-title type="h3" id="een-voorbeeld" no-space-bottom>Een voorbeeld</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een bestand met drie fouten: <code>qudt:unit</code> in plaats van <code>qudt:hasUnit</code>, een dagsom die naar een
+<strong>waarneming</strong> verwijst als inputwaarde, en studieobject en eigenschap zonder type.</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:uurtelling-08 a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:meetpunt ;
+    sosa:observedProperty ex:verkeersintensiteit ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 214 ; qudt:unit unit:NUM ] .
+
+ex:dagsom a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:meetpunt ;
+    sosa:observedProperty ex:verkeersintensiteit ;
+    sosa:hasInputValue ex:uurtelling-08 ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 2541 ; qudt:hasUnit unit:NUM ] .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het rapport (ingekort):</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-text">[VOCAB] 1 error(s), 0 suspect, 0 hint(s)
+- [error] Unknown property: http://qudt.org/schema/qudt/unit
+    Same local name in another namespace: qudt:Unit
+
+[INFERENCE] 100 inferred triples
+
+[DISJOINTNESS] 1 violation(s)
+- ex:uurtelling-08 is a http://www.w3.org/ns/prov#Activity (as a sosa:Observation)
+  and a http://www.w3.org/ns/prov#Entity, which are disjoint classes
+
+[SHACL] 9 violation(s), 4 warning(s) (13 of 174 shapes applied to 4 focus node(s) …)
+- ex:uurtelling-08 — R7: sosa:hasInputValue points to a value (a result), not to an
+  observation, collection or activity; use sosa:relatedObservation for those.
+- ex:dagsom path: sosa:hasFeatureOfInterest — sosa:Observation: sosa:hasFeatureOfInterest
+  needs every value is a sosa:FeatureOfInterest (generated from the OWL restrictions)
+  (value: ex:meetpunt)
+- ex:dagsom path: sosa:observedProperty — … needs every value is a sosa:Property …
+- [warning] ex:dagsom — R2: sosa:madeBySensor is strongly recommended …
+- [warning] ex:dagsom — R2: sosa:usedProcedure is strongly recommended …
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Wat het zegt:</p>
+<ol>
+<li><strong><code>qudt:unit</code> bestaat niet</strong> (<a href="../regels/r03.html">R3</a>).</li>
+<li><strong>De uurtelling is tegelijk activiteit en entiteit.</strong> Ze is een waarneming (activiteit), en via
+<code>sosa:hasInputValue ⊂ prov:used</code> ook een entiteit. Dat is de alignment
+<a href="../samenhang/sosa-prov.html">SOSA en PROV-O</a> aan het werk. De regel R7 zegt het in mensentaal.</li>
+<li><strong>Het meetpunt en de eigenschap hebben geen type.</strong> SHACL ziet enkel wat er staat (plus de
+klassehiërarchie), niet wat een redeneerder zou afleiden. Type het studieobject en de eigenschap
+daarom expliciet. Zo blijft de data ook geldig voor een validator die niets afleidt.</li>
+<li><strong>Sensor en procedure ontbreken</strong>: een waarschuwing, geen fout (<a href="../regels/r02.html">R2</a>).</li>
+</ol>
+</vl-typography>
+<vl-title type="h3" id="alle-voorbeelden-in-een-keer" no-space-bottom>Alle voorbeelden in één keer</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-bash">java -jar tools/ld-mcp-vocab.jar validate --ontologies src/main/resources \
+    --rules src/main/resources/be/vlaanderen/ssnsosa/data/id/rule/domain-range-subproperty.rules \
+    --generate-shapes --shapes oslo-ld-kit/rules/ssn-sosa-rules.ttl \
+    --prefix-registry src/main/cc/prefix/prefix.cc.ttl --extensions ttl src/main/input
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Exitcode 0 zonder fouten, 1 met fouten. <code>--extensions ttl</code> slaat de <code>.trig</code>-bestanden over
+(ontvangen bronbestanden en volledige datasets). Dezelfde opdracht draait bij elke publicatie van
+deze site: faalt ze, dan wordt de site niet bijgewerkt.</p>
+</vl-typography>
+<vl-title type="h3" id="opzoeken-en-zoeken" no-space-bottom>Opzoeken en zoeken</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Naast valideren kan de server een term opzoeken (type, labels, definitie, superklassen, domein,
+bereik, SKOS-mappings van registerbegrippen) en termen zoeken op naam of label, ook eenheden.
+Twee functies helpen bij <a href="../regels/r17.html">R17</a>: een zoekopdracht in Linked Open Vocabularies en
+een profiel van een kandidaat-vocabularium (opvraagbaarheid, versie, licentie, gekende alignments).
+Ze verzamelen feiten; kiezen doe je zelf.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="werkwijzen-als-skills" no-space-bottom>Werkwijzen als skills</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De trajecten van <a href="../werkwijze/index.html">VI. Werkwijze</a> bestaan ook als <em>skills</em> voor Claude Code,
+in de kit <a href="https://github.com/milieuinfo/oslo-ld-kit/tree/main/skills"><code>milieuinfo/oslo-ld-kit</code></a>:</p>
+</vl-typography>
+<vl-table aria-label="Werkwijzen als skills" zebra>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Traject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new-example</code></td>
+<td>een nieuw voorbeeld: stappen 1–7</td>
+</tr>
+<tr>
+<td><code>revise-mapping</code></td>
+<td><a href="../werkwijze/herzien.html">een mapping herzien</a></td>
+</tr>
+<tr>
+<td><code>alternative-mapping</code></td>
+<td><a href="../werkwijze/alternatief.html">een alternatief uitwerken</a></td>
+</tr>
+<tr>
+<td><code>map-source-data</code></td>
+<td><a href="../werkwijze/brondata.html">brondata in fases mappen</a></td>
+</tr>
+<tr>
+<td><code>design-ontology</code></td>
+<td><a href="../werkwijze/ontologie.html">ontologie en toepassingsprofiel</a></td>
+</tr>
+<tr>
+<td><code>align-ontologies</code></td>
+<td><a href="../werkwijze/aligneren.html">ontologieën aligneren</a></td>
+</tr>
+<tr>
+<td><code>decision-document</code></td>
+<td><a href="../werkwijze/beslisdocument.html">het beslisdocument</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een skill volgt dezelfde regels en dezelfde stappen als een mens; het verschil is de snelheid.
+Het oordeel (welke lezing, welk vocabularium, welk patroon) blijft bij de modelleerder en de
+werkgroep.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="ander-gereedschap" no-space-bottom>Ander gereedschap</vl-title>
+<vl-table aria-label="Ander gereedschap" zebra>
+<table>
+<thead>
+<tr>
+<th>Hulpmiddel</th>
+<th>Gebruik in de voorbeelden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://jena.apache.org/">Apache Jena</a> (<code>riot</code>, <code>sparql</code>, <code>shacl</code>)</td>
+<td>omzetten tussen formaten, syntaxis controleren, queries, SHACL</td>
+</tr>
+<tr>
+<td>XSLT (<code>xsltproc</code>)</td>
+<td>XML-bronnen omzetten (<a href="../casussen/grondwaterpeilmetingen.html">grondwaterpeilmetingen</a>)</td>
+</tr>
+<tr>
+<td>Python, R</td>
+<td>omzettingsscripts (<a href="../casussen/waterkwaliteit.html">waterkwaliteit</a>, <a href="../casussen/r-factor.html">r-factor</a>, <a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a>)</td>
+</tr>
+<tr>
+<td><a href="https://mermaid.js.org/">Mermaid</a></td>
+<td>diagrammen; te bekijken in de <a href="https://mermaid.live/">Mermaid Live Editor</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/bijlagen/hulpmiddelen.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

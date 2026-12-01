@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>De kernvocabularia · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="I. Waarom" href="index.html">
+        <vl-nav-link href="kernvocabularia.html" active>De kernvocabularia</vl-nav-link>
+        <vl-nav-link href="oslo.html">Plaats binnen OSLO</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="De kernvocabularia">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Zes vocabularia vormen de kern voor waarnemingen en hun context: SOSA/SSN, PROV-O, P-PLAN, QUDT,
+GeoSPARQL en OWL-Time. Op P-PLAN na vormen ze, samen met de algemene vocabularia SKOS, DCTERMS
+en RDFS (<a href="#naast-de-kern">onderaan</a>), wat regel <a href="../regels/r17.html">R17</a> <em>de kern</em> noemt: wat je
+eerst gebruikt, vóór je verder zoekt. P-PLAN hoort erbij zodra een proces een plan in stappen
+heeft (<a href="../regels/r04.html">R4</a>). Per vocabularium: waarvoor het dient, de begrippen die je het
+meest nodig hebt, en wat het uitdrukkelijk <em>niet</em> doet. Dat laatste is even belangrijk: veel
+fouten ontstaan doordat een vocabularium gebruikt wordt voor iets waarvoor een ander bedoeld is.</p>
+</vl-typography>
+<figure class="ssn-diagram" aria-label="Diagram: De kernvocabularia">
+<pre class="mermaid">flowchart TB
+    sosa[&quot;&lt;b&gt;SOSA/SSN 2023&lt;/b&gt;&lt;br/&gt;waarneming · actuatie · bemonstering&quot;]
+    prov[&quot;&lt;b&gt;PROV-O&lt;/b&gt;&lt;br/&gt;activiteit · entiteit · agent&quot;]
+    pplan[&quot;&lt;b&gt;P-PLAN&lt;/b&gt;&lt;br/&gt;plan · stap · variabele&quot;]
+    qudt[&quot;&lt;b&gt;QUDT&lt;/b&gt;&lt;br/&gt;grootheidswaarde · eenheid&quot;]
+    geo[&quot;&lt;b&gt;GeoSPARQL&lt;/b&gt;&lt;br/&gt;feature · geometrie&quot;]
+    time[&quot;&lt;b&gt;OWL-Time&lt;/b&gt;&lt;br/&gt;tijdstip · interval&quot;]
+    sosa --&gt;|&quot;sosa-prov (W3C)&quot;| prov
+    pplan --&gt;|&quot;pplan-sosa (dit project)&quot;| sosa
+    pplan --&gt;|&quot;P-PLAN zelf&quot;| prov
+    sosa -.-&gt;|&quot;patroon: resultaat&quot;| qudt
+    sosa -.-&gt;|&quot;patroon: studieobject&quot;| geo
+    sosa -.-&gt;|&quot;bereik: fenomeentijd&quot;| time
+
+    style sosa fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style prov fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style pplan fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style qudt fill:#f8b622,stroke:#2E5C8A,color:#000
+    style geo fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style time fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een volle pijl is een formele uitlijning (OWL-axioma's in een gepubliceerde module), een
+stippellijn een afspraak over hoe je de vocabularia samen gebruikt. Het onderscheid is belangrijk:
+een formele uitlijning laat een redeneerder conclusies trekken en fouten vinden, een afspraak niet.</p>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="sosassn-2023" no-space-bottom>SOSA/SSN 2023</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Namespace</strong> <code>http://www.w3.org/ns/sosa/</code> (SOSA) en <code>http://www.w3.org/ns/ssn/</code> (SSN) ·
+<strong>uitgever</strong> W3C en OGC (Spatial Data on the Web) · <strong>status</strong> herziening 2023 van de aanbeveling
+uit 2017.</p>
+<p>SOSA (<em>Sensor, Observation, Sample, and Actuator</em>) is de lichte kern, SSN de uitbreiding met
+systeemkenmerken. SSN/SOSA 2023 bracht drie veranderingen die voor Vlaamse data belangrijk zijn:</p>
+<ul>
+<li><strong>één uitvoeringsbegrip</strong>: <code>sosa:Execution</code> als gemeenschappelijke superklasse van
+<code>sosa:Observation</code>, <code>sosa:Actuation</code> en <code>sosa:Sampling</code>;</li>
+<li><strong>collecties</strong>: <code>sosa:ObservationCollection</code> en verwanten, waarvan de leden de gedeelde
+eigenschappen erven;</li>
+<li><strong>termen verhuisd</strong> van <code>ssn:</code> naar <code>sosa:</code> (<code>sosa:implements</code>, <code>sosa:hasProperty</code>,
+<code>sosa:System</code>) en één <code>sosa:Property</code> in plaats van <code>ObservableProperty</code> en
+<code>ActuatableProperty</code> (<a href="../regels/r14.html">R14</a>).</li>
+</ul>
+</vl-typography>
+<vl-table aria-label="SOSA/SSN 2023" zebra>
+<table>
+<thead>
+<tr>
+<th>Begrip</th>
+<th>Klasse</th>
+<th>Kern van de definitie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>waarneming</td>
+<td><code>sosa:Observation</code></td>
+<td>het bepalen van de waarde van een eigenschap van een studieobject</td>
+</tr>
+<tr>
+<td>actuatie</td>
+<td><code>sosa:Actuation</code></td>
+<td>het wijzigen van de toestand van een studieobject</td>
+</tr>
+<tr>
+<td>bemonstering</td>
+<td><code>sosa:Sampling</code></td>
+<td>het nemen van een monster dat representatief is voor een studieobject</td>
+</tr>
+<tr>
+<td>studieobject</td>
+<td><code>sosa:FeatureOfInterest</code></td>
+<td>waarover de uitvoering gaat</td>
+</tr>
+<tr>
+<td>monster</td>
+<td><code>sosa:Sample</code>, <code>sosa:SpatialSample</code>, <code>sosa:MaterialSample</code></td>
+<td>een deel dat representatief is voor een studieobject</td>
+</tr>
+<tr>
+<td>eigenschap</td>
+<td><code>sosa:Property</code></td>
+<td>wat waargenomen of gewijzigd wordt</td>
+</tr>
+<tr>
+<td>procedure</td>
+<td><code>sosa:Procedure</code>, <code>sosa:ObservingProcedure</code>, …</td>
+<td>de herbruikbare werkwijze</td>
+</tr>
+<tr>
+<td>sensor, actuator, bemonsteraar</td>
+<td><code>sosa:Sensor</code>, <code>sosa:Actuator</code>, <code>sosa:Sampler</code> (⊂ <code>sosa:System</code>)</td>
+<td>wie of wat uitvoert</td>
+</tr>
+<tr>
+<td>platform</td>
+<td><code>sosa:Platform</code></td>
+<td>wat systemen draagt of herbergt</td>
+</tr>
+<tr>
+<td>inzet</td>
+<td><code>sosa:Deployment</code></td>
+<td>de opstelling van systemen voor een doel</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Doet niet:</strong> eenheden (geen eigen eenheidsmodel), geometrie, tijdsmodel, herkomst van records,
+planstructuur. Daarvoor zijn de andere vijf.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="prov-o" no-space-bottom>PROV-O</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Namespace</strong> <code>http://www.w3.org/ns/prov#</code> · <strong>uitgever</strong> W3C · <strong>status</strong> aanbeveling (2013).</p>
+<p>PROV-O beschrijft herkomst met drie kernklassen: een <strong>activiteit</strong> (<code>prov:Activity</code>) die over een
+tijd plaatsvindt, een <strong>entiteit</strong> (<code>prov:Entity</code>), een ding met vaste kenmerken, en een
+<strong>agent</strong> (<code>prov:Agent</code>) die verantwoordelijk is. De relaties daartussen zijn <code>prov:used</code>,
+<code>prov:wasGeneratedBy</code>/<code>prov:generated</code>, <code>prov:wasDerivedFrom</code>, <code>prov:wasAssociatedWith</code> en
+<code>prov:wasAttributedTo</code>.</p>
+<p>Het belangrijkste axioma voor dit werk: <strong><code>prov:Activity</code> en <code>prov:Entity</code> zijn disjunct</strong>. Niets
+kan tegelijk een activiteit en een entiteit zijn. Omdat SOSA zijn uitvoeringen activiteiten maakt
+en zijn studieobjecten, monsters en systemen entiteiten, volgt daaruit een reeks regels
+(<a href="../regels/r16.html">R16</a>).</p>
+<p><strong>Doet niet:</strong> wat er waargenomen wordt, met welke eenheid, waar. PROV-O zegt <em>dat</em> een activiteit
+een entiteit gebruikte, niet dat het om de temperatuur van een lokaal ging.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="p-plan" no-space-bottom>P-PLAN</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Namespace</strong> <code>http://purl.org/net/p-plan#</code> · <strong>uitgever</strong> onderzoeksgemeenschap (Garijo en Gil)
+· <strong>status</strong> stabiel sinds 2014.</p>
+<p>P-PLAN breidt PROV-O uit met plannen: een <code>p-plan:Plan</code> bestaat uit stappen (<code>p-plan:Step</code>) met
+input- en outputvariabelen (<code>p-plan:Variable</code>). Op uitvoeringsniveau zegt
+<code>p-plan:correspondsToStep</code> welke stap een activiteit uitvoert, en <code>p-plan:correspondsToVariable</code>
+welke variabele een entiteit invult. P-PLAN is daarmee de brug tussen het abstracte procesmodel en
+wat er werkelijk gebeurde.</p>
+<p>In dit werk dient P-PLAN voor het <strong>drielaagse model</strong> (planning, inzet, uitvoering), dat je
+gebruikt wanneer een proces meerdere stappen heeft, dezelfde werkwijze op meerdere plaatsen
+draait, of traceerbaarheid naar een plan vereist is (<a href="../regels/r04.html">R4</a>).</p>
+<p><strong>Doet niet:</strong> sensoren, eigenschappen, studieobjecten. Daarvoor is SOSA; de module
+<a href="../samenhang/pplan-sosa.html">P-PLAN en SOSA</a> verbindt beide.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="qudt" no-space-bottom>QUDT</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Namespace</strong> <code>http://qudt.org/schema/qudt/</code> (schema) en <code>http://qudt.org/vocab/unit/</code> (eenheden) ·
+<strong>uitgever</strong> QUDT.org · <strong>versie geladen</strong> 3.5.2.</p>
+<p>QUDT (<em>Quantities, Units, Dimensions and Types</em>) levert een uitgebreid register van eenheden met
+hun dimensie en omrekening, en het schema om een waarde uit te drukken:
+<code>qudt:QuantityValue</code> met <code>qudt:numericValue</code> en <code>qudt:hasUnit</code>. Eenheidsnamen zijn niet te
+raden: de meter is <code>unit:M</code>, milligram per liter <code>unit:MilliGM-PER-L</code>.</p>
+<p><strong>Doet niet:</strong> grootheden die aan een stof gebonden zijn (&quot;mg P/L&quot;), of lokale eenheden van een
+domein. Daarvoor bestaat in Vlaanderen het eenhedenregister van CSOR, met een mapping naar QUDT
+(<a href="../samenhang/register-qudt.html">Register en QUDT</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="geosparql" no-space-bottom>GeoSPARQL</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Namespace</strong> <code>http://www.opengis.net/ont/geosparql#</code> · <strong>uitgever</strong> OGC · <strong>versie geladen</strong> 1.0.</p>
+<p>GeoSPARQL onderscheidt een <strong>feature</strong> (<code>geo:Feature</code>, een ding in de wereld met een plaats) van
+een <strong>geometrie</strong> (<code>geo:Geometry</code>, de wiskundige vorm), verbonden met <code>geo:hasGeometry</code>. De vorm
+zelf staat in een literal: <code>geo:asWKT &quot;POINT(4.42 51.21)&quot;^^geo:wktLiteral</code>. GeoSPARQL definieert
+ook ruimtelijke relaties (binnen, overlapt, raakt) en functies om ze in SPARQL te berekenen.</p>
+<p><code>geo:Feature</code> en <code>geo:Geometry</code> zijn disjunct: een meetpunt is geen punt, het <em>heeft</em> een
+puntgeometrie.</p>
+<p><strong>Doet niet:</strong> adressen of plaatsnamen. Een plaats die enkel met een adres of beschrijving gekend
+is, drukt je uit met <code>prov:atLocation</code> of met de OSLO-adresmodellen.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="owl-time" no-space-bottom>OWL-Time</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Namespace</strong> <code>http://www.w3.org/2006/time#</code> · <strong>uitgever</strong> W3C en OGC · <strong>status</strong> aanbeveling
+(2017, bijgewerkt 2022).</p>
+<p>OWL-Time onderscheidt een <strong>tijdstip</strong> (<code>time:Instant</code>) van een <strong>interval</strong> (<code>time:Interval</code>)
+met begin en einde. Een tijdstip krijgt zijn waarde met <code>time:inXSDDateTimeStamp</code> (altijd met
+tijdzone), <code>time:inXSDDate</code> of <code>time:inXSDgYear</code>; voor tijdschalen die geen kalender zijn
+(jaren <em>Before Present</em>, geologische tijd) verwijst <code>time:inTimePosition</code> naar een
+tijdreferentiesysteem (<code>time:TRS</code>).</p>
+<p><strong>Doet niet:</strong> het onderscheid tussen <em>wanneer iets gebeurde</em> en <em>wanneer het resultaat er was</em>.
+Dat is SOSA: <code>sosa:phenomenonTime</code> (een OWL-Time-entiteit) en <code>sosa:resultTime</code> (een literal).</p>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="naast-de-kern" no-space-bottom>Naast de kern</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Vier vocabularia komen bijna overal mee, zonder dat ze een modelleerkeuze vragen:</p>
+</vl-typography>
+<vl-table aria-label="Naast de kern" zebra>
+<table>
+<thead>
+<tr>
+<th>Vocabularium</th>
+<th>Gebruik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RDFS</strong></td>
+<td>labels (<code>rdfs:label</code>), commentaar, subklassen</td>
+</tr>
+<tr>
+<td><strong>SKOS</strong></td>
+<td>codelijsten: een eigenschap, een status, een categorie als <code>skos:Concept</code> in een <code>skos:ConceptScheme</code></td>
+</tr>
+<tr>
+<td><strong>DCTERMS</strong></td>
+<td>identificatie, beschrijving, wijzigingsdatum, bron</td>
+</tr>
+<tr>
+<td><strong>XSD</strong></td>
+<td>datatypes van literals</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Andere vocabularia (SAREF, ADMS, OSLO-modellen, CSOR) komen pas na een vergelijking in beeld
+(<a href="../regels/r17.html">R17</a>).</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/inleiding/kernvocabularia.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

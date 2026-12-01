@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diagrammen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VI. Werkwijze" href="index.html">
+        <vl-nav-link href="bespreking.html">De bespreking in negen vragen</vl-nav-link>
+        <vl-nav-link href="diagrammen.html" active>Diagrammen</vl-nav-link>
+        <vl-nav-link href="herzien.html">Een mapping herzien</vl-nav-link>
+        <vl-nav-link href="alternatief.html">Een alternatief uitwerken</vl-nav-link>
+        <vl-nav-link href="brondata.html">Brondata in fases mappen</vl-nav-link>
+        <vl-nav-link href="ontologie.html">Ontologie en toepassingsprofiel</vl-nav-link>
+        <vl-nav-link href="aligneren.html">Ontologieën aligneren</vl-nav-link>
+        <vl-nav-link href="beslisdocument.html">Het beslisdocument</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Diagrammen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Elk model heeft een Mermaid-diagram (<code>&lt;naam&gt;.mmd</code>). Eén kleurconventie voor alle voorbeelden maakt
+dat een lezer in elk diagram meteen ziet wat infrastructuur, uitvoering en waarde is.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="kleuren" no-space-bottom>Kleuren</vl-title>
+<vl-table aria-label="Kleuren" zebra>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Kleur</th>
+<th>Gebruik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>subgraph INFRASTRUCTUUR</td>
+<td><span class="swatch" style="background:#b0d9e7"></span> <code>#b0d9e7</code></td>
+<td></td>
+</tr>
+<tr>
+<td>platform, systeem, sensor, studieobject</td>
+<td><span class="swatch" style="background:#60c4e4"></span> <code>#60c4e4</code></td>
+<td>tekst zwart</td>
+</tr>
+<tr>
+<td>subgraph PROCEDURE / PLANNING</td>
+<td><span class="swatch" style="background:#b8a2d4"></span> <code>#b8a2d4</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>p-plan:Plan</code>, <code>p-plan:Step</code></td>
+<td><span class="swatch" style="background:#7f59ae"></span> <code>#7f59ae</code></td>
+<td>tekst wit</td>
+</tr>
+<tr>
+<td><code>sosa:Procedure</code></td>
+<td><span class="swatch" style="background:#c6a0f5"></span> <code>#c6a0f5</code></td>
+<td></td>
+</tr>
+<tr>
+<td>eigenschap, variabele</td>
+<td><span class="swatch" style="background:#fe7130"></span> <code>#fe7130</code></td>
+<td></td>
+</tr>
+<tr>
+<td>subgraph WAARNEMING / EXECUTION</td>
+<td><span class="swatch" style="background:#e7a3be"></span> <code>#e7a3be</code></td>
+<td></td>
+</tr>
+<tr>
+<td>waarneming, actuatie, activiteit</td>
+<td><span class="swatch" style="background:#e54b89"></span> <code>#e54b89</code></td>
+<td>tekst wit</td>
+</tr>
+<tr>
+<td>resultaat, entiteit, tijdstip</td>
+<td><span class="swatch" style="background:#f8b622"></span> <code>#f8b622</code></td>
+<td></td>
+</tr>
+<tr>
+<td>subgraph DERIVATION</td>
+<td><span class="swatch" style="background:#f8e1ad"></span> <code>#f8e1ad</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Rand overal <code>#2E5C8A</code>. Elke node krijgt een eigen <code>style</code>-regel, na de subgraphs.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="opbouw" no-space-bottom>Opbouw</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Plat model</strong> (<code>flowchart LR</code>), drie naast elkaar liggende subgraphs:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-text">subgraph PROC[&quot;PROCEDURE&quot;] … end
+subgraph INFRA[&quot;INFRASTRUCTUUR&quot;] … end
+subgraph WAAR[&quot;WAARNEMING&quot;] … end
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Drielaags model</strong> (<code>flowchart RL</code>), met een geneste DERIVATION:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-text">subgraph PLANNING[&quot;PLANNING&quot;] … end
+subgraph DEPLOYMENT[&quot;DEPLOYMENT&quot;] … end
+subgraph EXECUTION[&quot;EXECUTION&quot;]
+    subgraph DERIVATION[&quot;DERIVATION&quot;] … end
+end
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Relaties die subgraphs kruisen, komen na alle subgraphdefinities.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="labels" no-space-bottom>Labels</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De korte naam van de eigenschap: <code>--&gt;|sosa:hosts|</code>, <code>--&gt;|correspondsToStep|</code>; een stippellijn voor
+volgorde: <code>-.-&gt;|isPrecededBy|</code>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="samenhang-met-de-turtle" no-space-bottom>Samenhang met de Turtle</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Elke IRI in het diagram staat ook in de Turtle. Een <strong>vergelijkingsdiagram</strong>
+(<code>&lt;naam&gt;_vergelijking.mmd</code>) zet twee modellen naast elkaar, gericht op wat verschilt: vóór en na
+een herziening, of een hoofdmodel en zijn alternatief.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-voorbeeld" no-space-bottom>Een voorbeeld</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Een voorbeeld">
+<pre class="mermaid">flowchart LR
+
+subgraph PROC[&quot;PROCEDURE&quot;]
+    VP[&quot;ex:VeldmeetProcedure\nsosa:ObservingProcedure&quot;]
+    SV[&quot;ex:SedimentVolume\nsosa:Property&quot;]
+end
+
+subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+    EP[&quot;ex:Erosiepoel_Mechelen\nsosa:Platform\nsosa:FeatureOfInterest&quot;]
+
+end
+
+    WX[&quot;ex:Waarnemer_X\nsosa:Sensor&quot;]
+
+subgraph WAAR[&quot;WAARNEMING&quot;]
+    OC[&quot;ex:ObsCollection_EM_20240901\nsosa:ObservationCollection&quot;]
+    OB[&quot;ex:Obs_SedimentVolume_EM_20240901\nsosa:Observation&quot;]
+    RES[&quot;ex:Result_SedimentVolume_EM_20240901\n245.000 L\nqudt:QuantityValue&quot;]
+    TI[&quot;ex:Instant_20240901_09u\n2024-09-01T09:00\ntime:Instant&quot;]
+end
+
+%% subgraaf-stijlen
+style PROC fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style WAAR fill:#e7a3be,stroke:#2E5C8A,color:#000
+
+%% node-stijlen
+style VP fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style SV fill:#fe7130,stroke:#2E5C8A,color:#000
+style EP fill:#60c4e4,stroke:#2E5C8A,color:#000
+style WX fill:#60c4e4,stroke:#2E5C8A,color:#000
+style OC fill:#e54b89,stroke:#2E5C8A,color:#fff
+style OB fill:#e54b89,stroke:#2E5C8A,color:#fff
+style RES fill:#f8b622,stroke:#2E5C8A,color:#000
+style TI fill:#f8b622,stroke:#2E5C8A,color:#000
+
+%% relaties
+WX --&gt;|sosa:implements| VP
+OC --&gt;|sosa:hasMember| OB
+OC --&gt;|sosa:hasFeatureOfInterest| EP
+OC --&gt;|sosa:madeBySensor| WX
+OC --&gt;|sosa:usedProcedure| VP
+OC --&gt;|sosa:phenomenonTime| TI
+OB --&gt;|sosa:observedProperty| SV
+OB --&gt;|sosa:hasFeatureOfInterest| EP
+OB --&gt;|sosa:phenomenonTime| TI
+OB --&gt;|sosa:hasResult| RES
+EP --&gt;|sosa:isFeatureOfInterestOf| OC
+</pre>
+</figure>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Het diagram van de <a href="../casussen/erosiepoel.html">erosiepoel</a>, rechtstreeks uit de repository.</em></p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/werkwijze/diagrammen.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

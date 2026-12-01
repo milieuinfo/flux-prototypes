@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOSA en GeoSPARQL · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="II. Samenhang" href="index.html">
+        <vl-nav-link href="sosa-prov.html">SOSA en PROV-O</vl-nav-link>
+        <vl-nav-link href="pplan-sosa.html">P-PLAN en SOSA</vl-nav-link>
+        <vl-nav-link href="sosa-qudt.html">SOSA en QUDT</vl-nav-link>
+        <vl-nav-link href="sosa-geosparql.html" active>SOSA en GeoSPARQL</vl-nav-link>
+        <vl-nav-link href="sosa-time.html">SOSA en OWL-Time</vl-nav-link>
+        <vl-nav-link href="register-qudt.html">Register en QUDT</vl-nav-link>
+        <vl-nav-link href="register-iadopt.html">Register en I-ADOPT</vl-nav-link>
+        <vl-nav-link href="sosa-saref.html">SOSA en SAREF</vl-nav-link>
+        <vl-nav-link href="alignment-vinden.html">Een alignment vinden en beoordelen</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="SOSA en GeoSPARQL">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Een meetpunt is geen punt; het heeft een puntgeometrie.</strong> SOSA zegt waarover een waarneming
+gaat, GeoSPARQL zegt waar dat ding ligt. De koppeling is geen module, maar een eigenschap met een
+domein: wie een studieobject een geometrie geeft, maakt het een GeoSPARQL-feature.</p>
+</vl-typography>
+<vl-table aria-label="SOSA en GeoSPARQL" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Soort</strong></td>
+<td>afspraak, met formele gevolgen via het domein van <code>geo:hasGeometry</code></td>
+</tr>
+<tr>
+<td><strong>Waar vastgelegd</strong></td>
+<td>regel <a href="../regels/r11.html">R11</a>, patroon <a href="../patronen/ruimtelijk-monster.html">Ruimtelijk monster</a></td>
+</tr>
+<tr>
+<td><strong>GeoSPARQL-versie in dit project</strong></td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="1-het-patroon" no-space-bottom>1. Het patroon</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:meetpunt-FMN-021 a sosa:Platform , sosa:FeatureOfInterest , sosa:SpatialSample ;
+    rdfs:label &quot;Fietstelpost Mercatorstraat&quot;@nl ;
+    sosa:isSampleOf ex:fietsroute-F1 ;
+    geo:hasGeometry [
+        a geo:Geometry ;
+        geo:asWKT &quot;POINT(4.423123 51.20910)&quot;^^geo:wktLiteral
+    ] .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>het studieobject <strong>heeft</strong> een geometrie (<code>geo:hasGeometry</code>), het <strong>is</strong> er geen;</li>
+<li>de geometrie draagt de vorm als WKT-literal (<code>geo:asWKT</code>), met lengte vóór breedte in WGS84;</li>
+<li>een ander referentiestelsel staat als IRI vooraan in de literal, bv. Lambert 72:
+<code>&quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POINT(152000 212000)&quot;^^geo:wktLiteral</code>.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="2-wat-eruit-volgt" no-space-bottom>2. Wat eruit volgt</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>geo:hasGeometry</code> heeft als domein <code>geo:Feature</code>. Een studieobject met een geometrie is dus
+afgeleid een <code>geo:Feature</code>, en daarmee bevraagbaar met de ruimtelijke functies van GeoSPARQL:
+<em>geef alle waarnemingen waarvan het studieobject binnen deze gemeente ligt</em>.</p>
+<p>Dat geldt voor <strong>elk</strong> studieobject met een gekende plaats, niet alleen voor een monster: een
+erosiepoel, een overstort, een rastercel, een lozingspunt. Twee resources op dezelfde plaats mogen
+één geometrie delen.</p>
+<p>SOSA en GeoSPARQL botsen nergens: <code>sosa:FeatureOfInterest</code> is een <code>prov:Entity</code>, en <code>geo:Feature</code>
+is daar niet disjunct mee.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="3-het-ruimtelijk-monster" no-space-bottom>3. Het ruimtelijk monster</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Vaak staat een meetpunt voor een groter gebied: een telpost voor een fietsroute, een meetplaats
+voor een waterloop, een meetpost voor de omgeving van een luchthaven, een rastercel voor een
+gewest. SOSA heeft daar een eigen klasse voor: <code>sosa:SpatialSample</code>, &quot;een deelverzameling van een
+studieobject, gedefinieerd door haar plaats en vorm&quot;.</p>
+</vl-typography>
+<figure class="ssn-diagram" aria-label="Diagram: 3. Het ruimtelijk monster">
+<pre class="mermaid">flowchart LR
+    obs[&quot;waarneming&quot;]
+    mp[&quot;meetpunt&lt;br/&gt;sosa:SpatialSample&lt;br/&gt;sosa:Platform&quot;]
+    route[&quot;fietsroute F1&lt;br/&gt;sosa:FeatureOfInterest&quot;]
+    g[&quot;geometrie&lt;br/&gt;POINT(…)&quot;]
+    obs --&gt;|sosa:hasFeatureOfInterest| mp
+    obs -.-&gt;|sosa:hasUltimateFeatureOfInterest| route
+    mp --&gt;|sosa:isSampleOf| route
+    mp --&gt;|geo:hasGeometry| g
+
+    style obs fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style mp fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style route fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style g fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het studieobject van de waarneming is het <strong>meetpunt</strong>, niet de route: de teller telt fietsers op
+één plaats. De route is het <em>uiteindelijke</em> studieobject, bereikbaar via <code>sosa:isSampleOf</code>
+(⊂ <code>prov:wasDerivedFrom</code>, dus ook herkomst). Het patroon staat uitgewerkt in
+<a href="../patronen/ruimtelijk-monster.html">Ruimtelijk monster</a>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="4-geometrie-of-locatie" no-space-bottom>4. Geometrie of locatie?</vl-title>
+<vl-table aria-label="4. Geometrie of locatie?" zebra>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>geo:hasGeometry</code></th>
+<th><code>prov:atLocation</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bereik</td>
+<td><code>geo:Geometry</code>, een vorm met coördinaten</td>
+<td><code>prov:Location</code>, elke plaats</td>
+</tr>
+<tr>
+<td>wanneer</td>
+<td>de coördinaten zijn gekend</td>
+<td>de plaats is enkel gekend met een adres, een beschrijving, of als een andere resource die zelf een plaats is</td>
+</tr>
+<tr>
+<td>bevraagbaar met GeoSPARQL-functies</td>
+<td>ja</td>
+<td>nee, tenzij de locatie zelf een geometrie heeft</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>prov:atLocation</code> is niet fout, maar het is een tweede keus wanneer coördinaten bestaan. In het
+patroon <a href="../patronen/emissie.html">Emissie als studieobject</a> krijgt een lozing de geometrie van haar
+meetput, of een <code>prov:atLocation</code> naar de meetput wanneer die enkel een adres heeft.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="5-valkuilen" no-space-bottom>5. Valkuilen</vl-title>
+<vl-alert type="warning" icon="warning" title="WKT rechtstreeks op het studieobject" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>ex:meetpunt geo:asWKT &quot;POINT(…)&quot;</code> lijkt korter, maar het domein van <code>geo:asWKT</code> is
+<code>geo:Geometry</code>, en GeoSPARQL verklaart <code>geo:Feature</code> en <code>geo:Geometry</code> disjunct. Een meetpunt
+dat ook <code>geo:hasGeometry</code> of een feature-type heeft, wordt zo tegelijk feature en geometrie.</p>
+</vl-typography>
+</vl-alert>
+<vl-alert type="warning" icon="warning" title="`geo:` is GeoSPARQL" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het prefix <code>geo:</code> hoort conventioneel bij GeoSPARQL (<code>http://www.opengis.net/ont/geosparql#</code>).
+Het oudere W3C-vocabularium <em>WGS84 Basic Geo</em> (<code>http://www.w3.org/2003/01/geo/wgs84_pos#</code>, met
+<code>geo:lat</code> en <code>geo:long</code>) gebruikte hetzelfde prefix. Twee betekenissen voor één prefix
+verwarren lezers en hulpmiddelen; de <a href="../casussen/overstort.html">overstort</a>-mapping gebruikte
+<code>geo:lat</code>/<code>geo:long</code> en is herzien naar <code>geo:hasGeometry</code> met WKT.</p>
+</vl-typography>
+</vl-alert>
+<vl-alert type="warning" icon="warning" title="Lengte en breedte omgewisseld" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>WKT in WGS84 (CRS84) schrijft <strong>lengte eerst</strong>: <code>POINT(4.42 51.21)</code>, niet <code>POINT(51.21 4.42)</code>.
+In Lambert 72 is de x de oostwaarde. Bronnen verwisselen de veldnamen geregeld; controleer met
+een kaart.</p>
+</vl-typography>
+</vl-alert>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Geen locatie verzinnen.</strong> Als de bron geen plaats geeft, laat je de geometrie weg en zeg je
+dat in de bespreking. Regel R11 noemt de geometrie <em>sterk aanbevolen</em>, niet verplicht.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="casussen" no-space-bottom>Casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/verkeersmetingen.html">Verkeersmetingen</a>: het telpunt als ruimtelijk monster van een
+fietsroute.</li>
+<li><a href="../casussen/waterkwaliteit.html">Waterkwaliteit</a>: de meetplaats als ruimtelijk monster van een
+VHA-waterloop.</li>
+<li><a href="../casussen/overstort.html">Overstort</a>: twee geometrieën, in WGS84 en Lambert 72.</li>
+<li><a href="../casussen/pgd.html">Geschiktheidskaart PGD</a>: een rastercel als ruimtelijk monster van een gewest.</li>
+</ul>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/samenhang/sosa-geosparql.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

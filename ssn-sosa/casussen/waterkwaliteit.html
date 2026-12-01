@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Waterkwaliteit · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html" active>Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Waterkwaliteit">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Meetresultaten van de Vlaamse Milieumaatschappij (VMM): concentraties in afvalwater en
+oppervlaktewater, jaardebieten en vrachten van lozingen. Echte brondata, in fases gemapt, met een
+toepassingsprofiel en een beslisdocument voor het OSLO-traject.</em></p>
+</vl-typography>
+<vl-table aria-label="Waterkwaliteit" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>waterkwaliteit, lozingen, VMM</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>plat, vier resultaatsets</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>exports van de VMM (2024–2025), gekoppeld aan CSOR, VHA en RIE-IEPR</td>
+</tr>
+<tr>
+<td><strong>Transformatie</strong></td>
+<td>Python-scripts met een gedeelde module; volledige data als <code>.trig</code>, toetsdelen als <code>.ttl</code></td>
+</tr>
+<tr>
+<td><strong>Ontologie</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/resources/be/vlaanderen/data/ns/waterkwaliteit/waterkwaliteit.ttl"><code>waterkwaliteit.ttl</code></a>: klassen, restricties, bron van de SHACL</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/waterkwaliteit/beslisdocument.md">beslisdocument</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/waterkwaliteit/stappenplan.md">stappenplan</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/waterkwaliteit/codelijsten.md">codelijsten</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/waterkwaliteit/featureofinterest.md">studieobjecten</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/waterkwaliteit/csor_iadopt.md">CSOR en I-ADOPT</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus" no-space-bottom>Waarom deze casus</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Ze toont het hele traject van <a href="../werkwijze/index.html">VI. Werkwijze</a> op echte data: scope met de
+eigenaar, plan in fases, registers hergebruiken, alles in scripts, een ontologie die ook het
+profiel is, een alignmentanalyse en een beslisdocument. Bijna elke regel en elk patroon komt
+erin voor.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-vier-resultaatsets" no-space-bottom>De vier resultaatsets</vl-title>
+<vl-table aria-label="De vier resultaatsets" zebra>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Wat het toont</th>
+<th>Map</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>concentraties afvalwater</td>
+<td>staal, staalname, meetput, CSOR-koppeling, teken <code>&lt;</code></td>
+<td><code>nieuw_model/afvalwater_concentraties/</code></td>
+</tr>
+<tr>
+<td>concentraties oppervlaktewater</td>
+<td>meetplaats als ruimtelijk monster van een VHA-waterloop</td>
+<td><code>nieuw_model/oppervlaktewater_concentraties/</code></td>
+</tr>
+<tr>
+<td>jaardebieten</td>
+<td>lozing als studieobject, jaarinterval, koppeling met RIE-IEPR</td>
+<td><code>nieuw_model/afvalwater_debieten/</code></td>
+</tr>
+<tr>
+<td>vrachten</td>
+<td>afgeleide waarnemingen, berekeningsprocedure, groep van lozingen</td>
+<td><code>nieuw_model/afvalwater_vrachten/</code></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>De eigenschap is een CSOR-parameteraspect</strong> (<code>csor:ParameterAspect ⊂ sosa:Property</code>), niet de
+parameter en niet de stof; een analyse tegen I-ADOPT bevestigt dat niveau (beslispunt A1,
+<a href="../samenhang/register-iadopt.html">Register en I-ADOPT</a>).</li>
+<li><strong>De eenheid is een CSOR-eenheid</strong>, met de mapping naar QUDT in het register, niet in de data
+(A2, <a href="../samenhang/register-qudt.html">Register en QUDT</a>).</li>
+<li><strong>Onder de rapportagegrens</strong>: <code>qudt:lowerBound</code> en <code>qudt:upperBound</code>, geen <code>numericValue</code> (A3,
+<a href="../patronen/rapportagegrens.html">Rapportagegrens</a>).</li>
+<li><strong>Het staal is het studieobject van een concentratie, de lozing het uiteindelijke</strong> (A4,
+<a href="../patronen/monster.html">Monster en uiteindelijk studieobject</a>); de meetput is de bemonsteraar.</li>
+<li><strong>De lozing is een emissie</strong>, tijdloos, met de matrix als kenmerk (A5,
+<a href="../patronen/emissie.html">Emissie als studieobject</a>).</li>
+<li><strong>De meetplaats oppervlaktewater is een ruimtelijk monster van de VHA-waterloop</strong> (A6,
+<a href="../patronen/ruimtelijk-monster.html">Ruimtelijk monster</a>).</li>
+<li><strong>Vrachten zijn afgeleide waarnemingen</strong> uit concentratie en debiet (A7,
+<a href="../regels/r13.html">R13</a>).</li>
+<li><strong>Eigen klassen als subklassen</strong>: <code>wk:WaterkwaliteitObservatie ⊂ sosa:Observation</code>,
+<code>wk:Meetresultaat ⊂ qudt:QuantityValue</code>, <code>wk:Emissie ⊂ sosa:FeatureOfInterest</code>; de data typeert
+beide (<a href="../werkwijze/ontologie.html">Ontologie en toepassingsprofiel</a>). Soorten zonder eigen
+regels blijven begrippen: het emissietype en de matrix staan als <code>dct:type</code>
+(<a href="../regels/r18.html">R18</a>).</li>
+<li><strong>Naar externe datasets met <code>rdfs:seeAlso</code></strong>, niet <code>owl:sameAs</code>, zolang hun IRI's niet definitief
+zijn (<a href="../modelleren/codelijsten.html">Codelijsten en registers</a>).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-les-uit-de-ontologie" no-space-bottom>Eén les uit de ontologie</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>waterkwaliteit.ttl</code> zette <code>owl:maxCardinality 1</code> op <code>sosa:usedProcedure</code>. Omdat die eigenschap
+een keten van eigenschappen heeft (in <code>sosa-prov</code>), mag dat in OWL 2 DL niet. De restrictie is op
+2026-10-14 verwijderd; een profiel dat één procedure wil, doet dat met SHACL
+(<a href="../samenhang/pplan-sosa.html#4-wat-de-ketens-nog-niet-doen">P-PLAN en SOSA</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram-concentraties-afvalwater" no-space-bottom>Diagram: concentraties afvalwater</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram: concentraties afvalwater">
+<pre class="mermaid">flowchart LR
+
+subgraph PROC[&quot;PROCEDURE&quot;]
+    P1[&quot;procedure:WAC_I_A_003_2024
+    sosa:SamplingProcedure · jaarversie 2024
+    Ogenblikkelijke monstername (schepmonster)&quot;]
+    P0[&quot;procedure:WAC_I_A_003
+    hoofdprocedure&quot;]
+    PA1[&quot;csor-parameteraspect:PAS_1789
+    sosa:Property
+    U t (totaal in water): massaconcentratie&quot;]
+    PA2[&quot;csor-parameteraspect:PAS_1432
+    sosa:Property
+    DCvos (standaard in water): massaconcentratie&quot;]
+end
+
+subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+    I1[&quot;ex:meetpunt-2800028
+    sosa:Sampler · AW2800028
+    Effluent F203 · EPSG:31370&quot;]
+    I2[&quot;ex:lozing-2800028
+    sosa:FeatureOfInterest · prov:Entity
+    lozing RWZI Mechelen-Noord · dct:type matrix:afvalwater
+    (≙ riepr:Emissie)&quot;]
+    I3[&quot;ex:exploitatie-1498
+    prov:Organization&quot;]
+    I4[&quot;ex:organisatie-vmm
+    prov:Organization&quot;]
+end
+
+subgraph WAAR[&quot;WAARNEMING — staal M-AW-2024-006358-1, 27 maart 2024&quot;]
+    S1[&quot;ex:sampling-16231
+    sosa:Sampling&quot;]
+    S2[&quot;ex:staal-16231
+    sosa:Sample · sosa:FeatureOfInterest
+    dct:type matrix:afvalwater&quot;]
+    T1[&quot;ex:tijdstip-2024-03-27
+    time:Instant · 2024-03-27&quot;]
+    C1[&quot;ex:collectie-16231
+    sosa:ObservationCollection
+    15 observaties&quot;]
+    O1[&quot;ex:observatie-16231-P_1017
+    sosa:Observation&quot;]
+    R1[&quot;ex:resultaat-16231-P_1017
+    qudt:QuantityValue
+    numericValue 0.45 · csor-eenheid:E_4 µg/L&quot;]
+    O2[&quot;ex:observatie-16231-P_813
+    sosa:Observation&quot;]
+    R2[&quot;ex:resultaat-16231-P_813
+    qudt:QuantityValue · teken &amp;lt;
+    lowerBound 0 · upperBound 0.0125 · E_4 µg/L&quot;]
+end
+
+I2 --&gt;|prov:wasAttributedTo| I3
+S1 --&gt;|sosa:hasFeatureOfInterest| I2
+S1 --&gt;|sosa:madeBySampler| I1
+S1 --&gt;|sosa:usedProcedure| P1
+P1 --&gt;|dct:isVersionOf| P0
+S1 -.-&gt;|prov:wasAssociatedWith| I4
+S1 --&gt;|sosa:phenomenonTime| T1
+S1 --&gt;|sosa:hasResult| S2
+S2 --&gt;|sosa:isSampleOf| I2
+C1 --&gt;|sosa:hasFeatureOfInterest| S2
+C1 --&gt;|sosa:hasUltimateFeatureOfInterest| I2
+C1 --&gt;|sosa:phenomenonTime| T1
+C1 --&gt;|sosa:hasMember| O1
+C1 --&gt;|sosa:hasMember| O2
+O1 --&gt;|sosa:observedProperty| PA1
+O1 --&gt;|sosa:hasResult| R1
+O2 --&gt;|sosa:observedProperty| PA2
+O2 --&gt;|sosa:hasResult| R2
+
+style PROC fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style WAAR fill:#e7a3be,stroke:#2E5C8A,color:#000
+style P1 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style P0 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style PA1 fill:#fe7130,stroke:#2E5C8A,color:#000
+style PA2 fill:#fe7130,stroke:#2E5C8A,color:#000
+style I1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I2 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I3 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I4 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style S1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style S2 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T1 fill:#f8b622,stroke:#2E5C8A,color:#000
+style C1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style O1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style O2 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style R1 fill:#f8b622,stroke:#2E5C8A,color:#000
+style R2 fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram-vrachten" no-space-bottom>Diagram: vrachten</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram: vrachten">
+<pre class="mermaid">flowchart LR
+
+subgraph PROC[&quot;PROCEDURE&quot;]
+    PR1[&quot;ex:procedure-bruto-vracht
+    sosa:ObservingProcedure
+    concentratie × debiet&quot;]
+    K1[&quot;csor-kwa:KWA_1
+    massaconcentratie&quot;]
+    K10[&quot;csor-kwa:KWA_10
+    debiet (vracht)&quot;]
+    K5[&quot;csor-kwa:KWA_5
+    vracht&quot;]
+    PAc[&quot;csor-parameteraspect:PAS_182
+    Amidotriz (standaard in water): massaconcentratie&quot;]
+    PAd[&quot;csor-parameteraspect:PAS_1839
+    Q (standaard in water): debiet (vracht)&quot;]
+    PAv[&quot;csor-parameteraspect:PAS_183
+    Amidotriz (standaard in water): vracht&quot;]
+end
+
+subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+    G1[&quot;ex:lozingsgroep-bedrijven-rio
+    sosa:FeatureOfInterest · prov:Entity
+    lozingen van bedrijven via riool
+    dct:type matrix:afvalwater&quot;]
+end
+
+subgraph WAAR[&quot;WAARNEMING — 2014&quot;]
+    T1[&quot;ex:periode-2014
+    time:Interval&quot;]
+    C1[&quot;ex:collectie-vrachtbronnen-bedrijven-rio-2014
+    sosa:ObservationCollection&quot;]
+    OC[&quot;ex:observatie-concentratie-…-P_117
+    sosa:Observation&quot;]
+    OD[&quot;ex:observatie-debiet-bedrijven-rio-2014
+    sosa:Observation&quot;]
+    RC[&quot;ex:resultaat-concentratie-…-P_117
+    wk:Meetresultaat
+    322.35 µg/L&quot;]
+    RD[&quot;ex:resultaat-debiet-bedrijven-rio-2014
+    wk:Meetresultaat
+    856 553 m³&quot;]
+    subgraph DERIVATION[&quot;DERIVATION&quot;]
+        OV[&quot;ex:observatie-brutovracht-…-P_117
+        sosa:Observation (afgeleid)
+        276 107 193 mg&quot;]
+        ON[&quot;ex:observatie-nettovracht-…-P_117
+        sosa:Observation
+        276 107 193 mg&quot;]
+    end
+end
+
+PR1 --&gt;|sosa:hasInput| K1
+PR1 --&gt;|sosa:hasInput| K10
+PR1 --&gt;|sosa:hasOutput| K5
+C1 --&gt;|sosa:hasFeatureOfInterest| G1
+C1 --&gt;|sosa:phenomenonTime| T1
+C1 --&gt;|sosa:hasMember| OC
+C1 --&gt;|sosa:hasMember| OD
+OC --&gt;|sosa:observedProperty| PAc
+OD --&gt;|sosa:observedProperty| PAd
+OV --&gt;|sosa:observedProperty| PAv
+OV --&gt;|sosa:usedProcedure| PR1
+OC --&gt;|sosa:hasResult| RC
+OD --&gt;|sosa:hasResult| RD
+OV --&gt;|sosa:hasInputValue| RC
+OV --&gt;|sosa:hasInputValue| RD
+OV -.-&gt;|sosa:relatedObservation| OC
+OV -.-&gt;|sosa:relatedObservation| OD
+OV --&gt;|sosa:hasFeatureOfInterest| G1
+OV --&gt;|sosa:phenomenonTime| T1
+ON -.-&gt;|sosa:relatedObservation| OV
+
+style PROC fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style WAAR fill:#e7a3be,stroke:#2E5C8A,color:#000
+style DERIVATION fill:#f8e1ad,stroke:#2E5C8A,color:#000
+style PR1 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style K1 fill:#fe7130,stroke:#2E5C8A,color:#000
+style K10 fill:#fe7130,stroke:#2E5C8A,color:#000
+style K5 fill:#fe7130,stroke:#2E5C8A,color:#000
+style PAc fill:#fe7130,stroke:#2E5C8A,color:#000
+style PAd fill:#fe7130,stroke:#2E5C8A,color:#000
+style PAv fill:#fe7130,stroke:#2E5C8A,color:#000
+style G1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style T1 fill:#f8b622,stroke:#2E5C8A,color:#000
+style C1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style OC fill:#e54b89,stroke:#2E5C8A,color:#fff
+style OD fill:#e54b89,stroke:#2E5C8A,color:#fff
+style RC fill:#f8b622,stroke:#2E5C8A,color:#000
+style RD fill:#f8b622,stroke:#2E5C8A,color:#000
+style OV fill:#e54b89,stroke:#2E5C8A,color:#fff
+style ON fill:#e54b89,stroke:#2E5C8A,color:#fff
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="uml-van-de-ontologie" no-space-bottom>UML van de ontologie</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Gegenereerd uit <code>waterkwaliteit.ttl</code>, niet getekend:</p>
+</vl-typography>
+<figure class="ssn-diagram" aria-label="Diagram: UML van de ontologie">
+<pre class="mermaid">%% Gegenereerd door scripts/ontologie_naar_uml.py uit waterkwaliteit.ttl; niet manueel bewerken.
+classDiagram
+    direction TB
+
+    class csor_Eenheid[&quot;csor:Eenheid&quot;] {
+        +csor:heeftNatuurkundigeDimensie : csor:NatuurkundigeDimensie [0..*]
+    }
+    class csor_KwantificeerbaarAspect[&quot;csor:KwantificeerbaarAspect&quot;] {
+        +csor:heeftNatuurkundigeDimensie : csor:NatuurkundigeDimensie [0..*]
+        +csor:heeftResultaattype : csor:Resultaattype [0..*]
+        +csor:kwantificeerbaarAspectType : xsd:string [0..*]
+    }
+    class csor_ParameterAspect[&quot;csor:ParameterAspect&quot;] {
+        +csor:heeftAspect : csor:KwantificeerbaarAspect | csor:KwalificeerbaarAspect [0..*]
+        +csor:heeftParameter : csor:Parameter [0..*]
+    }
+    class geo_Feature[&quot;geo:Feature&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class prov_Entity[&quot;prov:Entity&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class prov_Location[&quot;prov:Location&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class qudt_QuantityValue[&quot;qudt:QuantityValue&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class sosa_FeatureOfInterest[&quot;sosa:FeatureOfInterest&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class sosa_Observation[&quot;sosa:Observation&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class sosa_ObservationCollection[&quot;sosa:ObservationCollection&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class sosa_Platform[&quot;sosa:Platform&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class sosa_Property[&quot;sosa:Property&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class sosa_Sample[&quot;sosa:Sample&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class sosa_SampleCollection[&quot;sosa:SampleCollection&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class sosa_Sampler[&quot;sosa:Sampler&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class sosa_Sampling[&quot;sosa:Sampling&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class sosa_SpatialSample[&quot;sosa:SpatialSample&quot;] {
+        &lt;&lt;extern&gt;&gt;
+    }
+    class waterlopen_VhaCattraj[&quot;waterlopen:VhaCattraj&quot;] {
+    }
+    class waterlopen_VhaWaterloopobject[&quot;waterlopen:VhaWaterloopobject&quot;] {
+    }
+    class waterlopen_Vhag[&quot;waterlopen:Vhag&quot;] {
+    }
+    class waterlopen_Wlas[&quot;waterlopen:Wlas&quot;] {
+    }
+    class wk_Emissie[&quot;wk:Emissie&quot;] {
+        +dct:identifier : xsd:string [0..1]
+        +dct:type : skos:Concept [0..*]
+        +prov:wasAttributedTo : prov:Agent [0..*]
+        +prov:wasDerivedFrom : sosa:Procedure [0..*]
+        +prov:wasGeneratedBy : prov:Activity [0..*]
+        +sosa:isResultOf : sosa:Actuation [0..*]
+    }
+    class wk_Meetnet[&quot;wk:Meetnet&quot;] {
+    }
+    class wk_Meetplaats[&quot;wk:Meetplaats&quot;] {
+        +adms:identifier : adms:Identifier [0..*]
+        +geo:hasGeometry : geo:Geometry [1]
+    }
+    class wk_Meetput[&quot;wk:Meetput&quot;] {
+        +adms:identifier : adms:Identifier [0..*]
+        +geo:hasGeometry : geo:Geometry [0..1]
+    }
+    class wk_Meetresultaat[&quot;wk:Meetresultaat&quot;] {
+        +qudt:lowerBound : xsd:decimal [0..1]
+        +qudt:numericValue : xsd:decimal [0..1]
+        +qudt:upperBound : xsd:decimal [0..1]
+    }
+    class wk_Staal[&quot;wk:Staal&quot;] {
+        +dct:identifier : xsd:string [0..1]
+        +dct:type : skos:Concept [0..*]
+    }
+    class wk_Staalname[&quot;wk:Staalname&quot;] {
+        +prov:wasAssociatedWith : prov:Agent [0..*]
+        +sosa:phenomenonTime : time:Instant | time:Interval [0..1]
+        +sosa:usedProcedure : sosa:SamplingProcedure [0..*]
+    }
+    class wk_WaterkwaliteitObservatie[&quot;wk:WaterkwaliteitObservatie&quot;] {
+        +prov:wasAssociatedWith : prov:Agent [0..*]
+        +sosa:madeBySensor : sosa:Sensor [0..*]
+        +sosa:phenomenonTime : time:Instant | time:Interval [0..1]
+        +sosa:resultTime : xsd:dateTime [0..1]
+        +sosa:usedProcedure : sosa:Procedure [0..*]
+    }
+    class wk_WaterkwaliteitObservatieVerzameling[&quot;wk:WaterkwaliteitObservatieVerzameling&quot;] {
+        +sosa:phenomenonTime : time:Instant | time:Interval [0..1]
+        +sosa:usedProcedure : sosa:Procedure [0..*]
+    }
+
+    sosa_Property &lt;|-- csor_ParameterAspect
+    waterlopen_VhaWaterloopobject &lt;|-- waterlopen_VhaCattraj
+    sosa_FeatureOfInterest &lt;|-- waterlopen_VhaWaterloopobject
+    waterlopen_VhaWaterloopobject &lt;|-- waterlopen_Vhag
+    waterlopen_VhaWaterloopobject &lt;|-- waterlopen_Wlas
+    prov_Entity &lt;|-- wk_Emissie
+    sosa_FeatureOfInterest &lt;|-- wk_Emissie
+    sosa_SampleCollection &lt;|-- wk_Meetnet
+    geo_Feature &lt;|-- wk_Meetplaats
+    sosa_Platform &lt;|-- wk_Meetplaats
+    sosa_SpatialSample &lt;|-- wk_Meetplaats
+    geo_Feature &lt;|-- wk_Meetput
+    prov_Location &lt;|-- wk_Meetput
+    sosa_Sampler &lt;|-- wk_Meetput
+    qudt_QuantityValue &lt;|-- wk_Meetresultaat
+    sosa_Sample &lt;|-- wk_Staal
+    sosa_Sampling &lt;|-- wk_Staalname
+    sosa_Observation &lt;|-- wk_WaterkwaliteitObservatie
+    sosa_ObservationCollection &lt;|-- wk_WaterkwaliteitObservatieVerzameling
+
+    csor_Eenheid --&gt; &quot;0..*&quot; csor_KwantificeerbaarAspect : heeftKwantificeerbaarAspect
+    csor_KwantificeerbaarAspect --&gt; &quot;0..*&quot; csor_Eenheid : toepasbareEenheid
+    wk_Emissie --&gt; &quot;0..*&quot; sosa_Sample : hasSample
+    wk_Meetnet --&gt; &quot;1..*&quot; wk_Meetplaats : hasMember
+    wk_Meetplaats --&gt; &quot;1..*&quot; waterlopen_VhaWaterloopobject : isSampleOf
+    wk_Meetresultaat --&gt; &quot;1&quot; csor_Eenheid : hasUnit
+    wk_Meetresultaat --&gt; &quot;0..*&quot; sosa_Observation : isResultOf
+    wk_Staal --&gt; &quot;1&quot; wk_Staalname : isResultOf
+    wk_Staal --&gt; &quot;1..*&quot; sosa_FeatureOfInterest : isSampleOf
+    wk_Staalname --&gt; &quot;1&quot; sosa_FeatureOfInterest : hasFeatureOfInterest
+    wk_Staalname --&gt; &quot;1..*&quot; wk_Staal : hasResult
+    wk_Staalname --&gt; &quot;0..1&quot; sosa_Sampler : madeBySampler
+    wk_WaterkwaliteitObservatie --&gt; &quot;0..*&quot; prov_Location : atLocation
+    wk_WaterkwaliteitObservatie --&gt; &quot;0..*&quot; prov_Entity : used
+    wk_WaterkwaliteitObservatie --&gt; &quot;1&quot; sosa_FeatureOfInterest : hasFeatureOfInterest
+    wk_WaterkwaliteitObservatie --&gt; &quot;0..*&quot; wk_Meetresultaat : hasInputValue
+    wk_WaterkwaliteitObservatie --&gt; &quot;1&quot; wk_Meetresultaat : hasResult
+    wk_WaterkwaliteitObservatie --&gt; &quot;0..1&quot; sosa_FeatureOfInterest : hasUltimateFeatureOfInterest
+    wk_WaterkwaliteitObservatie --&gt; &quot;1&quot; csor_ParameterAspect : observedProperty
+    wk_WaterkwaliteitObservatie --&gt; &quot;0..*&quot; sosa_Observation : relatedObservation
+    wk_WaterkwaliteitObservatieVerzameling --&gt; &quot;0..1&quot; sosa_FeatureOfInterest : hasFeatureOfInterest
+    wk_WaterkwaliteitObservatieVerzameling --&gt; &quot;1..*&quot; wk_WaterkwaliteitObservatie : hasMember
+    wk_WaterkwaliteitObservatieVerzameling --&gt; &quot;0..1&quot; sosa_FeatureOfInterest : hasUltimateFeatureOfInterest
+    wk_WaterkwaliteitObservatieVerzameling --&gt; &quot;0..1&quot; csor_ParameterAspect : observedProperty
+
+    style csor_Eenheid fill:#fe7130,stroke:#2E5C8A,color:#000
+    style csor_KwantificeerbaarAspect fill:#fe7130,stroke:#2E5C8A,color:#000
+    style csor_ParameterAspect fill:#fe7130,stroke:#2E5C8A,color:#000
+    style geo_Feature fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style prov_Entity fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style prov_Location fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style qudt_QuantityValue fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style sosa_FeatureOfInterest fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style sosa_Observation fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style sosa_ObservationCollection fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style sosa_Platform fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style sosa_Property fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style sosa_Sample fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style sosa_SampleCollection fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style sosa_Sampler fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style sosa_Sampling fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style sosa_SpatialSample fill:#eeeeee,stroke:#2E5C8A,color:#000
+    style waterlopen_VhaCattraj fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style waterlopen_VhaWaterloopobject fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style waterlopen_Vhag fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style waterlopen_Wlas fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style wk_Emissie fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style wk_Meetnet fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style wk_Meetplaats fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style wk_Meetput fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style wk_Meetresultaat fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style wk_Staal fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style wk_Staalname fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style wk_WaterkwaliteitObservatie fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style wk_WaterkwaliteitObservatieVerzameling fill:#e54b89,stroke:#2E5C8A,color:#fff
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="afvalwater_concentraties.ttl (toetsdeel)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># Concentraties in afvalwater (VMM, 250108) als SSN/SOSA 2023 -- DIT IS VOORBEELDDATA
+# Gegenereerd door scripts/afvalwater_concentraties.py; niet manueel bewerken.
+# Validatie-subset: staal 16231.
+@prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix csor: &lt;https://data.omgeving.vlaanderen.be/ns/csor#&gt; .
+@prefix csor-eenheid: &lt;https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/&gt; .
+@prefix csor-parameteraspect: &lt;https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/&gt; .
+@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
+@prefix ex: &lt;https://example.org/waterkwaliteit/afvalwater/&gt; .
+@prefix geo: &lt;http://www.opengis.net/ont/geosparql#&gt; .
+@prefix matrix: &lt;https://data.omgeving.vlaanderen.be/id/concept/matrix/&gt; .
+@prefix procedure: &lt;https://data.omgeving.vlaanderen.be/id/concept/observatieprocedure/&gt; .
+@prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix qudt: &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix sosa: &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix time: &lt;http://www.w3.org/2006/time#&gt; .
+@prefix wk: &lt;https://data.vlaanderen.be/ns/waterkwaliteit#&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+csor-eenheid:E_131 a qudt:Unit,
+        csor:Eenheid ;
+    rdfs:label &quot;milligram fosfor per liter&quot;@nl .
+
+csor-parameteraspect:PAS_1005 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;PCNiBz (standaard in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_1041 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;Diuron (standaard in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_1049 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;Metoxur (standaard in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_1432 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;DCvos (standaard in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_1507 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;tCdaan (standaard in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_1511 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;cCdaan (standaard in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_1789 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;U t (totaal in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_184 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;Atenolol (standaard in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_1940 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;Bromoxyn (standaard in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_2076 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;Glyfosaat (standaard in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_2092 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;Mo t (totaal in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_2163 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;P t (totaal in water): massaconcentratie fosfor&quot;@nl .
+
+csor-parameteraspect:PAS_2184 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;Prometryn (standaard in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_2499 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;Oxadiazon (standaard in water): massaconcentratie&quot;@nl .
+
+csor-parameteraspect:PAS_728 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;B t (totaal in water): massaconcentratie&quot;@nl .
+
+procedure:WAC_I_A_003 a skos:Concept,
+        sosa:Procedure,
+        sosa:SamplingProcedure ;
+    rdfs:label &quot;WAC/I/A/003 - Ogenblikkelijke monstername (schepmonster) van water.&quot;@nl .
+
+procedure:WAC_I_A_003_2024 a skos:Concept,
+        sosa:Procedure,
+        sosa:SamplingProcedure ;
+    rdfs:label &quot;WAC/I/A/003 - Ogenblikkelijke monstername (schepmonster) van water.&quot;@nl ;
+    dct:isVersionOf procedure:WAC_I_A_003 ;
+    dct:issued &quot;2024&quot;^^xsd:gYear ;
+    prov:hadPrimarySource &lt;https://reflabos.vito.be/2024/WAC_I_A_003.pdf&gt; .
+
+ex:collectie-16231 a sosa:ExecutionCollection,
+        sosa:ObservationCollection,
+        wk:WaterkwaliteitObservatieVerzameling ;
+    rdfs:label &quot;Analyseresultaten staal M-AW-2024-006358-1&quot;@nl ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasMember ex:observatie-16231-P_1017,
+        ex:observatie-16231-P_1100,
+        ex:observatie-16231-P_118,
+        ex:observatie-16231-P_1180,
+        ex:observatie-16231-P_1188,
+        ex:observatie-16231-P_1228,
+        ex:observatie-16231-P_1238,
+        ex:observatie-16231-P_1442,
+        ex:observatie-16231-P_421,
+        ex:observatie-16231-P_572,
+        ex:observatie-16231-P_595,
+        ex:observatie-16231-P_599,
+        ex:observatie-16231-P_813,
+        ex:observatie-16231-P_863,
+        ex:observatie-16231-P_866 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:phenomenonTime ex:tijdstip-2024-03-27 .
+
+ex:exploitatie-1498 a prov:Agent,
+        prov:Organization ;
+    rdfs:label &quot;RWZI Mechelen-Noord&quot;@nl ;
+    dct:identifier &quot;1498&quot; .
+
+ex:geometrie-meetpunt-2800028 a geo:Geometry ;
+    geo:asWKT &quot;&lt;http://www.opengis.net/def/crs/EPSG/0/31370&gt; POINT(155739.99959 193093.999674)&quot;^^geo:wktLiteral .
+
+ex:identificator-meetpunt-2800028 a adms:Identifier ;
+    dct:creator ex:organisatie-vmm ;
+    skos:notation &quot;2800028&quot; .
+
+ex:meetpunt-2800028 a geo:Feature,
+        prov:Location,
+        sosa:Sampler,
+        wk:Meetput ;
+    rdfs:label &quot;AW2800028&quot;@nl ;
+    geo:hasGeometry ex:geometrie-meetpunt-2800028 ;
+    rdfs:comment &quot;Effluent F203&quot;@nl ;
+    adms:identifier ex:identificator-meetpunt-2800028 .
+
+ex:resultaat-16231-P_1017 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_4 ;
+    qudt:numericValue 0.45 ;
+    sosa:isResultOf ex:observatie-16231-P_1017 .
+
+ex:resultaat-16231-P_1100 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_4 ;
+    qudt:lowerBound 0.0 ;
+    qudt:upperBound 0.1 ;
+    sosa:isResultOf ex:observatie-16231-P_1100 .
+
+ex:resultaat-16231-P_118 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_4 ;
+    qudt:numericValue 0.303 ;
+    sosa:isResultOf ex:observatie-16231-P_118 .
+
+ex:resultaat-16231-P_1180 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_4 ;
+    qudt:numericValue 0.3 ;
+    sosa:isResultOf ex:observatie-16231-P_1180 .
+
+ex:resultaat-16231-P_1188 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_1 ;
+    qudt:numericValue 0.00244 ;
+    sosa:isResultOf ex:observatie-16231-P_1188 .
+
+ex:resultaat-16231-P_1228 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_131 ;
+    qudt:numericValue 0.59 ;
+    sosa:isResultOf ex:observatie-16231-P_1228 .
+
+ex:resultaat-16231-P_1238 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_4 ;
+    qudt:lowerBound 0.0 ;
+    qudt:upperBound 0.025 ;
+    sosa:isResultOf ex:observatie-16231-P_1238 .
+
+ex:resultaat-16231-P_1442 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_2 ;
+    qudt:lowerBound 0.0 ;
+    qudt:upperBound 12.5 ;
+    sosa:isResultOf ex:observatie-16231-P_1442 .
+
+ex:resultaat-16231-P_421 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_1 ;
+    qudt:numericValue 0.103 ;
+    sosa:isResultOf ex:observatie-16231-P_421 .
+
+ex:resultaat-16231-P_572 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_2 ;
+    qudt:lowerBound 0.0 ;
+    qudt:upperBound 5.0 ;
+    sosa:isResultOf ex:observatie-16231-P_572 .
+
+ex:resultaat-16231-P_595 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_4 ;
+    qudt:lowerBound 0.0 ;
+    qudt:upperBound 0.05 ;
+    sosa:isResultOf ex:observatie-16231-P_595 .
+
+ex:resultaat-16231-P_599 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_4 ;
+    qudt:lowerBound 0.0 ;
+    qudt:upperBound 0.05 ;
+    sosa:isResultOf ex:observatie-16231-P_599 .
+
+ex:resultaat-16231-P_813 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_4 ;
+    qudt:lowerBound 0.0 ;
+    qudt:upperBound 0.0125 ;
+    sosa:isResultOf ex:observatie-16231-P_813 .
+
+ex:resultaat-16231-P_863 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_2 ;
+    qudt:lowerBound 0.0 ;
+    qudt:upperBound 5.0 ;
+    sosa:isResultOf ex:observatie-16231-P_863 .
+
+ex:resultaat-16231-P_866 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_2 ;
+    qudt:lowerBound 0.0 ;
+    qudt:upperBound 5.0 ;
+    sosa:isResultOf ex:observatie-16231-P_866 .
+
+csor-eenheid:E_1 a qudt:Unit,
+        csor:Eenheid ;
+    rdfs:label &quot;milligram per liter&quot;@nl .
+
+matrix:afvalwater a skos:Concept ;
+    rdfs:label &quot;Afvalwater&quot;@nl .
+
+ex:observatie-16231-P_1017 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_1017 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1789 .
+
+ex:observatie-16231-P_1100 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_1100 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1940 .
+
+ex:observatie-16231-P_118 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_118 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_184 .
+
+ex:observatie-16231-P_1180 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_1180 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_2076 .
+
+ex:observatie-16231-P_1188 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_1188 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_2092 .
+
+ex:observatie-16231-P_1228 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_1228 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_2163 .
+
+ex:observatie-16231-P_1238 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_1238 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_2184 .
+
+ex:observatie-16231-P_1442 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_1442 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_2499 .
+
+ex:observatie-16231-P_421 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_421 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_728 .
+
+ex:observatie-16231-P_572 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_572 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1005 .
+
+ex:observatie-16231-P_595 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_595 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1041 .
+
+ex:observatie-16231-P_599 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_599 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1049 .
+
+ex:observatie-16231-P_813 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_813 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1432 .
+
+ex:observatie-16231-P_863 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_863 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1507 .
+
+ex:observatie-16231-P_866 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    sosa:hasFeatureOfInterest ex:staal-16231 ;
+    sosa:hasResult ex:resultaat-16231-P_866 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2800028 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1511 .
+
+ex:organisatie-vmm a prov:Agent,
+        prov:Organization ;
+    rdfs:label &quot;Vlaamse Milieumaatschappij&quot;@nl .
+
+ex:sampling-16231 a sosa:Execution,
+        sosa:Sampling,
+        wk:Staalname ;
+    prov:wasAssociatedWith ex:organisatie-vmm ;
+    sosa:hasFeatureOfInterest ex:lozing-2800028 ;
+    sosa:hasResult ex:staal-16231 ;
+    sosa:madeBySampler ex:meetpunt-2800028 ;
+    sosa:phenomenonTime ex:tijdstip-2024-03-27 ;
+    sosa:usedProcedure procedure:WAC_I_A_003_2024 .
+
+ex:tijdstip-2024-03-27 a time:Instant ;
+    time:inXSDDate &quot;2024-03-27&quot;^^xsd:date .
+
+csor-eenheid:E_2 a qudt:Unit,
+        csor:Eenheid ;
+    rdfs:label &quot;nanogram per liter&quot;@nl .
+
+csor-eenheid:E_4 a qudt:Unit,
+        csor:Eenheid ;
+    rdfs:label &quot;microgram per liter&quot;@nl .
+
+ex:lozing-2800028 a prov:Entity,
+        sosa:FeatureOfInterest,
+        wk:Emissie ;
+    rdfs:label &quot;Lozing aan meetput AW2800028 (RWZI Mechelen-Noord)&quot;@nl ;
+    dct:type matrix:afvalwater ;
+    prov:wasAttributedTo ex:exploitatie-1498 ;
+    sosa:hasSample ex:staal-16231 ;
+    sosa:isFeatureOfInterestOf ex:sampling-16231 .
+
+ex:staal-16231 a sosa:FeatureOfInterest,
+        sosa:Sample,
+        wk:Staal ;
+    rdfs:label &quot;M-AW-2024-006358-1&quot; ;
+    dct:identifier &quot;16231&quot; ;
+    dct:type matrix:afvalwater ;
+    sosa:isFeatureOfInterestOf ex:collectie-16231 ;
+    sosa:isResultOf ex:sampling-16231 ;
+    sosa:isSampleOf ex:lozing-2800028 .
+
+</code></pre>
+</div>
+</vl-accordion-next>
+<vl-accordion-next toggle-text="afvalwater_debieten.ttl (toetsdeel)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># Jaardebieten van lozingen (VMM, 250129) als SSN/SOSA 2023 -- DIT IS VOORBEELDDATA
+# Gegenereerd door scripts/afvalwater_debieten.py; niet manueel bewerken.
+# Validatie-subset: AGC Glass Mol, meetputten 2400006, 2400007.
+@prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
+@prefix csor: &lt;https://data.omgeving.vlaanderen.be/ns/csor#&gt; .
+@prefix csor-eenheid: &lt;https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/&gt; .
+@prefix csor-parameteraspect: &lt;https://data.omgeving.vlaanderen.be/id/concept/csor/parameteraspect/&gt; .
+@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
+@prefix ex: &lt;https://example.org/waterkwaliteit/afvalwater/&gt; .
+@prefix matrix: &lt;https://data.omgeving.vlaanderen.be/id/concept/matrix/&gt; .
+@prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix qudt: &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix riepr-meetpunt: &lt;https://data.mjv.omgeving.vlaanderen.be/id/meetpunt/&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+@prefix sosa: &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix time: &lt;http://www.w3.org/2006/time#&gt; .
+@prefix wk: &lt;https://data.vlaanderen.be/ns/waterkwaliteit#&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+ex:collectie-jaardebieten-2023 a sosa:ExecutionCollection,
+        sosa:ObservationCollection,
+        wk:WaterkwaliteitObservatieVerzameling ;
+    rdfs:label &quot;Jaardebieten van lozingen 2023&quot;@nl ;
+    sosa:hasMember ex:observatie-jaardebiet-2400006-2023,
+        ex:observatie-jaardebiet-2400007-2023 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1838 ;
+    sosa:phenomenonTime ex:periode-2023 .
+
+ex:databron-MNT a prov:Entity ;
+    rdfs:label &quot;MNT&quot;@nl ;
+    rdfs:comment &quot;Betekenis van de afkorting te bevestigen door de VMM (stappenplan.md V9).&quot;@nl .
+
+ex:exploitatie-102767 a prov:Agent,
+        prov:Organization ;
+    rdfs:label &quot;AGC FABRICATION - KEMPENGLAS&quot;@nl ;
+    dct:identifier &quot;102767&quot; .
+
+ex:exploitatie-696 a prov:Agent,
+        prov:Organization ;
+    rdfs:label &quot;AGC GLASS EUROPE VESTIGING MOL&quot;@nl ;
+    dct:identifier &quot;696&quot; .
+
+ex:identificator-meetpunt-2400006 a adms:Identifier ;
+    dct:creator ex:organisatie-vmm ;
+    skos:notation &quot;2400006&quot; .
+
+ex:identificator-meetpunt-2400007 a adms:Identifier ;
+    dct:creator ex:organisatie-vmm ;
+    skos:notation &quot;2400007&quot; .
+
+ex:lozing-2400006 a prov:Entity,
+        sosa:FeatureOfInterest,
+        wk:Emissie ;
+    rdfs:label &quot;Lozing aan meetput AW2400006 (AGC GLASS EUROPE VESTIGING MOL)&quot;@nl ;
+    dct:type matrix:afvalwater ;
+    prov:wasAttributedTo ex:exploitatie-696 ;
+    sosa:isFeatureOfInterestOf ex:observatie-jaardebiet-2400006-2023 .
+
+ex:lozing-2400007 a prov:Entity,
+        sosa:FeatureOfInterest,
+        wk:Emissie ;
+    rdfs:label &quot;Lozing aan meetput AW2400007 (AGC FABRICATION - KEMPENGLAS)&quot;@nl ;
+    dct:type matrix:afvalwater ;
+    prov:wasAttributedTo ex:exploitatie-102767 ;
+    sosa:isFeatureOfInterestOf ex:observatie-jaardebiet-2400007-2023 .
+
+ex:meetpunt-2400006 a prov:Location,
+        sosa:Sampler,
+        wk:Meetput ;
+    rdfs:label &quot;AW2400006&quot;@nl ;
+    rdfs:seeAlso riepr-meetpunt:019e9271-145f-75f2-8222-342e7028bb37 ;
+    adms:identifier ex:identificator-meetpunt-2400006 .
+
+ex:meetpunt-2400007 a prov:Location,
+        sosa:Sampler,
+        wk:Meetput ;
+    rdfs:label &quot;AW2400007&quot;@nl ;
+    rdfs:seeAlso riepr-meetpunt:019e9271-1461-7f34-b276-0b3c1bee1186 ;
+    adms:identifier ex:identificator-meetpunt-2400007 .
+
+ex:periode-2023 a time:Interval ;
+    time:hasBeginning ex:tijdstip-2023-01-01T000000 ;
+    time:hasEnd ex:tijdstip-2024-01-01T000000 .
+
+ex:resultaat-jaardebiet-2400006-2023 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_50 ;
+    qudt:numericValue 244378.0 ;
+    sosa:isResultOf ex:observatie-jaardebiet-2400006-2023 .
+
+ex:resultaat-jaardebiet-2400007-2023 a qudt:QuantityValue,
+        wk:Meetresultaat ;
+    qudt:hasUnit csor-eenheid:E_50 ;
+    qudt:numericValue 27784.0 ;
+    sosa:isResultOf ex:observatie-jaardebiet-2400007-2023 .
+
+ex:tijdstip-2023-01-01T000000 a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2023-01-01T00:00:00+01:00&quot;^^xsd:dateTimeStamp .
+
+ex:tijdstip-2024-01-01T000000 a time:Instant ;
+    time:inXSDDateTimeStamp &quot;2024-01-01T00:00:00+01:00&quot;^^xsd:dateTimeStamp .
+
+csor-eenheid:E_50 a qudt:Unit,
+        csor:Eenheid ;
+    rdfs:label &quot;kubieke meter per jaar&quot;@nl .
+
+matrix:afvalwater a skos:Concept ;
+    rdfs:label &quot;Afvalwater&quot;@nl .
+
+ex:databron-IMJV a prov:Entity ;
+    rdfs:label &quot;Integraal milieujaarverslag (IMJV)&quot;@nl .
+
+ex:organisatie-vmm a prov:Agent,
+        prov:Organization ;
+    rdfs:label &quot;Vlaamse Milieumaatschappij&quot;@nl .
+
+csor-parameteraspect:PAS_1838 a sosa:Property,
+        csor:ParameterAspect ;
+    rdfs:label &quot;Q (standaard in water): debiet&quot;@nl .
+
+ex:observatie-jaardebiet-2400006-2023 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    rdfs:label &quot;Jaardebiet 2023 lozing aan meetput AW2400006&quot;@nl ;
+    prov:atLocation ex:meetpunt-2400006 ;
+    prov:used ex:databron-IMJV ;
+    sosa:hasFeatureOfInterest ex:lozing-2400006 ;
+    sosa:hasResult ex:resultaat-jaardebiet-2400006-2023 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1838 .
+
+ex:observatie-jaardebiet-2400007-2023 a sosa:Execution,
+        sosa:Observation,
+        wk:WaterkwaliteitObservatie ;
+    rdfs:label &quot;Jaardebiet 2023 lozing aan meetput AW2400007&quot;@nl ;
+    prov:atLocation ex:meetpunt-2400007 ;
+    prov:used ex:databron-IMJV ;
+    sosa:hasFeatureOfInterest ex:lozing-2400007 ;
+    sosa:hasResult ex:resultaat-jaardebiet-2400007-2023 ;
+    sosa:observedProperty csor-parameteraspect:PAS_1838 .
+
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/waterkwaliteit.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

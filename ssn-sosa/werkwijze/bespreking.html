@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>De bespreking in negen vragen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VI. Werkwijze" href="index.html">
+        <vl-nav-link href="bespreking.html" active>De bespreking in negen vragen</vl-nav-link>
+        <vl-nav-link href="diagrammen.html">Diagrammen</vl-nav-link>
+        <vl-nav-link href="herzien.html">Een mapping herzien</vl-nav-link>
+        <vl-nav-link href="alternatief.html">Een alternatief uitwerken</vl-nav-link>
+        <vl-nav-link href="brondata.html">Brondata in fases mappen</vl-nav-link>
+        <vl-nav-link href="ontologie.html">Ontologie en toepassingsprofiel</vl-nav-link>
+        <vl-nav-link href="aligneren.html">Ontologieën aligneren</vl-nav-link>
+        <vl-nav-link href="beslisdocument.html">Het beslisdocument</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="De bespreking in negen vragen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Elk model krijgt een bespreking (<code>bespreking.md</code>) die negen vragen beantwoordt, in vaste volgorde,
+met één kop per vraag. De vaste vorm maakt besprekingen vergelijkbaar: wie de keuzes van twee
+voorbeelden naast elkaar wil leggen, vindt ze op dezelfde plaats.</p>
+</vl-typography>
+<vl-table aria-label="De bespreking in negen vragen" zebra>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Kop</th>
+<th>Wat erin staat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Wat stelt dit voorbeeld voor?</strong></td>
+<td>het domein in twee tot vier zinnen: welk systeem, welke dataset, welk proces; een IRI van de bron als die er is</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Kleurlegenda</strong></td>
+<td>een tabel kleur → SOSA-klasse → betekenis in het domein</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Infrastructuur (blauwe nodes)</strong></td>
+<td>per blauwe node welke klasse en waarom; meervoudige types uitgelegd; de hiërarchieën van <code>sosa:hosts</code> en <code>sosa:hasSubSystem</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Observatie/Actuatie-structuur (roze nodes)</strong></td>
+<td>een tabel per waarneming of actuatie: eigenschap, procedure, resultaat, studieobject; wat op de collectie staat en waarom</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Procedure en Property</strong></td>
+<td>per procedure welke sensor ze implementeert en welke waarnemingen ze gebruiken; per eigenschap de betekenis</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Modelleer-keuzes toegelicht</strong></td>
+<td>een paragraaf per niet-triviale keuze (zie onder)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Tijdsmodellering</strong></td>
+<td>welk tijdpatroon en waarom; fenomeentijd, resultaattijd; de tijdzoneaanname</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Prefixen en IRI-structuur</strong></td>
+<td>een tabel prefix → basis-IRI → tijdelijk of persistent</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Inverse relaties</strong></td>
+<td>welke inverse paren opgenomen zijn en waarom (<code>sosa:hosts</code> ↔ <code>sosa:isHostedBy</code>, …)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="sectie-6-keuzes-toelichten" no-space-bottom>Sectie 6: keuzes toelichten</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het hart van de bespreking. Elke keuze in dezelfde vorm:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-markdown">&gt; **Waarom een interval voor de fenomeentijd?**
+&gt; Verworpen alternatief: een `time:Instant` op het begin van het uur.
+&gt; Gekozen aanpak: een `time:Interval` met begin en einde, halfopen.
+&gt; Motivatie: de waarde dekt een uur; een query naar waarnemingen binnen een periode moet ze
+&gt; vinden (R12).
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Behandel de beslispunten die van toepassing zijn:</p>
+<ul>
+<li><code>sosa:hasSimpleResult</code> of <code>sosa:hasResult</code> met een <code>qudt:QuantityValue</code> (<a href="../regels/r03.html">R3</a>);</li>
+<li>een collectie of losse waarnemingen;</li>
+<li>plat of drielaags (<a href="../regels/r04.html">R4</a>);</li>
+<li><code>sosa:hasInput</code> of <code>prov:used</code> (<a href="../regels/r05.html">R5</a>);</li>
+<li>een ML-model als entiteit of als sensor (<a href="../regels/r06.html">R6</a>);</li>
+<li><code>p-plan:correspondsToVariable</code> en <code>p-plan:correspondsToStep</code>;</li>
+<li>een ruimtelijk monster of een gewoon studieobject voor een meetpunt (<a href="../regels/r11.html">R11</a>);</li>
+<li>tijdstip of interval (<a href="../regels/r12.html">R12</a>);</li>
+<li>een afgeleide waarneming of een gewoon collectielid (<a href="../regels/r07.html">R7</a>, <a href="../regels/r13.html">R13</a>);</li>
+<li>QUDT-eenheid of register-eenheid (<a href="../regels/r03.html">R3</a>);</li>
+<li>de waarneming of een apart record als gepubliceerde resource (<a href="../regels/r16.html">R16</a>);</li>
+<li>welk vocabularium voor een term buiten de kern (<a href="../regels/r17.html">R17</a>), met een paragraaf
+<em>Waarom dit vocabularium?</em>;</li>
+<li>welk patroon gevolgd is, of waarom niet (<a href="../patronen/index.html">V. Patronen</a>).</li>
+</ul>
+<p>Vermeld er ook: de register-eenheden en hun QUDT-mapping, de waarschuwingen die bewust blijven
+staan (bv. geen geometrie omdat de bron geen plaats geeft), en een eventueel alternatief, met een
+link.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="plaatshouders" no-space-bottom>Plaatshouders</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een vraag die nog open ligt, wordt een concrete vraag in een HTML-commentaar:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-markdown">&lt;!-- TODO: is de meetput hetzelfde object als het lozingspunt in RIE-IEPR? --&gt;
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Nooit &quot;nog aan te vullen&quot;.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="voorbeelden" no-space-bottom>Voorbeelden</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Elke casus in <a href="../casussen/index.html">VII</a> verwijst naar haar bespreking op GitHub. Goede
+uitgangspunten om te lezen: <a href="../casussen/verkeersmetingen.html">verkeersmetingen</a> (plat, met een
+afgeleide waarneming), <a href="../casussen/overstort.html">overstort</a> (een herziening met vocabulariumkeuzes)
+en <a href="../casussen/elektrisch-raam.html">elektrisch raam</a> (drielaags).</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/werkwijze/bespreking.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

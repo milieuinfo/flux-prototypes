@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VLAREM-rubrieken · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html" active>VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="VLAREM-rubrieken">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Hoeveelheden in de criteria van een VLAREM-rubriek: &quot;meer dan 50 l of 50 kg&quot;. Geen
+SSN/SOSA-mapping: een criterium is een norm, geen waarneming.</em></p>
+</vl-typography>
+<vl-table aria-label="VLAREM-rubrieken" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>milieuvergunningen, VLAREM-indelingslijst</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>geen SOSA; QUDT en SKOS, met een ontwerpvocabularium <code>vlarem:</code></td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>het register van de VLAREM-rubrieken (rubriek 17.4) en twee ontvangen varianten</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/vlarem_rubrieken/README.md">README</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/vlarem_rubrieken/bespreking.md">bespreking</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/vlarem_rubrieken/alternatief/README.md">alternatief</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-deze-casus-in-een-werk-over-sosa" no-space-bottom>Waarom deze casus in een werk over SOSA</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Omdat de eerste reflex ook betekent: <strong>weten wanneer SOSA niet past</strong>. Een criterium in een rubriek
+(&quot;een opslag van meer dan 50 liter&quot;) gaat niet over een waarde die iemand bepaalde, maar over een
+grens die een regel stelt. Er is geen studieobject, geen sensor, geen fenomeentijd. Wat wel blijft:
+een hoeveelheid met een eenheid is een <code>qudt:QuantityValue</code>, en een lijst van waarden is een
+SKOS-begrippenschema.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Geen SSN/SOSA</strong>: een norm is geen waarneming.</li>
+<li><strong>Het criterium hangt aan de versie van de rubriek</strong>, niet aan de rubriek: criteria veranderen
+met de regelgeving.</li>
+<li><strong>Een grens met een operator en alternatieve waarden</strong>: een ondergrens (<code>vlarem:hasMin</code>) en een
+bovengrens (<code>vlarem:hasMax</code>), elk met een vergelijkingsoperator (een begrip uit een nieuwe
+SKOS-lijst) en per alternatieve eenheid één <code>qudt:QuantityValue</code>.</li>
+<li><strong>QUDT-eenheden</strong>, geen register: liter en kilogram bestaan in QUDT (<a href="../regels/r03.html">R3</a>).</li>
+<li><strong>De grootheid volgt uit de eenheid</strong>; geen aparte onderwerpcode.</li>
+<li><strong>Een eigen ontwerpvocabularium</strong> <code>vlarem:</code> voor wat geen bestaand vocabularium dekt, na
+vergelijking (<a href="../regels/r17.html">R17</a>); geladen als ontologie, zodat de data gecontroleerd wordt.</li>
+<li><strong>De rubriek zelf staat niet in de data</strong>: ze is een begrip van het register
+(<a href="../modelleren/codelijsten.html">Codelijsten en registers</a>).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="herziening-en-alternatief" no-space-bottom>Herziening en alternatief</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Twee ontvangen varianten (een tussenlaag met grootheid en waarde, of grootheden en waarden op de
+grens zelf) zijn herzien tot één model. Het alternatief groepeert per eenheid: één bereik per
+eenheid, met <code>qudt:minExclusive</code> en <code>qudt:maxExclusive</code>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart LR
+    subgraph REGISTER[&quot;REGISTER&quot;]
+        versie[&quot;…/vlaremrubrieken/3333/2017-02-23&lt;br/&gt;rubriek 17.4, versie 2017-02-23&quot;]
+        opGT[&quot;operator:GT&lt;br/&gt;skos:Concept, groter dan&quot;]
+        opLT[&quot;operator:LT&lt;br/&gt;skos:Concept, kleiner dan&quot;]
+    end
+
+    subgraph CRITERIUM[&quot;CRITERIUM&quot;]
+        crit[&quot;…/3333/2017-02-23/01&lt;br/&gt;vlarem:Criterium&lt;br/&gt;Opslag van gevaarlijke stoffen&quot;]
+        min[&quot;…/01/min&lt;br/&gt;vlarem:CriteriumConstraint&quot;]
+        max[&quot;…/01/max&lt;br/&gt;vlarem:CriteriumConstraint&quot;]
+    end
+
+    subgraph WAARDEN[&quot;WAARDEN&quot;]
+        minL[&quot;…/01/min/L&lt;br/&gt;qudt:QuantityValue&lt;br/&gt;50 unit:L&quot;]
+        minKg[&quot;…/01/min/KiloGM&lt;br/&gt;qudt:QuantityValue&lt;br/&gt;50 unit:KiloGM&quot;]
+        maxL[&quot;…/01/max/L&lt;br/&gt;qudt:QuantityValue&lt;br/&gt;5000 unit:L&quot;]
+        maxKg[&quot;…/01/max/KiloGM&lt;br/&gt;qudt:QuantityValue&lt;br/&gt;5000 unit:KiloGM&quot;]
+    end
+
+    versie --&gt;|vlarem:hasCriterium| crit
+    crit --&gt;|vlarem:hasMin| min
+    crit --&gt;|vlarem:hasMax| max
+    min --&gt;|vlarem:operator| opGT
+    max --&gt;|vlarem:operator| opLT
+    min --&gt;|qudt:quantityValue| minL
+    min --&gt;|qudt:quantityValue| minKg
+    max --&gt;|qudt:quantityValue| maxL
+    max --&gt;|qudt:quantityValue| maxKg
+
+    style REGISTER fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style CRITERIUM fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style WAARDEN fill:#f8e1ad,stroke:#2E5C8A,color:#000
+    style versie fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style opGT fill:#fe7130,stroke:#2E5C8A,color:#000
+    style opLT fill:#fe7130,stroke:#2E5C8A,color:#000
+    style crit fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style min fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style max fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style minL fill:#f8b622,stroke:#2E5C8A,color:#000
+    style minKg fill:#f8b622,stroke:#2E5C8A,color:#000
+    style maxL fill:#f8b622,stroke:#2E5C8A,color:#000
+    style maxKg fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="vergelijking-met-het-alternatief" no-space-bottom>Vergelijking met het alternatief</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Vergelijking met het alternatief">
+<pre class="mermaid">flowchart LR
+    subgraph HOOFD[&quot;HOOFDMODEL: PER GRENS (../vlarem_rubrieken.ttl)&quot;]
+        hcrit[&quot;…/3333/2017-02-23/01&lt;br/&gt;vlarem:Criterium&quot;]
+        hmin[&quot;…/01/min&lt;br/&gt;vlarem:CriteriumConstraint&quot;]
+        hmax[&quot;…/01/max&lt;br/&gt;vlarem:CriteriumConstraint&quot;]
+        hopGT[&quot;operator:GT&quot;]
+        hopLT[&quot;operator:LT&quot;]
+        hminL[&quot;…/01/min/L&lt;br/&gt;50 unit:L&quot;]
+        hminKg[&quot;…/01/min/KiloGM&lt;br/&gt;50 unit:KiloGM&quot;]
+        hmaxL[&quot;…/01/max/L&lt;br/&gt;5000 unit:L&quot;]
+        hmaxKg[&quot;…/01/max/KiloGM&lt;br/&gt;5000 unit:KiloGM&quot;]
+    end
+
+    subgraph ALT[&quot;ALTERNATIEF: PER EENHEID (vlarem_rubrieken_bereik.ttl)&quot;]
+        acrit[&quot;…/3333/2017-02-23/01&lt;br/&gt;vlarem:Criterium&quot;]
+        aL[&quot;…/01/bereik/L&lt;br/&gt;minExclusive 50&lt;br/&gt;maxExclusive 5000&lt;br/&gt;unit:L&quot;]
+        aKg[&quot;…/01/bereik/KiloGM&lt;br/&gt;minExclusive 50&lt;br/&gt;maxExclusive 5000&lt;br/&gt;unit:KiloGM&quot;]
+    end
+
+    hcrit --&gt;|vlarem:hasMin| hmin
+    hcrit --&gt;|vlarem:hasMax| hmax
+    hmin --&gt;|vlarem:operator| hopGT
+    hmax --&gt;|vlarem:operator| hopLT
+    hmin --&gt;|qudt:quantityValue| hminL
+    hmin --&gt;|qudt:quantityValue| hminKg
+    hmax --&gt;|qudt:quantityValue| hmaxL
+    hmax --&gt;|qudt:quantityValue| hmaxKg
+
+    acrit --&gt;|qudt:quantityValue| aL
+    acrit --&gt;|qudt:quantityValue| aKg
+
+    hcrit -.-|zelfde IRI| acrit
+
+    style HOOFD fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style ALT fill:#f8e1ad,stroke:#2E5C8A,color:#000
+    style hcrit fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style hmin fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style hmax fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style hopGT fill:#fe7130,stroke:#2E5C8A,color:#000
+    style hopLT fill:#fe7130,stroke:#2E5C8A,color:#000
+    style hminL fill:#f8b622,stroke:#2E5C8A,color:#000
+    style hminKg fill:#f8b622,stroke:#2E5C8A,color:#000
+    style hmaxL fill:#f8b622,stroke:#2E5C8A,color:#000
+    style hmaxKg fill:#f8b622,stroke:#2E5C8A,color:#000
+    style acrit fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style aL fill:#f8b622,stroke:#2E5C8A,color:#000
+    style aKg fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="vlarem_rubrieken.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># VLAREM-rubriek 17.4 (versie 2017-02-23): het criterium &quot;opslag van gevaarlijke stoffen&quot; met
+# een ondergrens en een bovengrens, elk in liter en in kilogram.
+# Herziening van source/hoeveelheden_alt1.trig en source/hoeveelheden_alt2.trig; zie README.md,
+# sectie Verbeterpunten, en bespreking.md. Alternatief: alternatief/vlarem_rubrieken_bereik.ttl.
+#
+# Geen SSN/SOSA: een criterium is normatieve informatie bij een rubriek, geen waarneming.
+
+@prefix vlarem:   &lt;https://data.omgeving.vlaanderen.be/ns/vlaremrubrieken#&gt; .
+@prefix operator: &lt;https://data.omgeving.vlaanderen.be/id/concept/vergelijkingsoperator/&gt; .
+@prefix qudt:     &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:     &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix rdfs:     &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+### RUBRIEK
+# De rubriek (skos:Concept) en haar versies staan in het register
+# &lt;https://data.omgeving.vlaanderen.be/id/conceptscheme/vlaremrubrieken&gt;; dit bestand herhaalt ze
+# niet. Het criterium hangt aan de versie waarvoor het geldt.
+
+&lt;https://data.omgeving.vlaanderen.be/id/concept/vlaremrubrieken/3333/2017-02-23&gt;
+    vlarem:hasCriterium &lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01&gt; .
+
+### CRITERIUM
+
+&lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01&gt;
+    a vlarem:Criterium ;
+    rdfs:label &quot;Opslag van gevaarlijke stoffen&quot;@nl ;
+    vlarem:hasMin &lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/min&gt; ;
+    vlarem:hasMax &lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/max&gt; .
+
+### GRENZEN
+# Elke grens: één operator, en per alternatieve eenheid één qudt:QuantityValue (R3). De grootheid
+# (volume, massa) volgt uit de eenheid: QUDT geeft unit:L qudt:hasQuantityKind quantitykind:Volume
+# en unit:KiloGM qudt:hasQuantityKind quantitykind:Mass.
+
+# meer dan 50 l of 50 kg
+&lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/min&gt;
+    a vlarem:CriteriumConstraint ;
+    vlarem:operator operator:GT ;
+    qudt:quantityValue
+        &lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/min/L&gt; ,
+        &lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/min/KiloGM&gt; .
+
+&lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/min/L&gt;
+    a qudt:QuantityValue ;
+    qudt:numericValue 50.0 ;
+    qudt:hasUnit unit:L .
+
+&lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/min/KiloGM&gt;
+    a qudt:QuantityValue ;
+    qudt:numericValue 50.0 ;
+    qudt:hasUnit unit:KiloGM .
+
+# minder dan 5000 l of 5000 kg
+&lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/max&gt;
+    a vlarem:CriteriumConstraint ;
+    vlarem:operator operator:LT ;
+    qudt:quantityValue
+        &lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/max/L&gt; ,
+        &lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/max/KiloGM&gt; .
+
+&lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/max/L&gt;
+    a qudt:QuantityValue ;
+    qudt:numericValue 5000.0 ;
+    qudt:hasUnit unit:L .
+
+&lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/max/KiloGM&gt;
+    a qudt:QuantityValue ;
+    qudt:numericValue 5000.0 ;
+    qudt:hasUnit unit:KiloGM .
+</code></pre>
+</div>
+</vl-accordion-next>
+<vl-accordion-next toggle-text="alternatief/vlarem_rubrieken_bereik.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># Alternatief naast ../vlarem_rubrieken.ttl: hetzelfde criterium van VLAREM-rubriek 17.4, maar
+# gegroepeerd per eenheid in plaats van per grens. Elke alternatieve uitdrukking is één bereik,
+# een qudt:QuantityValue met een ondergrens en een bovengrens, zoals het patroon Rapportagegrens
+# (oslo-ld-kit/guide/patterns.md, waterkwaliteit). Of een grens inclusief is, zeggen de
+# QUDT-subproperties van qudt:lowerBound en qudt:upperBound (minExclusive, maxExclusive, …).
+# Geen operatorlijst, geen grensknopen. Zie README.md en bespreking.md in deze map.
+
+@prefix vlarem: &lt;https://data.omgeving.vlaanderen.be/ns/vlaremrubrieken#&gt; .
+@prefix qudt:   &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:   &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+### RUBRIEK (gedeeld met het hoofdmodel)
+
+&lt;https://data.omgeving.vlaanderen.be/id/concept/vlaremrubrieken/3333/2017-02-23&gt;
+    vlarem:hasCriterium &lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01&gt; .
+
+### CRITERIUM (gedeeld met het hoofdmodel)
+# Meerdere waarden van qudt:quantityValue zijn alternatieven: 50–5000 l of 50–5000 kg.
+
+&lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01&gt;
+    a vlarem:Criterium ;
+    rdfs:label &quot;Opslag van gevaarlijke stoffen&quot;@nl ;
+    qudt:quantityValue
+        &lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/bereik/L&gt; ,
+        &lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/bereik/KiloGM&gt; .
+
+### BEREIKEN (verschillend van het hoofdmodel)
+
+# meer dan 50 l en minder dan 5000 l
+&lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/bereik/L&gt;
+    a qudt:QuantityValue ;
+    qudt:minExclusive 50.0 ;
+    qudt:maxExclusive 5000.0 ;
+    qudt:hasUnit unit:L .
+
+# meer dan 50 kg en minder dan 5000 kg
+&lt;https://data.omgeving.vlaanderen.be/id/criterium/vlaremrubrieken/3333/2017-02-23/01/bereik/KiloGM&gt;
+    a qudt:QuantityValue ;
+    qudt:minExclusive 50.0 ;
+    qudt:maxExclusive 5000.0 ;
+    qudt:hasUnit unit:KiloGM .
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/vlarem.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modelleeroefening: ELF-meetnet · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VIII. Oefenen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="elf.html" active>ELF-meetnet</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Modelleeroefening: ELF-meetnet">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="use-case" no-space-bottom>Use case</vl-title>
+<vl-title type="h3" id="context" no-space-bottom>Context</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De Vlaamse overheid meet de blootstelling van burgers aan het laagfrequente magnetische veld (ELF,
+<em>extremely low frequency</em>) van hoogspanningsverbindingen en -stations. Een meter wordt voor enkele
+weken of maanden op een adres in de buurt van een verbinding of station geplaatst en stuurt elke
+minuut zijn meetwaarden naar een IoT-platform. Elke plaatsing wordt geregistreerd als ticket, met de
+meter, het adres en de periode. Een publieke webapp toont per meter onder meer het minimum, het
+maximum en het gemiddelde per dag.</p>
+</vl-typography>
+<vl-title type="h3" id="beschrijving-van-het-systeem" no-space-bottom>Beschrijving van het systeem</vl-title>
+<vl-table aria-label="Beschrijving van het systeem" zebra>
+<table>
+<thead>
+<tr>
+<th>Onderdeel</th>
+<th>Kenmerken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bron</td>
+<td>een 150 kV-verbinding bij Duisterwijk</td>
+</tr>
+<tr>
+<td>Meter <code>ELF_C_0020</code></td>
+<td>driedimensionale magnetometer; stuurt elke minuut een bericht met zeven waarden</td>
+</tr>
+<tr>
+<td>Meter <code>ELF_C_0025</code></td>
+<td>hetzelfde type; stond eerst in Bloedhoven (28/04–10/09/2025), daarna in Duisterwijk</td>
+</tr>
+<tr>
+<td>Adres</td>
+<td>Obscurionweg 91, 6839 Duisterwijk; geocodering geeft het punt (81177, 208128) in Lambert 72</td>
+</tr>
+<tr>
+<td>Ticket SENS-269</td>
+<td><code>ELF_C_0020</code> op het adres in Duisterwijk, 26/11/2025 – 26/01/2026</td>
+</tr>
+<tr>
+<td>Ticket SENS-270</td>
+<td><code>ELF_C_0025</code> op hetzelfde adres, zelfde periode</td>
+</tr>
+<tr>
+<td>Bericht</td>
+<td>tijdstempel in UTC; <code>RMStotal</code> en per as (X, Y, Z) een waarde <code>peak_low</code> en <code>peak_high</code>; daarnaast statusvelden (<code>active</code>, <code>lastConnectTime</code>, …)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-title type="h3" id="concrete-metingen" no-space-bottom>Concrete metingen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De eerste drie berichten van <code>ELF_C_0020</code> na 10:00 lokale tijd op 27/11/2025 (waarden in µT):</p>
+</vl-typography>
+<vl-table aria-label="Concrete metingen" zebra>
+<table>
+<thead>
+<tr>
+<th>Tijdstempel (UTC)</th>
+<th>RMStotal</th>
+<th>Xpeak_low</th>
+<th>Ypeak_low</th>
+<th>Zpeak_low</th>
+<th>Xpeak_high</th>
+<th>Ypeak_high</th>
+<th>Zpeak_high</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-11-27T09:00:49.427Z</td>
+<td>0.68249</td>
+<td>0.20027</td>
+<td>0.11435</td>
+<td>0.50101</td>
+<td>-0.17789</td>
+<td>-0.29618</td>
+<td>0.20453</td>
+</tr>
+<tr>
+<td>2025-11-27T09:01:49.598Z</td>
+<td>0.66268</td>
+<td>0.19813</td>
+<td>0.10800</td>
+<td>0.48567</td>
+<td>-0.17789</td>
+<td>-0.31147</td>
+<td>0.17446</td>
+</tr>
+<tr>
+<td>2025-11-27T09:02:49.815Z</td>
+<td>0.68142</td>
+<td>0.20027</td>
+<td>0.11012</td>
+<td>0.50101</td>
+<td>-0.17789</td>
+<td>-0.29618</td>
+<td>0.20453</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Elk bericht bevat daarnaast statusvelden, bv. <code>active = true</code> en <code>inactivityTimeout = 600000</code>.</p>
+<p>Gevraagd: de drie berichten en de <strong>uurindicatoren</strong> van RMStotal tussen 10:00 en 11:00 lokale tijd,
+berekend uit 60 berichten: minimum 0.58806 µT, maximum 0.77332 µT, gemiddelde 0.67729 µT.</p>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-1-identificeer-de-sosa-concepten" no-space-bottom>Stap 1 — Identificeer de SOSA-concepten</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Individueel — 10 minuten</em></p>
+</vl-typography>
+<vl-table aria-label="Stap 1 — Identificeer de SOSA-concepten" zebra>
+<table>
+<thead>
+<tr>
+<th>Vraag</th>
+<th>Jouw antwoord (SOSA 2023-klasse of -eigenschap)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wat is het studieobject (<em>feature of interest</em>) van de minuutwaarden: de verbinding, het adres, de meter of de plaats waar de meter staat?</td>
+<td></td>
+</tr>
+<tr>
+<td>Welke rol(len) speelt de plaats waar de meter staat?</td>
+<td></td>
+</tr>
+<tr>
+<td>Welke rol speelt de 150 kV-verbinding, en welke eigenschap heeft zij zelf?</td>
+<td></td>
+</tr>
+<tr>
+<td>Hoe leg je vast dat <code>ELF_C_0025</code> eerst in Bloedhoven en daarna in Duisterwijk stond?</td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is een ticket zoals SENS-269 in SOSA-termen?</td>
+<td></td>
+</tr>
+<tr>
+<td>Is <code>active</code> een waarneming van het studieobject?</td>
+<td></td>
+</tr>
+<tr>
+<td>Wie of wat is de sensor van de uurindicatoren?</td>
+<td></td>
+</tr>
+<tr>
+<td>Kies je voor de minuutwaarden <code>phenomenonTime</code>, <code>resultTime</code> of beide?</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Beschikbare klassen: <code>sosa:Sensor</code>, <code>sosa:Platform</code>, <code>sosa:FeatureOfInterest</code>, <code>sosa:SpatialSample</code>,
+<code>sosa:Sampling</code>, <code>sosa:Deployment</code>, <code>sosa:Observation</code>, <code>sosa:ObservationCollection</code>,
+<code>sosa:ObservingProcedure</code>, <code>sosa:Property</code>, <code>qudt:QuantityValue</code>, <code>time:Interval</code>, <code>time:Instant</code>,
+<code>prov:Location</code>, <code>geo:Geometry</code>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-2-schets-een-diagram" no-space-bottom>Stap 2 — Schets een diagram</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>In paren — 15 minuten</em></p>
+<p>Teken drie blokken: <strong>PROCEDURE</strong>, <strong>INFRASTRUCTUUR</strong> en <strong>WAARNEMING</strong>. Zet daarin de verbinding,
+de meetlocatie met adres en geometrie, de twee meters, de twee tickets, één bericht met zijn
+observaties en de drie uurindicatoren.</p>
+<p>Sturende vragen:</p>
+<ol>
+<li>Vergelijk met het telpunt op een fietsroute (<code>verkeersmetingen</code>) en de geluidsmeetpost bij een
+luchthaven (<code>geluidsmeetnet</code>). Is de meetlocatie een monster van de verbinding, of van iets anders?</li>
+<li>Staat de meter met <code>sosa:hosts</code> op de meetlocatie, of loopt de koppeling via iets anders? Wat gaat
+er mis met <code>sosa:hosts</code> voor <code>ELF_C_0025</code>?</li>
+<li>Waar wijst <code>sosa:hasInputValue</code> van een uurindicator naartoe: naar de observaties, de collectie of
+de resultaten? En die van een dagindicator?</li>
+</ol>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-3-schrijf-de-turtle" no-space-bottom>Stap 3 — Schrijf de Turtle</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Individueel of in groep — 20 minuten</em></p>
+<p>Basis-IRI: <code>https://example.org/elf/</code>. Minimale eisen:</p>
+<ol>
+<li>De verbinding, haar omgeving en de meetlocatie als ruimtelijk monster van die omgeving, met
+<code>prov:atLocation</code> naar het adres en <code>geo:hasGeometry</code> naar het punt (met de CRS-IRI van Lambert 72
+in de <code>geo:wktLiteral</code>).</li>
+<li>De meter <code>ELF_C_0020</code> als <code>sosa:Sensor</code>, en ticket SENS-269 als <code>sosa:Deployment</code> met systeem,
+platform, studieobject en begin- en eindtijdstip (lokale tijd met tijdzone).</li>
+<li>Minstens <code>ex:prop-RMStotal</code> en <code>ex:prop-Xpeak_low</code> als <code>sosa:Property</code>.</li>
+<li>Eén bericht als <code>sosa:ObservationCollection</code> met <code>sosa:resultTime</code>, en daarin minstens de
+observaties voor RMStotal en Xpeak_low.</li>
+<li>Resultaten als <code>qudt:QuantityValue</code> met <code>qudt:numericValue</code> en <code>qudt:hasUnit</code> (zoek de QUDT-eenheid
+voor microtesla op).</li>
+<li>Het uurmaximum als afgeleide waarneming, met <code>sosa:hasInputValue</code>, <code>sosa:relatedObservation</code> en
+een <code>sosa:phenomenonTime</code> als <code>time:Interval</code>.</li>
+<li>Geen statusvelden als observatie.</li>
+</ol>
+<p>Valideer je bestand met <code>validate_file</code>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-4-plenaire-bespreking" no-space-bottom>Stap 4 — Plenaire bespreking</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Plenair — 15 minuten</em></p>
+<ol>
+<li>Een telpunt staat voor een stuk fietsroute. Waarom staat een ELF-meting niet voor een stuk
+hoogspanningslijn, en welke grootheid doet dat wel? Wat betekent dat voor het rekenmodel dat het
+veld langs de hele lijn berekent?</li>
+<li>Het adres geeft een punt via geocodering. Hoe nauwkeurig is dat punt voor een veld dat snel afneemt
+met de afstand? Wat leg je vast over de herkomst van de geometrie, en wat mag publiek getoond
+worden?</li>
+<li>De bron vermeldt geen eenheid. Mag je µT aannemen? Waar documenteer je die aanname, en wat als ze
+fout blijkt?</li>
+<li>Het daggemiddelde kan je berekenen uit de minuutwaarden of uit de uurgemiddelden. Wanneer verschillen
+die twee, en welke is het eerlijkste als er minuten ontbreken?</li>
+<li>In de data geldt <code>RMStotal = 1,2374 × √(Xpeak_low² + Ypeak_low² + Zpeak_low²)</code>. Is RMStotal dan
+een afgeleide waarneming? Wat pleit ervoor en wat ertegen?</li>
+</ol>
+<hr>
+<p><em>Referentieoplossing: <code>elf.ttl</code> en <code>elf.mmd</code></em></p>
+</vl-typography>
+<vl-alert type="success" icon="check" title="Referentieoplossing" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De casus <a href="../casussen/elf.html">ELF-meetnet</a> is de referentieoplossing, met het diagram en de Turtle. Kijk
+pas na stap 3.</p>
+</vl-typography>
+</vl-alert>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/oefenen/elf.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Woordenlijst · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="Bijlagen">
+        <vl-nav-link href="woordenlijst.html" active>Woordenlijst</vl-nav-link>
+        <vl-nav-link href="prefixen.html">Prefixen</vl-nav-link>
+        <vl-nav-link href="vocabularia.html">Geladen vocabularia</vl-nav-link>
+        <vl-nav-link href="hulpmiddelen.html">Hulpmiddelen</vl-nav-link>
+        <vl-nav-link href="bronnen.html">Bronnen</vl-nav-link>
+    </vl-nav-sub>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Woordenlijst">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De Nederlandse benamingen zijn de labels van de Nederlandse vertaling van SOSA, PROV-O, P-PLAN en
+GeoSPARQL die in dit project geladen is
+(<a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/resources/ontologies/ssn-sosa-fullprov-o-p-plan-geosparql-dbo.ttl"><code>ssn-sosa-fullprov-o-p-plan-geosparql-dbo.ttl</code></a>).
+Dezelfde woorden voor dezelfde begrippen, in elk team: dat is de helft van de samenhang.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="sosa-klassen" no-space-bottom>SOSA — klassen</vl-title>
+<vl-table aria-label="SOSA — klassen" zebra>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Engels</th>
+<th>Nederlands</th>
+<th>Kern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sosa:Execution</code></td>
+<td>Execution of a Procedure</td>
+<td>uitvoering</td>
+<td>abstract: waarneming, actuatie of bemonstering</td>
+</tr>
+<tr>
+<td><code>sosa:Observation</code></td>
+<td>Observation</td>
+<td>waarneming</td>
+<td>de waarde van een eigenschap bepalen (ook: observatie)</td>
+</tr>
+<tr>
+<td><code>sosa:Actuation</code></td>
+<td>Actuation</td>
+<td>actuatie</td>
+<td>de toestand van iets wijzigen</td>
+</tr>
+<tr>
+<td><code>sosa:Sampling</code></td>
+<td>Sampling</td>
+<td>bemonstering</td>
+<td>een monster nemen</td>
+</tr>
+<tr>
+<td><code>sosa:ObservationCollection</code></td>
+<td>Observation Collection</td>
+<td>waarnemingscollectie</td>
+<td>waarnemingen met gedeelde context</td>
+</tr>
+<tr>
+<td><code>sosa:FeatureOfInterest</code></td>
+<td>Feature Of Interest</td>
+<td>studieobject</td>
+<td>waarover de uitvoering gaat</td>
+</tr>
+<tr>
+<td><code>sosa:Sample</code></td>
+<td>Sample</td>
+<td>monster</td>
+<td>een representatief deel van een studieobject (ook: staal)</td>
+</tr>
+<tr>
+<td><code>sosa:MaterialSample</code></td>
+<td>Material Sample</td>
+<td>materieel monster</td>
+<td>een fysiek deel</td>
+</tr>
+<tr>
+<td><code>sosa:SpatialSample</code></td>
+<td>Spatial Sample</td>
+<td>ruimtelijk monster</td>
+<td>een plaats binnen een groter gebied</td>
+</tr>
+<tr>
+<td><code>sosa:Property</code></td>
+<td>Property</td>
+<td>eigenschap</td>
+<td>wat waargenomen of gewijzigd wordt</td>
+</tr>
+<tr>
+<td><code>sosa:Procedure</code></td>
+<td>Procedure</td>
+<td>procedure</td>
+<td>de herbruikbare werkwijze</td>
+</tr>
+<tr>
+<td><code>sosa:ObservingProcedure</code></td>
+<td>Observing Procedure</td>
+<td>observerende procedure</td>
+<td>werkwijze van een waarneming</td>
+</tr>
+<tr>
+<td><code>sosa:ActuatingProcedure</code></td>
+<td>Actuating Procedure</td>
+<td>actuerende procedure</td>
+<td>werkwijze van een actuatie</td>
+</tr>
+<tr>
+<td><code>sosa:SamplingProcedure</code></td>
+<td>Sampling Procedure</td>
+<td>bemonsteringsprocedure</td>
+<td>werkwijze van een bemonstering</td>
+</tr>
+<tr>
+<td><code>sosa:System</code></td>
+<td>System</td>
+<td>systeem</td>
+<td>abstract: sensor, actuator of bemonsteraar</td>
+</tr>
+<tr>
+<td><code>sosa:Sensor</code></td>
+<td>Sensor or Observer</td>
+<td>sensor of waarnemer</td>
+<td>wie of wat waarneemt; ook een mens of software</td>
+</tr>
+<tr>
+<td><code>sosa:Actuator</code></td>
+<td>Actuator</td>
+<td>actuator</td>
+<td>wie of wat handelt</td>
+</tr>
+<tr>
+<td><code>sosa:Sampler</code></td>
+<td>Sampler</td>
+<td>bemonsteraar</td>
+<td>wie of wat bemonstert</td>
+</tr>
+<tr>
+<td><code>sosa:Platform</code></td>
+<td>Platform or Host</td>
+<td>platform of gastheer</td>
+<td>wat systemen herbergt</td>
+</tr>
+<tr>
+<td><code>sosa:Deployment</code></td>
+<td>Deployment</td>
+<td>inzet</td>
+<td>de opstelling van systemen voor een doel</td>
+</tr>
+<tr>
+<td><code>sosa:Stimulus</code></td>
+<td>Stimulus</td>
+<td>stimulus</td>
+<td>de gebeurtenis die een sensor activeert</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="sosa-eigenschappen" no-space-bottom>SOSA — eigenschappen</vl-title>
+<vl-table aria-label="SOSA — eigenschappen" zebra>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Engels</th>
+<th>Nederlands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sosa:hasFeatureOfInterest</code></td>
+<td>has feature of interest</td>
+<td>heeft studieobject</td>
+</tr>
+<tr>
+<td><code>sosa:hasUltimateFeatureOfInterest</code></td>
+<td>has ultimate feature of interest</td>
+<td>heeft uiteindelijk studieobject</td>
+</tr>
+<tr>
+<td><code>sosa:observedProperty</code></td>
+<td>observed property</td>
+<td>geobserveerde eigenschap</td>
+</tr>
+<tr>
+<td><code>sosa:actsOnProperty</code></td>
+<td>acts on property</td>
+<td>werkt in op eigenschap</td>
+</tr>
+<tr>
+<td><code>sosa:hasResult</code></td>
+<td>has result</td>
+<td>heeft resultaat</td>
+</tr>
+<tr>
+<td><code>sosa:hasSimpleResult</code></td>
+<td>has simple result</td>
+<td>heeft eenvoudig resultaat</td>
+</tr>
+<tr>
+<td><code>sosa:hasInput</code> / <code>sosa:hasOutput</code></td>
+<td>has input / has output</td>
+<td>heeft input / heeft output</td>
+</tr>
+<tr>
+<td><code>sosa:hasInputValue</code></td>
+<td>has input value</td>
+<td>heeft inputwaarde</td>
+</tr>
+<tr>
+<td><code>sosa:usedProcedure</code></td>
+<td>used procedure</td>
+<td>gebruikte procedure</td>
+</tr>
+<tr>
+<td><code>sosa:madeBySensor</code></td>
+<td>made by sensor or observer</td>
+<td>gemaakt door sensor of waarnemer</td>
+</tr>
+<tr>
+<td><code>sosa:madeByActuator</code></td>
+<td>made by actuator</td>
+<td>gemaakt door actuator</td>
+</tr>
+<tr>
+<td><code>sosa:madeBySampler</code></td>
+<td>made by sampler</td>
+<td>gemaakt door bemonsteraar</td>
+</tr>
+<tr>
+<td><code>sosa:phenomenonTime</code></td>
+<td>phenomenon time</td>
+<td>fenomeentijd</td>
+</tr>
+<tr>
+<td><code>sosa:resultTime</code></td>
+<td>result time</td>
+<td>resultaattijd</td>
+</tr>
+<tr>
+<td><code>sosa:startTime</code> / <code>sosa:endTime</code></td>
+<td>start time / end time</td>
+<td>starttijd / eindtijd</td>
+</tr>
+<tr>
+<td><code>sosa:isSampleOf</code></td>
+<td>is sample of</td>
+<td>is monster van</td>
+</tr>
+<tr>
+<td><code>sosa:hosts</code></td>
+<td>hosts</td>
+<td>herbergt</td>
+</tr>
+<tr>
+<td><code>sosa:hasSubSystem</code></td>
+<td>has subsystem</td>
+<td>heeft subsysteem</td>
+</tr>
+<tr>
+<td><code>sosa:implements</code></td>
+<td>implements</td>
+<td>implementeert</td>
+</tr>
+<tr>
+<td><code>sosa:observes</code></td>
+<td>observes</td>
+<td>observeert</td>
+</tr>
+<tr>
+<td><code>sosa:actsOn</code></td>
+<td>acts on</td>
+<td>werkt in op</td>
+</tr>
+<tr>
+<td><code>sosa:relatedObservation</code></td>
+<td>related observation</td>
+<td>gerelateerde waarneming</td>
+</tr>
+<tr>
+<td><code>sosa:hasMember</code></td>
+<td>has member</td>
+<td>heeft lid van collectie</td>
+</tr>
+<tr>
+<td><code>sosa:wasOriginatedBy</code></td>
+<td>was originated by</td>
+<td>werd veroorzaakt door</td>
+</tr>
+<tr>
+<td><code>sosa:isDetectedBy</code></td>
+<td>is detected by</td>
+<td>wordt gedetecteerd door</td>
+</tr>
+<tr>
+<td><code>sosa:deployedSystem</code></td>
+<td>deployed system</td>
+<td>ingezet systeem</td>
+</tr>
+<tr>
+<td><code>sosa:deployedOnPlatform</code></td>
+<td>deployed on platform</td>
+<td>ingezet op platform</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="prov-o" no-space-bottom>PROV-O</vl-title>
+<vl-table aria-label="PROV-O" zebra>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Nederlands</th>
+<th>Kern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prov:Activity</code></td>
+<td>activiteit</td>
+<td>iets wat over een tijd plaatsvindt</td>
+</tr>
+<tr>
+<td><code>prov:Entity</code></td>
+<td>entiteit</td>
+<td>een ding met vaste kenmerken; <strong>disjunct met activiteit</strong></td>
+</tr>
+<tr>
+<td><code>prov:Agent</code></td>
+<td>agent</td>
+<td>wie verantwoordelijk is</td>
+</tr>
+<tr>
+<td><code>prov:Plan</code></td>
+<td>plan</td>
+<td>wat een agent volgt</td>
+</tr>
+<tr>
+<td><code>prov:Collection</code></td>
+<td>collectie</td>
+<td>een entiteit die uit entiteiten bestaat</td>
+</tr>
+<tr>
+<td><code>prov:Location</code></td>
+<td>locatie</td>
+<td>een plaats</td>
+</tr>
+<tr>
+<td><code>prov:SoftwareAgent</code></td>
+<td>software-agent</td>
+<td>software als agent</td>
+</tr>
+<tr>
+<td><code>prov:used</code></td>
+<td>gebruikte</td>
+<td>activiteit → entiteit die ze gebruikte</td>
+</tr>
+<tr>
+<td><code>prov:generated</code> / <code>prov:wasGeneratedBy</code></td>
+<td>gegenereerd / wasGegenereerdDoor</td>
+<td>activiteit ↔ entiteit die ze voortbracht</td>
+</tr>
+<tr>
+<td><code>prov:wasDerivedFrom</code></td>
+<td>wasAfgeleidVan</td>
+<td>entiteit → entiteit waarvan ze afgeleid is</td>
+</tr>
+<tr>
+<td><code>prov:wasAssociatedWith</code></td>
+<td>wasGeassocieerdMet</td>
+<td>activiteit → verantwoordelijke agent</td>
+</tr>
+<tr>
+<td><code>prov:wasAttributedTo</code></td>
+<td>wasToegeschrevenAan</td>
+<td>entiteit → verantwoordelijke agent</td>
+</tr>
+<tr>
+<td><code>prov:atLocation</code></td>
+<td>opLocatie</td>
+<td>iets → zijn locatie</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="p-plan" no-space-bottom>P-PLAN</vl-title>
+<vl-table aria-label="P-PLAN" zebra>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Nederlands</th>
+<th>Kern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p-plan:Plan</code></td>
+<td>plan</td>
+<td>een plan uit stappen en variabelen</td>
+</tr>
+<tr>
+<td><code>p-plan:Step</code></td>
+<td>stap</td>
+<td>een geplande activiteit binnen een plan</td>
+</tr>
+<tr>
+<td><code>p-plan:MultiStep</code></td>
+<td>meerstaps-stap</td>
+<td>een stap die zelf als plan uitgewerkt is</td>
+</tr>
+<tr>
+<td><code>p-plan:Variable</code></td>
+<td>variabele</td>
+<td>input of output van een stap</td>
+</tr>
+<tr>
+<td><code>p-plan:Activity</code> / <code>p-plan:Entity</code></td>
+<td>activiteit / entiteit</td>
+<td>de uitvoering van een stap / de waarde van een variabele</td>
+</tr>
+<tr>
+<td><code>p-plan:isStepOfPlan</code></td>
+<td>isStapVanPlan</td>
+<td></td>
+</tr>
+<tr>
+<td><code>p-plan:isPrecededBy</code></td>
+<td>wordtVoorafgegaanDoor</td>
+<td>volgorde van stappen</td>
+</tr>
+<tr>
+<td><code>p-plan:isDecomposedAsPlan</code></td>
+<td>isOntledenAlsPlan</td>
+<td>stap → het plan dat hem uitwerkt</td>
+</tr>
+<tr>
+<td><code>p-plan:isInputVarOf</code> / <code>p-plan:isOutputVarOf</code></td>
+<td>isInputVariabeleVan / isOutputVariabeleVan</td>
+<td></td>
+</tr>
+<tr>
+<td><code>p-plan:correspondsToStep</code></td>
+<td>komtOvereenMetStap</td>
+<td>uitvoering → stap</td>
+</tr>
+<tr>
+<td><code>p-plan:correspondsToVariable</code></td>
+<td>komtOvereenMetVariabele</td>
+<td>entiteit → variabele</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="geosparql-qudt-owl-time" no-space-bottom>GeoSPARQL, QUDT, OWL-Time</vl-title>
+<vl-table aria-label="GeoSPARQL, QUDT, OWL-Time" zebra>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Nederlands</th>
+<th>Kern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>geo:Feature</code></td>
+<td>feature</td>
+<td>een ding met een plaats</td>
+</tr>
+<tr>
+<td><code>geo:Geometry</code></td>
+<td>geometrie</td>
+<td>de vorm; <strong>disjunct met feature</strong></td>
+</tr>
+<tr>
+<td><code>geo:hasGeometry</code></td>
+<td>heeft geometrie</td>
+<td></td>
+</tr>
+<tr>
+<td><code>geo:asWKT</code></td>
+<td>als WKT</td>
+<td>de vorm als WKT-literal</td>
+</tr>
+<tr>
+<td><code>qudt:QuantityValue</code></td>
+<td>grootheidswaarde</td>
+<td>getal met eenheid</td>
+</tr>
+<tr>
+<td><code>qudt:numericValue</code></td>
+<td>numerieke waarde</td>
+<td>het getal</td>
+</tr>
+<tr>
+<td><code>qudt:hasUnit</code></td>
+<td>heeft eenheid</td>
+<td></td>
+</tr>
+<tr>
+<td><code>qudt:lowerBound</code> / <code>qudt:upperBound</code></td>
+<td>ondergrens / bovengrens</td>
+<td>voor een interval (rapportagegrens)</td>
+</tr>
+<tr>
+<td><code>time:Instant</code></td>
+<td>tijdstip</td>
+<td></td>
+</tr>
+<tr>
+<td><code>time:Interval</code></td>
+<td>interval</td>
+<td>met begin en einde</td>
+</tr>
+<tr>
+<td><code>time:TRS</code></td>
+<td>tijdreferentiesysteem</td>
+<td>een tijdschaal (kalender of niet)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="begrippen-van-dit-werk" no-space-bottom>Begrippen van dit werk</vl-title>
+<vl-table aria-label="Begrippen van dit werk" zebra>
+<table>
+<thead>
+<tr>
+<th>Begrip</th>
+<th>Betekenis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>alignment</strong></td>
+<td>een uitspraak (OWL-axioma, SKOS-mapping) die begrippen van twee vocabularia verbindt</td>
+</tr>
+<tr>
+<td><strong>afgeleide waarneming</strong></td>
+<td>een waarneming berekend uit de resultaten van andere (<a href="../regels/r13.html">R13</a>)</td>
+</tr>
+<tr>
+<td><strong>drielaags model</strong></td>
+<td>planning, inzet en uitvoering, met P-PLAN (<a href="../regels/r04.html">R4</a>)</td>
+</tr>
+<tr>
+<td><strong>plat model</strong></td>
+<td>infrastructuur, procedure en waarneming, zonder planlaag</td>
+</tr>
+<tr>
+<td><strong>kern</strong></td>
+<td>SOSA/SSN, PROV-O, QUDT, OWL-Time, GeoSPARQL, SKOS, DCTERMS, RDFS (<a href="../regels/r17.html">R17</a>)</td>
+</tr>
+<tr>
+<td><strong>register</strong></td>
+<td>een beheerde codelijst van een autoriteit (CSOR, VHA, …)</td>
+</tr>
+<tr>
+<td><strong>skolem-IRI</strong></td>
+<td>een deterministische IRI in plaats van een blanco knoop (<a href="../regels/r10.html">R10</a>)</td>
+</tr>
+<tr>
+<td><strong>toetsdeel</strong></td>
+<td>een klein, representatief deel van een grote dataset dat gevalideerd wordt</td>
+</tr>
+<tr>
+<td><strong>record</strong></td>
+<td>een gepubliceerd dataobject over iets, niet het ding zelf (<a href="../modelleren/record.html">Waarneming of record?</a>)</td>
+</tr>
+<tr>
+<td><strong>uiteindelijk studieobject</strong></td>
+<td>wat een monster vertegenwoordigt</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/bijlagen/woordenlijst.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

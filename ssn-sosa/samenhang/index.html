@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>II. Samenhang: hoe de vocabularia op elkaar aansluiten · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="II. Samenhang" href="index.html" active>
+        <vl-nav-link href="sosa-prov.html">SOSA en PROV-O</vl-nav-link>
+        <vl-nav-link href="pplan-sosa.html">P-PLAN en SOSA</vl-nav-link>
+        <vl-nav-link href="sosa-qudt.html">SOSA en QUDT</vl-nav-link>
+        <vl-nav-link href="sosa-geosparql.html">SOSA en GeoSPARQL</vl-nav-link>
+        <vl-nav-link href="sosa-time.html">SOSA en OWL-Time</vl-nav-link>
+        <vl-nav-link href="register-qudt.html">Register en QUDT</vl-nav-link>
+        <vl-nav-link href="register-iadopt.html">Register en I-ADOPT</vl-nav-link>
+        <vl-nav-link href="sosa-saref.html">SOSA en SAREF</vl-nav-link>
+        <vl-nav-link href="alignment-vinden.html">Een alignment vinden en beoordelen</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="II. Samenhang: hoe de vocabularia op elkaar aansluiten">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Zes vocabularia naast elkaar zijn nog geen model. Ze worden er een door <strong>alignments</strong>: uitspraken
+die een begrip van het ene vocabularium verbinden met een begrip van het andere. <em>Een waarneming
+is een PROV-activiteit.</em> <em>Het resultaat van een waarneming wordt door die waarneming gegenereerd.</em>
+<em>Een stap uit een plan is een procedure.</em> Dit hoofdstuk is het hart van het werk: wie de
+alignments begrijpt, begrijpt waarom de <a href="../regels/index.html">regels</a> zijn wat ze zijn.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="overzicht" no-space-bottom>Overzicht</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Overzicht">
+<pre class="mermaid">flowchart LR
+    subgraph KERN[&quot;Kern&quot;]
+        sosa[&quot;SOSA/SSN 2023&quot;]
+        prov[&quot;PROV-O&quot;]
+        pplan[&quot;P-PLAN&quot;]
+        qudt[&quot;QUDT&quot;]
+        geo[&quot;GeoSPARQL&quot;]
+        time[&quot;OWL-Time&quot;]
+    end
+    subgraph REG[&quot;Registers en domeinmodellen&quot;]
+        csor[&quot;CSOR-eenheden&quot;]
+        csorp[&quot;CSOR-parameteraspecten&quot;]
+        iadopt[&quot;I-ADOPT&quot;]
+        saref[&quot;SAREF / SAREF4SYST&quot;]
+    end
+
+    sosa ==&gt;|&quot;sosa-prov · W3C&quot;| prov
+    pplan ==&gt;|&quot;pplan-sosa · dit project&quot;| sosa
+    pplan ==&gt;|&quot;P-PLAN zelf&quot;| prov
+    sosa -.-&gt;|&quot;patroon R3&quot;| qudt
+    sosa -.-&gt;|&quot;patroon R11&quot;| geo
+    sosa -.-&gt;|&quot;bereik + patroon R12&quot;| time
+    csor -.-&gt;|&quot;skos:exactMatch · register&quot;| qudt
+    csorp -.-&gt;|&quot;voorstel&quot;| iadopt
+    csorp ==&gt;|&quot;⊂ sosa:Property&quot;| sosa
+    sosa ==&gt;|&quot;sosa-saref · W3C&quot;| saref
+
+    style KERN fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style REG fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style sosa fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style prov fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style pplan fill:#7f59ae,stroke:#2E5C8A,color:#fff
+    style qudt fill:#f8b622,stroke:#2E5C8A,color:#000
+    style geo fill:#f8b622,stroke:#2E5C8A,color:#000
+    style time fill:#f8b622,stroke:#2E5C8A,color:#000
+    style csor fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style csorp fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style iadopt fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style saref fill:#60c4e4,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een <strong>dikke pijl</strong> is een formele uitlijning: OWL-axioma's in een gepubliceerd bestand, die een
+redeneerder kan gebruiken. Een <strong>stippellijn</strong> is een afspraak: de vocabularia passen samen, maar
+de koppeling ligt in de manier waarop je ze gebruikt, niet in een axioma.</p>
+</vl-typography>
+<vl-table aria-label="Overzicht" zebra>
+<table>
+<thead>
+<tr>
+<th>Hoofdstuk</th>
+<th>Soort</th>
+<th>Kern</th>
+<th>Gepubliceerd door</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="sosa-prov.html">SOSA en PROV-O</a></td>
+<td>formeel</td>
+<td>uitvoeringen zijn activiteiten; studieobjecten, monsters, eigenschappen en platformen zijn entiteiten; het resultaat wordt gegenereerd, het studieobject en de inputwaarde gebruikt</td>
+<td>W3C (module <code>sosa-prov</code> van SSN/SOSA 2023)</td>
+</tr>
+<tr>
+<td><a href="pplan-sosa.html">P-PLAN en SOSA</a></td>
+<td>formeel</td>
+<td>plannen en stappen zijn procedures; ketens van variabelen naar procedure</td>
+<td>dit project (<code>pplan-sosa.ttl</code>)</td>
+</tr>
+<tr>
+<td><a href="sosa-qudt.html">SOSA en QUDT</a></td>
+<td>afspraak</td>
+<td>het resultaat is een <code>qudt:QuantityValue</code> met getal en eenheid</td>
+<td>regel R3</td>
+</tr>
+<tr>
+<td><a href="sosa-geosparql.html">SOSA en GeoSPARQL</a></td>
+<td>afspraak, met een domein</td>
+<td>een studieobject met een plaats is een <code>geo:Feature</code> met een geometrie</td>
+<td>regel R11</td>
+</tr>
+<tr>
+<td><a href="sosa-time.html">SOSA en OWL-Time</a></td>
+<td>bereik en afspraak</td>
+<td>de fenomeentijd is een OWL-Time-entiteit: tijdstip of interval</td>
+<td>SOSA (bereik), regel R12</td>
+</tr>
+<tr>
+<td><a href="register-qudt.html">Register en QUDT</a></td>
+<td>mapping in het register</td>
+<td>een CSOR-eenheid verwijst met <code>skos:exactMatch</code> naar een QUDT-eenheid</td>
+<td>het register (CSOR)</td>
+</tr>
+<tr>
+<td><a href="register-iadopt.html">Register en I-ADOPT</a></td>
+<td>voorstel</td>
+<td>een parameteraspect is een I-ADOPT-variabele</td>
+<td>analyse in dit project</td>
+</tr>
+<tr>
+<td><a href="sosa-saref.html">SOSA en SAREF</a></td>
+<td>formeel</td>
+<td>systemen, eigenschappen, uitvoeringen gelijkgesteld met SAREF</td>
+<td>W3C (module <code>sosa-saref</code>)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-alignment-lezen" no-space-bottom>Een alignment lezen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een alignment bestaat uit een handvol soorten axioma's. Elk heeft een eigen gevolg.</p>
+</vl-typography>
+<vl-table aria-label="Een alignment lezen" zebra>
+<table>
+<thead>
+<tr>
+<th>Axioma</th>
+<th>Voorbeeld</th>
+<th>Wat een redeneerder eruit afleidt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rdfs:subClassOf</code></td>
+<td><code>sosa:Observation rdfs:subClassOf prov:Activity</code></td>
+<td>elke waarneming is ook een activiteit; een PROV-query vindt ze</td>
+</tr>
+<tr>
+<td><code>rdfs:subPropertyOf</code></td>
+<td><code>sosa:hasResult rdfs:subPropertyOf prov:generated</code></td>
+<td>uit <em>waarneming heeft resultaat r</em> volgt <em>waarneming genereerde r</em>, met domein en bereik van <code>prov:generated</code> erbij</td>
+</tr>
+<tr>
+<td><code>owl:equivalentClass</code> / <code>owl:equivalentProperty</code></td>
+<td><code>sosa:Observation owl:equivalentClass saref:Observation</code></td>
+<td>beide namen zijn uitwisselbaar</td>
+</tr>
+<tr>
+<td><code>owl:propertyChainAxiom</code></td>
+<td><code>sosa:usedProcedure</code> ← <code>p-plan:correspondsToStep</code> ∘ <code>p-plan:isDecomposedAsPlan</code></td>
+<td>een eigenschap volgt uit een pad van andere</td>
+</tr>
+<tr>
+<td><code>owl:disjointWith</code></td>
+<td><code>prov:Activity owl:disjointWith prov:Entity</code></td>
+<td>niets is beide; een resource die beide wordt, maakt het model <strong>inconsistent</strong></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het laatste axioma is wat alignments zo waardevol maakt. Een subklasse of subproperty voegt
+afgeleide feiten toe; samen met een disjunctie maakt ze <strong>fouten aantoonbaar</strong>. Wie een waarneming
+als inputwaarde van een andere waarneming opgeeft, maakt ze via de alignment tot entiteit, terwijl
+ze als waarneming een activiteit is. Dat is een tegenspraak, geen kwestie van smaak.</p>
+</vl-typography>
+<vl-alert type="info" icon="info-circle" title="Afgeleide feiten zichtbaar maken" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een redeneerder met regels voor domein, bereik, subklasse en subproperty (RDFS-niveau) volstaat
+voor de meeste gevolgen in dit hoofdstuk; samen met een controle op disjuncte klassen vindt hij
+de fouten. Ketens van eigenschappen (<code>owl:propertyChainAxiom</code>) vragen een OWL 2 RL- of
+DL-redeneerder. De <a href="../bijlagen/hulpmiddelen.html">bijlage Hulpmiddelen</a> toont hoe de validatie in
+dit project dat doet.</p>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wat-een-alignment-niet-doet" no-space-bottom>Wat een alignment niet doet</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Het verplicht niets.</strong> OWL is open: dat een waarneming een activiteit <em>is</em>, betekent niet dat
+je ze ook zo moet typeren, en een ontbrekende eigenschap is in OWL nooit een fout. Verplichtingen
+komen uit een toepassingsprofiel (SHACL), niet uit een alignment.</li>
+<li><strong>Het staat niet altijd in een van beide vocabularia.</strong> De uitlijning van SOSA met SAREF is een
+aparte module van SSN/SOSA 2023, niet van SAREF; het register van Linked Open Vocabularies kent
+ze niet. Afwezigheid in een vocabularium bewijst dus niet dat er geen alignment is
+(<a href="alignment-vinden.html">Een alignment vinden en beoordelen</a>).</li>
+<li><strong>Het is niet altijd normatief.</strong> De PROV-module van SSN/SOSA 2023 is een niet-normatieve
+bijlage van de specificatie. Ze wordt in dit werk toch als fundament gebruikt, omdat ze de
+lezing vastlegt die de definities van SOSA zelf al maken.</li>
+</ul>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/samenhang/index.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

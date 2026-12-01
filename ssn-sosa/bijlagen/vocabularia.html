@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Geladen vocabularia · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="Bijlagen">
+        <vl-nav-link href="woordenlijst.html">Woordenlijst</vl-nav-link>
+        <vl-nav-link href="prefixen.html">Prefixen</vl-nav-link>
+        <vl-nav-link href="vocabularia.html" active>Geladen vocabularia</vl-nav-link>
+        <vl-nav-link href="hulpmiddelen.html">Hulpmiddelen</vl-nav-link>
+        <vl-nav-link href="bronnen.html">Bronnen</vl-nav-link>
+    </vl-nav-sub>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Geladen vocabularia">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een vocabularium wordt in dit project pas gebruikt nadat het geladen is, met bron en versie, en
+nadat alle voorbeelden ermee nog consistent zijn (<a href="../regels/r17.html">R17</a>). Ze staan in
+<a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/tree/main/src/main/resources"><code>src/main/resources/</code></a>,
+in een map die het domein van de namespace volgt.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="kern" no-space-bottom>Kern</vl-title>
+<vl-table aria-label="Kern" zebra>
+<table>
+<thead>
+<tr>
+<th>Vocabularium</th>
+<th>Bestand</th>
+<th>Versie / bron</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSN/SOSA 2023</td>
+<td><code>org/w3/www/ns/sosa/ssn-sosa_2023.ttl</code></td>
+<td>samengevoegd uit <code>w3c/sdw-sosa-ssn</code></td>
+</tr>
+<tr>
+<td>SOSA–PROV-alignment</td>
+<td><code>org/w3/www/ns/sosa/alignments/sosa-prov.ttl</code></td>
+<td><code>w3c/sdw-sosa-ssn</code>, commit van 2026-10-21 (met <code>hasInputValue ⊂ prov:used</code>)</td>
+</tr>
+<tr>
+<td>SOSA–SAREF-alignment</td>
+<td><code>org/w3/www/ns/sosa/alignments/sosa-saref.ttl</code></td>
+<td><code>w3c/sdw-sosa-ssn</code></td>
+</tr>
+<tr>
+<td>PROV-O</td>
+<td><code>org/w3/www/ns/prov/prov-o.ttl</code></td>
+<td>W3C</td>
+</tr>
+<tr>
+<td>P-PLAN</td>
+<td><code>org/purl/net/p-plan/p-plan.ttl</code></td>
+<td>purl.org/net/p-plan</td>
+</tr>
+<tr>
+<td>P-PLAN–SOSA-alignment</td>
+<td><code>ontologies/pplan-sosa.ttl</code></td>
+<td>dit project</td>
+</tr>
+<tr>
+<td>AP Omgevingsvergunning–P-PLAN/PROV-alignment</td>
+<td><code>be/vlaanderen/data/ns/omgevingsvergunning/alignments/ov-pplan-prov.ttl</code></td>
+<td>dit project, voorstel (<code>omgevingsvergunning</code>)</td>
+</tr>
+<tr>
+<td>Nederlandse labels (SOSA, PROV-O, P-PLAN, GeoSPARQL)</td>
+<td><code>ontologies/ssn-sosa-fullprov-o-p-plan-geosparql-dbo.ttl</code></td>
+<td>vertaling in dit project</td>
+</tr>
+<tr>
+<td>QUDT schema en eenheden</td>
+<td><code>org/qudt/…</code>, <code>qudt/…</code></td>
+<td>3.5.2</td>
+</tr>
+<tr>
+<td>OWL-Time</td>
+<td><code>org/w3/www/2006/time/time.ttl</code></td>
+<td>W3C</td>
+</tr>
+<tr>
+<td>GeoSPARQL</td>
+<td>in het bestand met Nederlandse labels</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>SKOS</td>
+<td><code>org/w3/www/2004/02/skos/core/skos.ttl</code></td>
+<td>W3C</td>
+</tr>
+<tr>
+<td>DCTERMS</td>
+<td><code>org/purl/dc/terms/dcterms.ttl</code></td>
+<td>DCMI</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="registers-en-vlaamse-vocabularia" no-space-bottom>Registers en Vlaamse vocabularia</vl-title>
+<vl-table aria-label="Registers en Vlaamse vocabularia" zebra>
+<table>
+<thead>
+<tr>
+<th>Vocabularium</th>
+<th>Bestand</th>
+<th>Gebruik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSOR-vocabularium</td>
+<td><code>be/vlaanderen/omgeving/data/ns/csor/csor.ttl</code></td>
+<td>klassen van het register (<code>csor:ParameterAspect ⊂ sosa:Property</code>, <code>csor:Eenheid</code>)</td>
+</tr>
+<tr>
+<td>CSOR-eenheden</td>
+<td><code>be/vlaanderen/omgeving/data/id/conceptscheme/csor/eenheid/eenheid.ttl</code></td>
+<td>360 eenheden, 163 met een QUDT-mapping</td>
+</tr>
+<tr>
+<td>Waterkwaliteit</td>
+<td><code>be/vlaanderen/data/ns/waterkwaliteit/waterkwaliteit.ttl</code></td>
+<td>ontwerp: ontologie en bron van het toepassingsprofiel</td>
+</tr>
+<tr>
+<td>Waterlopen</td>
+<td><code>be/vlaanderen/omgeving/data/ns/waterlopen/waterlopen.ttl</code></td>
+<td>klassen voor VHA-waterlopen</td>
+</tr>
+<tr>
+<td>VLAREM-rubrieken</td>
+<td><code>be/vlaanderen/omgeving/data/ns/vlaremrubrieken/vlaremrubrieken.ttl</code></td>
+<td>ontwerpvocabularium <code>vlarem:</code></td>
+</tr>
+<tr>
+<td>Vergelijkingsoperatoren</td>
+<td><code>be/vlaanderen/omgeving/data/id/conceptscheme/vergelijkingsoperator/vergelijkingsoperator.ttl</code></td>
+<td>nieuwe SKOS-lijst</td>
+</tr>
+<tr>
+<td>Gebouw</td>
+<td><code>be/vlaanderen/data/ns/gebouw/gebouw.ttl</code></td>
+<td>OSLO-gebouw (energiemanagement)</td>
+</tr>
+<tr>
+<td>AP Omgevingsvergunning</td>
+<td><code>be/vlaanderen/data/ns/omgevingsvergunning/omgevingsvergunning.ttl</code></td>
+<td>Procedure, Procedurestap, Zaak, Zaakhandeling (<code>omgevingsvergunning</code>); content negotiation op de namespace, 2026-11-09, zonder versie</td>
+</tr>
+<tr>
+<td>CPSV-AP</td>
+<td><code>eu/europa/data/m8g/cpsvap/3.2.0/cpsv-ap.ttl</code></td>
+<td>publieke dienst, regel, output (<code>omgevingsvergunning</code>); <code>SEMICeu/CPSV-AP</code> 3.2.0</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="andere" no-space-bottom>Andere</vl-title>
+<vl-table aria-label="Andere" zebra>
+<table>
+<thead>
+<tr>
+<th>Vocabularium</th>
+<th>Bestand</th>
+<th>Gebruik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAREF core, SAREF4SYST</td>
+<td><code>org/etsi/saref/…</code></td>
+<td>energiemanagement; fabrikant van een toestel</td>
+</tr>
+<tr>
+<td>ADMS</td>
+<td><code>org/w3/www/ns/adms/adms.ttl</code></td>
+<td>identificaties, beheerstatus</td>
+</tr>
+<tr>
+<td>W3C Organization</td>
+<td><code>org/w3/www/ns/org/org.ttl</code></td>
+<td>organisaties</td>
+</tr>
+<tr>
+<td>LOCN</td>
+<td><code>org/w3/www/ns/locn/…</code></td>
+<td>adressen</td>
+</tr>
+<tr>
+<td>IT6</td>
+<td><code>eu/europa/data/it6/it6.ttl</code></td>
+<td><code>it6:MachineLearningModel</code></td>
+</tr>
+<tr>
+<td>Web Annotation, DQV, WAC</td>
+<td><code>org/w3/www/ns/oa/</code>, <code>dqv/</code>, <code>auth/acl/</code></td>
+<td>geheugen van een AI-agent (<code>rdf-memory</code>)</td>
+</tr>
+<tr>
+<td>DBpedia-ontologie</td>
+<td><code>org/dbpedia/ontology/dbo.ttl</code></td>
+<td></td>
+</tr>
+<tr>
+<td>schema.org (enkele termen)</td>
+<td><code>org/schema/…</code></td>
+<td><code>QuantitativeValue</code>, <code>unitCode</code>, <code>value</code>, voor vergelijking</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wat-er-niet-bij-hoort" no-space-bottom>Wat er niet bij hoort</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Grote registers (alle CSOR-parameters, NACE-BEL) staan niet als vocabularium geladen: ze worden
+enkel waar nodig als uittreksel gebruikt, buiten de gevalideerde data
+(<a href="../modelleren/codelijsten.html">Codelijsten en registers</a>).</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/bijlagen/vocabularia.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

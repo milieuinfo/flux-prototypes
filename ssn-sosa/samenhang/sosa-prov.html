@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOSA en PROV-O · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="II. Samenhang" href="index.html">
+        <vl-nav-link href="sosa-prov.html" active>SOSA en PROV-O</vl-nav-link>
+        <vl-nav-link href="pplan-sosa.html">P-PLAN en SOSA</vl-nav-link>
+        <vl-nav-link href="sosa-qudt.html">SOSA en QUDT</vl-nav-link>
+        <vl-nav-link href="sosa-geosparql.html">SOSA en GeoSPARQL</vl-nav-link>
+        <vl-nav-link href="sosa-time.html">SOSA en OWL-Time</vl-nav-link>
+        <vl-nav-link href="register-qudt.html">Register en QUDT</vl-nav-link>
+        <vl-nav-link href="register-iadopt.html">Register en I-ADOPT</vl-nav-link>
+        <vl-nav-link href="sosa-saref.html">SOSA en SAREF</vl-nav-link>
+        <vl-nav-link href="alignment-vinden.html">Een alignment vinden en beoordelen</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="SOSA en PROV-O">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>De belangrijkste alignment van dit werk.</strong> Ze maakt van een waarneming een PROV-activiteit, van
+het studieobject, het monster, de eigenschap en het platform PROV-entiteiten, en van het resultaat
+iets wat de waarneming genereert. Daaruit volgen vijf van de achttien regels.</p>
+</vl-typography>
+<vl-table aria-label="SOSA en PROV-O" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Module</strong></td>
+<td><code>sosa-prov</code> (<code>http://www.w3.org/ns/sosa/prov/</code>, versie <code>http://www.w3.org/ns/sosa/2023/prov</code>)</td>
+</tr>
+<tr>
+<td><strong>Uitgever</strong></td>
+<td>W3C/OGC Spatial Data on the Web, onderdeel van SSN/SOSA 2023</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>niet-normatieve bijlage <em>PROV Alignment</em> van de specificatie</td>
+</tr>
+<tr>
+<td><strong>Specificatie</strong></td>
+<td><a href="https://www.w3.org/TR/vocab-ssn-2023/#PROV-alignment">https://www.w3.org/TR/vocab-ssn-2023/#PROV-alignment</a></td>
+</tr>
+<tr>
+<td><strong>Bestand</strong></td>
+<td><a href="https://github.com/w3c/sdw-sosa-ssn/blob/gh-pages/ssn/rdf/ontology/alignments/sosa-prov.ttl"><code>sosa-prov.ttl</code></a> in <code>w3c/sdw-sosa-ssn</code>; kopie in dit project: <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/resources/org/w3/www/ns/sosa/alignments/sosa-prov.ttl"><code>src/main/resources/org/w3/www/ns/sosa/alignments/sosa-prov.ttl</code></a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="1-wat-de-module-zegt" no-space-bottom>1. Wat de module zegt</vl-title>
+<vl-title type="h3" id="klassen" no-space-bottom>Klassen</vl-title>
+<vl-table aria-label="Klassen" zebra>
+<table>
+<thead>
+<tr>
+<th>SOSA</th>
+<th></th>
+<th>PROV-O</th>
+<th>Betekenis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sosa:Execution</code>, <code>sosa:Observation</code>, <code>sosa:Actuation</code>, <code>sosa:Sampling</code></td>
+<td>⊂</td>
+<td><code>prov:Activity</code></td>
+<td>een uitvoering is iets wat in de tijd plaatsvindt</td>
+</tr>
+<tr>
+<td><code>sosa:Deployment</code></td>
+<td>⊂</td>
+<td><code>prov:Activity</code></td>
+<td>een inzet is ook een activiteit: ze loopt over een periode</td>
+</tr>
+<tr>
+<td><code>sosa:FeatureOfInterest</code>, <code>sosa:Sample</code></td>
+<td>⊂</td>
+<td><code>prov:Entity</code></td>
+<td>het studieobject en het monster zijn dingen met vaste kenmerken</td>
+</tr>
+<tr>
+<td><code>sosa:Platform</code></td>
+<td>⊂</td>
+<td><code>prov:Entity</code></td>
+<td>een platform is een ding</td>
+</tr>
+<tr>
+<td><code>sosa:Property</code></td>
+<td>⊂</td>
+<td><code>prov:Entity</code></td>
+<td>ook een eigenschap is een entiteit, geen activiteit</td>
+</tr>
+<tr>
+<td><code>sosa:System</code>, <code>sosa:Asset</code></td>
+<td>⊂</td>
+<td><code>prov:Agent</code> ∪ <code>prov:Entity</code></td>
+<td>een sensor is een ding, en kan verantwoordelijk zijn voor een uitvoering</td>
+</tr>
+<tr>
+<td><code>sosa:Procedure</code></td>
+<td>⊂</td>
+<td><code>prov:Plan</code></td>
+<td>een procedure is een plan, en dus een entiteit (<code>prov:Plan ⊂ prov:Entity</code>)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-title type="h3" id="eigenschappen" no-space-bottom>Eigenschappen</vl-title>
+<vl-table aria-label="Eigenschappen" zebra>
+<table>
+<thead>
+<tr>
+<th>SOSA</th>
+<th></th>
+<th>PROV-O</th>
+<th>Betekenis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sosa:hasFeatureOfInterest</code></td>
+<td>⊂</td>
+<td><code>prov:used</code></td>
+<td>een uitvoering gebruikt haar studieobject</td>
+</tr>
+<tr>
+<td><code>sosa:hasInputValue</code></td>
+<td>⊂</td>
+<td><code>prov:used</code></td>
+<td>een uitvoering gebruikt haar inputwaarden</td>
+</tr>
+<tr>
+<td><code>sosa:hasResult</code></td>
+<td>⊂</td>
+<td><code>prov:generated</code></td>
+<td>een uitvoering genereert haar resultaat</td>
+</tr>
+<tr>
+<td><code>sosa:isResultOf</code></td>
+<td>⊂</td>
+<td><code>prov:wasGeneratedBy</code></td>
+<td>het resultaat is gegenereerd door de uitvoering</td>
+</tr>
+<tr>
+<td><code>sosa:isSampleOf</code></td>
+<td>⊂</td>
+<td><code>prov:wasDerivedFrom</code></td>
+<td>een monster is afgeleid van wat het vertegenwoordigt</td>
+</tr>
+<tr>
+<td><code>sosa:madeBySystem</code> (en dus <code>sosa:madeBySensor</code>)</td>
+<td>⊂</td>
+<td><code>prov:wasAssociatedWith</code></td>
+<td>het systeem is de agent van de uitvoering</td>
+</tr>
+<tr>
+<td><code>sosa:startTime</code>, <code>sosa:endTime</code></td>
+<td>⊂</td>
+<td><code>prov:startedAtTime</code>, <code>prov:endedAtTime</code></td>
+<td>begin en einde van de uitvoering</td>
+</tr>
+<tr>
+<td><code>sosa:usedProcedure</code></td>
+<td>←</td>
+<td><code>sp:executionAssociation</code> ∘ <code>sp:hadProcedure</code></td>
+<td>de procedure is het plan van de associatie (gekwalificeerde PROV-vorm)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<figure class="ssn-diagram" aria-label="Diagram: Eigenschappen">
+<pre class="mermaid">flowchart LR
+    subgraph ACT[&quot;prov:Activity&quot;]
+        obs[&quot;sosa:Observation&lt;br/&gt;sosa:Actuation&lt;br/&gt;sosa:Sampling&lt;br/&gt;sosa:Deployment&quot;]
+    end
+    subgraph ENT[&quot;prov:Entity&quot;]
+        foi[&quot;sosa:FeatureOfInterest&lt;br/&gt;sosa:Sample&quot;]
+        res[&quot;resultaat&quot;]
+        inp[&quot;inputwaarde&quot;]
+        plat[&quot;sosa:Platform&quot;]
+        prop[&quot;sosa:Property&quot;]
+        proc[&quot;sosa:Procedure&lt;br/&gt;(prov:Plan)&quot;]
+    end
+    subgraph AG[&quot;prov:Agent ∪ prov:Entity&quot;]
+        sys[&quot;sosa:System&lt;br/&gt;sosa:Sensor&quot;]
+    end
+    obs --&gt;|&quot;hasFeatureOfInterest ⊂ used&quot;| foi
+    obs --&gt;|&quot;hasInputValue ⊂ used&quot;| inp
+    obs --&gt;|&quot;hasResult ⊂ generated&quot;| res
+    obs --&gt;|&quot;madeBySystem ⊂ wasAssociatedWith&quot;| sys
+    foi -.-&gt;|&quot;isSampleOf ⊂ wasDerivedFrom&quot;| foi
+
+    style ACT fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style ENT fill:#f8e1ad,stroke:#2E5C8A,color:#000
+    style AG fill:#b0d9e7,stroke:#2E5C8A,color:#000
+    style obs fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style foi fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style res fill:#f8b622,stroke:#2E5C8A,color:#000
+    style inp fill:#f8b622,stroke:#2E5C8A,color:#000
+    style plat fill:#60c4e4,stroke:#2E5C8A,color:#000
+    style prop fill:#fe7130,stroke:#2E5C8A,color:#000
+    style proc fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style sys fill:#60c4e4,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De figuur is de samenhang in het klein: links wat <em>gebeurt</em>, rechts wat <em>is</em>. Elke SOSA-eigenschap
+die een uitvoering met iets verbindt, wordt een PROV-relatie van een activiteit naar een entiteit.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="2-wat-eruit-volgt" no-space-bottom>2. Wat eruit volgt</vl-title>
+<vl-title type="h3" id="prov-vragen-beantwoorden-zonder-sosa-te-kennen" no-space-bottom>PROV-vragen beantwoorden zonder SOSA te kennen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Neem een waarneming van een fosforconcentratie in een staal:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:waarneming-1 a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:staal-1 ;
+    sosa:madeBySensor ex:labo-toestel ;
+    sosa:hasResult ex:resultaat-1 .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Met de module leidt een redeneerder af:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:waarneming-1 a prov:Activity ;
+    prov:used ex:staal-1 ;
+    prov:wasAssociatedWith ex:labo-toestel ;
+    prov:generated ex:resultaat-1 .
+ex:staal-1        a prov:Entity .
+ex:resultaat-1    a prov:Entity ; prov:wasGeneratedBy ex:waarneming-1 .
+ex:labo-toestel   a prov:Agent .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een herkomsttool die enkel PROV-O kent, vindt nu wie het resultaat maakte en wat daarvoor
+gebruikt werd. Dat is het eerste voordeel van de kernvocabularia samen: SOSA-data is <em>ook</em> herkomstdata.</p>
+</vl-typography>
+<vl-title type="h3" id="ketens-van-berekeningen-volgen" no-space-bottom>Ketens van berekeningen volgen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een afgeleide waarneming (een dagsom, een vracht, een jaargemiddelde) gebruikt de resultaten van
+eerdere waarnemingen met <code>sosa:hasInputValue</code>. Met de module wordt dat:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:uurtelling-08 prov:generated ex:resultaat-08 .   # uit sosa:hasResult
+ex:dagsom        prov:used      ex:resultaat-08 .   # uit sosa:hasInputValue
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Dat is precies de PROV-afleidingsketen <em>activiteit genereert entiteit, die door een volgende
+activiteit gebruikt wordt</em>. Een query over <code>prov:generated</code>/<code>prov:used</code> volgt een rekenketen van
+begin tot eind, over domeinen heen.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="3-welke-fouten-aantoonbaar-worden" no-space-bottom>3. Welke fouten aantoonbaar worden</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>PROV-O verklaart <code>prov:Activity</code> en <code>prov:Entity</code> <strong>disjunct</strong>. Samen met de module wordt elke
+resource die langs de ene weg een uitvoering en langs de andere een entiteit wordt, een
+tegenspraak. Vijf fouten komen in de praktijk terug; alle vijf zaten in echte mappings die in dit
+project herzien zijn.</p>
+</vl-typography>
+<vl-table aria-label="3. Welke fouten aantoonbaar worden" zebra>
+<table>
+<thead>
+<tr>
+<th>Fout</th>
+<th>Waarom het een tegenspraak is</th>
+<th>Regel</th>
+<th>Waar aangetroffen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>een <strong>waarneming als inputwaarde</strong>: <code>ex:afgeleid sosa:hasInputValue ex:bronwaarneming</code></td>
+<td><code>hasInputValue ⊂ prov:used</code>, bereik <code>prov:Entity</code>; de bronwaarneming is een <code>prov:Activity</code></td>
+<td><a href="../regels/r07.html">R7</a>, <a href="../regels/r13.html">R13</a></td>
+<td><a href="../casussen/paleo.html">paleo</a>, <a href="../casussen/verkeersmetingen.html">verkeersmetingen</a> (vóór 2026-10-01)</td>
+</tr>
+<tr>
+<td>een <strong>waarneming als resultaat</strong>: <code>ex:w1 sosa:hasResult ex:w2</code></td>
+<td><code>hasResult ⊂ prov:generated</code>, bereik <code>prov:Entity</code></td>
+<td><a href="../regels/r16.html">R16</a></td>
+<td>— (fout 3 van R16)</td>
+</tr>
+<tr>
+<td><strong>recordgegevens op de waarneming</strong>: <code>prov:generatedAtTime</code>, <code>prov:wasGeneratedBy</code> op een <code>sosa:Observation</code></td>
+<td>het domein van die eigenschappen is <code>prov:Entity</code></td>
+<td><a href="../regels/r16.html">R16</a></td>
+<td><a href="../casussen/overstort.html">overstort</a> (Aquafin-LDES)</td>
+</tr>
+<tr>
+<td><strong>uitvoeringseigenschappen op een sensor</strong>: <code>ex:sensor sosa:hasFeatureOfInterest ex:meetpunt</code></td>
+<td><code>hasFeatureOfInterest ⊂ prov:used</code>, domein <code>prov:Activity</code>; een sensor is een entiteit</td>
+<td><a href="../regels/r16.html">R16</a></td>
+<td><a href="../casussen/overstort.html">overstort</a></td>
+</tr>
+<tr>
+<td><strong>een collectie als inputwaarde</strong>: <code>ex:dagsom sosa:hasInputValue ex:collectie</code></td>
+<td>een collectie met <code>sosa:hasFeatureOfInterest</code> wordt via het domein van <code>prov:used</code> een activiteit, en via <code>hasInputValue</code> een entiteit</td>
+<td><a href="../regels/r13.html">R13</a></td>
+<td><a href="../casussen/verkeersmetingen.html">verkeersmetingen</a> (vóór 2026-10-01)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-alert type="warning" icon="warning" title="Een stille fout wordt een luide fout" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Zonder de alignment is <code>ex:dagsom sosa:hasInputValue ex:uurtelling-08</code> vrij van tegenspraak:
+SOSA geeft <code>hasInputValue</code> geen bereik. Het model zegt dan iets wat niemand bedoelt (de
+dagsom gebruikt de <em>telling</em>, niet het <em>aantal</em>), zonder dat iets het opmerkt. Met de
+alignment is het een inconsistentie die elke redeneerder vindt.</p>
+</vl-typography>
+</vl-alert>
+<vl-title type="h3" id="wat-niet-botst-maar-toch-fout-is" no-space-bottom>Wat niet botst, maar toch fout is</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Niet elke verkeerde eigenschap geeft een tegenspraak. <code>sosa:observedProperty</code> op een sensor (in
+plaats van <code>sosa:observes</code>) of <code>sosa:actsOnProperty</code> op een actuator (in plaats van
+<code>sosa:actsOn</code>) zijn tegen de definitie, maar die eigenschappen hebben geen PROV-domein. En
+<code>dct:modified</code> of <code>dct:isVersionOf</code> op een waarneming botsen met niets, omdat DCTERMS bewust geen
+domein geeft. Daar helpt enkel de definitie lezen (<a href="../regels/r16.html">R16</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="4-drie-keuzes-die-de-module-maakt" no-space-bottom>4. Drie keuzes die de module maakt</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Een systeem is agent of entiteit.</strong> <code>sosa:System ⊂ prov:Agent ∪ prov:Entity</code>: een sensor kan
+verantwoordelijk zijn voor een waarneming (agent) en is ook een ding met een serienummer en een
+fabrikant (entiteit). PROV-O verklaart agent en entiteit niet disjunct, dus beide lezingen kunnen
+samen. Omdat <code>sosa:madeBySystem ⊂ prov:wasAssociatedWith</code> (bereik <code>prov:Agent</code>), wordt elke sensor
+die een waarneming maakt, afgeleid een agent. De samengevoegde SOSA-versie die in dit project
+geladen is, maakt <code>sosa:System</code> meteen subklasse van beide.</p>
+<p><strong>Een eigenschap is een entiteit.</strong> <code>sosa:Property ⊂ prov:Entity</code>. Dat lijkt vreemd (is
+<em>temperatuur</em> een ding?), maar het betekent vooral dat een eigenschap <em>geen activiteit</em> is. Wie per
+vergissing een waarneming als <code>sosa:observedProperty</code> opgeeft, krijgt een tegenspraak.</p>
+<p><strong>Een procedure is een plan.</strong> <code>sosa:Procedure ⊂ prov:Plan</code>. In PROV-O is een plan de entiteit die
+een agent volgt bij een activiteit. Daarmee sluit SOSA aan op P-PLAN, waar een plan uit stappen
+en variabelen bestaat (<a href="pplan-sosa.html">P-PLAN en SOSA</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="5-inputwaarde-en-resultaat-een-spiegel" no-space-bottom>5. Inputwaarde en resultaat: een spiegel</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De module vergt dat je input en output op dezelfde manier leest. SOSA beschrijft ze telkens als
+paar, op twee niveaus:</p>
+</vl-typography>
+<vl-table aria-label="5. Inputwaarde en resultaat: een spiegel" zebra>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>input</th>
+<th>output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>procedure (het type)</td>
+<td><code>sosa:hasInput</code></td>
+<td><code>sosa:hasOutput</code></td>
+</tr>
+<tr>
+<td>uitvoering (de waarde)</td>
+<td><code>sosa:hasInputValue</code></td>
+<td><code>sosa:hasResult</code></td>
+</tr>
+<tr>
+<td>PROV-O</td>
+<td><code>prov:used</code></td>
+<td><code>prov:generated</code></td>
+</tr>
+<tr>
+<td>uitlijning</td>
+<td><code>hasInputValue ⊂ prov:used</code></td>
+<td><code>hasResult ⊂ prov:generated</code></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>SOSA zegt het zelf: het resultaat &quot;MUST be consistent with the hasOutput definition&quot;, de
+inputwaarde &quot;MUST be consistent with a hasInput definition&quot; van de procedure. <code>hasResult</code> staat tot
+<code>hasOutput</code> zoals <code>hasInputValue</code> tot <code>hasInput</code>: de concrete waarde tegenover het type. Daaruit
+volgt regel <a href="../regels/r05.html">R5</a>: <code>sosa:hasInput</code> hoort op de procedure, nooit met een concrete
+waarde op een waarneming.</p>
+</vl-typography>
+<vl-alert type="info" icon="info-circle" title="Een bijdrage uit Vlaanderen" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Tot oktober 2026 stond <code>sosa:hasInputValue ⊂ prov:used</code> niet in de module: de rechterkolom
+was uitgelijnd, de linker niet. Dit project stelde het axioma voor aan de W3C-werkgroep, met
+de tabel hierboven als kern en de fouten uit paleo en verkeersmetingen als bewijs
+(<a href="https://github.com/w3c/sdw-sosa-ssn/issues/556">w3c/sdw-sosa-ssn#556</a>). De werkgroep
+aanvaardde het en nam het op 2026-10-21 op in <code>sosa-prov</code> (PR #563). Het was eerst een axioma
+in een projectmodule, nu is het een uitlijning van SOSA zelf.</p>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="6-regels-die-hieruit-volgen" no-space-bottom>6. Regels die hieruit volgen</vl-title>
+<vl-table aria-label="6. Regels die hieruit volgen" zebra>
+<table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Wat de alignment bijdraagt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../regels/r03.html">R3</a> Resultaat met eenheid</td>
+<td>het resultaat is een <code>prov:Entity</code>; een literal kan het niet zijn, daarvoor is <code>sosa:hasSimpleResult</code></td>
+</tr>
+<tr>
+<td><a href="../regels/r05.html">R5</a> <code>hasInput</code> tegenover <code>prov:used</code></td>
+<td>de waarde op uitvoeringsniveau is <code>hasInputValue</code> (⊂ <code>prov:used</code>), het type op procedureniveau <code>hasInput</code></td>
+</tr>
+<tr>
+<td><a href="../regels/r07.html">R7</a>, <a href="../regels/r13.html">R13</a> Afgeleide waarnemingen</td>
+<td>inputwaarden zijn resultaten (entiteiten), de bronwaarnemingen worden met <code>sosa:relatedObservation</code> verbonden</td>
+</tr>
+<tr>
+<td><a href="../regels/r16.html">R16</a> Activiteit of entiteit</td>
+<td>de algemene regel: geen eigenschap van de ene kant op een resource van de andere kant</td>
+</tr>
+<tr>
+<td><a href="../regels/r06.html">R6</a> ML-model als artefact</td>
+<td>een getraind model is een <code>prov:Entity</code>, gegenereerd door een trainingsactiviteit</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="casussen" no-space-bottom>Casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/paleo.html">Paleoklimaat</a>: de fout <em>waarneming als inputwaarde</em>, en de correctie.</li>
+<li><a href="../casussen/verkeersmetingen.html">Verkeersmetingen</a>: een dagsom als afgeleide waarneming.</li>
+<li><a href="../casussen/overstort.html">Overstort</a>: record of waarneming, en uitvoeringseigenschappen op een
+sensor.</li>
+<li><a href="../casussen/geluidsmeetnet.html">Geluidsmeetnet</a>: ketens van afgeleiden (Lden uit Ld, Le, Ln).</li>
+</ul>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/samenhang/sosa-prov.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

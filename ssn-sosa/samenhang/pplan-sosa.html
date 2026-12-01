@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-PLAN en SOSA · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="II. Samenhang" href="index.html">
+        <vl-nav-link href="sosa-prov.html">SOSA en PROV-O</vl-nav-link>
+        <vl-nav-link href="pplan-sosa.html" active>P-PLAN en SOSA</vl-nav-link>
+        <vl-nav-link href="sosa-qudt.html">SOSA en QUDT</vl-nav-link>
+        <vl-nav-link href="sosa-geosparql.html">SOSA en GeoSPARQL</vl-nav-link>
+        <vl-nav-link href="sosa-time.html">SOSA en OWL-Time</vl-nav-link>
+        <vl-nav-link href="register-qudt.html">Register en QUDT</vl-nav-link>
+        <vl-nav-link href="register-iadopt.html">Register en I-ADOPT</vl-nav-link>
+        <vl-nav-link href="sosa-saref.html">SOSA en SAREF</vl-nav-link>
+        <vl-nav-link href="alignment-vinden.html">Een alignment vinden en beoordelen</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="P-PLAN en SOSA">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Een plan uit stappen, en een uitvoering die bij een stap hoort.</strong> P-PLAN beschrijft plannen met
+stappen en variabelen, SOSA beschrijft procedures met inputs en outputs, en uitvoeringen met hun
+waarden. Beide spreken over hetzelfde, maar geen van beide publiceert de brug. Dit project doet
+dat in een eigen module.</p>
+</vl-typography>
+<vl-table aria-label="P-PLAN en SOSA" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Module</strong></td>
+<td><code>pplan-sosa.ttl</code>, ontologie-IRI het adres van het bestand op GitHub</td>
+</tr>
+<tr>
+<td><strong>Uitgever</strong></td>
+<td>dit project (OSLOthema-SSNSOSA-VL), geregistreerd in het <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/registers/alignments.ttl">register van alignments</a> van de kit</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>projectmodule; A4 is intussen opgenomen in de W3C-module <code>sosa-prov</code></td>
+</tr>
+<tr>
+<td><strong>Bestand</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/resources/ontologies/pplan-sosa.ttl"><code>src/main/resources/ontologies/pplan-sosa.ttl</code></a></td>
+</tr>
+<tr>
+<td><strong>Uitgebreide bespreking</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/resources/ontologies/pplan-sosa-bespreking.md"><code>pplan-sosa-bespreking.md</code></a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>P-PLAN zelf is al op PROV-O afgestemd: <code>p-plan:Plan ⊂ prov:Plan</code>, <code>p-plan:Activity ⊂ prov:Activity</code>, <code>p-plan:Entity ⊂ prov:Entity</code>. Omdat SOSA dat via <a href="sosa-prov.html"><code>sosa-prov</code></a> ook
+is, ontmoeten beide elkaar al in PROV-O. De module maakt de rechtstreekse verbanden expliciet.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="1-wat-de-module-zegt" no-space-bottom>1. Wat de module zegt</vl-title>
+<vl-table aria-label="1. Wat de module zegt" zebra>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Axioma</th>
+<th>Betekenis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td><code>p-plan:Plan</code>, <code>p-plan:Step</code>, <code>p-plan:MultiStep</code> ⊂ <code>sosa:Procedure</code></td>
+<td>een plan en een stap zijn herbruikbare werkwijzen; ze kunnen rechtstreeks de waarde van <code>sosa:usedProcedure</code>, <code>sosa:implements</code> en <code>sosa:hasInput</code> zijn</td>
+</tr>
+<tr>
+<td>A2</td>
+<td><code>sosa:inputFor</code> ← <code>p-plan:isInputVarOf</code> ∘ <code>p-plan:isStepOfPlan</code></td>
+<td>een inputvariabele van een stap is input voor het plan dat de stap bevat</td>
+</tr>
+<tr>
+<td>A3</td>
+<td><code>sosa:outputFor</code> ← <code>p-plan:isOutputVarOf</code> ∘ <code>p-plan:isStepOfPlan</code></td>
+<td>idem voor output</td>
+</tr>
+<tr>
+<td>A4</td>
+<td><s><code>sosa:hasInputValue</code> ⊂ <code>prov:used</code></s></td>
+<td>sinds 2026-10-21 in <code>sosa-prov</code> (<a href="sosa-prov.html#5-inputwaarde-en-resultaat-een-spiegel">SOSA en PROV-O</a>)</td>
+</tr>
+<tr>
+<td>A5</td>
+<td><code>sosa:usedProcedure</code> ← <code>sosa:hasInputValue</code> ∘ <code>p-plan:correspondsToVariable</code> ∘ <code>sosa:inputFor</code></td>
+<td>een uitvoering gebruikt de procedure waarvoor haar inputwaarde een inputvariabele invult</td>
+</tr>
+<tr>
+<td>A6</td>
+<td><code>sosa:usedProcedure</code> ← <code>p-plan:correspondsToStep</code> ∘ <code>p-plan:isDecomposedAsPlan</code></td>
+<td>een uitvoering van een stap die als subplan uitgewerkt is, gebruikt dat subplan</td>
+</tr>
+<tr>
+<td>A7</td>
+<td><code>sosa:usedProcedure</code> ← <code>sosa:hasResult</code> ∘ <code>p-plan:correspondsToVariable</code> ∘ <code>sosa:outputFor</code></td>
+<td>idem via het resultaat</td>
+</tr>
+<tr>
+<td>A8</td>
+<td><code>sosa:usedProcedure</code> ← <code>sosa:hasFeatureOfInterest</code> ∘ <code>p-plan:correspondsToVariable</code> ∘ <code>sosa:inputFor</code></td>
+<td>idem via het studieobject, wanneer dat een inputvariabele invult</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="2-het-vierkant-dat-p-plan-sluit" no-space-bottom>2. Het vierkant dat P-PLAN sluit</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>SOSA beschrijft inputs op twee niveaus, zonder ze te verbinden: <code>sosa:hasInput</code> op de procedure
+(het type) en <code>sosa:hasInputValue</code> op de uitvoering (de waarde). Dat de waarde bij een bepaalde
+input hoort, staat in SOSA enkel in proza (&quot;MUST be consistent with a hasInput definition&quot;).
+P-PLAN levert de ontbrekende zijde: <code>p-plan:correspondsToVariable</code> bindt de concrete entiteit aan
+de variabele die ze in het plan invult.</p>
+</vl-typography>
+<figure class="ssn-diagram" aria-label="Diagram: 2. Het vierkant dat P-PLAN sluit">
+<pre class="mermaid">flowchart LR
+    subgraph EXECUTION[&quot;EXECUTION&quot;]
+        exec[&quot;sosa:Execution&quot;]
+        val[&quot;inputwaarde&lt;br/&gt;(p-plan:Entity)&quot;]
+        res[&quot;resultaat&lt;br/&gt;(p-plan:Entity)&quot;]
+    end
+    subgraph PLANNING[&quot;PLANNING&quot;]
+        proc[&quot;sosa:Procedure&lt;br/&gt;(p-plan:Step / Plan)&quot;]
+        vin[&quot;p-plan:Variable&lt;br/&gt;(input)&quot;]
+        vout[&quot;p-plan:Variable&lt;br/&gt;(output)&quot;]
+    end
+    exec --&gt;|sosa:hasInputValue| val
+    exec --&gt;|sosa:hasResult| res
+    val --&gt;|p-plan:correspondsToVariable| vin
+    res --&gt;|p-plan:correspondsToVariable| vout
+    vin --&gt;|sosa:inputFor| proc
+    vout --&gt;|sosa:outputFor| proc
+    exec -.-&gt;|&quot;sosa:usedProcedure (afgeleid)&quot;| proc
+
+    style EXECUTION fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style PLANNING fill:#b8a2d4,stroke:#2E5C8A,color:#000
+    style exec fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style val fill:#f8b622,stroke:#2E5C8A,color:#000
+    style res fill:#f8b622,stroke:#2E5C8A,color:#000
+    style proc fill:#c6a0f5,stroke:#2E5C8A,color:#000
+    style vin fill:#fe7130,stroke:#2E5C8A,color:#000
+    style vout fill:#fe7130,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Wie het pad <code>hasInputValue → correspondsToVariable → inputFor</code> volgt, komt bij de procedure
+waarvoor de waarde een input is. Zonder <code>correspondsToVariable</code> blijven de plan- en de
+uitvoeringslaag twee losse grafen.</p>
+<p>De types sluiten aan: het domein van <code>correspondsToVariable</code> is <code>p-plan:Entity ⊂ prov:Entity</code>, en
+het bereik van <code>prov:used</code> en <code>prov:generated</code> is <code>prov:Entity</code>. De inputwaarde krijgt langs twee
+wegen hetzelfde type, nooit een tegenstrijdig.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="3-welke-procedure-de-stap-of-het-definitieplan" no-space-bottom>3. Welke procedure: de stap of het definitieplan?</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een stap die zelf als plan uitgewerkt is (<code>p-plan:isDecomposedAsPlan</code>), is een
+<code>p-plan:MultiStep</code>: tegelijk een stap van het omvattende plan en een plan. Bij zo'n stap zijn er
+twee kandidaten voor <code>sosa:usedProcedure</code>: het <em>voorkomen</em> van de stap binnen het omvattende plan,
+en de <em>definitie</em> ervan, het plan waarin hij ontleed wordt.</p>
+<p>SOSA definieert een procedure als een <strong>herbruikbare</strong> werkwijze. Het voorkomen hoort bij één
+omvattend plan; de definitie is wat herbruikbaar is. Daaruit volgt één regel, die alle drielaagse
+voorbeelden in dit project volgen:</p>
+</vl-typography>
+<vl-alert type="info" icon="info-circle" title="Welke procedure een uitvoering gebruikt" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>een gewone stap</strong> (zonder decompositie): de stap zelf;</li>
+<li><strong>een <code>p-plan:MultiStep</code></strong>: het plan waarin hij ontleed wordt (<code>isDecomposedAsPlan</code>), wat A6
+afleidt.</li>
+</ul>
+</vl-typography>
+</vl-alert>
+<vl-table aria-label="3. Welke procedure: de stap of het definitieplan?" zebra>
+<table>
+<thead>
+<tr>
+<th>Voorbeeld</th>
+<th>Soort stap</th>
+<th><code>sosa:usedProcedure</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../casussen/temperatuur-raam.html">temperatuur-raam</a>, <a href="../casussen/elektrisch-raam.html">elektrisch-raam</a>, <a href="../casussen/pgd.html">PGD</a>, EMS PreHeatingHvac</td>
+<td>gewone stappen</td>
+<td>de stap (<code>step:temp-meting</code>, …)</td>
+</tr>
+<tr>
+<td><a href="../casussen/brownies.html">brownies</a>, EMS StilleggingProductielijn, EMS Isolatieadvies</td>
+<td>MultiSteps</td>
+<td>het definitieplan (<code>plan:baking</code>, <code>plan:beslis_stillegging</code>, …)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Omdat SHACL enkel de gegeven types ziet, typeert data een stap met decompositie best expliciet
+<code>p-plan:MultiStep</code>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="4-wat-de-ketens-nog-niet-doen" no-space-bottom>4. Wat de ketens (nog) niet doen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>De ketens A5–A8 leiden vaak het omvattende plan af, niet de stap.</strong> A2 maakt een inputvariabele
+van een stap input voor het <em>plan</em> dat de stap bevat, niet voor de stap zelf. A5 en A7 erven die
+verschuiving. Een toetsing op de drielaagse voorbeelden (oktober 2026) toont dat A6 telkens de
+gegeven procedure oplevert, maar de variabelenketens het omvattende plan, en bij een stap die in
+twee plannen voorkomt (PGD: binnen Vlaanderen en polders) twee procedures. Dat is geen
+inconsistentie, maar ook niet wat de voorbeelden bedoelen. Een voorstel om dat recht te zetten
+ligt voor:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># gewone stap: een inputvariabele van een stap is input voor die stap (A1: Step ⊂ Procedure)
+p-plan:isInputVarOf  rdfs:subPropertyOf sosa:inputFor .
+p-plan:isOutputVarOf rdfs:subPropertyOf sosa:outputFor .
+# MultiStep: een inputvariabele is input voor zijn definitieplan
+sosa:inputFor  owl:propertyChainAxiom ( p-plan:isInputVarOf  p-plan:isDecomposedAsPlan ) .
+sosa:outputFor owl:propertyChainAxiom ( p-plan:isOutputVarOf p-plan:isDecomposedAsPlan ) .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Status: <em>open</em>. Of A2 en A3 daarnaast blijven (heeft een plan als geheel de inputs van zijn
+stappen?), is nog te beslissen.</p>
+<p><strong>De ketens worden in de validatie niet uitgevoerd.</strong> Een redeneerder op RDFS-niveau kent geen
+<code>owl:propertyChainAxiom</code>. Daarom geven de voorbeelden <code>sosa:usedProcedure</code> altijd expliciet. De
+ketens documenteren de bedoeling en worden pas actief met een OWL 2 RL- of DL-redeneerder.</p>
+<p><strong>Ketens en kardinaliteit gaan niet samen in OWL 2 DL.</strong> Een eigenschap met een keten is niet
+<em>simple</em> en mag niet in een kardinaliteitsrestrictie staan. Dat geldt voor <code>sosa:usedProcedure</code>
+al door de keten in <code>sosa-prov</code>. Een profiel dat precies één procedure wil, doet dat met SHACL,
+niet met <code>owl:maxCardinality</code> (de casus <a href="../casussen/waterkwaliteit.html">waterkwaliteit</a> heeft die
+restrictie om die reden verwijderd).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="5-regels-die-hieruit-volgen" no-space-bottom>5. Regels die hieruit volgen</vl-title>
+<vl-table aria-label="5. Regels die hieruit volgen" zebra>
+<table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Bijdrage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../regels/r04.html">R4</a> Drielaags model</td>
+<td>P-PLAN is de planlaag; deze module verbindt ze met SOSA</td>
+</tr>
+<tr>
+<td><a href="../regels/r05.html">R5</a> <code>hasInput</code> tegenover <code>prov:used</code></td>
+<td><code>hasInput</code> op de stap (het type), <code>hasInputValue</code> op de uitvoering (de waarde), <code>correspondsToVariable</code> ertussen</td>
+</tr>
+<tr>
+<td><a href="../regels/r13.html">R13</a> Afgeleid en geaggregeerd</td>
+<td>in een drielaags model vult <code>hasInputValue</code> een inputvariabele in; <code>prov:used</code> blijft voor wat geen variabele van de stap is</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="casussen" no-space-bottom>Casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/brownies.html">Brownies</a>: het volledige drielaagse patroon, met MultiSteps.</li>
+<li><a href="../casussen/elektrisch-raam.html">Elektrisch raam</a>: vijf stappen, sensoren die elk een stap
+implementeren, een afgeleide waarneming en een actuatie.</li>
+<li><a href="../casussen/pgd.html">Geschiktheidskaart PGD</a>: twee QGIS-modellen als plannen die stappen delen.</li>
+</ul>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/samenhang/pplan-sosa.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

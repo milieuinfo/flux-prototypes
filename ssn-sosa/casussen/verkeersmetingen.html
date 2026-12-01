@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verkeersmetingen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VII. Casussen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html" active>Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="elektrisch-raam.html">Elektrisch raam</vl-nav-link>
+        <vl-nav-link href="paleo.html">Paleoklimaat</vl-nav-link>
+        <vl-nav-link href="grondwaterpeilmetingen.html">Grondwaterpeilmetingen</vl-nav-link>
+        <vl-nav-link href="r-factor.html">R-factor</vl-nav-link>
+        <vl-nav-link href="geluidsmeetnet.html">Geluidsmeetnet</vl-nav-link>
+        <vl-nav-link href="waterkwaliteit.html">Waterkwaliteit</vl-nav-link>
+        <vl-nav-link href="overstort.html">Overstort</vl-nav-link>
+        <vl-nav-link href="pgd.html">Geschiktheidskaart PGD</vl-nav-link>
+        <vl-nav-link href="brownies.html">Brownies</vl-nav-link>
+        <vl-nav-link href="ems.html">Energiemanagement</vl-nav-link>
+        <vl-nav-link href="riepr.html">RIE-IEPR</vl-nav-link>
+        <vl-nav-link href="vlarem.html">VLAREM-rubrieken</vl-nav-link>
+        <vl-nav-link href="brdr.html">BRDR</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+        <vl-nav-link href="omgevingsvergunning.html">Omgevingsvergunning</vl-nav-link>
+        <vl-nav-link href="e-detect.html">E-Detect</vl-nav-link>
+        <vl-nav-link href="drempelwaarden.html">Drempelwaarden</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Verkeersmetingen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Uurtellingen van fietsers op een telpost, en de dagsom.</em></p>
+</vl-typography>
+<vl-table aria-label="Verkeersmetingen" zebra>
+<table>
+<tbody>
+<tr>
+<td><strong>Domein</strong></td>
+<td>mobiliteit; fietstelposten (formaat van Provincie Antwerpen)</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>plat, met een collectie per dag en een afgeleide waarneming</td>
+</tr>
+<tr>
+<td><strong>Bron</strong></td>
+<td>fictief illustratief voorbeeld; telpost FMN-021, Mercatorstraat, Antwerpen</td>
+</tr>
+<tr>
+<td><strong>Bestanden</strong></td>
+<td><a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/verkeersmetingen/README.md">README</a> · <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/verkeersmetingen/bespreking.md">bespreking</a> · <a href="../oefenen/verkeersmetingen.html">opdracht</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-vraag" no-space-bottom>De vraag</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Hoeveel fietsers passeren er per uur, en per dag, op de fietsroute F1 ter hoogte van de
+Mercatorstraat?</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-keuzes" no-space-bottom>De keuzes</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Het telpunt is een ruimtelijk monster van de route.</strong> Het is <code>sosa:Platform</code> (het herbergt de
+teller), <code>sosa:FeatureOfInterest</code> (het directe studieobject) en <code>sosa:SpatialSample</code> van de
+fietsroute F1, met een puntgeometrie. Het is het resultaat van een ruimtelijke bemonstering: de
+keuze van de plaats op de route (<a href="../regels/r11.html">R11</a>, <a href="../patronen/ruimtelijk-monster.html">Ruimtelijk monster</a>).</li>
+<li><strong>Het studieobject van de collectie is het telpunt, niet de route.</strong> De teller telt op één plaats.</li>
+<li><strong>Een collectie van 24 uurtellingen</strong>, elk met een <code>time:Interval</code> van een uur, halfopen
+(<a href="../regels/r12.html">R12</a>).</li>
+<li><strong>Benoemde resultaten</strong> (<code>qudt:QuantityValue</code> met een IRI), omdat ze inputwaarde worden van de
+dagsom (<a href="../regels/r03.html">R3</a>).</li>
+<li><strong>De dagsom is een afgeleide waarneming buiten de collectie</strong>, met <code>sosa:hasInputValue</code> naar de
+24 uurresultaten en <code>sosa:relatedObservation</code> naar de collectie (<a href="../regels/r13.html">R13</a>).</li>
+<li><strong>Plat, niet drielaags</strong>: één teller, één eigenschap, geen meerstappenproces (<a href="../regels/r04.html">R4</a>).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wat-er-rechtgezet-werd" no-space-bottom>Wat er rechtgezet werd</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Tot 2026-10-01 verwees de dagsom met <code>sosa:hasInputValue</code> naar de <strong>collectie</strong>. De collectie
+draagt <code>sosa:hasFeatureOfInterest</code> (⊂ <code>prov:used</code>, domein <code>prov:Activity</code>) en werd daardoor een
+activiteit; als inputwaarde werd ze ook een entiteit. De validatie meldde de tegenspraak. Samen
+met dezelfde fout in <a href="paleo.html">paleo</a> leidde dit tot het voorstel om <code>sosa:hasInputValue ⊂ prov:used</code> in de W3C-module op te nemen (<a href="../samenhang/sosa-prov.html#5-inputwaarde-en-resultaat-een-spiegel">SOSA en PROV-O</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="diagram" no-space-bottom>Diagram</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Diagram">
+<pre class="mermaid">flowchart LR
+
+subgraph PROC[&quot;PROCEDURE&quot;]
+    P1[&quot;ex:procedure-automatisch-tellen
+    sosa:ObservingProcedure&quot;]
+    PA[&quot;ex:property-verkeersintensiteit
+    sosa:Property&quot;]
+end
+
+subgraph INFRA[&quot;INFRASTRUCTUUR&quot;]
+    I1[&quot;ex:meetpunt-FMN-021
+    sosa:Platform · sosa:FeatureOfInterest
+    sosa:SpatialSample · Mercatorstraat
+    geo:asWKT Point(4.423123 51.20910)&quot;]
+    I2[&quot;ex:teller-FMN-021
+    sosa:Sensor&quot;]
+    I3[&quot;ex:fietsroute-F1-antwerpen
+    sosa:FeatureOfInterest&quot;]
+end
+
+subgraph WAAR[&quot;WAARNEMING — 28 april 2026 (dinsdag)&quot;]
+    W1[&quot;ex:collectie-FMN-021-20260428
+    sosa:ObservationCollection&quot;]
+
+    SM[&quot;ex:sampling-meetpunt-FMN-021
+    sosa:Sampling
+    keuze van het meetpunt op F1&quot;]
+
+    WD[&quot;ex:obs-...-dag
+    sosa:Observation
+    hasResult: 2541 (unit:NUM)&quot;]
+    RU[&quot;ex:resultaat-...-00u … -23u
+    24 × qudt:QuantityValue (unit:NUM)
+    de waarden achter de uurobservaties&quot;]
+    TD[&quot;time:Interval
+    28/04 00:00 → 29/04 00:00&quot;]
+
+    W00[&quot;ex:obs-...-00u · 15&quot;]
+    T00[&quot;time:Interval 00:00–01:00&quot;]
+    W01[&quot;ex:obs-...-01u · 9&quot;]
+    T01[&quot;time:Interval 01:00–02:00&quot;]
+    W02[&quot;ex:obs-...-02u · 6&quot;]
+    T02[&quot;time:Interval 02:00–03:00&quot;]
+    W03[&quot;ex:obs-...-03u · 6&quot;]
+    T03[&quot;time:Interval 03:00–04:00&quot;]
+    W04[&quot;ex:obs-...-04u · 9&quot;]
+    T04[&quot;time:Interval 04:00–05:00&quot;]
+    W05[&quot;ex:obs-...-05u · 20&quot;]
+    T05[&quot;time:Interval 05:00–06:00&quot;]
+    W06[&quot;ex:obs-...-06u · 49&quot;]
+    T06[&quot;time:Interval 06:00–07:00&quot;]
+    W07[&quot;ex:obs-...-07u · 134&quot;]
+    T07[&quot;time:Interval 07:00–08:00&quot;]
+    W08[&quot;ex:obs-...-08u · 291 ★&quot;]
+    T08[&quot;time:Interval 08:00–09:00&quot;]
+    W09[&quot;ex:obs-...-09u · 148&quot;]
+    T09[&quot;time:Interval 09:00–10:00&quot;]
+    W10[&quot;ex:obs-...-10u · 102&quot;]
+    T10[&quot;time:Interval 10:00–11:00&quot;]
+    W11[&quot;ex:obs-...-11u · 93&quot;]
+    T11[&quot;time:Interval 11:00–12:00&quot;]
+    W12[&quot;ex:obs-...-12u · 128&quot;]
+    T12[&quot;time:Interval 12:00–13:00&quot;]
+    W13[&quot;ex:obs-...-13u · 125&quot;]
+    T13[&quot;time:Interval 13:00–14:00&quot;]
+    W14[&quot;ex:obs-...-14u · 119&quot;]
+    T14[&quot;time:Interval 14:00–15:00&quot;]
+    W15[&quot;ex:obs-...-15u · 151&quot;]
+    T15[&quot;time:Interval 15:00–16:00&quot;]
+    W16[&quot;ex:obs-...-16u · 239&quot;]
+    T16[&quot;time:Interval 16:00–17:00&quot;]
+    W17[&quot;ex:obs-...-17u · 279 ★&quot;]
+    T17[&quot;time:Interval 17:00–18:00&quot;]
+    W18[&quot;ex:obs-...-18u · 204&quot;]
+    T18[&quot;time:Interval 18:00–19:00&quot;]
+    W19[&quot;ex:obs-...-19u · 128&quot;]
+    T19[&quot;time:Interval 19:00–20:00&quot;]
+    W20[&quot;ex:obs-...-20u · 90&quot;]
+    T20[&quot;time:Interval 20:00–21:00&quot;]
+    W21[&quot;ex:obs-...-21u · 79&quot;]
+    T21[&quot;time:Interval 21:00–22:00&quot;]
+    W22[&quot;ex:obs-...-22u · 76&quot;]
+    T22[&quot;time:Interval 22:00–23:00&quot;]
+    W23[&quot;ex:obs-...-23u · 41&quot;]
+    T23[&quot;time:Interval 23:00–00:00&quot;]
+end
+
+%% stijlen subgrafen
+style PROC  fill:#b8a2d4,stroke:#2E5C8A,color:#000
+style INFRA fill:#b0d9e7,stroke:#2E5C8A,color:#000
+style WAAR  fill:#e7a3be,stroke:#2E5C8A,color:#000
+
+%% stijlen nodes PROCEDURE
+style P1 fill:#c6a0f5,stroke:#2E5C8A,color:#000
+style PA fill:#fe7130,stroke:#2E5C8A,color:#000
+
+%% stijlen nodes INFRASTRUCTUUR
+style I1 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I2 fill:#60c4e4,stroke:#2E5C8A,color:#000
+style I3 fill:#60c4e4,stroke:#2E5C8A,color:#000
+
+%% stijlen nodes WAARNEMING — collectie en dagobservatie
+style W1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style WD fill:#e54b89,stroke:#2E5C8A,color:#fff
+style SM fill:#e54b89,stroke:#2E5C8A,color:#fff
+style RU fill:#f8b622,stroke:#2E5C8A,color:#000
+style TD fill:#f8b622,stroke:#2E5C8A,color:#000
+
+%% stijlen nodes WAARNEMING — uurobservaties
+style W00 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W01 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W02 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W03 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W04 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W05 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W06 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W07 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W08 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W09 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W10 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W11 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W12 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W13 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W14 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W15 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W16 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W17 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W18 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W19 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W20 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W21 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W22 fill:#e54b89,stroke:#2E5C8A,color:#fff
+style W23 fill:#e54b89,stroke:#2E5C8A,color:#fff
+
+%% stijlen nodes WAARNEMING — tijdsintervallen
+style T00 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T01 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T02 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T03 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T04 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T05 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T06 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T07 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T08 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T09 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T10 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T11 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T12 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T13 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T14 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T15 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T16 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T17 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T18 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T19 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T20 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T21 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T22 fill:#f8b622,stroke:#2E5C8A,color:#000
+style T23 fill:#f8b622,stroke:#2E5C8A,color:#000
+
+%% relaties — infrastructuur
+I1 --&gt;|sosa:hosts| I2
+I1 --&gt;|sosa:isSampleOf| I3
+SM --&gt;|sosa:hasFeatureOfInterest| I3
+SM --&gt;|sosa:hasResult| I1
+I2 --&gt;|sosa:implements| P1
+I2 --&gt;|sosa:observes| PA
+I1 --&gt;|sosa:hasProperty| PA
+
+%% relaties — collectie (gedeelde metadata op collectieniveau)
+W1 --&gt;|sosa:madeBySensor| I2
+W1 --&gt;|sosa:usedProcedure| P1
+W1 --&gt;|sosa:hasFeatureOfInterest| I1
+W1 --&gt;|sosa:observedProperty| PA
+W1 --&gt;|sosa:hasMember| W00
+W1 --&gt;|sosa:hasMember| W01
+W1 --&gt;|sosa:hasMember| W02
+W1 --&gt;|sosa:hasMember| W03
+W1 --&gt;|sosa:hasMember| W04
+W1 --&gt;|sosa:hasMember| W05
+W1 --&gt;|sosa:hasMember| W06
+W1 --&gt;|sosa:hasMember| W07
+W1 --&gt;|sosa:hasMember| W08
+W1 --&gt;|sosa:hasMember| W09
+W1 --&gt;|sosa:hasMember| W10
+W1 --&gt;|sosa:hasMember| W11
+W1 --&gt;|sosa:hasMember| W12
+W1 --&gt;|sosa:hasMember| W13
+W1 --&gt;|sosa:hasMember| W14
+W1 --&gt;|sosa:hasMember| W15
+W1 --&gt;|sosa:hasMember| W16
+W1 --&gt;|sosa:hasMember| W17
+W1 --&gt;|sosa:hasMember| W18
+W1 --&gt;|sosa:hasMember| W19
+W1 --&gt;|sosa:hasMember| W20
+W1 --&gt;|sosa:hasMember| W21
+W1 --&gt;|sosa:hasMember| W22
+W1 --&gt;|sosa:hasMember| W23
+
+%% dagobservatie — afgeleid van de uurcollectie
+WD -.-&gt;|sosa:relatedObservation| W1
+WD --&gt;|sosa:hasInputValue| RU
+
+%% relaties — observaties → tijdstippen
+WD  --&gt;|sosa:phenomenonTime| TD
+W00 --&gt;|sosa:phenomenonTime| T00
+W01 --&gt;|sosa:phenomenonTime| T01
+W02 --&gt;|sosa:phenomenonTime| T02
+W03 --&gt;|sosa:phenomenonTime| T03
+W04 --&gt;|sosa:phenomenonTime| T04
+W05 --&gt;|sosa:phenomenonTime| T05
+W06 --&gt;|sosa:phenomenonTime| T06
+W07 --&gt;|sosa:phenomenonTime| T07
+W08 --&gt;|sosa:phenomenonTime| T08
+W09 --&gt;|sosa:phenomenonTime| T09
+W10 --&gt;|sosa:phenomenonTime| T10
+W11 --&gt;|sosa:phenomenonTime| T11
+W12 --&gt;|sosa:phenomenonTime| T12
+W13 --&gt;|sosa:phenomenonTime| T13
+W14 --&gt;|sosa:phenomenonTime| T14
+W15 --&gt;|sosa:phenomenonTime| T15
+W16 --&gt;|sosa:phenomenonTime| T16
+W17 --&gt;|sosa:phenomenonTime| T17
+W18 --&gt;|sosa:phenomenonTime| T18
+W19 --&gt;|sosa:phenomenonTime| T19
+W20 --&gt;|sosa:phenomenonTime| T20
+W21 --&gt;|sosa:phenomenonTime| T21
+W22 --&gt;|sosa:phenomenonTime| T22
+W23 --&gt;|sosa:phenomenonTime| T23
+</pre>
+</figure>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
+<vl-accordion-next toggle-text="verkeersmetingen.ttl">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix sosa:   &lt;http://www.w3.org/ns/sosa/&gt; .
+@prefix time:   &lt;http://www.w3.org/2006/time#&gt; .
+@prefix xsd:    &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix geo: &lt;http://www.opengis.net/ont/geosparql#&gt; .
+@prefix ex:     &lt;https://example.org/verkeersmetingen/&gt; .
+@prefix qudt:   &lt;http://qudt.org/schema/qudt/&gt; .
+@prefix unit:   &lt;http://qudt.org/vocab/unit/&gt; .
+
+###############################################################################
+### INFRASTRUCTUUR
+###############################################################################
+
+ex:meetpunt-FMN-021 a sosa:Platform, sosa:FeatureOfInterest, sosa:SpatialSample, sosa:Sample ;
+    rdfs:label &quot;Mercatorstraat&quot;@nl ;
+    rdfs:comment &quot;Vast tweerichtingsmeetpunt op de hoek van de Mercatorstraat met de Van Den Nestlei, Antwerpen (lat 51.20910, lon 4.423123). Beheerder: Provincie Antwerpen.&quot;@nl ;
+    geo:hasGeometry             [ a  geo:Geometry;
+                                      geo:asWKT  &quot;Point(4.423123 51.20910)&quot;^^geo:wktLiteral
+                                ];
+    sosa:isSampleOf ex:fietsroute-F1-antwerpen ;
+    sosa:isResultOf ex:sampling-meetpunt-FMN-021 ;
+    sosa:isFeatureOfInterestOf ex:collectie-FMN-021-20260428 ;
+    sosa:hosts ex:teller-FMN-021 .
+
+ex:teller-FMN-021 a sosa:Sensor , sosa:System ;
+    rdfs:label &quot;Automatische teller FMN-021&quot;@nl ;
+    rdfs:comment &quot;Automatische teller voor lichte voertuigen (fiets, step, motorfiets) in tweerichtingsverkeer.&quot;@nl ;
+    sosa:isHostedBy ex:meetpunt-FMN-021 ;
+    sosa:implements ex:procedure-automatisch-tellen ;
+    sosa:observes ex:property-verkeersintensiteit .
+
+ex:fietsroute-F1-antwerpen a sosa:FeatureOfInterest ;
+    rdfs:label &quot;Fietsroute F1 ter hoogte van Antwerpen-Centraal&quot;@nl ;
+    rdfs:comment &quot;Tweerichtingsfietsroute F1 in Antwerpen, gemeten ter hoogte van het station Antwerpen-Centraal.&quot;@nl ;
+    sosa:hasProperty ex:property-verkeersintensiteit ;
+    sosa:hasSample ex:meetpunt-FMN-021 ;
+    sosa:isFeatureOfInterestOf ex:sampling-meetpunt-FMN-021 .
+
+# Ruimtelijke bemonstering: de keuze van het meetpunt op de fietsroute (R8, R11). Het meetpunt is er
+# het resultaat van, en zo is ook de fietsroute het FOI van een uitvoering.
+ex:sampling-meetpunt-FMN-021 a sosa:Sampling , sosa:Execution ;
+    rdfs:label &quot;Keuze van meetpunt FMN-021 op fietsroute F1&quot;@nl ;
+    sosa:hasFeatureOfInterest ex:fietsroute-F1-antwerpen ;
+    sosa:hasResult ex:meetpunt-FMN-021 .
+
+###############################################################################
+### PROCEDURE &amp; OBSERVEERBARE EIGENSCHAPPEN
+###############################################################################
+
+ex:procedure-automatisch-tellen a sosa:ObservingProcedure , sosa:Procedure ;
+    rdfs:label &quot;Automatische telmethode&quot;@nl ;
+    rdfs:comment &quot;Detectie en telling van passerende lichte voertuigen via een geautomatiseerde teller (inductielus of radar).&quot;@nl .
+
+ex:property-verkeersintensiteit a sosa:Property ;
+    rdfs:label &quot;Verkeersintensiteit&quot;@nl ;
+    rdfs:comment &quot;Absoluut aantal lichte voertuigen (fiets, step, motorfiets) dat het meetpunt in de gemeten periode passeert.&quot;@nl .
+
+###############################################################################
+### OBSERVATIES — dinsdag 28 april 2026
+###############################################################################
+# Uurtellingen afgeleid van relatieve weekdagprofielen (din-kolom).
+# Referentie: dinsdag 08:00 = 1,00 → 291 voertuigen/uur
+# (P = dagsom woensdag 2395 / relatieve weekdagsom woensdag 8,23 ≈ 291)
+
+ex:collectie-FMN-021-20260428 a sosa:ObservationCollection , sosa:ExecutionCollection ;
+    rdfs:label &quot;Verkeerstelcollectie FMN-021 op 28 april 2026 (dinsdag)&quot;@nl ;
+    sosa:madeBySensor ex:teller-FMN-021 ;
+    sosa:usedProcedure ex:procedure-automatisch-tellen ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;
+    sosa:observedProperty ex:property-verkeersintensiteit ;
+    sosa:hasMember ex:obs-FMN-021-20260428-00u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-01u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-02u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-03u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-04u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-05u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-06u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-07u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-08u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-09u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-10u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-11u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-12u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-13u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-14u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-15u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-16u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-17u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-18u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-19u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-20u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-21u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-22u ;
+    sosa:hasMember ex:obs-FMN-021-20260428-23u .
+
+# --- Dagobservatie ---
+
+ex:obs-FMN-021-20260428-dag a sosa:Observation , sosa:Execution ;
+    rdfs:label &quot;Dagsom FMN-021 op 28 april 2026&quot;@nl ;
+    sosa:relatedObservation ex:collectie-FMN-021-20260428 ;   # de bronobservaties (de uurcollectie)
+    sosa:hasInputValue                                          # de waarden: de 24 uurresultaten
+        ex:resultaat-FMN-021-20260428-00u ,
+        ex:resultaat-FMN-021-20260428-01u ,
+        ex:resultaat-FMN-021-20260428-02u ,
+        ex:resultaat-FMN-021-20260428-03u ,
+        ex:resultaat-FMN-021-20260428-04u ,
+        ex:resultaat-FMN-021-20260428-05u ,
+        ex:resultaat-FMN-021-20260428-06u ,
+        ex:resultaat-FMN-021-20260428-07u ,
+        ex:resultaat-FMN-021-20260428-08u ,
+        ex:resultaat-FMN-021-20260428-09u ,
+        ex:resultaat-FMN-021-20260428-10u ,
+        ex:resultaat-FMN-021-20260428-11u ,
+        ex:resultaat-FMN-021-20260428-12u ,
+        ex:resultaat-FMN-021-20260428-13u ,
+        ex:resultaat-FMN-021-20260428-14u ,
+        ex:resultaat-FMN-021-20260428-15u ,
+        ex:resultaat-FMN-021-20260428-16u ,
+        ex:resultaat-FMN-021-20260428-17u ,
+        ex:resultaat-FMN-021-20260428-18u ,
+        ex:resultaat-FMN-021-20260428-19u ,
+        ex:resultaat-FMN-021-20260428-20u ,
+        ex:resultaat-FMN-021-20260428-21u ,
+        ex:resultaat-FMN-021-20260428-22u ,
+        ex:resultaat-FMN-021-20260428-23u ;
+    sosa:madeBySensor ex:teller-FMN-021 ;
+    sosa:usedProcedure ex:procedure-automatisch-tellen ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;
+    sosa:observedProperty ex:property-verkeersintensiteit ;
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T00:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-29T00:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T23:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-dag .
+
+# --- Uurobservaties ---
+
+ex:obs-FMN-021-20260428-00u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T00:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T01:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T00:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-00u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-01u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T01:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T02:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T01:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-01u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-02u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T02:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T03:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T02:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-02u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-03u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T03:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T04:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T03:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-03u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-04u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T04:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T05:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T04:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-04u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-05u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T05:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T06:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T05:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-05u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-06u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T06:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T07:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T06:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-06u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-07u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T07:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T08:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T07:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-07u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+# 08:00 — ochtendspits (piekuur dinsdag, index 1,00)
+ex:obs-FMN-021-20260428-08u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T08:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T09:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T08:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-08u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-09u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T09:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T10:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T09:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-09u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-10u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T10:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T11:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T10:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-10u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-11u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T11:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T12:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T11:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-11u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-12u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T12:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T13:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T12:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-12u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-13u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T13:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T14:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T13:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-13u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-14u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T14:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T15:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T14:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-14u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-15u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T15:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T16:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T15:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-15u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-16u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T16:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T17:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T16:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-16u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+# 17:00 — avondspits (index 0,96)
+ex:obs-FMN-021-20260428-17u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T17:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T18:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T17:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-17u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-18u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T18:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T19:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T18:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-18u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-19u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T19:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T20:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T19:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-19u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-20u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T20:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T21:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T20:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-20u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-21u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T21:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T22:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T21:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-21u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-22u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T22:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T23:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T22:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-22u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+ex:obs-FMN-021-20260428-23u a sosa:Observation , sosa:Execution ;
+    sosa:hasFeatureOfInterest ex:meetpunt-FMN-021 ;   # zelfde waarde als de collectie (SOSA 2023 §collecties)
+    sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T23:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-29T00:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T23:59:59&quot;^^xsd:dateTime ;
+    sosa:hasResult ex:resultaat-FMN-021-20260428-23u ;
+    sosa:isMemberOf ex:collectie-FMN-021-20260428 .
+
+###############################################################################
+### RESULTATEN
+###############################################################################
+# Benoemde resultaten (geen sosa:hasSimpleResult): de uurresultaten zijn de inputwaarden van de dagsom
+# (sosa:hasInputValue), en een inputwaarde is een entiteit (hasInputValue ⊂ prov:used, sosa-prov).
+# Eenheid unit:NUM (aantal); &quot;voertuigen per uur/dag&quot; volgt uit de property en de phenomenonTime.
+
+ex:resultaat-FMN-021-20260428-dag a qudt:QuantityValue ;
+    qudt:numericValue 2541 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-dag .
+
+ex:resultaat-FMN-021-20260428-00u a qudt:QuantityValue ;
+    qudt:numericValue 15 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-00u .
+
+ex:resultaat-FMN-021-20260428-01u a qudt:QuantityValue ;
+    qudt:numericValue 9 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-01u .
+
+ex:resultaat-FMN-021-20260428-02u a qudt:QuantityValue ;
+    qudt:numericValue 6 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-02u .
+
+ex:resultaat-FMN-021-20260428-03u a qudt:QuantityValue ;
+    qudt:numericValue 6 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-03u .
+
+ex:resultaat-FMN-021-20260428-04u a qudt:QuantityValue ;
+    qudt:numericValue 9 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-04u .
+
+ex:resultaat-FMN-021-20260428-05u a qudt:QuantityValue ;
+    qudt:numericValue 20 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-05u .
+
+ex:resultaat-FMN-021-20260428-06u a qudt:QuantityValue ;
+    qudt:numericValue 49 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-06u .
+
+ex:resultaat-FMN-021-20260428-07u a qudt:QuantityValue ;
+    qudt:numericValue 134 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-07u .
+
+ex:resultaat-FMN-021-20260428-08u a qudt:QuantityValue ;
+    qudt:numericValue 291 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-08u .
+
+ex:resultaat-FMN-021-20260428-09u a qudt:QuantityValue ;
+    qudt:numericValue 148 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-09u .
+
+ex:resultaat-FMN-021-20260428-10u a qudt:QuantityValue ;
+    qudt:numericValue 102 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-10u .
+
+ex:resultaat-FMN-021-20260428-11u a qudt:QuantityValue ;
+    qudt:numericValue 93 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-11u .
+
+ex:resultaat-FMN-021-20260428-12u a qudt:QuantityValue ;
+    qudt:numericValue 128 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-12u .
+
+ex:resultaat-FMN-021-20260428-13u a qudt:QuantityValue ;
+    qudt:numericValue 125 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-13u .
+
+ex:resultaat-FMN-021-20260428-14u a qudt:QuantityValue ;
+    qudt:numericValue 119 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-14u .
+
+ex:resultaat-FMN-021-20260428-15u a qudt:QuantityValue ;
+    qudt:numericValue 151 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-15u .
+
+ex:resultaat-FMN-021-20260428-16u a qudt:QuantityValue ;
+    qudt:numericValue 239 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-16u .
+
+ex:resultaat-FMN-021-20260428-17u a qudt:QuantityValue ;
+    qudt:numericValue 279 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-17u .
+
+ex:resultaat-FMN-021-20260428-18u a qudt:QuantityValue ;
+    qudt:numericValue 204 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-18u .
+
+ex:resultaat-FMN-021-20260428-19u a qudt:QuantityValue ;
+    qudt:numericValue 128 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-19u .
+
+ex:resultaat-FMN-021-20260428-20u a qudt:QuantityValue ;
+    qudt:numericValue 90 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-20u .
+
+ex:resultaat-FMN-021-20260428-21u a qudt:QuantityValue ;
+    qudt:numericValue 79 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-21u .
+
+ex:resultaat-FMN-021-20260428-22u a qudt:QuantityValue ;
+    qudt:numericValue 76 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-22u .
+
+ex:resultaat-FMN-021-20260428-23u a qudt:QuantityValue ;
+    qudt:numericValue 41 ;
+    qudt:hasUnit unit:NUM ;
+    sosa:isResultOf ex:obs-FMN-021-20260428-23u .
+</code></pre>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/casussen/verkeersmetingen.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

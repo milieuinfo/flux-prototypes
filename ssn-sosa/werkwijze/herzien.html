@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Een mapping herzien · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VI. Werkwijze" href="index.html">
+        <vl-nav-link href="bespreking.html">De bespreking in negen vragen</vl-nav-link>
+        <vl-nav-link href="diagrammen.html">Diagrammen</vl-nav-link>
+        <vl-nav-link href="herzien.html" active>Een mapping herzien</vl-nav-link>
+        <vl-nav-link href="alternatief.html">Een alternatief uitwerken</vl-nav-link>
+        <vl-nav-link href="brondata.html">Brondata in fases mappen</vl-nav-link>
+        <vl-nav-link href="ontologie.html">Ontologie en toepassingsprofiel</vl-nav-link>
+        <vl-nav-link href="aligneren.html">Ontologieën aligneren</vl-nav-link>
+        <vl-nav-link href="beslisdocument.html">Het beslisdocument</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Een mapping herzien">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een <strong>herziening vervangt</strong> een model dat fout is. Is het bestaande model verdedigbaar en is
+enkel een andere lezing mogelijk, dan is het een <a href="alternatief.html">alternatief</a>, geen herziening.</p>
+<p>In Vlaanderen komt dit vaak voor: een dienst of bedrijf maakte een eerste mapping (een LDES-stroom,
+een export), en vraagt of ze klopt. De herziening is dan het antwoord, en tegelijk lesmateriaal.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stappen" no-space-bottom>Stappen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ol>
+<li>
+<p><strong>Bewaar het origineel</strong>, ongewijzigd, in <code>source/</code>, in het formaat waarin het binnenkwam. Een
+ontvangen Turtle-bestand krijgt de extensie <code>.trig</code> (geldige TriG, dus leesbaar voor elk
+RDF-hulpmiddel, maar overgeslagen bij de validatie van alle voorbeelden samen). Een origineel
+wordt nooit bewerkt.</p>
+</li>
+<li>
+<p><strong>Stel een diagnose.</strong> Eerst de automatische: onbekende termen, inconsistenties, regels die
+niet voldaan zijn. Dan wat geen controle ziet, regel per regel:</p>
+<table>
+<thead>
+<tr>
+<th>Kijk naar</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>klassekeuze</td>
+<td><a href="../regels/r01.html">R1</a></td>
+</tr>
+<tr>
+<td>verplichte eigenschappen</td>
+<td><a href="../regels/r02.html">R2</a></td>
+</tr>
+<tr>
+<td>eenheden, <code>qudt:value</code>, <code>qudt:unit</code></td>
+<td><a href="../regels/r03.html">R3</a></td>
+</tr>
+<tr>
+<td><code>sosa:hasInput</code> met een waarde op een waarneming</td>
+<td><a href="../regels/r05.html">R5</a></td>
+</tr>
+<tr>
+<td><code>sosa:hasInputValue</code> naar een waarneming</td>
+<td><a href="../regels/r07.html">R7</a>, <a href="../regels/r13.html">R13</a></td>
+</tr>
+<tr>
+<td>blanco knopen voor wat aanspreekbaar moet zijn, willekeurige IRI's</td>
+<td><a href="../regels/r10.html">R10</a></td>
+</tr>
+<tr>
+<td>tijd zonder zone, eigen start- en eindvelden</td>
+<td><a href="../regels/r12.html">R12</a></td>
+</tr>
+<tr>
+<td>oude <code>ssn:</code>-termen</td>
+<td><a href="../regels/r14.html">R14</a></td>
+</tr>
+<tr>
+<td>recordgegevens op een waarneming, uitvoeringseigenschappen op een sensor</td>
+<td><a href="../regels/r16.html">R16</a></td>
+</tr>
+<tr>
+<td>termen zonder RDF-definitie, <code>http</code>/<code>https</code> in prefixen</td>
+<td><a href="../regels/r17.html">R17</a></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Schrijf de herziene versie</strong> (<code>&lt;naam&gt;_herzien.ttl</code>), met elke term opgezocht.</p>
+</li>
+<li>
+<p><strong>Documenteer de verbeterpunten</strong> in de README, sectie <em>Verbeterpunten</em>: een genummerde lijst
+<em>origineel → herzien → motivatie</em>, met de motivatie verwijzend naar de specificatie of het
+regelnummer.</p>
+</li>
+<li>
+<p><strong>Vergelijkingsdiagram</strong> (<code>&lt;naam&gt;_vergelijking.mmd</code>) als de architectuur grondig verandert.</p>
+</li>
+<li>
+<p><strong>Bespreking</strong> van de herziene versie, in <a href="bespreking.html">negen vragen</a>.</p>
+</li>
+<li>
+<p><strong>Toets</strong> de herziene versie; elke fout opgelost.</p>
+</li>
+</ol>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-verbeterpunt-zoals-het-moet" no-space-bottom>Een verbeterpunt, zoals het moet</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<blockquote>
+<p><strong>5. Studieobject op de sensor.</strong> <code>sensor sosa:hasFeatureOfInterest meetpunt</code> →
+<code>meetpunt sosa:hosts sensor</code> plus een <code>sosa:Deployment</code> met <code>sosa:deployedSystem</code>,
+<code>sosa:deployedOnPlatform</code> en <code>sosa:hasFeatureOfInterest meetpunt</code> → in SOSA 2023 gaat
+<code>sosa:hasFeatureOfInterest</code> van een uitvoering of inzet naar haar doelwit. Ze is een subproperty
+van <code>prov:used</code> (domein <code>prov:Activity</code>), dus maakt ze de sensor een activiteit, terwijl een
+sensor een <code>prov:Entity</code> is (R16).</p>
+</blockquote>
+<p><em>Uit de herziening van de <a href="../casussen/overstort.html">overstort</a>-mapping.</em></p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="synthetische-herziening" no-space-bottom>Synthetische herziening</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Voor lesmateriaal: een illustratief &quot;voor&quot;-bestand met typische fouten (<code>sosa:hasInput</code> op een
+waarneming, <code>sosa:hasInputValue</code> naar een waarneming, <code>ssn:implements</code>, <code>qudt:value</code>, een blanco
+knoop voor een aanspreekbare resource) en een gecorrigeerd &quot;na&quot;-bestand, gedocumenteerd zoals
+hierboven.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-woord-over-ontvangen-materiaal" no-space-bottom>Een woord over ontvangen materiaal</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een ontvangen bestand komt van iemand die er werk in stak. De herziening is geen oordeel over de
+maker, maar een uitleg die de volgende mapping beter maakt. Schrijf de verbeterpunten zo dat de
+maker ze kan volgen: met de reden, niet enkel met de correctie.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="casussen" no-space-bottom>Casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/overstort.html">Overstort</a>: een LDES-mapping van Aquafin, met negen verbeterpunten.</li>
+<li><a href="../casussen/erosiepoel.html">Erosiepoel</a>: zeven verbeterpunten aan een aangeleverd scenario.</li>
+<li><a href="../casussen/vlarem.html">VLAREM-rubrieken</a>: twee ontvangen varianten, één herziening.</li>
+<li><a href="../casussen/ems.html">Energiemanagement</a>: drie scenario's met <code>_herzien</code>-versies.</li>
+</ul>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/werkwijze/herzien.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>I. Waarom deze vocabularia de eerste reflex zijn · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="I. Waarom" href="index.html" active>
+        <vl-nav-link href="kernvocabularia.html">De kernvocabularia</vl-nav-link>
+        <vl-nav-link href="oslo.html">Plaats binnen OSLO</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="I. Waarom deze vocabularia de eerste reflex zijn">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="het-probleem-elk-domein-vindt-hetzelfde-opnieuw-uit" no-space-bottom>Het probleem: elk domein vindt hetzelfde opnieuw uit</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Kijk naar de gegevens die een Vlaamse overheidsdienst publiceert: een grondwaterpeil in een
+filter, een fosforconcentratie in een staal afvalwater, het aantal fietsers per uur op een
+telpost, het geluidsniveau van een overvliegend toestel, de erosiviteit van neerslag per
+station, een geschiktheidsscore per rastercel. Het zijn verschillende domeinen, maar de gegevens
+hebben dezelfde vorm:</p>
+<ul>
+<li>er is iets waarover de waarde gaat (een filter, een staal, een telpost, een rastercel);</li>
+<li>er is een eigenschap die bepaald wordt (peil, concentratie, intensiteit, score);</li>
+<li>iemand of iets heeft de waarde bepaald, volgens een werkwijze (een sonde, een labo-analyse,
+een teller, een rekenmodel);</li>
+<li>de waarde heeft een eenheid, een tijdstip of periode, en een plaats;</li>
+<li>vaak is de waarde afgeleid uit andere waarden (een dagsom, een jaargemiddelde, een vracht).</li>
+</ul>
+<p>Zonder afspraak geeft elk domein die vorm zijn eigen namen: <code>meetwaarde</code>, <code>peilmeting</code>,
+<code>resultaat</code>, <code>datum_meting</code>, <code>eenheid_code</code>, <code>meetpunt_id</code>. Wie twee datasets wil combineren,
+moet eerst uitzoeken dat ze hetzelfde bedoelen. Wie een nieuwe dataset ontwerpt, beslist opnieuw
+over vragen die al beantwoord zijn: is een meetpunt een plaats of een toestel? Hoort de eenheid
+bij de waarde of bij de eigenschap? Is een berekend gemiddelde een meting?</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="het-antwoord-gedeelde-op-elkaar-afgestemde-kernvocabularia" no-space-bottom>Het antwoord: gedeelde, op elkaar afgestemde kernvocabularia</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Voor elk van die vragen bestaat een open standaard, door W3C of OGC gepubliceerd en internationaal
+gebruikt:</p>
+</vl-typography>
+<vl-table aria-label="Het antwoord: gedeelde, op elkaar afgestemde kernvocabularia" zebra>
+<table>
+<thead>
+<tr>
+<th>Vraag</th>
+<th>Vocabularium</th>
+<th>Kern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wat wordt waargenomen, gewijzigd of bemonsterd, waarover, door wie, volgens welke werkwijze?</td>
+<td><strong>SOSA/SSN 2023</strong> (W3C/OGC)</td>
+<td>waarneming, actuatie, bemonstering, studieobject, eigenschap, sensor, procedure</td>
+</tr>
+<tr>
+<td>Waar komt het vandaan, wie was verantwoordelijk, wat werd gebruikt?</td>
+<td><strong>PROV-O</strong> (W3C)</td>
+<td>activiteit, entiteit, agent; gebruikt, gegenereerd, afgeleid van</td>
+</tr>
+<tr>
+<td>Volgens welk plan, in welke stappen, met welke variabelen?</td>
+<td><strong>P-PLAN</strong></td>
+<td>plan, stap, variabele; overeenkomst tussen uitvoering en plan</td>
+</tr>
+<tr>
+<td>Welke waarde, in welke eenheid?</td>
+<td><strong>QUDT</strong></td>
+<td>grootheidswaarde, eenheid, grootheidssoort</td>
+</tr>
+<tr>
+<td>Waar?</td>
+<td><strong>GeoSPARQL</strong> (OGC)</td>
+<td>feature, geometrie, WKT</td>
+</tr>
+<tr>
+<td>Wanneer?</td>
+<td><strong>OWL-Time</strong> (W3C/OGC)</td>
+<td>tijdstip, interval, begin en einde, tijdreferentiesysteem</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het belangrijkste is niet dat die standaarden bestaan, maar dat ze <strong>op elkaar afgestemd</strong> zijn.
+SSN/SOSA 2023 publiceert zelf een uitlijning met PROV-O: een waarneming <em>is</em> een PROV-activiteit,
+een sensor <em>is</em> een PROV-entiteit of -agent, het resultaat <em>wordt gegenereerd</em> door de
+waarneming. Wie SOSA gebruikt, krijgt de herkomstvragen van PROV-O er dus gratis bij. Dat is wat
+we bedoelen met één model in plaats van zes vocabularia. Hoofdstuk <a href="../samenhang/index.html">II</a> werkt
+die verbanden uit.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-een-reflex-en-niet-een-keuze-per-project" no-space-bottom>Waarom een reflex, en niet een keuze per project</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een <em>reflex</em> betekent: je begint met deze kernvocabularia, en je zoekt pas verder wanneer ze een betekenis
+niet kan uitdrukken. Daar zijn vier redenen voor.</p>
+<ol>
+<li><strong>De vragen zijn al beantwoord.</strong> Of een meetpunt een plaats of een toestel is, of een
+berekend gemiddelde een waarneming is, of een resultaat onder de rapportagegrens een getal is:
+de definities en de uitlijningen geven het antwoord, of laten zien welke keuzes verdedigbaar
+zijn. Dit werk documenteert die antwoorden als <a href="../regels/index.html">regels</a> en
+<a href="../patronen/index.html">patronen</a>.</li>
+<li><strong>Fouten worden zichtbaar.</strong> Omdat de vocabularia formeel uitgelijnd zijn, maakt een
+redeneerder sommige modelleerfouten aantoonbaar. Een waarneming die als inputwaarde van een
+andere waarneming opgegeven wordt, is tegelijk een activiteit en een entiteit, en PROV-O
+verklaart die twee disjunct. Dat is geen stijlkwestie meer, het is een tegenspraak.</li>
+<li><strong>Datasets worden combineerbaar.</strong> Een fietstelling, een waterstaal en een geluidsevent
+beantwoorden dezelfde query: <em>geef alle waarnemingen van studieobjecten binnen deze gemeente in
+april, met hun eenheid</em>. Over domeinen heen, zonder vertaaltabel.</li>
+<li><strong>Keuzes worden uitlegbaar.</strong> Een model dat de kernvocabularia volgt, legt een keuze uit met een
+verwijzing naar een definitie of een axioma, niet met een voorkeur. Dat maakt een bespreking in
+een werkgroep korter.</li>
+</ol>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wanneer-verder-zoeken" no-space-bottom>Wanneer verder zoeken</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De kernvocabularia dekken niet alles. Een verontreinigende stof, een bedrijfsactiviteit, een VLAREM-rubriek
+of een waterloop is geen begrip van SOSA. Dan zoek je verder, in een vaste volgorde: eerst andere
+W3C- en OGC-modellen, dan Vlaamse en Europese overheidsvocabularia en registers (OSLO, SEMIC,
+CSOR), dan normen van andere instanties, en pas dan iets anders. Elke term buiten de kern is het
+resultaat van een vergelijking, niet van de eerste zoekhit. Regel <a href="../regels/r17.html">R17</a> en het
+hoofdstuk <a href="../samenhang/alignment-vinden.html">Een alignment vinden en beoordelen</a> beschrijven hoe.</p>
+<p>Ook wanneer je verder zoekt, blijven de kernvocabularia het geraamte. Een stof wordt dan een studieobject of
+een eigenschap in een SOSA-waarneming; een waterloop wordt het uiteindelijke studieobject van een
+meetplaats. De nieuwe term vult een plaats in het model in, hij vervangt het model niet.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="verder" no-space-bottom>Verder</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="kernvocabularia.html">De kernvocabularia</a>: elk vocabularium in één pagina, met wat het wel en niet doet.</li>
+<li><a href="oslo.html">Plaats binnen OSLO</a>: hoe dit werk zich verhoudt tot de OSLO-standaarden, de registers
+en Europese afspraken.</li>
+</ul>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/inleiding/index.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

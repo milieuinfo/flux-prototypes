@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hoe is het berekend? · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="III. Modelleren" href="index.html">
+        <vl-nav-link href="studieobject.html">Wat bestudeer ik?</vl-nav-link>
+        <vl-nav-link href="systemen.html">Wie of wat meet of handelt?</vl-nav-link>
+        <vl-nav-link href="resultaat.html">Wat is het resultaat?</vl-nav-link>
+        <vl-nav-link href="tijd.html">Wanneer?</vl-nav-link>
+        <vl-nav-link href="plaats.html">Waar?</vl-nav-link>
+        <vl-nav-link href="afgeleid.html" active>Hoe is het berekend?</vl-nav-link>
+        <vl-nav-link href="plan.html">Volgens welk plan?</vl-nav-link>
+        <vl-nav-link href="record.html">Waarneming of record?</vl-nav-link>
+        <vl-nav-link href="codelijsten.html">Codelijsten en registers</vl-nav-link>
+        <vl-nav-link href="iris.html">IRI's</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Hoe is het berekend?">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Veel gepubliceerde waarden zijn niet gemeten maar berekend: een dagsom uit uurtellingen, een
+jaargemiddelde, een vracht uit concentratie en debiet, een Lden uit Ld, Le en Ln, een
+geschiktheidsklasse uit drie scores. SOSA noemt dat geen apart begrip: een berekening is ook een
+waarneming, uitgevoerd door een &quot;sensor&quot; die software kan zijn, volgens een procedure. Wat ze
+bijzonder maakt, is dat ze andere waarden gebruikt.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="het-patroon" no-space-bottom>Het patroon</vl-title>
+<figure class="ssn-diagram" aria-label="Diagram: Het patroon">
+<pre class="mermaid">flowchart LR
+    subgraph COL[&quot;collectie van de bronnen&quot;]
+        u1[&quot;uurtelling 07–08&quot;]
+        u2[&quot;uurtelling 08–09&quot;]
+    end
+    r1[&quot;resultaat 07–08&lt;br/&gt;qudt:QuantityValue&quot;]
+    r2[&quot;resultaat 08–09&lt;br/&gt;qudt:QuantityValue&quot;]
+    d[&quot;dagsom&lt;br/&gt;sosa:Observation&quot;]
+    rd[&quot;resultaat dagsom&quot;]
+    u1 --&gt;|sosa:hasResult| r1
+    u2 --&gt;|sosa:hasResult| r2
+    d --&gt;|&quot;sosa:hasInputValue&lt;br/&gt;(⊂ prov:used)&quot;| r1
+    d --&gt;|sosa:hasInputValue| r2
+    d --&gt;|sosa:relatedObservation| COL
+    d --&gt;|sosa:hasResult| rd
+
+    style COL fill:#e7a3be,stroke:#2E5C8A,color:#000
+    style u1 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style u2 fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style d fill:#e54b89,stroke:#2E5C8A,color:#fff
+    style r1 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style r2 fill:#f8b622,stroke:#2E5C8A,color:#000
+    style rd fill:#f8b622,stroke:#2E5C8A,color:#000
+</pre>
+</figure>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:dagsom a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:meetpunt ;
+    sosa:observedProperty ex:verkeersintensiteit ;
+    sosa:madeBySensor ex:aggregatiemodule ;
+    sosa:usedProcedure ex:dagsomprocedure ;
+    sosa:hasInputValue ex:resultaat-00 , ex:resultaat-01 , ex:resultaat-23 ;   # …
+    sosa:relatedObservation ex:dagcollectie ;
+    sosa:phenomenonTime ex:interval-dag ;
+    sosa:hasResult ex:resultaat-dagsom .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Vier afspraken (<a href="../regels/r07.html">R7</a>, <a href="../regels/r13.html">R13</a>):</p>
+<ol>
+<li><strong><code>sosa:hasInputValue</code> naar de resultaten</strong>, de waarden waarmee gerekend werd. Niet naar de
+bronwaarnemingen en niet naar de collectie: dat zijn activiteiten, geen waarden.</li>
+<li><strong><code>sosa:relatedObservation</code> naar de bronwaarnemingen</strong> of hun collectie: de band met waar de
+waarden vandaan komen.</li>
+<li><strong>Niet in de collectie van de bronnen.</strong> De dagsom is geen 25ste uurtelling; ze heeft een
+andere procedure en sensor, en misschien een andere eigenschap.</li>
+<li><strong>Alle verplichte eigenschappen expliciet.</strong> Een afgeleide waarneming erft niets van een
+collectie waarvan ze geen lid is: studieobject, eigenschap, sensor en procedure staan erop.</li>
+</ol>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-de-resultaten-niet-de-waarnemingen" no-space-bottom>Waarom de resultaten, niet de waarnemingen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Omdat het de waarden zijn die gebruikt worden. SOSA definieert <code>sosa:hasInputValue</code> als &quot;kent een
+<em>waarde</em> toe aan een input, gedefinieerd door de procedure&quot;. De uitlijning met PROV-O maakt het
+formeel: <code>sosa:hasInputValue ⊂ prov:used</code>, met als bereik <code>prov:Entity</code>. Een waarneming is een
+<code>prov:Activity</code>, en die twee zijn disjunct. Een waarneming als inputwaarde maakt het model dus
+<strong>inconsistent</strong> (<a href="../samenhang/sosa-prov.html#3-welke-fouten-aantoonbaar-worden">SOSA en PROV-O</a>).</p>
+</vl-typography>
+<vl-alert type="warning" icon="warning" title="Twee voorbeelden die het fout deden" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>In <a href="../casussen/paleo.html">paleo</a> en <a href="../casussen/verkeersmetingen.html">verkeersmetingen</a>
+verwees de afgeleide waarneming met <code>sosa:hasInputValue</code> naar de bronwaarnemingen,
+respectievelijk naar de collectie. Beide zijn op 2026-10-01 rechtgezet. De fout was de
+aanleiding voor het axioma <code>hasInputValue ⊂ prov:used</code> in de W3C-module.</p>
+</vl-typography>
+</vl-alert>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een gevolg: wie afgeleide waarnemingen heeft, geeft de bronresultaten een <strong>eigen resource</strong>
+(<code>sosa:hasResult</code> met een <code>qudt:QuantityValue</code>), geen literal: een literal kan geen inputwaarde
+zijn.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="ketens" no-space-bottom>Ketens</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een afgeleide kan zelf input zijn. In het <a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a> worden
+Ld, Le en Ln berekend uit de geluidsevents van een dag, en Lden uit Ld, Le en Ln: een afgeleide
+van afgeleiden. Het patroon blijft hetzelfde: elke stap verwijst naar de resultaten van de vorige.</p>
+<p>Met PROV-O wordt zo'n keten opvraagbaar zonder SOSA-kennis:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-sparql"># alle waarnemingen waarvan Lden, rechtstreeks of onrechtstreeks, de resultaten gebruikte
+SELECT ?bron WHERE {
+  ex:lden (prov:used/prov:wasGeneratedBy)+ ?bron .
+}
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>(<code>prov:wasGeneratedBy</code> volgt uit <code>sosa:isResultOf</code>, of uit de inverse van <code>sosa:hasResult</code> bij een
+redeneerder die inversen kent.)</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="in-een-drielaags-model" no-space-bottom>In een drielaags model</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>In een proces met een plan (<a href="plan.html">Volgens welk plan?</a>) vult een inputwaarde een variabele van
+de stap in. Dan krijgt de concrete waarde ook <code>p-plan:correspondsToVariable</code>:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">exec:afwijking a sosa:Observation ;
+    p-plan:correspondsToStep step:afwijking-berekenen ;
+    sosa:hasInputValue ent:temperatuur-0930 .
+ent:temperatuur-0930 p-plan:correspondsToVariable var:gemeten-temperatuur .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>prov:used</code> blijft voor wat geen inputvariabele van de stap is, zoals een gebruikt
+machinaal-leermodel (<a href="../regels/r06.html">R6</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="wanneer-is-iets-een-afgeleide-waarneming" no-space-bottom>Wanneer is iets een afgeleide waarneming?</vl-title>
+<vl-table aria-label="Wanneer is iets een afgeleide waarneming?" zebra>
+<table>
+<thead>
+<tr>
+<th>Situatie</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>een waarde berekend uit andere gepubliceerde waarden</td>
+<td>afgeleide waarneming, zoals hierboven</td>
+</tr>
+<tr>
+<td>een berekening binnen het toestel (een sensor die intern middelt)</td>
+<td>een gewone waarneming; de berekening zit in de procedure</td>
+</tr>
+<tr>
+<td>een berekening waarvan de bronwaarden niet gepubliceerd worden</td>
+<td>een gewone waarneming, met de berekening in de procedure; eventueel <code>sosa:relatedObservation</code></td>
+</tr>
+<tr>
+<td>een beslissing die iets in de wereld verandert (raam openen)</td>
+<td>een <strong>actuatie</strong> die de resultaten van waarnemingen als inputwaarde heeft</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/modelleren/afgeleid.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

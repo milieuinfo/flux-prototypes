@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>R18 — Typeren met een begrip of met een klasse · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="IV. Regels" href="index.html">
+        <vl-nav-link href="r01.html">R1 Infrastructuurklasse</vl-nav-link>
+        <vl-nav-link href="r02.html">R2 Verplichte eigenschappen</vl-nav-link>
+        <vl-nav-link href="r03.html">R3 Resultaat met eenheid</vl-nav-link>
+        <vl-nav-link href="r04.html">R4 Drielaags model</vl-nav-link>
+        <vl-nav-link href="r05.html">R5 hasInput en prov:used</vl-nav-link>
+        <vl-nav-link href="r06.html">R6 ML-model als artefact</vl-nav-link>
+        <vl-nav-link href="r07.html">R7 Afgeleide waarnemingen</vl-nav-link>
+        <vl-nav-link href="r08.html">R8 Bemonsteringsketens</vl-nav-link>
+        <vl-nav-link href="r09.html">R9 Niet-kalendertijd</vl-nav-link>
+        <vl-nav-link href="r10.html">R10 IRI's</vl-nav-link>
+        <vl-nav-link href="r11.html">R11 Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="r12.html">R12 Tijd</vl-nav-link>
+        <vl-nav-link href="r13.html">R13 Afgeleid en geaggregeerd</vl-nav-link>
+        <vl-nav-link href="r14.html">R14 Termen van SSN/SOSA 2023</vl-nav-link>
+        <vl-nav-link href="r15.html">R15 Geen SKOS tussen klassen</vl-nav-link>
+        <vl-nav-link href="r16.html">R16 Activiteit of entiteit</vl-nav-link>
+        <vl-nav-link href="r17.html">R17 Vocabularia kiezen</vl-nav-link>
+        <vl-nav-link href="r18.html" active>R18 Begrip of klasse</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="R18 — Typeren met een begrip of met een klasse">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-alert type="info" icon="info-circle" title="In het kort" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een soort uit het domein (een gaswasser, een lozingspunt, een schouw, een ingrediënt) komt in
+het model als <strong>begrip</strong> (<code>dct:type</code> naar een <code>skos:Concept</code> in een codelijst) of als
+<strong>klasse</strong> (een eigen subklasse van een klasse uit de kern, met <code>rdf:type</code>). De toets: heeft
+de soort <strong>eigen regels</strong>, eigen eigenschappen, kardinaliteiten of afleidingen? Dan een klasse.
+Anders een begrip. De twee gaan samen: een klasse voor elke soort met eigen regels, een begrip
+voor de fijnere soorten daarbinnen. Daarom <strong>hangt de inhoud van een codelijst af van het
+datamodel</strong>: wat als klasse in de ontologie staat, hoort niet meer als begrip in de lijst.
+Ontwerp eerst het model, dan de lijst, en onderhoud ze samen.</p>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom" no-space-bottom>Waarom</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De kernvocabularia zijn abstract. Een <code>sosa:System</code>, een <code>prov:Entity</code> of een <code>p-plan:Step</code> zegt
+niets over het domein; dat is hun kracht, want zo passen ze overal. De businesstaal moet er dus
+bij, en daarvoor zijn er twee wegen.</p>
+<p><strong>Een begrip</strong> volstaat om iets te benoemen, te groeperen of te filteren. Het kost niets in de
+ontologie: de lijst kan groeien zonder dat het model verandert, en een beheerder buiten het
+ontologieteam kan ze onderhouden.</p>
+<p><strong>Een klasse</strong> is nodig zodra de soort iets eigens <em>moet</em>: een emissiepunt heeft een geometrie en
+kenmerken die een installatie niet heeft, een emissieproces wordt door een emissiepunt uitgevoerd.
+Zo'n regel hoort op een benoemde klasse, want alleen daar kan een restrictie op staan, en alleen
+daaruit genereert de <a href="../bijlagen/hulpmiddelen.html">validatie</a> een shape.</p>
+<p><strong>Het model bepaalt de codelijst.</strong> Een model met enkel abstracte klassen heeft een codelijst
+nodig met alle soorten: installatie, emissiepunt, meetpunt, schouw, huis. Een model met
+subklassen heeft die soorten niet meer als begrip nodig, enkel de fijnere soorten binnen elke
+klasse: welk <em>soort</em> emissiepunt, welk <em>soort</em> installatie. Kies dus eerst de klassen; de
+codelijst volgt. Een codelijst die de klassen herhaalt, zegt hetzelfde twee keer, en de twee
+lopen uit elkaar.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="goed" no-space-bottom>Goed</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># klasse: eigen regels
+riepr:Emissieproces rdfs:subClassOf riepr:Proces ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty sosa:implementedBy ; owl:someValuesFrom riepr:Emissiepunt ] .
+
+# data: klasse voor de soort met regels, begrip voor de fijnere soort
+ex:lozingspunt-LP01 a riepr:Emissiepunt , sosa:System ;
+    dct:type emissiepunt-type:lozingspunt .
+ex:lozing-LP01 a riepr:Emissieproces , riepr:Proces , p-plan:Step ;
+    sosa:implementedBy ex:lozingspunt-LP01 .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een abstract model zonder eigen klassen is ook goed, als de soorten geen eigen regels hebben:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:boter a prov:Entity ;
+    dct:type ingredient:butter .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="fout" no-space-bottom>Fout</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># een regel aan een begrip gehangen: een subklasse in vermomming
+[ owl:intersectionOf ( riepr:Proces
+      [ owl:onProperty dct:type ; owl:hasValue riepr:emissieProcedure ] ) ]
+    rdfs:subClassOf [ owl:onProperty sosa:implementedBy ; owl:someValuesFrom riepr:Emissiepunt ] .
+
+# en daarvoor een begrip uit de codelijst gekopieerd in de namespace van de ontologie
+riepr:emissieProcedure a sosa:Procedure , skos:Concept ;
+    skos:related &lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/procedure-type/emissie&gt; .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De generator vertaalt een axioma op een anonieme klasse niet: de regel werd nooit gecontroleerd.</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle"># een klasse zonder eigen regels: enkel een andere naam
+riepr:ZuiveringsApparaat rdfs:subClassOf riepr:Installatie .
+</code></pre>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="signalen" no-space-bottom>Signalen</vl-title>
+<vl-table aria-label="Signalen" zebra>
+<table>
+<thead>
+<tr>
+<th>Signaal</th>
+<th>Dan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>een axioma of shape hangt een regel aan een waarde van <code>dct:type</code></td>
+<td>het begrip wordt een klasse</td>
+</tr>
+<tr>
+<td>de ontologie kopieert begrippen uit een codelijst om er regels aan te hangen</td>
+<td>het begrip wordt een klasse</td>
+</tr>
+<tr>
+<td>de definitie van een begrip bevat een regel (&quot;emissie via een emissiepunt&quot;)</td>
+<td>het begrip wordt een klasse</td>
+</tr>
+<tr>
+<td>een subklasse zonder eigen restricties</td>
+<td>de klasse wordt een begrip</td>
+</tr>
+<tr>
+<td>een codelijst herhaalt de klassen van het model</td>
+<td>de begrippen vervallen, of worden fijner</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="twee-kanttekeningen" no-space-bottom>Twee kanttekeningen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Het bereik van <code>dct:type</code> is <code>rdfs:Class</code>.</strong> Een begrip als waarde wordt daardoor formeel ook
+een klasse. De praktijk (OSLO, DCAT-AP) gebruikt toch begrippen, en de validatie meldt geen
+tegenspraak. Wie die afleiding wil vermijden, gebruikt een eigen subproperty van <code>dct:type</code> met
+bereik <code>skos:Concept</code>. Nooit een tekst: <code>dct:type &quot;Overstortmeter&quot;</code> is geen type. Beperk in een
+profiel de waarde met <code>owl:allValuesFrom skos:Concept</code>; <em>welke</em> codelijst kan de gegenereerde SHACL
+niet zeggen, dus noteer dat in een commentaar.</p>
+<p><strong>Een begrip als waarde van een rol is geen typering.</strong> Een CSOR-parameteraspect als
+<code>sosa:observedProperty</code> is de eigenschap zelf, een individu
+(<a href="../modelleren/codelijsten.html#een-eigenschap-als-begrip">Codelijsten en registers</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="in-de-casussen" no-space-bottom>In de casussen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/riepr.html">RIE-IEPR</a>: soorten processen als subklassen van <code>riepr:Proces</code>, met de
+regel welk systeem ze uitvoert; installatie- en emissiepunttypes als begrip. De ontvangen
+ontologie hing die regels aan begrippen.</li>
+<li><a href="../casussen/waterkwaliteit.html">Waterkwaliteit</a>: <code>wk:Emissie</code> en <code>wk:Staal</code> als klassen met
+eigen restricties; emissietype en matrix met <code>dct:type</code>.</li>
+<li><a href="../casussen/brownies.html">Brownies</a>: een abstract model, elk ingrediënt een begrip.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="zie-ook" no-space-bottom>Zie ook</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><a href="../modelleren/codelijsten.html#typeren-begrip-of-klasse">Codelijsten en registers</a> ·
+<a href="../werkwijze/ontologie.html">Ontologie en toepassingsprofiel</a> · <a href="r15.html">R15</a></p>
+</vl-typography>
+<vl-accordion-next toggle-text="Normatieve tekst (modelleergids, Engels)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>R18 — Type with a concept or with a class</em> — uit <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/linked-data.md"><code>guide/linked-data.md</code></a>, kit 0.3.12</p>
+<p>The core vocabularies are abstract: a <code>sosa:System</code>, a <code>prov:Entity</code> or a <code>p-plan:Step</code> says
+nothing about the domain. The domain's own kinds (an air scrubber, a discharge point, a manhole, an
+ingredient) enter the model in one of two ways:</p>
+<ul>
+<li><strong>as a concept:</strong> the resource keeps a general class and gets <code>dct:type</code> to a <code>skos:Concept</code> in
+a code list;</li>
+<li><strong>as a class:</strong> a subclass of a core class of your own (<code>rdfs:subClassOf</code>), used with <code>rdf:type</code>.</li>
+</ul>
+<p><strong>The test: does the kind have rules of its own?</strong> Make it a class when it has properties,
+cardinalities, value restrictions or inferences of its own: something that holds for its members
+and not for the other members of the general class. Otherwise make it a concept. A kind that only
+names, groups or filters is a concept.</p>
+<p><strong>The two combine.</strong> A class for each kind with rules of its own, and a concept for the finer kinds
+within it:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">riepr:Emissiepunt rdfs:subClassOf sosa:System ;          # own restrictions: geometry, properties, …
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty dct:type ; owl:allValuesFrom skos:Concept ] .
+
+riepr:Emissieproces rdfs:subClassOf riepr:Proces ;       # own rule: which kind of system runs it
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty sosa:implementedBy ; owl:someValuesFrom riepr:Emissiepunt ] .
+
+ex:lozingspunt-LP01 a riepr:Emissiepunt , sosa:System ;
+    dct:type emissiepunt-type:lozingspunt .                 # finer kind, no rules of its own
+ex:lozing-LP01 a riepr:Emissieproces , riepr:Proces , p-plan:Step ;
+    sosa:implementedBy ex:lozingspunt-LP01 .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>The model decides the code list.</strong> A model with only abstract classes needs a code list with
+every kind (installation, emission point, measuring point, …). A model with subclasses no longer
+needs those kinds as concepts, only the finer ones within each class. Decide the classes first;
+the code list follows. A code list that repeats the classes says the same thing twice, and the two
+drift apart.</p>
+<p><strong>Signs that a concept should be a class:</strong></p>
+<ul>
+<li>an axiom or shape hangs a rule on a value of <code>dct:type</code> (<code>owl:hasValue</code> inside an
+<code>owl:intersectionOf</code>, a SHACL target on a value). That is a subclass in disguise. The generator
+of ld-mcp does not translate an axiom on an anonymous class, so the rule goes unchecked; as a
+restriction on a named subclass it becomes a shape;</li>
+<li>the ontology copies concepts of a code list into its own namespace to hang rules on them
+(<code>:emissieProcedure a sosa:Procedure, skos:Concept ; skos:related &lt;concept in the code list&gt;</code>);</li>
+<li>the definition of a concept states a rule (&quot;emission through an emission point&quot;).</li>
+</ul>
+<p><strong>Signs that a class should be a concept:</strong> a subclass without restrictions of its own, which only
+renames (<code>riepr:ZuiveringsApparaat</code> beside <code>riepr:Installatie</code>: an air scrubber has no rules that
+another installation lacks).</p>
+<p><strong><code>dct:type</code> and its range.</strong> DCTERMS gives <code>dct:type</code> the range <code>rdfs:Class</code>, so a concept as its
+value is formally also a class. Practice (OSLO, DCAT-AP) uses concepts all the same, and validation
+reports no inconsistency. A profile that wants to avoid the inference uses a subproperty of
+<code>dct:type</code> of its own with range <code>skos:Concept</code>. Never a literal: <code>dct:type &quot;Overflow meter&quot;</code> is
+not a type. In a profile, restrict the value with <code>owl:allValuesFrom skos:Concept</code>; the generated
+SHACL cannot say <em>which</em> code list, so document the scheme in a comment.</p>
+<p><strong>Not a type.</strong> A concept as the value of a role is not a typing: a <code>csor:ParameterAspect</code> as
+<code>sosa:observedProperty</code> is the property itself, an individual. A class whose members are concepts
+with rules of their own (<code>csor:ParameterAspect ⊂ sosa:Property</code>, <code>riepr:Rubriek ⊂ skos:Concept</code>,
+with a required <code>skos:notation</code>) follows the same test.</p>
+<p>In OSLOthema-SSNSOSA-VL: <code>riepr/</code> (kinds of process as subclasses, installation and emission point
+types as concepts), <code>waterkwaliteit/</code> (<code>wk:Emissie</code> as a class, emission type and matrix with
+<code>dct:type</code>), <code>Nigella-Lawson-Brownies/</code> (an abstract model, every ingredient a concept).</p>
+</vl-typography>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/regels/r18.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

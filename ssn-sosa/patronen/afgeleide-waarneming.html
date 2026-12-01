@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Afgeleide waarneming · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="V. Patronen" href="index.html">
+        <vl-nav-link href="emissie.html">Emissie als studieobject</vl-nav-link>
+        <vl-nav-link href="stimulus.html">Stimulus</vl-nav-link>
+        <vl-nav-link href="emissie-immissie.html">Emissie en immissie</vl-nav-link>
+        <vl-nav-link href="monster.html">Monster en uiteindelijk studieobject</vl-nav-link>
+        <vl-nav-link href="ruimtelijk-monster.html">Ruimtelijk monster</vl-nav-link>
+        <vl-nav-link href="afgeleide-waarneming.html" active>Afgeleide waarneming</vl-nav-link>
+        <vl-nav-link href="rapportagegrens.html">Rapportagegrens</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Afgeleide waarneming">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><strong>Berekend uit de resultaten van andere waarnemingen.</strong> <code>sosa:hasInputValue</code> naar de
+bron<em>resultaten</em>, <code>sosa:relatedObservation</code> naar de bron<em>waarnemingen</em>; geen lid van de collectie
+van de bronnen; alle verplichte eigenschappen expliciet (<a href="../regels/r07.html">R7</a>,
+<a href="../regels/r13.html">R13</a>). Ketens zijn toegelaten.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="het-patroon" no-space-bottom>Het patroon</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:lden a sosa:Observation ;
+    sosa:hasFeatureOfInterest ex:meetpost-M072 ;
+    sosa:observedProperty ex:Lden ;
+    sosa:madeBySensor ex:aerovision-rekenmodule ;
+    sosa:usedProcedure ex:procedure-Lden ;
+    sosa:hasInputValue ex:resultaat-Ld , ex:resultaat-Le , ex:resultaat-Ln ;
+    sosa:relatedObservation ex:Ld , ex:Le , ex:Ln ;
+    sosa:hasResult ex:resultaat-Lden .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Lden is hier een afgeleide van afgeleiden: Ld, Le en Ln zijn zelf berekend uit de events van de
+dag.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="statistieken-per-periode" no-space-bottom>Statistieken per periode</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Minimum, maximum en gemiddelde per uur, dag of jaar vormen ook zo'n keten: uurindicatoren uit de
+ruwe waarden, dagindicatoren uit de uurindicatoren (<a href="../casussen/elf.html">ELF-meetnet</a>).</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:obs-ELF_C_0020-20251127-maximum a sosa:Observation ;
+    sosa:usedProcedure ex:procedure-maximum ;
+    sosa:observedProperty ex:prop-RMStotal ;
+    sosa:phenomenonTime ex:interval-ELF_C_0020-20251127 ;          # de lokale dag
+    sosa:hasInputValue ex:result-ELF_C_0020-20251127T00-maximum ,  # de 24 uurmaxima
+        ex:result-ELF_C_0020-20251127T01-maximum ;                 # …
+    sosa:relatedObservation ex:obs-ELF_C_0020-20251127T00-maximum ;
+    sosa:hasResult ex:result-ELF_C_0020-20251127-maximum .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Minimum en maximum</strong> gaan exact over: het maximum van de uurmaxima is het dagmaximum.</li>
+<li><strong>Een gemiddelde van uurgemiddelden</strong> weegt elk uur even zwaar, ook als er ruwe waarden ontbreken
+binnen een uur: een tijdgewogen gemiddelde. Een gemiddelde over alle ruwe waarden van de dag doet dat
+niet. Zeg in de procedure welk van de twee het is.</li>
+<li><strong>De statistiek zit in de procedure, de periode in <code>sosa:phenomenonTime</code>.</strong> De waargenomen
+eigenschap blijft dezelfde, zoals bij de dagsom van de <a href="../casussen/verkeersmetingen.html">verkeersmetingen</a>.
+Een eigen eigenschap krijgt een indicator pas wanneer een norm hem een eigen naam en definitie geeft
+(Lden).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="waarom-het-samenhangt-met-de-kernvocabularia" no-space-bottom>Waarom het samenhangt met de kernvocabularia</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>sosa:hasInputValue ⊂ prov:used</code> en <code>sosa:hasResult ⊂ prov:generated</code>: de berekening is een
+PROV-keten <em>activiteit genereert entiteit, die door de volgende activiteit gebruikt wordt</em>. Een
+waarneming als inputwaarde zou een activiteit tot entiteit maken: inconsistent
+(<a href="../samenhang/sosa-prov.html">SOSA en PROV-O</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="gebruikt-in" no-space-bottom>Gebruikt in</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><a href="../casussen/verkeersmetingen.html">Verkeersmetingen</a>: dagsom uit 24 uurtellingen.</li>
+<li><a href="../casussen/geluidsmeetnet.html">Geluidsmeetnet</a>: dagindicatoren uit events, Lden uit Ld, Le, Ln
+(nagerekend voor alle 13 campagnes).</li>
+<li><a href="../casussen/elf.html">ELF-meetnet</a>: uurminimum, -maximum en -gemiddelde uit minuutwaarden,
+dagindicatoren uit de uurindicatoren.</li>
+<li><a href="../casussen/paleo.html">Paleoklimaat</a>: CO₂-concentratie op een leeftijd, uit twee waarnemingen.</li>
+<li><a href="../casussen/waterkwaliteit.html">Waterkwaliteit</a>: vrachten uit concentratie en debiet.</li>
+<li><a href="../casussen/pgd.html">Geschiktheidskaart PGD</a>: kansrijkheid uit drie factorscores.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="zie-ook" no-space-bottom>Zie ook</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><a href="../modelleren/afgeleid.html">Hoe is het berekend?</a></p>
+</vl-typography>
+<vl-accordion-next toggle-text="Normatieve tekst (modelleergids, Engels)">
+<div slot="content" class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Derived observation</em> — uit <a href="https://github.com/milieuinfo/oslo-ld-kit/blob/main/guide/patterns.md"><code>guide/patterns.md</code></a></p>
+<p><code>sosa:hasInputValue</code> to the source <em>results</em>, <code>sosa:relatedObservation</code> to the source
+<em>observations</em>; not a member of the source collection; all required properties stated explicitly
+(R7, R13). Chains are allowed: Lden is derived from Ld, Le and Ln, themselves derived.</p>
+<p><strong>Statistics over periods</strong> (minimum, maximum, mean per hour, day, year) form such a chain: hourly
+indicators from the raw values, daily ones from the hourly ones (<code>elf/</code>). Minimum and maximum carry
+over exactly. A mean of hourly means weighs every hour equally, also when raw values are missing
+within an hour (a time-weighted mean); a mean of all raw values over the day does not. Say which in
+the procedure. The statistic belongs in the procedure and the period in <code>sosa:phenomenonTime</code>; the
+observed property stays the same, unless the indicator has a name and a definition of its own in a
+standard (Lden).</p>
+</vl-typography>
+</div>
+</vl-accordion-next>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/patronen/afgeleide-waarneming.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

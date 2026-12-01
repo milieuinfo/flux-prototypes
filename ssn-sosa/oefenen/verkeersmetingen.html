@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modelleeroefening: Automatische fietstelpost · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VIII. Oefenen" href="index.html">
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html" active>Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Modelleeroefening: Automatische fietstelpost">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="use-case" no-space-bottom>Use case</vl-title>
+<vl-title type="h3" id="context" no-space-bottom>Context</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Op fietsroute F1 in Antwerpen, naast de spoorweg tussen Antwerpen-Centraal en station Berchem, staat een vaste
+automatische fietstelpost. Het meetpunt draagt de code <strong>FMN-021</strong> en is gelegen op de hoek
+van de Mercatorstraat met de Van Den Nestlei (coördinaten: lat 51.20910, lon 4.423123).</p>
+</vl-typography>
+<vl-title type="h3" id="beschrijving-van-het-systeem" no-space-bottom>Beschrijving van het systeem</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De telpost bestaat uit één component:</p>
+<ul>
+<li>Een <strong>automatische teller</strong> die het tweerichtingsverkeer van lichte voertuigen detecteert
+en telt. Onder &quot;lichte voertuigen&quot; vallen fietsen, steps en motorfietsen.</li>
+</ul>
+<p>De teller registreert continu. Elke periode van één uur wordt een absolute telling opgeslagen
+(aantal voertuigen dat het meetpunt passeerde in dat uur). Naast de 24 uurtellingen wordt
+ook een dagsom bijgehouden die de volledige dag samenvat.</p>
+<p>De gebruikte detectiemethode is geautomatiseerd (inductielus of radarsensor); er is geen
+menselijke tussenkomst bij de meting.</p>
+</vl-typography>
+<vl-title type="h3" id="concrete-meetgegevens" no-space-bottom>Concrete meetgegevens</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Dinsdag 28 april 2026 werden de volgende tellingen geregistreerd (selectie):</p>
+</vl-typography>
+<vl-table aria-label="Concrete meetgegevens" zebra>
+<table>
+<thead>
+<tr>
+<th>Periode</th>
+<th>Begin</th>
+<th>Einde</th>
+<th>Absolute telling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dagsom</td>
+<td>28/04 00:00</td>
+<td>29/04 00:00</td>
+<td>2541 voertuigen</td>
+</tr>
+<tr>
+<td>Uur 00:00</td>
+<td>28/04 00:00</td>
+<td>28/04 01:00</td>
+<td>15 voertuigen</td>
+</tr>
+<tr>
+<td>Uur 07:00</td>
+<td>28/04 07:00</td>
+<td>28/04 08:00</td>
+<td>134 voertuigen</td>
+</tr>
+<tr>
+<td>Uur 08:00</td>
+<td>28/04 08:00</td>
+<td>28/04 09:00</td>
+<td>291 voertuigen <em>(ochtendspits)</em></td>
+</tr>
+<tr>
+<td>Uur 12:00</td>
+<td>28/04 12:00</td>
+<td>28/04 13:00</td>
+<td>128 voertuigen</td>
+</tr>
+<tr>
+<td>Uur 17:00</td>
+<td>28/04 17:00</td>
+<td>28/04 18:00</td>
+<td>279 voertuigen <em>(avondspits)</em></td>
+</tr>
+<tr>
+<td>Uur 23:00</td>
+<td>28/04 23:00</td>
+<td>29/04 00:00</td>
+<td>41 voertuigen</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De volledige dataset bevat 24 uurtellingen (00:00–23:00) voor dezelfde dag.</p>
+<p>De dagsom (2541) is een <strong>afgeleid gegeven</strong>: ze is berekend op basis van de 24 uurtellingen,
+niet rechtstreeks geregistreerd door de teller.</p>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-1-identificeer-de-sosa-concepten" no-space-bottom>Stap 1 — Identificeer de SOSA-concepten</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Individueel — 10 minuten</em></p>
+<p>Lees de use case en vul onderstaande vragen in. Geef waar van toepassing de bijbehorende klasse aan en maak hierbij gebruik van de volgende SOSA-klassen <code>FeatureOfInterest</code>,
+<code>Property</code>, <code>Sensor</code>, <code>ObservingProcedure</code>, <code>Observation</code>, <code>ObservationCollection</code>, <code>Sample</code> en <code>Platform</code> .</p>
+</vl-typography>
+<vl-table aria-label="Stap 1 — Identificeer de SOSA-concepten" zebra>
+<table>
+<thead>
+<tr>
+<th>Vraag</th>
+<th>Antwoord</th>
+<th>Klasse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wat is het <strong>geobserveerde object</strong> van de metingen?</td>
+<td>Meetpunt (punt langs de weg) - Andere antwoorden: Inductielus / Lichte voertuigen / Fietsroute F1 / Telpost /</td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is het <strong>geobserveerde kenmerk</strong> van de metingen?</td>
+<td>Passerende verkeer / Aantal passages / Aantal lichte voertuigen (per tijdseenheid)</td>
+<td></td>
+</tr>
+<tr>
+<td>Voor welk <strong>object</strong> zijn deze metingen representatief?</td>
+<td>Segment van fietsroute F1 (representatief voor die route)</td>
+<td></td>
+</tr>
+<tr>
+<td>Welk <strong>systeem</strong> produceert de observaties?</td>
+<td>Inductielus / Telsysteem</td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is het <strong>platform</strong> waarop dit systeem gedeployed is?</td>
+<td>Meetpunt (punt langs de weg)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is het <strong>resultaat</strong> van een individuele meting?</td>
+<td>Hangt af van geobserveerd Kenmerk -</td>
+<td></td>
+</tr>
+<tr>
+<td>Wat geeft de <strong>fenomeentijd</strong> aan van een individuele meting?</td>
+<td>Tijdsinterval</td>
+<td></td>
+</tr>
+<tr>
+<td>Hoeveel <strong>observaties</strong> bevat de dataset voor 28 april 2026?</td>
+<td>25 (1 per uur &amp; dagresultaat)</td>
+<td></td>
+</tr>
+<tr>
+<td>Welke <strong>groepering</strong> van metingen is hier zinvol?</td>
+<td>Per dag (24 in één collectie)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wat is de relatie tussen de <strong>dagsom</strong> en de 24 uurtellingen?</td>
+<td>'Het heeft iets met elkaar te maken'</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-2-schets-een-diagram" no-space-bottom>Stap 2 — Schets een diagram</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>In groepjes van 2 — 15 minuten</em></p>
+<p>Teken een diagram met de volgende drie zones:</p>
+<ul>
+<li><strong>PROCEDURE</strong> — de telmethode en de observeerbare eigenschap</li>
+<li><strong>INFRASTRUCTUUR</strong> — het meetpunt, de teller en de fietsroute</li>
+<li><strong>WAARNEMING</strong> — de collectie en de individuele observaties</li>
+</ul>
+<p>Gebruik pijlen om relaties te tonen en label elke pijl met de bijhorende property
+(bijv. <code>sosa:hasFeatureOfInterest</code>, <code>sosa:observedProperty</code>, <code>sosa:usedProcedure</code>, <code>sosa:madeBySensor</code>, <code>sosa:isSampleOf</code>, <code>sosa:implements</code>, <code>sosa:hasProperty</code>, <code>sosa:hosts</code>, <code>sosa:implements</code>, <code>sosa:observes</code>, <code>sosa:relatedObservation</code>, <code>sosa:hasInputValue</code>).</p>
+<p>Beantwoord bij het tekenen:</p>
+<ul>
+<li>Het meetpunt is tegelijk platform, geobserveerd object én ruimtelijk monster. Welke drie
+SOSA-klassen ken je er dan aan toe? Welke extra property legt de band met de fietsroute?</li>
+<li>De dagsom is afgeleid van de uurtellingen. Staat ze als gewoon lid in de collectie, of
+heeft ze een andere relatie? Welke properties gebruik je?</li>
+</ul>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-3-schrijf-de-turtle" no-space-bottom>Stap 3 — Schrijf de Turtle</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Individueel of in groepjes — 20 minuten</em></p>
+<p>Schrijf een Turtle-bestand met minstens:</p>
+<ol>
+<li>Het meetpunt met drievoudige typering en de <code>sosa:isSampleOf</code>-koppeling aan de fietsroute</li>
+<li>De teller met <code>sosa:implements</code> en <code>sosa:observes</code></li>
+<li>Een <code>sosa:ObservationCollection</code> met de gedeelde metadata op collectieniveau</li>
+<li>Drie volledige uurobservaties (kies zelf welke) met <code>sosa:phenomenonTime</code> als
+<code>time:Interval</code> (half-open interval: begin inclusief, einde exclusief)</li>
+<li>De dagobservatie als afgeleid gegeven, met de juiste koppeling aan de uurresultaten en aan de collectie</li>
+</ol>
+<p>Gebruik <code>https://example.org/verkeersmetingen/</code> als basis-IRI.</p>
+<hr>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="stap-4-plenaire-bespreking" no-space-bottom>Stap 4 — Plenaire bespreking</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><em>Plenair — 15 minuten</em></p>
+<ol>
+<li>Het meetpunt heeft drie SOSA-typeringen: <code>sosa:Platform</code>, <code>sosa:FeatureOfInterest</code> en
+<code>sosa:SpatialSample</code>. Wat voegt elke typering toe? Welke property koppelt het meetpunt
+aan de fietsroute, en waarom is dat semantisch nauwkeuriger dan de fietsroute direct als
+<code>hasFeatureOfInterest</code> op de collectie te zetten?</li>
+<li>Waarom gebruik je <code>time:Interval</code> met <code>time:hasBeginning</code> en <code>time:hasEnd</code> in plaats van
+een eenvoudige <code>time:Instant</code>? Wat is het verschil tussen <code>sosa:phenomenonTime</code> en
+<code>sosa:resultTime</code> in dit voorbeeld?</li>
+<li>De dagsom is berekend uit de 24 uurtellingen. Hoe modelleer je die afhankelijkheid?
+Welke properties gebruik je, en waarom staat de dagsom <strong>niet</strong> als <code>sosa:hasMember</code> in
+de collectie?</li>
+<li>Wanneer kies je voor <code>sosa:hasSimpleResult</code> en wanneer voor <code>sosa:hasResult</code> met een
+apart resultaatobject? Waarom volstaat een literal hier niet zodra de dagsom naar haar
+inputwaarden moet verwijzen? Wat is het verschil tussen een inputwaarde
+(<code>sosa:hasInputValue</code>) en een bronobservatie (<code>sosa:relatedObservation</code>)?</li>
+</ol>
+<hr>
+<p><em>Referentieoplossing: <code>verkeersmetingen.ttl</code> en <code>verkeersmetingen.mmd</code></em></p>
+</vl-typography>
+<vl-alert type="success" icon="check" title="Referentieoplossing" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De casus <a href="../casussen/verkeersmetingen.html">Verkeersmetingen</a> is de referentieoplossing, met het diagram en de Turtle. Kijk
+pas na stap 3.</p>
+</vl-typography>
+</vl-alert>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/oefenen/verkeersmetingen.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

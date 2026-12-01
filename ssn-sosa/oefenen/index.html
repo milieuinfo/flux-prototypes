@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VIII. Oefenen · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VIII. Oefenen" href="index.html" active>
+        <vl-nav-link href="erosiepoel.html">Erosiepoel</vl-nav-link>
+        <vl-nav-link href="temperatuur-raam.html">Temperatuur en raam</vl-nav-link>
+        <vl-nav-link href="verkeersmetingen.html">Verkeersmetingen</vl-nav-link>
+        <vl-nav-link href="elf.html">ELF-meetnet</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="VIII. Oefenen">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Modelleren leer je door te modelleren. Vier oefeningen, elk bij een casus die als
+referentieoplossing dient. Ze zijn gemaakt voor een workshop van ongeveer een uur, in vier stappen:</p>
+</vl-typography>
+<vl-table aria-label="VIII. Oefenen" zebra>
+<table>
+<thead>
+<tr>
+<th>Stap</th>
+<th>Vorm</th>
+<th>Duur</th>
+<th>Wat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>individueel</td>
+<td>10 min</td>
+<td>de SOSA-begrippen herkennen: wat is het studieobject, de eigenschap, de sensor …?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>in paren</td>
+<td>15 min</td>
+<td>een diagram schetsen, met drie sturende vragen</td>
+</tr>
+<tr>
+<td>3</td>
+<td>individueel of in groep</td>
+<td>20 min</td>
+<td>de Turtle schrijven, met minimale eisen</td>
+</tr>
+<tr>
+<td>4</td>
+<td>plenair</td>
+<td>15 min</td>
+<td>de keuzes bespreken</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-oefeningen" no-space-bottom>De oefeningen</vl-title>
+<vl-table aria-label="De oefeningen" zebra>
+<table>
+<thead>
+<tr>
+<th>Oefening</th>
+<th>Niveau</th>
+<th>Wat ze oefent</th>
+<th>Referentie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="erosiepoel.html">Erosiepoel</a></td>
+<td>instap</td>
+<td>het skelet van een waarneming, een mens als sensor, een collectie, een resultaat met eenheid</td>
+<td><a href="../casussen/erosiepoel.html">casus</a></td>
+</tr>
+<tr>
+<td><a href="verkeersmetingen.html">Verkeersmetingen</a></td>
+<td>gevorderd</td>
+<td>ruimtelijk monster, intervallen, een afgeleide dagsom</td>
+<td><a href="../casussen/verkeersmetingen.html">casus</a></td>
+</tr>
+<tr>
+<td><a href="temperatuur-raam.html">Temperatuur en raam</a></td>
+<td>gevorderd</td>
+<td>het drielaagse model: plan, stappen, variabele, actuatie</td>
+<td><a href="../casussen/temperatuur-raam.html">casus</a></td>
+</tr>
+<tr>
+<td><a href="elf.html">ELF-meetnet</a></td>
+<td>gevorderd</td>
+<td>ruimtelijk monster van de omgeving van een bron, inzet van een meter, adres en geometrie, uur- en dagindicatoren</td>
+<td><a href="../casussen/elf.html">casus</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="voor-lesgevers" no-space-bottom>Voor lesgevers</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>De vragen van stap 1, 2 en 4 sturen naar de beslispunten van de casus: waarom <code>hasResult</code> en niet
+<code>hasSimpleResult</code>, waarom een ruimtelijk monster, waarom een interval. Laat deelnemers de keuze
+<strong>verdedigen</strong>, niet enkel maken.</li>
+<li>Stap 3 vraagt de minimale Turtle, niet de volledige oplossing.</li>
+<li>Laat de deelnemers hun Turtle toetsen (<a href="../bijlagen/hulpmiddelen.html">Hulpmiddelen</a>); een
+disjunctiefout is een goed vertrekpunt voor de plenaire bespreking.</li>
+<li>Een herziening is ook goed oefenmateriaal: geef de ontvangen versie van de
+<a href="../casussen/erosiepoel.html">erosiepoel</a> of een stuk van de <a href="../casussen/overstort.html">overstort</a>-mapping,
+en laat de deelnemers de fouten zoeken.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-eigen-oefening-maken" no-space-bottom>Een eigen oefening maken</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Elke oefening heeft dezelfde opbouw: een use case (context, beschrijving van het systeem, concrete
+metingen), dan de vier stappen, en een verwijzing naar de referentieoplossing. Gebruik in stap 1
+enkel de namen van SSN/SOSA 2023 (<code>Property</code>, niet <code>ObservableProperty</code>).</p>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/oefenen/index.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

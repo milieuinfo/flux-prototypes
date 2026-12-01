@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wat bestudeer ik? · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="III. Modelleren" href="index.html">
+        <vl-nav-link href="studieobject.html" active>Wat bestudeer ik?</vl-nav-link>
+        <vl-nav-link href="systemen.html">Wie of wat meet of handelt?</vl-nav-link>
+        <vl-nav-link href="resultaat.html">Wat is het resultaat?</vl-nav-link>
+        <vl-nav-link href="tijd.html">Wanneer?</vl-nav-link>
+        <vl-nav-link href="plaats.html">Waar?</vl-nav-link>
+        <vl-nav-link href="afgeleid.html">Hoe is het berekend?</vl-nav-link>
+        <vl-nav-link href="plan.html">Volgens welk plan?</vl-nav-link>
+        <vl-nav-link href="record.html">Waarneming of record?</vl-nav-link>
+        <vl-nav-link href="codelijsten.html">Codelijsten en registers</vl-nav-link>
+        <vl-nav-link href="iris.html">IRI's</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Wat bestudeer ik?">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De belangrijkste keuze van elk model, en de keuze waar het vaakst over gediscussieerd wordt.
+SOSA noemt het <em>feature of interest</em>, in het Nederlands het <strong>studieobject</strong>: &quot;de entiteit die
+het doelwit is van een uitvoering, waarvan de eigenschap geschat, gewijzigd of bemonsterd wordt&quot;.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-toets" no-space-bottom>De toets</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Stel bij elke waarde de vraag: <strong>van welk ding is dit een eigenschap?</strong></p>
+</vl-typography>
+<vl-table aria-label="De toets" zebra>
+<table>
+<thead>
+<tr>
+<th>Waarde</th>
+<th>Eigenschap</th>
+<th>Studieobject</th>
+<th>Niet het studieobject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,23 m grondwaterpeil</td>
+<td>peil</td>
+<td>de filter in de put (of het grondwaterlichaam)</td>
+<td>de sonde, de gemeente</td>
+</tr>
+<tr>
+<td>0,42 mg P/L</td>
+<td>massaconcentratie totaal fosfor</td>
+<td>het staal afvalwater</td>
+<td>het labo, het bedrijf</td>
+</tr>
+<tr>
+<td>214 fietsers 08–09 u</td>
+<td>verkeersintensiteit</td>
+<td>het telpunt op de route</td>
+<td>de teller</td>
+</tr>
+<tr>
+<td>74 dB(A) LAmax</td>
+<td>geluidsniveau</td>
+<td>de meetpost (of het geluidsevent, zie onder)</td>
+<td>het vliegtuig</td>
+</tr>
+<tr>
+<td>2,4 m³ sediment</td>
+<td>sedimentvolume</td>
+<td>de erosiepoel</td>
+<td>de waarnemer</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Wie het studieobject verwart met het toestel (de sonde, de teller), modelleert een eigenschap van
+de sensor in plaats van van de wereld. Wie het verwart met een veel groter gebied (de gemeente),
+verliest wat er precies gemeten werd.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="monsters" no-space-bottom>Monsters</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Vaak meet je niet het ding zelf, maar een representatief deel ervan: een staal water uit een
+lozing, een luchtbel uit een ijskern, een telpunt op een route. SOSA heeft daarvoor
+<code>sosa:Sample</code>, met drie subklassen:</p>
+</vl-typography>
+<vl-table aria-label="Monsters" zebra>
+<table>
+<thead>
+<tr>
+<th>Klasse</th>
+<th>Wanneer</th>
+<th>Voorbeeld</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sosa:MaterialSample</code></td>
+<td>een fysiek deel</td>
+<td>een staal afvalwater, een bodemmonster, een ijskern</td>
+</tr>
+<tr>
+<td><code>sosa:SpatialSample</code></td>
+<td>een plaats binnen een groter gebied</td>
+<td>een telpunt, een meetplaats op een waterloop, een rastercel</td>
+</tr>
+<tr>
+<td><code>sosa:StatisticalSample</code></td>
+<td>een statistische steekproef</td>
+<td>een selectie van huishoudens</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Wanneer waarnemingen over een monster gaan, is het monster ook een studieobject. SOSA 2023 maakt
+<code>sosa:Sample</code> geen subklasse van <code>sosa:FeatureOfInterest</code>; type het daarom expliciet met beide
+(<a href="../regels/r01.html">R1</a>). Het monster verwijst met <code>sosa:isSampleOf</code> naar wat het
+vertegenwoordigt, en dat is verplicht: een monster is altijd een monster <em>van</em> iets.</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:staal-1 a sosa:MaterialSample , sosa:FeatureOfInterest ;
+    sosa:isSampleOf ex:lozing-2400006 ;
+    sosa:isResultOf ex:staalname-1 .        # de bemonstering die het monster opleverde
+
+ex:waarneming-1 sosa:hasFeatureOfInterest ex:staal-1 ;
+    sosa:hasUltimateFeatureOfInterest ex:lozing-2400006 .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>Het <strong>studieobject</strong> van de waarneming is het monster: dat werd geanalyseerd.</li>
+<li>Het <strong>uiteindelijke studieobject</strong> (<code>sosa:hasUltimateFeatureOfInterest</code>) is wat het monster
+vertegenwoordigt. Het is af te leiden uit de keten, maar expliciet maakt het queries kort.</li>
+<li>Monsters kunnen ketens vormen: een luchtbel is een monster van een ijskern, die een monster is
+van de aardkorst (<a href="../regels/r08.html">R8</a>).</li>
+<li><code>sosa:isSampleOf</code> is een subproperty van <code>prov:wasDerivedFrom</code>: de keten is ook herkomst.</li>
+</ul>
+<p>Het patroon staat in <a href="../patronen/monster.html">Monster en uiteindelijk studieobject</a> en
+<a href="../patronen/ruimtelijk-monster.html">Ruimtelijk monster</a>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-ding-meerdere-rollen" no-space-bottom>Eén ding, meerdere rollen</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een meetpunt is vaak tegelijk een plaats die toestellen herbergt en het ding waarover gemeten
+wordt. SOSA laat meerdere types toe, en dat is geen fout maar precisie:</p>
+</vl-typography>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:meetpunt a sosa:Platform , sosa:FeatureOfInterest , sosa:SpatialSample .
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><code>sosa:Platform</code>: het herbergt de teller (<code>sosa:hosts</code>);</li>
+<li><code>sosa:FeatureOfInterest</code>: de waarnemingen gaan erover;</li>
+<li><code>sosa:SpatialSample</code>: het staat voor een groter gebied.</li>
+</ul>
+<p>Leg in de bespreking uit waarom een resource meerdere types heeft (<a href="../werkwijze/bespreking.html">De bespreking</a>, sectie 3).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="plaats-of-oorzaak" no-space-bottom>Plaats of oorzaak?</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Bij gebeurtenissen (een overvliegend toestel, een overstorting, een lozing) zijn twee lezingen
+verdedigbaar:</p>
+</vl-typography>
+<vl-table aria-label="Plaats of oorzaak?" zebra>
+<table>
+<thead>
+<tr>
+<th>Lezing</th>
+<th>Studieobject</th>
+<th>Patroon</th>
+<th>Kies het wanneer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>de toestand van een plaats</td>
+<td>de meetpost, het meetpunt</td>
+<td><a href="../patronen/stimulus.html">Stimulus</a></td>
+<td>de vraag gaat over de plaats: hoeveel geluid krijgt deze wijk?</td>
+</tr>
+<tr>
+<td>de uitstoot zelf</td>
+<td>de emissie (het geluidsevent, de lozing)</td>
+<td><a href="../patronen/emissie.html">Emissie als studieobject</a></td>
+<td>de vraag gaat over de bron: hoeveel geluid maakt deze vlucht?</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Beide lezingen staan in dit project naast elkaar uitgewerkt, voor de werkgroep om te kiezen
+(<a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a>, <a href="../casussen/overstort.html">overstort</a>). Een
+alternatief uitwerken is beter dan stil kiezen (<a href="../werkwijze/alternatief.html">Een alternatief uitwerken</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="de-eigenschap" no-space-bottom>De eigenschap</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het studieobject en de eigenschap horen samen: een eigenschap is &quot;een identificeerbare kwaliteit
+van studieobjecten&quot;. Kies ze op het niveau dat waarnemingen vergelijkbaar maakt:</p>
+<ul>
+<li><strong>specifiek genoeg</strong>: &quot;massaconcentratie totaal fosfor in water&quot;, niet &quot;fosfor&quot;;</li>
+<li><strong>zonder eenheid</strong>: &quot;temperatuur&quot;, niet &quot;temperatuur in °C&quot;;</li>
+<li><strong>zonder methode of toestel</strong>: die horen bij de procedure en de sensor;</li>
+<li><strong>uit een register</strong> waar er een is (een CSOR-parameteraspect), anders als <code>sosa:Property</code> met
+een eigen IRI (<a href="../samenhang/register-iadopt.html">Register en I-ADOPT</a>).</li>
+</ul>
+</vl-typography>
+<vl-alert type="warning" icon="warning" title="Verouderde klassen voor de eigenschap" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>sosa:ObservableProperty</code> en <code>sosa:ActuatableProperty</code> bestaan in SSN/SOSA 2023 niet meer als
+aparte klassen: het is <code>sosa:Property</code>, voor beide (<a href="../regels/r14.html">R14</a>).</p>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="samengevat" no-space-bottom>Samengevat</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ol>
+<li>Het studieobject is het ding waarvan de waarde een eigenschap is.</li>
+<li>Meet je een representatief deel, dan is dat deel (het monster) het studieobject, en het geheel
+het uiteindelijke studieobject.</li>
+<li>Eén resource mag meerdere rollen hebben; zeg waarom.</li>
+<li>Bij gebeurtenissen: kies tussen plaats en bron op basis van de vraag, of werk beide uit.</li>
+</ol>
+</vl-typography>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/modelleren/studieobject.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

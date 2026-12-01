@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Het beslisdocument · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../modelleren/index.html">III. Modelleren</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="VI. Werkwijze" href="index.html">
+        <vl-nav-link href="bespreking.html">De bespreking in negen vragen</vl-nav-link>
+        <vl-nav-link href="diagrammen.html">Diagrammen</vl-nav-link>
+        <vl-nav-link href="herzien.html">Een mapping herzien</vl-nav-link>
+        <vl-nav-link href="alternatief.html">Een alternatief uitwerken</vl-nav-link>
+        <vl-nav-link href="brondata.html">Brondata in fases mappen</vl-nav-link>
+        <vl-nav-link href="ontologie.html">Ontologie en toepassingsprofiel</vl-nav-link>
+        <vl-nav-link href="aligneren.html">Ontologieën aligneren</vl-nav-link>
+        <vl-nav-link href="beslisdocument.html" active>Het beslisdocument</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Het beslisdocument">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het definitieve model wordt vaak beslist door een werkgroep, in Vlaanderen een OSLO-traject. Het
+beslisdocument bereidt dat voor: een <strong>uitgewerkt voorstel</strong>, geen open vragenlijst. Een werkgroep
+die moet kiezen tussen twee uitgewerkte modellen met hun gevolgen, beslist sneller en beter dan een
+die een blanco blad krijgt. Het voorbeeld is het
+<a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/waterkwaliteit/beslisdocument.md">beslisdocument waterkwaliteit</a>.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="opbouw" no-space-bottom>Opbouw</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-markdown"># Beslisdocument: &lt;model&gt;
+## 0. Doel en werkwijze
+[wie beslist; de statuswaarden; wat er na een beslissing gebeurt; welke documenten dit vervangt]
+[de datavoorbeelden waarop de voorstellen steunen, met paden]
+## 1. Overzicht
+[tabel: punt, korte titel, status, voor wie]
+## 2. Deel A: modelkeuzes voor de werkgroep
+### A1. &lt;titel&gt;
+## 3. Deel B: vragen voor de databeheerder
+## 4. Deel C: registers en aanpalende projecten
+## 5. Deel D: nog niet gemodelleerd
+</code></pre>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>De delen zijn geordend naar <strong>wie moet beslissen of antwoorden</strong>:</p>
+</vl-typography>
+<vl-table aria-label="Opbouw" zebra>
+<table>
+<thead>
+<tr>
+<th>Deel</th>
+<th>Voor wie</th>
+<th>Inhoud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>de werkgroep</td>
+<td>modelkeuzes</td>
+</tr>
+<tr>
+<td>B</td>
+<td>de databeheerder</td>
+<td>de betekenis van de brondata</td>
+</tr>
+<tr>
+<td>C</td>
+<td>beheerders van registers en aanpalende projecten</td>
+<td>wijzigingen of afstemming buiten dit model</td>
+</tr>
+<tr>
+<td>D</td>
+<td>later</td>
+<td>wat nog niet gemodelleerd is</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="per-punt" no-space-bottom>Per punt</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Vraag.</strong> Eén zin.</li>
+<li><strong>Voorstel.</strong> Zoals in de datavoorbeelden uitgewerkt, met een kort Turtle-fragment.</li>
+<li><strong>Waarom.</strong> De argumenten, met cijfers uit de data waar ze helpen.</li>
+<li><strong>Verworpen alternatieven.</strong> Elk met de reden.</li>
+<li><strong>Gevolg.</strong> Wat eruit volgt, ook afwijkingen van regels of van aanpalende projecten (dan ook
+een punt in deel C).</li>
+<li><strong>Open.</strong> Wat binnen het punt nog niet beslist is.</li>
+<li><strong>Detail.</strong> Waar de volledige redenering staat.</li>
+<li><strong>Status.</strong> <em>voorstel</em> (uitgewerkt, te bevestigen), <em>open</em> (geen voorstel), <em>beslist</em> (na een
+sessie, met datum en wie besliste).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="regels" no-space-bottom>Regels</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>Voorstellen weerspiegelen de <strong>huidige toestand van de voorbeelden</strong>; verandert een voorbeeld,
+dan het punt ook, en omgekeerd.</li>
+<li>Een beslissing wordt in het omzettingsscript toegepast; daarna wordt alles opnieuw gegenereerd
+en getoetst.</li>
+<li>Verworpen alternatieven blijven na een beslissing staan: ze verklaren de keuze. Zijn twee
+lezingen verdedigbaar, dan maakt een <a href="alternatief.html">alternatief</a> de vergelijking concreet.</li>
+<li>Een punt dat een register of het model van een ander project raakt, gaat naar deel C, met een
+concreet verzoek.</li>
+<li>Beslissingen die een algemene afspraak worden, komen in de gids (als regel of patroon).</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="een-voorbeeld-uit-waterkwaliteit" no-space-bottom>Een voorbeeld uit waterkwaliteit</vl-title>
+<vl-table aria-label="Een voorbeeld uit waterkwaliteit" zebra>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Onderwerp</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td><code>sosa:observedProperty</code> = CSOR-parameteraspect</td>
+<td>voorstel</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>eenheid = CSOR-eenheid (QUDT via SKOS-mapping in het register)</td>
+<td>voorstel</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>resultaat onder de rapportagegrens</td>
+<td>voorstel (deels open)</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>studieobject van een concentratie: het staal, de lozing als uiteindelijk studieobject</td>
+<td>voorstel</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>meetplaats oppervlaktewater als ruimtelijk monster van de VHA-waterloop</td>
+<td>voorstel</td>
+</tr>
+<tr>
+<td>A12</td>
+<td>IRI-strategie en namespaces</td>
+<td>open</td>
+</tr>
+<tr>
+<td>A13</td>
+<td>kenmerken die in de tijd veranderen (versies van een lozing)</td>
+<td>open (fase 3)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/werkwijze/beslisdocument.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>

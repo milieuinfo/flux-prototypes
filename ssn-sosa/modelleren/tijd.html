@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wanneer? · SSN/SOSA in Vlaanderen</title>
+  <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
+  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
+     navigatie. -->
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
+    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+    <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
+    <vl-nav-sub slot="nav-main" label="III. Modelleren" href="index.html">
+        <vl-nav-link href="studieobject.html">Wat bestudeer ik?</vl-nav-link>
+        <vl-nav-link href="systemen.html">Wie of wat meet of handelt?</vl-nav-link>
+        <vl-nav-link href="resultaat.html">Wat is het resultaat?</vl-nav-link>
+        <vl-nav-link href="tijd.html" active>Wanneer?</vl-nav-link>
+        <vl-nav-link href="plaats.html">Waar?</vl-nav-link>
+        <vl-nav-link href="afgeleid.html">Hoe is het berekend?</vl-nav-link>
+        <vl-nav-link href="plan.html">Volgens welk plan?</vl-nav-link>
+        <vl-nav-link href="record.html">Waarneming of record?</vl-nav-link>
+        <vl-nav-link href="codelijsten.html">Codelijsten en registers</vl-nav-link>
+        <vl-nav-link href="iris.html">IRI's</vl-nav-link>
+    </vl-nav-sub>
+    <vl-nav-link slot="nav-main" href="../regels/index.html">IV. Regels</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../patronen/index.html">V. Patronen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../werkwijze/index.html">VI. Werkwijze</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../casussen/index.html">VII. Casussen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
+    <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
+    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
+         hoog. Flux heeft geen GitHub-icoon. -->
+    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
+    <div slot="content">
+        <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+            Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
+            <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
+        </vl-alert>
+        <vl-dashboard-header page-title="Wanneer?">
+            <!-- Zoeken: patroon "Functionele header met search". Werkt nog niet: main.js houdt het verzenden tegen. -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in SSN/SOSA in Vlaanderen">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="zoekterm" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+                <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+                     inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. De layout zet zelf
+                     navigation-title op deze navigatie, en overschrijft dus wat hier zou staan. -->
+                <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+                    custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+                <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+<div class="vl-stacked vl-stacked-small">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Het hoofdstuk <a href="../samenhang/sosa-time.html">SOSA en OWL-Time</a> beschrijft het model; deze pagina geeft
+de beslissingen in volgorde.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="1-welke-tijd-geeft-de-bron" no-space-bottom>1. Welke tijd geeft de bron?</vl-title>
+<vl-table aria-label="1. Welke tijd geeft de bron?" zebra>
+<table>
+<thead>
+<tr>
+<th>De bron zegt …</th>
+<th>Dat is</th>
+<th>Eigenschap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wanneer het verschijnsel plaatsvond (meetmoment, telperiode, datum van de staalname)</td>
+<td>de fenomeentijd</td>
+<td><code>sosa:phenomenonTime</code></td>
+</tr>
+<tr>
+<td>wanneer het resultaat beschikbaar was (rapportdatum, verzendtijd)</td>
+<td>de resultaattijd</td>
+<td><code>sosa:resultTime</code></td>
+</tr>
+<tr>
+<td>wanneer het toestel startte en stopte</td>
+<td>begin en einde van de uitvoering</td>
+<td><code>sosa:startTime</code>, <code>sosa:endTime</code></td>
+</tr>
+<tr>
+<td>wanneer het record aangemaakt of gewijzigd werd</td>
+<td>een eigenschap van het <strong>record</strong>, niet van de waarneming</td>
+<td>zie <a href="record.html">Waarneming of record?</a></td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Een bron met één tijdstip geeft meestal de fenomeentijd. Zeg in de bespreking hoe je dat las.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="2-tijdstip-of-interval" no-space-bottom>2. Tijdstip of interval?</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li><strong>Interval</strong> (<code>time:Interval</code> met <code>time:hasBeginning</code> en <code>time:hasEnd</code>) als de waarde een
+periode dekt: uurtelling, daggemiddelde, jaarvracht, event van een minuut tot een uur.</li>
+<li><strong>Tijdstip</strong> (<code>time:Instant</code>) enkel voor een puntmeting zonder duur.</li>
+<li>Intervallen zijn <strong>halfopen</strong>: begin inbegrepen, einde niet.</li>
+</ul>
+</vl-typography>
+<vl-alert type="warning" icon="warning" title="Eigen velden voor begin en einde" alert-role="no-role">
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p><code>ex:event_start_time</code> en <code>ex:event_end_time</code> zijn voor geen enkele SOSA-toepassing vindbaar,
+en bestaan in geen vocabularium. Een periode is een <code>time:Interval</code> op de fenomeentijd
+(<a href="../casussen/overstort.html">casus overstort</a>, verbeterpunt 4).</p>
+</vl-typography>
+</vl-alert>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="3-welke-waarde" no-space-bottom>3. Welke waarde?</vl-title>
+<vl-table aria-label="3. Welke waarde?" zebra>
+<table>
+<thead>
+<tr>
+<th>Precisie</th>
+<th>Eigenschap op het <code>time:Instant</code></th>
+<th>Datatype</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>datum en uur</td>
+<td><code>time:inXSDDateTimeStamp</code></td>
+<td><code>xsd:dateTimeStamp</code> (tijdzone verplicht)</td>
+</tr>
+<tr>
+<td>datum</td>
+<td><code>time:inXSDDate</code></td>
+<td><code>xsd:date</code></td>
+</tr>
+<tr>
+<td>jaar</td>
+<td><code>time:inXSDgYear</code></td>
+<td><code>xsd:gYear</code></td>
+</tr>
+<tr>
+<td>niet-kalender (jaren BP, geologische tijd)</td>
+<td><code>time:inTimePosition</code> met <code>time:hasTRS</code></td>
+<td>(<a href="../regels/r09.html">R9</a>)</td>
+</tr>
+</tbody>
+</table>
+</vl-table>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>Gebruik <strong>nooit</strong> <code>time:inXSDDateTime</code>: OWL-Time verklaart het verouderd.</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="4-welke-tijdzone" no-space-bottom>4. Welke tijdzone?</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<ul>
+<li>De bron geeft een tijdzone (<code>Z</code>, <code>+00:00</code>, <code>+02:00</code>): behouden.</li>
+<li>De bron geeft er geen: <code>Europe/Brussels</code> aannemen, <code>+01:00</code> in de winter en <code>+02:00</code> tijdens
+de zomertijd (van de laatste zondag van maart tot de laatste zondag van oktober), en die aanname
+in de bespreking vermelden.</li>
+<li>Gemengde bronnen: normaliseren. In het <a href="../casussen/geluidsmeetnet.html">geluidsmeetnet</a> stonden
+sommige kolommen in lokale tijd met offset en andere zonder offset in UTC; alles werd omgezet
+naar lokale tijd met offset.</li>
+</ul>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="5-blanco-knoop-of-iri" no-space-bottom>5. Blanco knoop of IRI?</vl-title>
+<vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
+<p>In een klein voorbeeld een blanco knoop; in een grote, gescripte dataset een deterministische IRI
+afgeleid van de waarneming (<code>ex:interval-{id}</code>, <code>ex:tijdstip-{id}-begin</code>) (<a href="../regels/r10.html">R10</a>).</p>
+</vl-typography>
+</div>
+<div class="vl-stacked vl-stacked-small">
+<vl-title type="h2" id="samengevat" no-space-bottom>Samengevat</vl-title>
+<pre class="ssn-code" tabindex="0"><code class="language-turtle">ex:uurtelling-08 sosa:phenomenonTime [
+        a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T08:00:00+02:00&quot;^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp &quot;2026-04-28T09:00:00+02:00&quot;^^xsd:dateTimeStamp ]
+    ] ;
+    sosa:resultTime &quot;2026-04-28T09:00:05+02:00&quot;^^xsd:dateTime .
+</code></pre>
+</div>
+<vl-link href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/docs/modelleren/tijd.md" external small>Bron van deze pagina op GitHub</vl-link>
+                </div>
+            </vl-side-navigation-layout-next>
+        </div>
+    </div>
+    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
+</vl-dashboard>
+</body>
+</html>
