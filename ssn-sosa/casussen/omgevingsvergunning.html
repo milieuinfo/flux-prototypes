@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Omgevingsvergunning · SSN/SOSA in Vlaanderen</title>
   <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
-  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <script type="module" crossorigin src="../assets/main-CURtUHpZ.js"></script>
   <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
 </head>
 <body>
@@ -49,7 +49,7 @@
     <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
     <div slot="content">
         <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
-        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title-label="Prototype">
             Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
             <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
         </vl-alert>
@@ -490,7 +490,7 @@ geheel, en komt overeen met een stap van het plan dat het geheel volgt.</p>
 </div>
 <div class="vl-stacked vl-stacked-small">
 <vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
-<vl-accordion-next toggle-text="omgevingsvergunning.ttl">
+<vl-accordion-next toggle-text="omgevingsvergunning.ttl" heading-level="3">
 <div slot="content" class="vl-stacked vl-stacked-small">
 <pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix plan:   &lt;https://example.org/omgevingsvergunning/plan/&gt; .
 @prefix step:   &lt;https://example.org/omgevingsvergunning/step/&gt; .
@@ -1054,7 +1054,7 @@ exec:bekendmaking-1 a ov:Bekendmaking , ov:Zaakhandeling , p-plan:Activity , pro
 </code></pre>
 </div>
 </vl-accordion-next>
-<vl-accordion-next toggle-text="stand-van-de-zaak.rq">
+<vl-accordion-next toggle-text="stand-van-de-zaak.rq" heading-level="3">
 <div slot="content" class="vl-stacked vl-stacked-small">
 <pre class="ssn-code" tabindex="0"><code class="language-sparql">PREFIX ov:     &lt;https://data.vlaanderen.be/ns/omgevingsvergunning#&gt;
 PREFIX p-plan: &lt;http://purl.org/net/p-plan#&gt;
@@ -1074,7 +1074,7 @@ SELECT ?zaak ?volgendeStap ?label WHERE {
 </code></pre>
 </div>
 </vl-accordion-next>
-<vl-accordion-next toggle-text="samenhang-deelhandelingen.rq">
+<vl-accordion-next toggle-text="samenhang-deelhandelingen.rq" heading-level="3">
 <div slot="content" class="vl-stacked vl-stacked-small">
 <pre class="ssn-code" tabindex="0"><code class="language-sparql">PREFIX dct:    &lt;http://purl.org/dc/terms/&gt;
 PREFIX p-plan: &lt;http://purl.org/net/p-plan#&gt;

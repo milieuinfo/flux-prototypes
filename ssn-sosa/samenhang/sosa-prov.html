@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SOSA en PROV-O · SSN/SOSA in Vlaanderen</title>
   <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
-  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <script type="module" crossorigin src="../assets/main-CURtUHpZ.js"></script>
   <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
 </head>
 <body>
@@ -38,7 +38,7 @@
     <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
     <div slot="content">
         <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
-        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title-label="Prototype">
             Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
             <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
         </vl-alert>
@@ -346,7 +346,7 @@ project herzien zijn.</p>
 </tbody>
 </table>
 </vl-table>
-<vl-alert type="warning" icon="warning" title="Een stille fout wordt een luide fout" alert-role="no-role">
+<vl-alert type="warning" icon="warning" title-label="Een stille fout wordt een luide fout" alert-role="no-role">
 <vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
 <p>Zonder de alignment is <code>ex:dagsom sosa:hasInputValue ex:uurtelling-08</code> vrij van tegenspraak:
 SOSA geeft <code>hasInputValue</code> geen bereik. Het model zegt dan iets wat niemand bedoelt (de
@@ -426,7 +426,7 @@ inputwaarde &quot;MUST be consistent with a hasInput definition&quot; van de pro
 volgt regel <a href="../regels/r05.html">R5</a>: <code>sosa:hasInput</code> hoort op de procedure, nooit met een concrete
 waarde op een waarneming.</p>
 </vl-typography>
-<vl-alert type="info" icon="info-circle" title="Een bijdrage uit Vlaanderen" alert-role="no-role">
+<vl-alert type="info" icon="info-circle" title-label="Een bijdrage uit Vlaanderen" alert-role="no-role">
 <vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
 <p>Tot oktober 2026 stond <code>sosa:hasInputValue ⊂ prov:used</code> niet in de module: de rechterkolom
 was uitgelijnd, de linker niet. Dit project stelde het axioma voor aan de W3C-werkgroep, met

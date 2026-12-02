@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Geluidsmeetnet · SSN/SOSA in Vlaanderen</title>
   <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
-  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <script type="module" crossorigin src="../assets/main-CURtUHpZ.js"></script>
   <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
 </head>
 <body>
@@ -49,7 +49,7 @@
     <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
     <div slot="content">
         <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
-        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title-label="Prototype">
             Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
             <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
         </vl-alert>
@@ -298,7 +298,7 @@ style RSEL fill:#f8b622,stroke:#2E5C8A,color:#000
 style T72 fill:#f8b622,stroke:#2E5C8A,color:#000
 </pre>
 </figure>
-<vl-accordion-next toggle-text="keten/geluidsmeetnet_keten.ttl">
+<vl-accordion-next toggle-text="keten/geluidsmeetnet_keten.ttl" heading-level="3">
 <div slot="content" class="vl-stacked vl-stacked-small">
 <pre class="ssn-code" tabindex="0"><code class="language-turtle"># Geluidsmeetnet — de keten emissie → immissie voor één vlucht (patroon &quot;Emissie en immissie&quot;).
 # Verbindt het hoofdmodel (../geluidsmeetnet.ttl: het geluidsevent als sosa:Stimulus, de meetpost als FOI)
@@ -787,7 +787,7 @@ B_EC --&gt;|prov:atLocation| B_MP
 <p>Het toetsdeel van het hoofdmodel (<code>geluidsmeetnet.ttl</code>, campagne M072-2, 275 KB) is te groot om
 hier in te voegen: <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/main/src/main/input/geluidsmeetnet/geluidsmeetnet.ttl">op GitHub bekijken</a>.</p>
 </vl-typography>
-<vl-accordion-next toggle-text="alternatief/geluidsmeetnet_emissie.ttl">
+<vl-accordion-next toggle-text="alternatief/geluidsmeetnet_emissie.ttl" heading-level="3">
 <div slot="content" class="vl-stacked vl-stacked-small">
 <pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix sosa:    &lt;http://www.w3.org/ns/sosa/&gt; .
 @prefix prov:    &lt;http://www.w3.org/ns/prov#&gt; .

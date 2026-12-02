@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Drempelwaarden · SSN/SOSA in Vlaanderen</title>
   <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
-  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <script type="module" crossorigin src="../assets/main-CURtUHpZ.js"></script>
   <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
 </head>
 <body>
@@ -49,7 +49,7 @@
     <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
     <div slot="content">
         <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
-        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title-label="Prototype">
             Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
             <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
         </vl-alert>
@@ -337,7 +337,7 @@ en discussievragen staan in de
 </div>
 <div class="vl-stacked vl-stacked-small">
 <vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
-<vl-accordion-next toggle-text="toetsing.ttl">
+<vl-accordion-next toggle-text="toetsing.ttl" heading-level="3">
 <div slot="content" class="vl-stacked vl-stacked-small">
 <pre class="ssn-code" tabindex="0"><code class="language-turtle"># toetsing.ttl — toets van een jaarvracht aan de rapporteringsdrempels (datavoorbeeld drempelwaarden)
 #
@@ -452,7 +452,7 @@ ex:toets-imjvwater-zn-agc-mol-2021 a sosa:Observation ;
 </code></pre>
 </div>
 </vl-accordion-next>
-<vl-accordion-next toggle-text="csor-rapportering.ttl (ontwerpvocabularium)">
+<vl-accordion-next toggle-text="csor-rapportering.ttl (ontwerpvocabularium)" heading-level="3">
 <div slot="content" class="vl-stacked vl-stacked-small">
 <pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix csor:    &lt;https://data.omgeving.vlaanderen.be/ns/csor#&gt; .
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Energiemanagement · SSN/SOSA in Vlaanderen</title>
   <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
-  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <script type="module" crossorigin src="../assets/main-CURtUHpZ.js"></script>
   <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
 </head>
 <body>
@@ -49,7 +49,7 @@
     <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
     <div slot="content">
         <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
-        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title-label="Prototype">
             Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
             <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
         </vl-alert>
@@ -140,7 +140,7 @@ door een training; de voorspelling gebruikt het met <code>prov:used</code>; de v
 haar stap (<a href="../samenhang/pplan-sosa.html#3-welke-procedure-de-stap-of-het-definitieplan">P-PLAN en SOSA</a>).</li>
 </ul>
 </vl-typography>
-<vl-alert type="info" icon="info-circle" title="Overgenomen bronmodellen" alert-role="no-role">
+<vl-alert type="info" icon="info-circle" title-label="Overgenomen bronmodellen" alert-role="no-role">
 <vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
 <p>De ontvangen versies staan ongewijzigd in <code>source/</code> van elk scenario. Ze zijn niet normatief;
 enkel de <code>_herzien</code>-versies volgen de regels.</p>
@@ -542,7 +542,7 @@ R_status --&gt;|correspondsToVariable| V_resultaat
 </div>
 <div class="vl-stacked vl-stacked-small">
 <vl-title type="h2" id="turtle" no-space-bottom>Turtle</vl-title>
-<vl-accordion-next toggle-text="DatavoorbeeldPreHeatingHvac_herzien.ttl">
+<vl-accordion-next toggle-text="DatavoorbeeldPreHeatingHvac_herzien.ttl" heading-level="3">
 <div slot="content" class="vl-stacked vl-stacked-small">
 <pre class="ssn-code" tabindex="0"><code class="language-turtle">@prefix plan:        &lt;https://example.org/plan/&gt; .
 @prefix step:        &lt;https://example.org/step/&gt; .

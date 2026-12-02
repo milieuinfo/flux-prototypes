@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Codelijsten en registers · SSN/SOSA in Vlaanderen</title>
   <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
-  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <script type="module" crossorigin src="../assets/main-CURtUHpZ.js"></script>
   <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
 </head>
 <body>
@@ -39,7 +39,7 @@
     <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
     <div slot="content">
         <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
-        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title-label="Prototype">
             Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
             <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
         </vl-alert>
@@ -210,7 +210,7 @@ score:kansrijk a skos:Concept ;
 </div>
 <div class="vl-stacked vl-stacked-small">
 <vl-title type="h2" id="de-data-verwijst-het-register-beschrijft" no-space-bottom>De data verwijst, het register beschrijft</vl-title>
-<vl-alert type="info" icon="info-circle" title="Uitspraken over een begrip horen in het register" alert-role="no-role">
+<vl-alert type="info" icon="info-circle" title-label="Uitspraken over een begrip horen in het register" alert-role="no-role">
 <vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
 <p>Data verwijst naar de IRI van een begrip. Ze kopieert het register niet en breidt het niet
 uit: labels, definities en mappings (<code>skos:exactMatch</code> naar QUDT, …) staan in het register,
@@ -230,7 +230,7 @@ gecontroleerd moet worden (zoals de CSOR-eenheden), mag als vocabularium geladen
 <strong>klasse</strong> is geen registerbegrip: klassen worden uitgelijnd met <code>rdfs:subClassOf</code> of OWL-axioma's,
 of niet (<a href="../regels/r15.html">R15</a>).</p>
 </vl-typography>
-<vl-alert type="warning" icon="warning" title="Eén IRI als klasse én als begrip" alert-role="no-role">
+<vl-alert type="warning" icon="warning" title-label="Eén IRI als klasse én als begrip" alert-role="no-role">
 <vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
 <p>OGC HY_Features publiceert zijn featuretypes als <code>owl:Class</code> én als <code>skos:Concept</code>, met de
 hiërarchie enkel in <code>skos:broader</code>. Een redeneerder ziet dan geen subklassen; een mens twee
