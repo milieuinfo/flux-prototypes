@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SOSA en QUDT · SSN/SOSA in Vlaanderen</title>
   <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
-  <script type="module" crossorigin src="../assets/main-JcyvEmzl.js"></script>
+  <script type="module" crossorigin src="../assets/main-CURtUHpZ.js"></script>
   <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
 </head>
 <body>
@@ -38,7 +38,7 @@
     <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
     <div slot="content">
         <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
-        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title="Prototype">
+        <vl-alert banner type="warning" icon="warning" alert-role="no-role" title-label="Prototype">
             Dit is een prototype van de site SSN/SOSA in Vlaanderen in de Vlaamse huisstijl, gebouwd met Flux. De inhoud komt uit de
             <vl-link href="https://informatievlaanderen.github.io/OSLOthema-SSNSOSA-VL/">bestaande site</vl-link>; die blijft de referentie.
         </vl-alert>
@@ -127,14 +127,14 @@ literal kan geen object van een objecteigenschap zijn; een resource wel.</li>
 </div>
 <div class="vl-stacked vl-stacked-small">
 <vl-title type="h2" id="3-wat-er-niet-in-hoort" no-space-bottom>3. Wat er niet in hoort</vl-title>
-<vl-alert type="warning" icon="warning" title="`qudt:value` bestaat, maar is het niet" alert-role="no-role">
+<vl-alert type="warning" icon="warning" title-label="`qudt:value` bestaat, maar is het niet" alert-role="no-role">
 <vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
 <p><code>qudt:value</code> is een bestaande QUDT-eigenschap, dus geen controle op onbekende termen vindt ze
 verdacht. Het patroon voor een numerieke meting is toch <code>qudt:numericValue</code>. Bestaan bewijst
 geen juistheid.</p>
 </vl-typography>
 </vl-alert>
-<vl-alert type="warning" icon="warning" title="`sosa:Result` is verouderd" alert-role="no-role">
+<vl-alert type="warning" icon="warning" title-label="`sosa:Result` is verouderd" alert-role="no-role">
 <vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
 <p>SSN/SOSA 2023 verklaart <code>sosa:Result</code> <code>owl:deprecated</code>
 (<a href="https://github.com/w3c/sdw-sosa-ssn/issues/113">w3c/sdw-sosa-ssn#113</a>). Het voegt niets toe:
@@ -196,7 +196,7 @@ uit.</p>
 <p>Het tweede geval is een eigen alignment, tussen het register en QUDT:
 <a href="register-qudt.html">Register en QUDT</a>.</p>
 </vl-typography>
-<vl-alert type="info" icon="info-circle" title="Een QUDT-eenheid vinden" alert-role="no-role">
+<vl-alert type="info" icon="info-circle" title-label="Een QUDT-eenheid vinden" alert-role="no-role">
 <vl-typography custom-css=".vl-typography code { font-family: var(--ssn-code-font); font-size: var(--ssn-code-size); padding: var(--ssn-code-padding); border-radius: var(--ssn-code-radius); background: var(--ssn-code-background); color: var(--ssn-code-color); word-break: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }">
 <p>QUDT-namen zijn niet te raden: de meter is <code>unit:M</code>, niet <code>unit:Meter</code>; euro is
 <code>unit:CCY_EUR</code>. Zoek op label of symbool in het eenhedenregister van QUDT
