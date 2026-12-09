@@ -5,14 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>RIE-IEPR · SSN/SOSA in Vlaanderen</title>
   <script type="module" crossorigin src="../assets/_commonjsHelpers-OW9t6fw4.js"></script>
-  <script type="module" crossorigin src="../assets/main-CURtUHpZ.js"></script>
-  <link rel="stylesheet" crossorigin href="../assets/main-Bppxads0.css">
+  <script type="module" crossorigin src="../assets/main-Dop8cGhu.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-BH6ou3U8.css">
 </head>
 <body>
 <!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. user-name toont de naam van de site boven de
      navigatie. -->
-<vl-dashboard user-name="SSN/SOSA in Vlaanderen" not-collapsible>
-    <vl-header-next slot="header" identifier="59188ff6-662b-45b9-b23a-964ad48c2bfb" skip-to-content-id="vl-dashboard-page-title" development simple></vl-header-next>
+<vl-dashboard user-name="SSN/SOSA in Vlaanderen" user-icon="vlaanderen" not-collapsible>
     <vl-nav-link slot="nav-main" href="../index.html">Start</vl-nav-link>
     <vl-nav-link slot="nav-main" href="../inleiding/index.html">I. Waarom</vl-nav-link>
     <vl-nav-link slot="nav-main" href="../samenhang/index.html">II. Samenhang</vl-nav-link>
@@ -44,9 +43,6 @@
     </vl-nav-sub>
     <vl-nav-link slot="nav-main" href="../oefenen/index.html">VIII. Oefenen</vl-nav-link>
     <vl-nav-link slot="nav-main" href="../bijlagen/woordenlijst.html">Bijlagen</vl-nav-link>
-    <!-- De repository (repo_url en repo_name in mkdocs.yml) in de hulpnavigatie: in de header maakte ze die op mobiel te
-         hoog. Flux heeft geen GitHub-icoon. -->
-    <vl-nav-link slot="nav-utils" href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external>OSLOthema-SSNSOSA-VL op GitHub</vl-nav-link>
     <div slot="content">
         <!-- Op elke pagina: dit is een prototype (README van milieuinfo/flux-prototypes), zoals de melding van VIZIER. -->
         <vl-alert banner type="warning" icon="warning" alert-role="no-role" title-label="Prototype">
@@ -61,6 +57,8 @@
                     <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
                 </div>
             </form>
+            <!-- De repository (repo_url en repo_name in mkdocs.yml), rechts van het zoekveld. -->
+            <vl-button slot="header-actions" cta-link="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL" external tertiary>OSLOthema-SSNSOSA-VL op GitHub</vl-button>
         </vl-dashboard-header>
         <div class="ssn-inhoud">
             <vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
@@ -927,7 +925,24 @@ riepr-emissiepunt-eig:hoogte a sosa:Property .
             </vl-side-navigation-layout-next>
         </div>
     </div>
-    <vl-footer-next slot="footer" identifier="0337f8dc-3266-4e7a-8f4a-95fd65189e5b" development></vl-footer-next>
 </vl-dashboard>
+<!-- De voettekst van de bron (overrides/partials/footer.html) in de stijl van vl-footer-next, op de plaats van
+     vl-footer-next: het beeldmerk met de tekst, en het copyright (copyright in mkdocs.yml). Niet in het slot footer van
+     vl-dashboard: dat staat in de rij naast de navigatie en de inhoud. Zoals in ../mkdocs. -->
+<footer class="ssn-footer">
+    <div class="ssn-footer__brand">
+        <img class="ssn-footer__logo" src="../assets/vlaanderen-B0GMJrbK.svg" alt="Vlaanderen verbeelding werkt" width="239" height="95" />
+        <vl-typography>
+            <p>
+                Een referentiewerk van Informatie Vlaanderen (OSLO), Vlaamse overheid. De regels, patronen en
+                werkwijzen komen uit de modelleergids <a href="https://github.com/milieuinfo/oslo-ld-kit">oslo-ld-kit</a>;
+                de datavoorbeelden uit <a href="https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL">OSLOthema-SSNSOSA-VL</a>.
+            </p>
+        </vl-typography>
+    </div>
+    <div class="ssn-footer__meta">
+        <span>Informatie Vlaanderen — OSLO</span>
+    </div>
+</footer>
 </body>
 </html>
